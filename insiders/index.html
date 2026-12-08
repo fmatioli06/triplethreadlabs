@@ -271,11 +271,6 @@
     color:rgba(255,255,255,.2);
     user-select:none;
   }
-  .tile svg{
-    position:absolute; left:18px; top:20px;
-    width:44px; height:44px; color:#fff;
-    filter:drop-shadow(0 2px 8px rgba(0,0,0,.4));
-  }
   .tile .tag{
     align-self:flex-start;
     font-size:11px; font-weight:700; letter-spacing:.07em; text-transform:uppercase;
@@ -292,6 +287,99 @@
     letter-spacing:0;
     font-family:"DM Sans", sans-serif;
     text-shadow:0 1px 8px rgba(0,0,0,.35);
+  }
+
+  /* Mini previews of the resource itself, inside each tile */
+  .preview{
+    width:100%;
+    background:rgba(8,20,14,.55);
+    border:1px solid rgba(255,255,255,.3);
+    border-radius:10px;
+    padding:9px 10px;
+    margin-bottom:12px;
+    font-size:10px;
+    line-height:1.45;
+    color:#EAF7EE;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 6px 16px rgba(0,0,0,.25);
+  }
+  .pv-bubble{
+    background:rgba(255,255,255,.16);
+    border-radius:8px 8px 8px 2px;
+    padding:4px 7px;
+    margin-bottom:5px;
+    max-width:88%;
+  }
+  .pv-bubble.mine{
+    background:rgba(87,199,133,.42);
+    border-radius:8px 8px 2px 8px;
+    margin-left:auto;
+    text-align:right;
+  }
+  .pv-bubble:last-child{margin-bottom:0}
+  .pv-title{
+    font-weight:700; font-size:10.5px; letter-spacing:.05em; text-transform:uppercase;
+    color:#B9F0CE; margin-bottom:6px;
+  }
+  .pv-line{height:5px; border-radius:3px; background:rgba(255,255,255,.35); margin-bottom:5px}
+  .pv-line.w90{width:90%}
+  .pv-line.w70{width:70%}
+  .pv-line.w55{width:55%}
+  .pv-sign{
+    border-top:1px dashed rgba(255,255,255,.4);
+    margin-top:7px; padding-top:4px;
+    font-style:italic; color:rgba(255,255,255,.78); font-size:9.5px;
+  }
+  .pv-row{
+    display:flex; justify-content:space-between; align-items:center; gap:8px;
+    padding:3px 0; border-bottom:1px solid rgba(255,255,255,.14);
+  }
+  .pv-row:last-child{border-bottom:0}
+  .pv-row b{font-weight:700; color:#fff; white-space:nowrap}
+  .pv-row.total{
+    border-top:1.5px solid rgba(185,240,206,.6); border-bottom:0;
+    margin-top:2px; padding-top:5px; font-weight:700;
+  }
+  .pv-row.total b{color:#B9F0CE}
+  .pv-check{display:flex; align-items:center; gap:6px; padding:2.5px 0}
+  .pv-box{
+    flex:none; width:11px; height:11px; border-radius:3px;
+    border:1.5px solid rgba(255,255,255,.55); position:relative;
+  }
+  .pv-box.on{background:var(--green-bright); border-color:var(--green-bright)}
+  .pv-box.on::after{
+    content:""; position:absolute; left:3px; top:0;
+    width:3px; height:6px;
+    border:solid #0E241A; border-width:0 2px 2px 0; transform:rotate(45deg);
+  }
+  .pv-step{display:flex; align-items:center; gap:7px; padding:3px 0}
+  .pv-step span{
+    flex:none; width:15px; height:15px; border-radius:50%;
+    background:rgba(87,199,133,.45); color:#fff;
+    font-size:9px; font-weight:700;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .pv-pill{
+    flex:none; font-size:8.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase;
+    border-radius:999px; padding:1px 7px;
+    background:rgba(87,199,133,.35); color:#DFF5E7;
+  }
+  .pv-pill.dim{background:rgba(255,255,255,.16); color:rgba(255,255,255,.85)}
+  .pv-browser-bar{display:flex; gap:4px; margin-bottom:7px}
+  .pv-browser-bar i{width:7px; height:7px; border-radius:50%; background:rgba(255,255,255,.4)}
+  .pv-browser-hero{
+    height:16px; border-radius:5px; margin-bottom:6px;
+    background:linear-gradient(90deg, rgba(87,199,133,.55), rgba(255,255,255,.2));
+  }
+  .pv-browser-btn{
+    display:inline-block; background:#fff; color:#173D28;
+    font-weight:700; font-size:9px; border-radius:5px; padding:2px 8px; margin-top:2px;
+  }
+  .pv-stamp{
+    display:inline-block;
+    border:1.5px solid #8FD3AC; color:#B9F0CE;
+    border-radius:5px; padding:1px 7px;
+    font-weight:700; letter-spacing:.08em; font-size:9px; text-transform:uppercase;
+    transform:rotate(-3deg);
   }
   .plus-line{
     margin:16px 0 0;
@@ -499,25 +587,44 @@
   <div class="tile-grid">
     <article class="tile tile-1">
       <span class="tile-num" aria-hidden="true">01</span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 11.5l2.5 2.5 4.5-5"/></svg>
+      <div class="preview" aria-hidden="true">
+        <div class="pv-bubble">Here is your proof. Does it look right?</div>
+        <div class="pv-bubble mine">Approved, go ahead</div>
+        <div class="pv-bubble">Perfect, starting today</div>
+      </div>
       <span class="tag">Template</span>
       <h3>Customer approval message templates</h3>
     </article>
     <article class="tile tile-2">
       <span class="tile-num" aria-hidden="true">02</span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.1-7 10-4-1.9-7-5.4-7-10V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>
+      <div class="preview" aria-hidden="true">
+        <div class="pv-title">Garment policy</div>
+        <div class="pv-line w90"></div>
+        <div class="pv-line w70"></div>
+        <div class="pv-line w55"></div>
+        <div class="pv-sign">Signed before drop off</div>
+      </div>
       <span class="tag">Template</span>
       <h3>Customer-supplied garment policy template</h3>
     </article>
     <article class="tile tile-3">
       <span class="tile-num" aria-hidden="true">03</span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg>
+      <div class="preview" aria-hidden="true">
+        <div class="pv-step"><span>1</span> Add the rush fee</div>
+        <div class="pv-step"><span>2</span> Confirm the date in writing</div>
+        <div class="pv-step"><span>3</span> Paid before it stitches</div>
+      </div>
       <span class="tag">Playbook</span>
       <h3>The rush request playbook</h3>
     </article>
     <article class="tile tile-4">
       <span class="tile-num" aria-hidden="true">04</span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2h16v20l-2.5-1.6L15 22l-2.5-1.6L10 22l-2.5-1.6L5 22z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="13" y2="15"/></svg>
+      <div class="preview" aria-hidden="true">
+        <div class="pv-row"><span>12 garments</span><b>$96</b></div>
+        <div class="pv-row"><span>Stitching</span><b>$180</b></div>
+        <div class="pv-row"><span>Digitizing</span><b>$25</b></div>
+        <div class="pv-row total"><span>Job total</span><b>$301</b></div>
+      </div>
       <span class="tag">Walkthrough</span>
       <h3>A worked 12-piece job breakdown, every number shown</h3>
     </article>
@@ -528,6 +635,77 @@
   <div class="access-strip">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
     <p><strong>Join and the whole shelf is yours while you are a member.</strong> Downloads are yours to keep, anything you downloaded stays yours if you cancel.</p>
+  </div>
+
+  <!-- ============ SMALL BUSINESS OWNER RESOURCES ============ -->
+  <div class="section-head">
+    <h2>For small business owners</h2>
+    <p>The business side of the shop, not just the machine. Part of the membership.</p>
+  </div>
+
+  <div class="tile-grid">
+    <article class="tile tile-2">
+      <span class="tile-num" aria-hidden="true">05</span>
+      <div class="preview" aria-hidden="true">
+        <div class="pv-check"><span class="pv-box on"></span> Register the business</div>
+        <div class="pv-check"><span class="pv-box on"></span> Business bank account</div>
+        <div class="pv-check"><span class="pv-box on"></span> Sales tax permit</div>
+        <div class="pv-check"><span class="pv-box"></span> Bookkeeping from day one</div>
+      </div>
+      <span class="tag">Checklist</span>
+      <h3>Set up your business right, step by step</h3>
+    </article>
+    <article class="tile tile-3">
+      <span class="tile-num" aria-hidden="true">06</span>
+      <div class="preview" aria-hidden="true">
+        <div class="pv-row"><span>Total cost</span><b>$21</b></div>
+        <div class="pv-row"><span>Margin</span><b>$9</b></div>
+        <div class="pv-row total"><span>Your price</span><b>$30</b></div>
+      </div>
+      <span class="tag">Guide</span>
+      <h3>Pricing basics that protect your margin</h3>
+    </article>
+    <article class="tile tile-4">
+      <span class="tile-num" aria-hidden="true">07</span>
+      <div class="preview" aria-hidden="true">
+        <div class="pv-browser-bar"><i></i><i></i><i></i></div>
+        <div class="pv-browser-hero"></div>
+        <div class="pv-line w70"></div>
+        <span class="pv-browser-btn">Get a quote</span>
+      </div>
+      <span class="tag">Guide</span>
+      <h3>A simple website that brings in orders</h3>
+    </article>
+    <article class="tile tile-1">
+      <span class="tile-num" aria-hidden="true">08</span>
+      <div class="preview" aria-hidden="true">
+        <div class="pv-row"><span>Team hoodies</span><span class="pv-pill">Stitching</span></div>
+        <div class="pv-row"><span>Logo polos</span><span class="pv-pill dim">Waiting</span></div>
+        <div class="pv-row"><span>Cap order</span><span class="pv-pill">Ready</span></div>
+      </div>
+      <span class="tag">Tracker</span>
+      <h3>Order tracking without the sticky notes</h3>
+    </article>
+    <article class="tile tile-3">
+      <span class="tile-num" aria-hidden="true">09</span>
+      <div class="preview" aria-hidden="true">
+        <div class="pv-row"><span>Deposit, 50%</span><b>$150</b></div>
+        <div class="pv-row"><span>Balance at pickup</span><b>$150</b></div>
+        <div style="margin-top:7px"><span class="pv-stamp">Paid</span></div>
+      </div>
+      <span class="tag">Guide</span>
+      <h3>Getting paid: deposits, balances, invoices</h3>
+    </article>
+    <article class="tile tile-4">
+      <span class="tile-num" aria-hidden="true">10</span>
+      <div class="preview" aria-hidden="true">
+        <div class="pv-row"><span>Pay by card</span><b>$103</b></div>
+        <div class="pv-row"><span>Pay by ACH</span><b>$100</b></div>
+        <div class="pv-row total"><span>Customer saves</span><b>$3</b></div>
+      </div>
+      <span class="tag">Walkthrough</span>
+      <h3>Card fee built into the price, ACH discount math</h3>
+    </article>
   </div>
 
   <!-- ============ FOUNDING TERMS ============ -->
