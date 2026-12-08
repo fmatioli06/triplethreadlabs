@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Rush Request Playbook | Triple Thread Insiders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#272727;
+    --panel:#303030;
+    --panel-2:#2b2b2b;
+    --line:#454545;
+    --text:#f2f1ec;
+    --muted:#bcbbb4;
+    --green:#2D7A4F;
+    --green-bright:#3A9962;
+    --green-soft:rgba(45,122,79,.22);
+    --red:#c0533f;
+    --amber:#c98f2d;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'DM Sans',system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.5;
+    padding:0 14px 40px;
+  }
+  .wrap{max-width:680px;margin:0 auto}
+  header{padding:26px 2px 14px}
+  .tag{
+    display:inline-block;
+    font-family:'Oswald',sans-serif;
+    font-size:12px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:#fff;
+    background:var(--green);
+    padding:5px 10px 4px;
+    border-radius:6px;
+    margin-bottom:12px;
+  }
+  h1{
+    font-family:'Oswald',sans-serif;
+    font-weight:600;
+    font-size:32px;
+    line-height:1.12;
+    text-transform:uppercase;
+    letter-spacing:.01em;
+  }
+  .sub{color:var(--muted);margin-top:8px;font-size:15px}
+  .progress{display:flex;gap:6px;margin:18px 0 6px}
+  .pstep{
+    flex:1;
+    background:var(--panel-2);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:9px 4px 8px;
+    text-align:center;
+    cursor:pointer;
+    color:var(--muted);
+    font-family:'Oswald',sans-serif;
+    font-size:12px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    min-height:52px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  }
+  .pstep .num{
+    width:22px;height:22px;border-radius:50%;
+    border:2px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    font-size:12px;letter-spacing:0;
+  }
+  .pstep.current{border-color:var(--green-bright);color:#fff}
+  .pstep.current .num{border-color:var(--green-bright);background:var(--green);color:#fff}
+  .pstep.done{color:var(--muted)}
+  .pstep.done .num{background:var(--green);border-color:var(--green);color:#fff}
+  .verdictbar{
+    display:none;
+    margin-top:12px;
+    border-radius:10px;
+    padding:11px 14px;
+    font-size:14.5px;
+    border:1px solid var(--line);
+    background:var(--panel-2);
+  }
+  .verdictbar.show{display:block}
+  .verdictbar strong{font-family:'Oswald',sans-serif;letter-spacing:.06em;text-transform:uppercase;font-size:13px;display:block;margin-bottom:2px}
+  .verdictbar.yes{border-color:var(--green-bright)}
+  .verdictbar.yes strong{color:var(--green-bright)}
+  .verdictbar.no{border-color:var(--amber)}
+  .verdictbar.no strong{color:var(--amber)}
+  .panel{display:none;margin-top:16px}
+  .panel.active{display:block}
+  .card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:18px 16px;
+    margin-bottom:14px;
+  }
+  h2{
+    font-family:'Oswald',sans-serif;
+    font-weight:600;
+    font-size:21px;
+    text-transform:uppercase;
+    letter-spacing:.02em;
+    margin-bottom:6px;
+  }
+  .intro{color:var(--muted);font-size:15px;margin-bottom:14px}
+  .q-title{font-weight:700;font-size:17px;margin-bottom:4px}
+  .q-why{color:var(--muted);font-size:14.5px;margin-bottom:12px}
+  .toggle{display:flex;gap:8px}
+  .toggle button{
+    flex:1;
+    min-height:52px;
+    border-radius:10px;
+    border:1.5px solid var(--line);
+    background:var(--panel-2);
+    color:var(--text);
+    font-family:'DM Sans',sans-serif;
+    font-size:15.5px;
+    font-weight:600;
+    cursor:pointer;
+    padding:8px;
+  }
+  .toggle button.sel-yes{background:var(--green);border-color:var(--green-bright);color:#fff}
+  .toggle button.sel-no{background:#5a322a;border-color:var(--red);color:#fff}
+  .verdictbox{
+    border-radius:var(--radius);
+    padding:16px;
+    border:1.5px solid var(--line);
+    background:var(--panel-2);
+    font-size:15.5px;
+    display:none;
+  }
+  .verdictbox.show{display:block}
+  .verdictbox.yes{border-color:var(--green-bright)}
+  .verdictbox.no{border-color:var(--amber)}
+  .verdictbox .v-head{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.05em;font-size:16px;margin-bottom:4px}
+  label.flabel{display:block;font-weight:700;font-size:15px;margin:14px 0 5px}
+  label.flabel:first-of-type{margin-top:2px}
+  .fhint{color:var(--muted);font-size:13.5px;font-weight:400;display:block;margin-top:1px}
+  input[type=number],input[type=text]{
+    width:100%;
+    min-height:52px;
+    background:var(--panel-2);
+    border:1.5px solid var(--line);
+    border-radius:10px;
+    color:var(--text);
+    font-family:'DM Sans',sans-serif;
+    font-size:17px;
+    padding:10px 12px;
+  }
+  input:focus{outline:none;border-color:var(--green-bright)}
+  .examplebox{
+    border:1px dashed var(--green-bright);
+    border-radius:var(--radius);
+    padding:14px 16px;
+    margin-bottom:14px;
+    background:var(--green-soft);
+    font-size:14.5px;
+  }
+  .examplebox .e-head{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:13.5px;color:#8fd0ab;margin-bottom:4px}
+  .btn{
+    display:inline-block;
+    border:none;cursor:pointer;
+    background:var(--green);
+    color:#fff;
+    font-family:'DM Sans',sans-serif;
+    font-weight:700;font-size:15.5px;
+    border-radius:10px;
+    padding:13px 20px;
+    min-height:52px;
+  }
+  .btn:active{background:var(--green-bright)}
+  .btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--text)}
+  .examplebox .btn{margin-top:10px}
+  .mathbox{
+    background:var(--panel-2);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:16px;
+    margin-top:16px;
+  }
+  .mathbox .m-head{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:13.5px;color:var(--muted);margin-bottom:8px}
+  .mline{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #3a3a3a;font-size:15px}
+  .mline:last-child{border-bottom:none}
+  .mline .mv{font-weight:700;white-space:nowrap}
+  .mline.total{font-size:17px}
+  .mline.total .mv{color:#8fd0ab}
+  .mnote{color:var(--muted);font-size:14px;margin-top:10px}
+  .mnote.warn{color:#e8b45a}
+  .checkitem{
+    display:flex;gap:12px;align-items:flex-start;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:15px 14px;
+    margin-bottom:10px;
+    cursor:pointer;
+    min-height:52px;
+  }
+  .checkitem input{
+    width:26px;height:26px;flex:none;margin-top:1px;
+    accent-color:var(--green);
+    cursor:pointer;
+  }
+  .checkitem span{font-size:15.5px}
+  .checkitem.done{border-color:var(--green-bright)}
+  .readybanner{
+    display:none;
+    border-radius:var(--radius);
+    padding:16px;
+    background:var(--green);
+    color:#fff;
+    font-size:15.5px;
+    margin-top:6px;
+  }
+  .readybanner.show{display:block}
+  .readybanner .r-head{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.05em;font-size:16px;margin-bottom:2px}
+  .countline{color:var(--muted);font-size:14.5px;margin-bottom:12px}
+  .scriptcard{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:18px 16px;
+    margin-bottom:14px;
+  }
+  .scriptcard.suggested{border-color:var(--green-bright)}
+  .s-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .s-title{font-family:'Oswald',sans-serif;font-weight:600;font-size:17px;text-transform:uppercase;letter-spacing:.02em}
+  .s-tag{
+    display:none;
+    font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    background:var(--green);color:#fff;border-radius:20px;padding:4px 10px;
+  }
+  .s-tag.show{display:inline-block}
+  .scripttext{
+    background:var(--panel-2);
+    border:1px solid #3a3a3a;
+    border-radius:10px;
+    padding:14px;
+    font-size:15px;
+    white-space:pre-wrap;
+    margin-bottom:12px;
+  }
+  .copybtn{min-height:48px;padding:10px 18px;font-size:14.5px}
+  .nav{display:flex;gap:10px;margin-top:20px}
+  .nav .btn{flex:1}
+  .nav .btn:disabled{opacity:.35;cursor:default}
+  .fineprint{color:var(--muted);font-size:13px;text-align:center;margin-top:22px}
+  @media (min-width:560px){
+    h1{font-size:38px}
+    .card{padding:22px 20px}
+  }
+</style>
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="tag">Triple Thread Insiders</span>
+    <h1>The Rush Request Playbook</h1>
+    <p class="sub">A simple way to decide on rush jobs, price them, and answer the customer. Use it every time someone needs it faster than your normal turnaround.</p>
+  </header>
+
+  <div class="progress" id="progress">
+    <div class="pstep current" data-goto="1"><span class="num">1</span>The test</div>
+    <div class="pstep" data-goto="2"><span class="num">2</span>The fee</div>
+    <div class="pstep" data-goto="3"><span class="num">3</span>Checklist</div>
+    <div class="pstep" data-goto="4"><span class="num">4</span>Scripts</div>
+  </div>
+
+  <div class="verdictbar" id="verdictBar"></div>
+
+  <!-- STEP 1 -->
+  <section class="panel active" id="panel1">
+    <div class="card">
+      <h2>Step 1: The yes or no test</h2>
+      <p class="intro">Answer three questions honestly before you quote anything.</p>
+
+      <div class="q-title">Do I have the hours?</div>
+      <p class="q-why">A rush job does not create time. It borrows time from sleep, family, or another customer's job. If the honest answer is that the hours are not there, the answer is no.</p>
+      <div class="toggle" data-q="hours">
+        <button type="button" data-val="yes">Yes, the hours are there</button>
+        <button type="button" data-val="no">No, they are not</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="q-title">Can I get the blanks in time?</div>
+      <p class="q-why">A yes means nothing if the garments arrive the day before the deadline. Check stock and shipping before you promise a date, not after.</p>
+      <div class="toggle" data-q="blanks">
+        <button type="button" data-val="yes">Yes, in time</button>
+        <button type="button" data-val="no">No, too tight</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="q-title">What does it push?</div>
+      <p class="q-why">If taking this job makes another customer's order late, you are not solving a problem, you are moving it. Either that job can slide without harm, or this one is a no.</p>
+      <div class="toggle" data-q="push">
+        <button type="button" data-val="yes">It can slide without harm</button>
+        <button type="button" data-val="no">It would make them late</button>
+      </div>
+    </div>
+
+    <div class="verdictbox" id="verdictBox"></div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="panel" id="panel2">
+    <div class="card">
+      <h2>Step 2: The rush fee worksheet</h2>
+      <p class="intro">The fee is not a punishment. It covers what the rush actually costs you: disrupted scheduling, expedited shipping, and hours pulled from somewhere else.</p>
+
+      <div class="examplebox">
+        <div class="e-head">Example from the playbook</div>
+        A customer needs 20 polos in three days instead of the normal ten. Normal price $300. The rush takes about 3 hours of evening work and reordering two other jobs, plus $18 in expedited shipping on the blanks. Three hours at a $50 shop rate is $150. The playbook quotes a rush fee of $150, for a $450 total, due before production starts.
+        <br><button type="button" class="btn" id="loadExample">Load the playbook example</button>
+      </div>
+
+      <label class="flabel" for="inPrice">The job's normal price
+        <span class="fhint">What this job costs at your normal turnaround.</span>
+      </label>
+      <input type="number" id="inPrice" inputmode="decimal" min="0" step="any" placeholder="300">
+
+      <label class="flabel" for="inJobHours">Hours the job takes
+        <span class="fhint">The hours that have to be squeezed in or done after hours to hit the date.</span>
+      </label>
+      <input type="number" id="inJobHours" inputmode="decimal" min="0" step="any" placeholder="3">
+
+      <label class="flabel" for="inDispHours">Hours of other work it displaces
+        <span class="fhint">Reordering your queue, a second trip for blanks, time pulled off other jobs.</span>
+      </label>
+      <input type="number" id="inDispHours" inputmode="decimal" min="0" step="any" placeholder="0">
+
+      <label class="flabel" for="inRate">Your shop's hourly rate
+        <span class="fhint">What an hour of your shop time is worth.</span>
+      </label>
+      <input type="number" id="inRate" inputmode="decimal" min="0" step="any" placeholder="50">
+
+      <label class="flabel" for="inExtras">Extra costs the rush creates
+        <span class="fhint">Expedited shipping, extra trips. Leave at 0 if there are none.</span>
+      </label>
+      <input type="number" id="inExtras" inputmode="decimal" min="0" step="any" placeholder="0">
+
+      <div class="mathbox">
+        <div class="m-head">The math, line by line</div>
+        <div id="mathLines"></div>
+        <div id="mathNotes"></div>
+      </div>
+
+      <label class="flabel" for="inFee">Your rush fee
+        <span class="fhint">Starts at the suggested fee. Change it if your honest cost says otherwise.</span>
+      </label>
+      <input type="number" id="inFee" inputmode="decimal" min="0" step="any" placeholder="0">
+      <p class="mnote">Whatever fee you land on, collect it up front with the job payment. A rush fee discussed after delivery has a way of getting negotiated away.</p>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="panel" id="panel3">
+    <div class="card">
+      <h2>Step 3: Acceptance checklist</h2>
+      <p class="intro">Run this before you say yes.</p>
+      <p class="countline" id="checkCount">0 of 7 checked</p>
+      <div id="checkList">
+        <label class="checkitem"><input type="checkbox" class="chk"><span>Deadline written down as a date and a time, not "by Friday-ish"</span></label>
+        <label class="checkitem"><input type="checkbox" class="chk"><span>Blanks confirmed in hand, or shipping confirmed with a delivery date that leaves a buffer day</span></label>
+        <label class="checkitem"><input type="checkbox" class="chk"><span>Design approved by the customer in writing, final version</span></label>
+        <label class="checkitem"><input type="checkbox" class="chk"><span>The job it displaces identified, and that customer is fine or the slide is harmless</span></label>
+        <label class="checkitem"><input type="checkbox" class="chk"><span>Rush fee quoted as its own line, agreed in writing</span></label>
+        <label class="checkitem"><input type="checkbox" class="chk"><span>Full payment, including the fee, collected before production starts</span></label>
+        <label class="checkitem"><input type="checkbox" class="chk"><span>A plan for what happens if a machine goes down mid-job, even if the plan is just an honest phone call</span></label>
+      </div>
+      <div class="readybanner" id="readyBanner">
+        <div class="r-head">Ready to say yes</div>
+        All seven are covered. Quote the fee as its own line and collect payment before production starts.
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="panel" id="panel4">
+    <div class="card">
+      <h2>Step 4: Reply scripts</h2>
+      <p class="intro">Copy one and send it as is. The fee and total from step 2 are already filled in.</p>
+      <label class="flabel" for="inDateNeeded">The date they need it
+        <span class="fhint">As you would say it to the customer, like Friday, December 18.</span>
+      </label>
+      <input type="text" id="inDateNeeded" placeholder="Friday, December 18">
+      <label class="flabel" for="inDateEarliest">The earliest date you can honestly promise
+        <span class="fhint">The date you can stand behind, done right.</span>
+      </label>
+      <input type="text" id="inDateEarliest" placeholder="Wednesday, December 23">
+    </div>
+
+    <div class="scriptcard" id="cardYes">
+      <div class="s-head"><span class="s-title">Yes, with the fee</span><span class="s-tag" id="tagYes">Suggested for your answers</span></div>
+      <div class="scripttext" id="scriptYes"></div>
+      <button type="button" class="btn copybtn" data-copy="scriptYes">Copy this script</button>
+    </div>
+
+    <div class="scriptcard" id="cardNo">
+      <div class="s-head"><span class="s-title">No, the date cannot be met</span><span class="s-tag" id="tagNo">Suggested for your answers</span></div>
+      <div class="scripttext" id="scriptNo"></div>
+      <button type="button" class="btn copybtn" data-copy="scriptNo">Copy this script</button>
+    </div>
+
+    <div class="scriptcard" id="cardCounter">
+      <div class="s-head"><span class="s-title">Counteroffer, earliest honest date</span><span class="s-tag" id="tagCounter">Suggested for your answers</span></div>
+      <div class="scripttext" id="scriptCounter"></div>
+      <button type="button" class="btn copybtn" data-copy="scriptCounter">Copy this script</button>
+    </div>
+
+    <p class="mnote" id="scriptHint"></p>
+  </section>
+
+  <div class="nav">
+    <button type="button" class="btn ghost" id="btnBack">Back</button>
+    <button type="button" class="btn" id="btnNext">Next</button>
+  </div>
+  <p class="fineprint">Triple Thread Insiders · triplethreadlabs.com</p>
+</div>
+
+<script>
+(function(){
+  var state = { step: 1, answers: { hours: null, blanks: null, push: null }, feeEdited: false };
+
+  function $(id){ return document.getElementById(id); }
+  function num(id){ var v = parseFloat($(id).value); return isNaN(v) || v < 0 ? 0 : v; }
+  function fmt(n){
+    var r = Math.round(n * 100) / 100;
+    return '$' + r.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(r) ? 0 : 2, maximumFractionDigits: 2 });
+  }
+  function hrs(n){ return parseFloat((Math.round(n * 100) / 100).toFixed(2)).toString(); }
+
+  /* ---------- navigation ---------- */
+  function goTo(n){
+    state.step = n;
+    for (var i = 1; i <= 4; i++){
+      $('panel' + i).classList.toggle('active', i === n);
+    }
+    updateProgress();
+    $('btnBack').disabled = (n === 1);
+    $('btnNext').style.display = (n === 4) ? 'none' : '';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function stepDone(i){
+    if (i === 1) return verdict() !== null;
+    if (i === 2) return num('inPrice') > 0 && (num('inJobHours') + num('inDispHours')) > 0;
+    if (i === 3) return checkedCount() === 7;
+    return false;
+  }
+  function updateProgress(){
+    var steps = document.querySelectorAll('.pstep');
+    steps.forEach(function(el, idx){
+      var i = idx + 1;
+      el.classList.toggle('current', i === state.step);
+      var numEl = el.querySelector('.num');
+      if (stepDone(i) && i !== state.step){ el.classList.add('done'); numEl.textContent = '✓'; }
+      else { el.classList.remove('done'); numEl.textContent = i; }
+    });
+  }
+  $('btnBack').addEventListener('click', function(){ if (state.step > 1) goTo(state.step - 1); });
+  $('btnNext').addEventListener('click', function(){ if (state.step < 4) goTo(state.step + 1); });
+  document.querySelectorAll('.pstep').forEach(function(el){
+    el.addEventListener('click', function(){ goTo(parseInt(el.getAttribute('data-goto'), 10)); });
+  });
+
+  /* ---------- step 1: the test ---------- */
+  function verdict(){
+    var a = state.answers;
+    if (a.hours === null || a.blanks === null || a.push === null) return null;
+    return (a.hours && a.blanks && a.push) ? 'yes' : 'no';
+  }
+  document.querySelectorAll('.toggle').forEach(function(tg){
+    var q = tg.getAttribute('data-q');
+    tg.querySelectorAll('button').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        state.answers[q] = (btn.getAttribute('data-val') === 'yes');
+        tg.querySelectorAll('button').forEach(function(b){
+          b.classList.remove('sel-yes', 'sel-no');
+        });
+        btn.classList.add(state.answers[q] ? 'sel-yes' : 'sel-no');
+        updateVerdict();
+      });
+    });
+  });
+  function updateVerdict(){
+    var v = verdict();
+    var box = $('verdictBox'), bar = $('verdictBar');
+    if (v === null){
+      box.className = 'verdictbox'; box.innerHTML = '';
+      bar.className = 'verdictbar'; bar.innerHTML = '';
+    } else if (v === 'yes'){
+      box.className = 'verdictbox show yes';
+      box.innerHTML = '<div class="v-head">Three yeses</div>Take it and charge for it. Work out the fee in step 2, run the checklist in step 3, then send the yes script in step 4.';
+      bar.className = 'verdictbar show yes';
+      bar.innerHTML = '<strong>The test: three yeses</strong>Take it and charge for it.';
+    } else {
+      box.className = 'verdictbox show no';
+      box.innerHTML = '<div class="v-head">You have a no</div>The honest answer is no, or a counteroffer with a date you can stand behind. The scripts in step 4 are written for exactly this.';
+      bar.className = 'verdictbar show no';
+      bar.innerHTML = '<strong>The test: you have a no</strong>The honest answer is no, or a counteroffer date.';
+    }
+    updateProgress();
+    updateChecklist();
+    updateScripts();
+  }
+
+  /* ---------- step 2: the fee ---------- */
+  function calc(){
+    var price = num('inPrice'), jobH = num('inJobHours'), dispH = num('inDispHours'),
+        rate = num('inRate'), extras = num('inExtras');
+    var rushH = jobH + dispH;
+    var minFee = rushH * rate;
+    var honest = minFee + extras;
+    var low = price * 0.25, high = price * 0.50;
+    if (!state.feeEdited && (minFee > 0 || price > 0)){
+      $('inFee').value = minFee > 0 ? (Math.round(minFee * 100) / 100) : '';
+    }
+    var fee = num('inFee');
+    var total = price + fee;
+    return { price: price, jobH: jobH, dispH: dispH, rate: rate, extras: extras,
+             rushH: rushH, minFee: minFee, honest: honest, low: low, high: high,
+             suggested: minFee, fee: fee, total: total };
+  }
+  function renderMath(){
+    var c = calc();
+    var box = $('mathLines'), notes = $('mathNotes');
+    if (c.price === 0 && c.rushH === 0 && c.rate === 0){
+      box.innerHTML = '<div class="mline"><span>Enter your numbers above and the math shows up here.</span></div>';
+      notes.innerHTML = '';
+      updateScripts();
+      return;
+    }
+    var lines = '';
+    lines += '<div class="mline"><span>Hours the rush displaces or adds (' + hrs(c.jobH) + ' job + ' + hrs(c.dispH) + ' displaced)</span><span class="mv">' + hrs(c.rushH) + ' hours</span></div>';
+    lines += '<div class="mline"><span>' + hrs(c.rushH) + ' hours at ' + fmt(c.rate) + ' an hour, your minimum fee</span><span class="mv">' + fmt(c.minFee) + '</span></div>';
+    if (c.extras > 0){
+      lines += '<div class="mline"><span>Extra costs (expedited shipping and the like)</span><span class="mv">+ ' + fmt(c.extras) + '</span></div>';
+      lines += '<div class="mline"><span>Honest cost of the rush</span><span class="mv">' + fmt(c.honest) + '</span></div>';
+    }
+    if (c.price > 0){
+      lines += '<div class="mline"><span>Range check: 25% of ' + fmt(c.price) + '</span><span class="mv">' + fmt(c.low) + '</span></div>';
+      lines += '<div class="mline"><span>Range check: 50% of ' + fmt(c.price) + '</span><span class="mv">' + fmt(c.high) + '</span></div>';
+    }
+    lines += '<div class="mline"><span>Suggested rush fee</span><span class="mv">' + fmt(c.suggested) + '</span></div>';
+    lines += '<div class="mline total"><span>Total to quote (' + fmt(c.price) + ' job + ' + fmt(c.fee) + ' fee)</span><span class="mv">' + fmt(c.total) + '</span></div>';
+    box.innerHTML = lines;
+
+    var n = '';
+    if (c.price > 0 && c.minFee > 0 && c.minFee < c.low){
+      n += '<p class="mnote warn">Your hour count gives you less than the 25% floor most shops land in. Look at the job again, you probably missed some disruption.</p>';
+    } else if (c.price > 0 && c.minFee >= c.low && c.minFee <= c.high){
+      n += '<p class="mnote">That fee lands inside the range most shops charge for a true rush, 25% to 50% of the job price.</p>';
+    } else if (c.price > 0 && c.minFee > c.high){
+      n += '<p class="mnote">That fee sits above the usual range. It can still be right, the hours are what they are, just be ready to explain it in hours.</p>';
+    }
+    if (c.extras > 0 && c.honest > c.fee){
+      n += '<p class="mnote">With the extra costs in, the honest cost of this rush is ' + fmt(c.honest) + '. If the fee stays at ' + fmt(c.fee) + ', the difference comes out of your pocket.</p>';
+    }
+    notes.innerHTML = n;
+    updateProgress();
+    updateScripts();
+  }
+  ['inPrice', 'inJobHours', 'inDispHours', 'inRate', 'inExtras'].forEach(function(id){
+    $(id).addEventListener('input', renderMath);
+  });
+  $('inFee').addEventListener('input', function(){
+    state.feeEdited = true;
+    renderMath();
+  });
+  $('loadExample').addEventListener('click', function(){
+    $('inPrice').value = 300;
+    $('inJobHours').value = 3;
+    $('inDispHours').value = 0;
+    $('inRate').value = 50;
+    $('inExtras').value = 18;
+    state.feeEdited = false;
+    renderMath();
+  });
+
+  /* ---------- step 3: the checklist ---------- */
+  function checkedCount(){
+    return document.querySelectorAll('.chk:checked').length;
+  }
+  function updateChecklist(){
+    var n = checkedCount();
+    $('checkCount').textContent = n + ' of 7 checked';
+    document.querySelectorAll('.chk').forEach(function(chk){
+      chk.closest('.checkitem').classList.toggle('done', chk.checked);
+    });
+    var banner = $('readyBanner');
+    if (n === 7){
+      banner.classList.add('show');
+      if (verdict() === 'no'){
+        banner.innerHTML = '<div class="r-head">Checklist covered</div>All seven are done, but your test in step 1 came back with a no. The honest answer is still no, or a counteroffer with a date you can stand behind.';
+      } else {
+        banner.innerHTML = '<div class="r-head">Ready to say yes</div>All seven are covered. Quote the fee as its own line and collect payment before production starts.';
+      }
+    } else {
+      banner.classList.remove('show');
+    }
+    updateProgress();
+    updateScripts();
+  }
+  document.querySelectorAll('.chk').forEach(function(chk){
+    chk.addEventListener('change', updateChecklist);
+  });
+
+  /* ---------- step 4: the scripts ---------- */
+  function updateScripts(){
+    var c = calc();
+    var d = $('inDateNeeded').value.trim() || '[date]';
+    var e = $('inDateEarliest').value.trim() || '[date]';
+    var feeS = c.fee > 0 ? fmt(c.fee) : '[$ amount]';
+    var priceS = c.price > 0 ? fmt(c.price) : '[$ amount]';
+    var totalS = (c.price > 0 || c.fee > 0) ? fmt(c.total) : '[$ amount]';
+    var dCap = d.charAt(0).toUpperCase() + d.slice(1);
+
+    $('scriptYes').textContent = 'I can do it. To hit ' + d + ' I have to move other work and bring the blanks in fast, so there is a rush fee of ' + feeS + ' on top of the job price of ' + priceS + ', for a total of ' + totalS + '. If that works, I need your approval and payment today so I can order and start. Reply "go ahead" and I will send the payment link.';
+    $('scriptNo').textContent = 'I checked honestly and I cannot hit ' + d + ' without cutting corners or making another customer late, and I do not want to hand you work I am not proud of. The earliest date I can promise and stand behind is ' + e + '. If that works, I will hold the spot for you today.';
+    $('scriptCounter').textContent = dCap + ' is tighter than I can do well. What I can do is ' + e + ', done right, for the normal price of ' + priceS + ' with no rush fee. Want me to book you for that date?';
+
+    var v = verdict();
+    $('tagYes').classList.toggle('show', v === 'yes');
+    $('tagNo').classList.toggle('show', v === 'no');
+    $('tagCounter').classList.remove('show');
+    $('cardYes').classList.toggle('suggested', v === 'yes');
+    $('cardNo').classList.toggle('suggested', v === 'no');
+    $('cardCounter').classList.remove('suggested');
+
+    var hint = '';
+    if (v === 'yes' && checkedCount() === 7) hint = 'Three yeses and a full checklist. The yes script is ready to send.';
+    else if (v === 'yes') hint = 'Your test says yes. Finish the checklist in step 3 before you send the yes script.';
+    else if (v === 'no') hint = 'Your test came back with a no. The honest answers are the no script, or the counteroffer with a date you can stand behind.';
+    else hint = 'Answer the three questions in step 1 and the tool will point you at the right script.';
+    $('scriptHint').textContent = hint;
+  }
+  ['inDateNeeded', 'inDateEarliest'].forEach(function(id){
+    $(id).addEventListener('input', updateScripts);
+  });
+  document.querySelectorAll('.copybtn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var text = $(btn.getAttribute('data-copy')).textContent;
+      function done(){
+        var old = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(function(){ btn.textContent = old; }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done, function(){ fallback(); done(); });
+      } else { fallback(); done(); }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (err) {}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  /* ---------- init ---------- */
+  renderMath();
+  updateChecklist();
+  updateScripts();
+  updateProgress();
+})();
+</script>
+</body>
+</html>
