@@ -233,7 +233,7 @@
   .featured .card-foot .btn{width:auto}
   @media (max-width:720px){
     .item-card.featured{grid-template-columns:1fr}
-    .featured .cover-art{min-height:210px; border-right:0; border-bottom:1px solid var(--line); padding:22px}
+    .featured .cover-art{min-height:190px; border-right:0; border-bottom:1px solid var(--line); padding:22px}
     .featured .cover-art svg{width:118px; height:95px}
     .featured .card-foot .btn{width:100%}
   }
@@ -407,6 +407,33 @@
   }
   .no-results.show{display:block}
   .no-results strong{color:#fff; display:block; font-size:17px; margin-bottom:12px}
+  .welcome-sub{color:var(--ink-2); margin:8px 0 0; max-width:62ch; font-size:15.5px}
+  .tag-public{
+    background:rgba(224,180,92,.13); color:var(--amber);
+    border:1px solid rgba(224,180,92,.45);
+  }
+  .pub-note{font-size:12.5px; color:var(--ink-3); margin:0}
+
+  /* In the works */
+  .works{
+    margin-top:36px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px 22px;
+    box-shadow:var(--shadow);
+  }
+  .works h2{font-size:17px; font-weight:600}
+  .works-sub{color:var(--ink-2); font-size:14px; margin:6px 0 14px}
+  .works-list{display:flex; flex-direction:column; gap:10px}
+  .works-item{
+    display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+    border:1px solid var(--line); border-radius:var(--radius-sm);
+    padding:12px 14px; background:var(--bg-2);
+  }
+  .works-item .w-main{flex:1 1 220px; min-width:0}
+  .works-item strong{display:block; font-size:15px}
+  .works-item .w-from{font-size:12.5px; color:var(--ink-3)}
 
   /* Requests */
   .page-head{margin-bottom:22px}
@@ -499,7 +526,7 @@
     background:var(--bg); border-color:var(--green-bright);
     box-shadow:0 0 0 3px rgba(87,199,133,.3), 0 0 12px rgba(87,199,133,.6);
   }
-  .tlabel{font-size:10.5px; font-weight:600; letter-spacing:.03em; color:var(--ink-3); line-height:1.25}
+  .tlabel{font-size:11px; font-weight:600; letter-spacing:.03em; color:var(--ink-3); line-height:1.25}
   .tstep.done .tlabel, .tstep.current .tlabel{color:var(--ink-2)}
 
   .poll-options{display:flex; flex-direction:column; gap:10px; margin-bottom:16px}
@@ -655,6 +682,7 @@
   <section class="view active" id="view-shelf" role="tabpanel" aria-labelledby="tab-shelf">
     <div class="welcome">
       <h1>Welcome back, Felipe</h1>
+      <p class="welcome-sub">Your shop's resource shelf. Practical templates, tools, and walkthroughs, with new additions shaped by member requests.</p>
     </div>
 
     <article class="item-card featured" id="card-breakdown" data-type="Walkthrough" data-search="worked 12 piece job breakdown pricing quoting numbers stitch count left chest">
@@ -668,18 +696,18 @@
         </svg>
       </div>
       <div class="card-body">
-        <div class="card-cat">New this month &middot; Pricing</div>
+        <div class="card-cat">Recently added &middot; Pricing &amp; Profit</div>
         <h3>12-piece job, all numbers</h3>
-        <p class="feat-line">A real left chest job, priced line by line.</p>
-        <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the line-by-line job worksheet, filled in</p>
-        <div class="card-foot"><button class="btn btn-green" type="button">Open the walkthrough</button></div>
+        <p class="feat-line">See exactly how a real left chest job makes its money, from stitch count to final price.</p>
+        <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes a real 12-piece job priced line by line, with a completed worksheet</p>
+        <div class="card-foot"><button class="btn btn-green" type="button">Open walkthrough</button></div>
         <div class="feat-meta">December 2026 &middot; Walkthrough &middot; From a member request</div>
       </div>
     </article>
 
     <div class="start-strip">
-      <p><strong>New here?</strong> Everything is grouped by job. Search it, grab it, get back to work.</p>
-      <button class="btn btn-green" type="button" data-goto="requests">Make a request</button>
+      <p><strong>Start here:</strong> Check the profit on your last small order with the Small Order Profit Check.</p>
+      <button class="btn btn-green" type="button" data-scroll-to="card-profit">Open the profit check</button>
     </div>
 
     <div class="shelf-tools">
@@ -700,7 +728,7 @@
 
     <div id="shelf-groups">
       <div class="shelf-group" data-group>
-        <h2>Pricing and quoting</h2>
+        <h2>Pricing &amp; Profit</h2>
         <div class="card-grid">
           <article class="item-card" id="card-profit" data-type="Worksheet" data-search="small order profit check worksheet pricing quoting minimum margin">
             <div class="cover-art">
@@ -712,17 +740,55 @@
               </svg>
             </div>
             <div class="card-body">
-              <div class="card-cat">Pricing</div>
+              <div class="card-cat">Pricing &amp; Profit</div>
               <h3>Small order profit check</h3>
+              <p class="line">Know whether a small order actually pays before you sew a stitch.</p>
               <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the fill-in profit check worksheet</p>
-              <div class="card-foot"><button class="btn btn-outline" type="button">Download</button></div>
+              <div class="card-foot"><button class="btn btn-outline" type="button">Download worksheet</button></div>
+            </div>
+          </article>
+          <article class="item-card" data-type="Guide" data-search="pricing basics price formula cost time margin small business owner">
+            <div class="cover-art">
+              <div class="cover-head">Price from <span class="circled">numbers</span>, not guesses</div>
+              <svg viewBox="0 0 120 96" fill="none" stroke="#EAF6EF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 16h35l49 49-35 35-49-49z"/>
+                <circle cx="34" cy="34" r="6" stroke="#57C785"/>
+                <path d="M67 50v32M77 56c-3-4.5-18-4.5-18 2.5 0 8 19 4.5 19 12 0 6.5-16 7-20 2" stroke="#57C785"/>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-cat">Pricing &amp; Profit</div>
+              <h3>Pricing basics</h3>
+              <p class="line">Build every price from your real costs, time, and margin.</p>
+              <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the pricing formula worksheet</p>
+              <div class="card-foot"><button class="btn btn-outline" type="button">Open guide</button></div>
+            </div>
+          </article>
+          <article class="item-card" data-type="Worksheet" data-search="card fee credit card fee ach discount getting paid pricing worksheet small business">
+            <div class="cover-art">
+              <div class="cover-head">Stop eating the card <span class="circled">fee</span></div>
+              <svg viewBox="0 0 120 96" fill="none" stroke="#EAF6EF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="11" y="23" width="98" height="56" rx="7"/>
+                <path d="M11 39h98"/>
+                <path d="M21 62h22"/>
+                <path d="M97 55 L79 75" stroke="#57C785"/>
+                <circle cx="80" cy="59" r="3.5" stroke="#57C785"/>
+                <circle cx="94" cy="71" r="3.5" stroke="#57C785"/>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-cat">Pricing &amp; Profit</div>
+              <h3>Card fee in your cost + ACH discount</h3>
+              <p class="line">Build the card fee into your cost instead of eating it, and give customers a reason to pay by ACH.</p>
+              <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the card fee vs ACH worksheet</p>
+              <div class="card-foot"><button class="btn btn-outline" type="button">Download worksheet</button></div>
             </div>
           </article>
         </div>
       </div>
 
       <div class="shelf-group" data-group>
-        <h2>Running the job</h2>
+        <h2>Customers &amp; Payments</h2>
         <div class="card-grid">
           <article class="item-card" id="card-approval" data-type="Template" data-search="customer approval message templates proof sign off messages customers">
             <div class="cover-art">
@@ -736,10 +802,11 @@
               </svg>
             </div>
             <div class="card-body">
-              <div class="card-cat">Customers</div>
+              <div class="card-cat">Customers &amp; Payments</div>
               <h3>Customer approval messages</h3>
-              <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes 6 copy-and-send approval messages</p>
-              <div class="card-foot"><button class="btn btn-outline" type="button">Download</button></div>
+              <p class="line">Get the customer's yes in writing before the job starts.</p>
+              <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes 6 copy-and-send customer approval messages</p>
+              <div class="card-foot"><button class="btn btn-outline" type="button">Get template</button></div>
             </div>
           </article>
           <article class="item-card" id="card-garment" data-type="Template" data-search="customer supplied garment policy template jackets bring your own blank damage">
@@ -752,10 +819,11 @@
               </svg>
             </div>
             <div class="card-body">
-              <div class="card-cat">Customers</div>
+              <div class="card-cat">Customers &amp; Payments</div>
               <h3>Customer-supplied garment policy</h3>
+              <p class="line">Set the rules in writing before a customer's own garment goes under the needle.</p>
               <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the printable policy, ready to sign</p>
-              <div class="card-foot"><button class="btn btn-outline" type="button">Download</button></div>
+              <div class="card-foot"><button class="btn btn-outline" type="button">Get template</button></div>
             </div>
           </article>
           <article class="item-card" id="card-rush" data-type="Template" data-search="rush request playbook template rush fee deadline same week">
@@ -769,17 +837,37 @@
               </svg>
             </div>
             <div class="card-body">
-              <div class="card-cat">Running the job</div>
+              <div class="card-cat">Customers &amp; Payments</div>
               <h3>Rush request playbook</h3>
-              <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the rush fee checklist and reply scripts</p>
-              <div class="card-foot"><button class="btn btn-outline" type="button">Download</button></div>
+              <p class="line">Say yes to rush jobs without giving the rush fee away.</p>
+              <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the rush fee worksheet, acceptance checklist, and customer reply scripts</p>
+              <div class="card-foot"><button class="btn btn-outline" type="button">Get template</button></div>
+            </div>
+          </article>
+          <article class="item-card" data-type="Guide" data-search="getting paid invoice deposit payment terms small business owner">
+            <div class="cover-art">
+              <div class="cover-head">Get <span class="circled">paid</span> without the chase</div>
+              <svg viewBox="0 0 120 96" fill="none" stroke="#EAF6EF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M32 8h38l16 16v64H32z"/>
+                <path d="M70 8v16h16"/>
+                <path d="M59 36v32M67 42c-3-4-15-4-15 2.5 0 7 16 4 16 11 0 6-13.5 6.5-17 1.5" stroke="#57C785"/>
+                <circle cx="88" cy="72" r="13" stroke="#57C785"/>
+                <path d="M82 72l4.5 4.5L95 67" stroke="#57C785"/>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-cat">Customers &amp; Payments</div>
+              <h3>Getting paid</h3>
+              <p class="line">Deposits, terms, and invoice wording that stop the payment chase.</p>
+              <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes deposit terms and invoice wording</p>
+              <div class="card-foot"><button class="btn btn-outline" type="button">Open guide</button></div>
             </div>
           </article>
         </div>
       </div>
 
       <div class="shelf-group" data-group>
-        <h2>Guides, gathered for reference</h2>
+        <h2>Production &amp; Troubleshooting</h2>
         <div class="card-grid">
           <article class="item-card" data-type="Guide" data-search="needle guide needles fabric reference">
             <div class="cover-art">
@@ -792,10 +880,12 @@
               </svg>
             </div>
             <div class="card-body">
-              <div class="card-cat">Running the job</div>
+              <div class="card-top"><span class="card-cat">Production &amp; Troubleshooting</span><span class="tag tag-public">Free public guide</span></div>
               <h3>The needle guide</h3>
+              <p class="line">Match the needle to the fabric on the first try.</p>
               <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the fabric to needle chart</p>
-              <div class="card-foot"><button class="btn btn-outline" type="button">Open</button></div>
+              <p class="pub-note">Also available free on triplethreadlabs.com.</p>
+              <div class="card-foot"><button class="btn btn-ghost" type="button">Open guide</button></div>
             </div>
           </article>
           <article class="item-card" data-type="Guide" data-search="stabilizer guide backing cutaway tearaway reference">
@@ -808,10 +898,12 @@
               </svg>
             </div>
             <div class="card-body">
-              <div class="card-cat">Running the job</div>
+              <div class="card-top"><span class="card-cat">Production &amp; Troubleshooting</span><span class="tag tag-public">Free public guide</span></div>
               <h3>The stabilizer guide</h3>
+              <p class="line">Pick the right backing in seconds instead of guessing.</p>
               <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the 5 second stabilizer picker</p>
-              <div class="card-foot"><button class="btn btn-outline" type="button">Open</button></div>
+              <p class="pub-note">Also available free on triplethreadlabs.com.</p>
+              <div class="card-foot"><button class="btn btn-ghost" type="button">Open guide</button></div>
             </div>
           </article>
           <article class="item-card" data-type="Guide" data-search="thread break check order guide troubleshooting breaks">
@@ -825,17 +917,18 @@
               </svg>
             </div>
             <div class="card-body">
-              <div class="card-cat">Running the job</div>
+              <div class="card-cat">Production &amp; Troubleshooting</div>
               <h3>Thread break check order</h3>
+              <p class="line">Work through breaks in the order that fixes them fastest.</p>
               <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the check in order fix list</p>
-              <div class="card-foot"><button class="btn btn-outline" type="button">Open</button></div>
+              <div class="card-foot"><button class="btn btn-outline" type="button">Open guide</button></div>
             </div>
           </article>
         </div>
       </div>
 
       <div class="shelf-group" data-group>
-        <h2>Small business owner resources</h2>
+        <h2>Running Your Shop</h2>
         <div class="card-grid">
           <article class="item-card" data-type="Guide" data-search="business setup checklist llc ein bank account sales tax getting started small business">
             <div class="cover-art">
@@ -851,29 +944,14 @@
               </svg>
             </div>
             <div class="card-body">
-              <div class="card-cat">Small business</div>
+              <div class="card-cat">Running Your Shop</div>
               <h3>Get set up right</h3>
+              <p class="line">Business setup basics, handled in the right order from day one.</p>
               <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the setup checklist, in order</p>
-              <div class="card-foot"><button class="btn btn-green" type="button">Open</button></div>
+              <div class="card-foot"><button class="btn btn-outline" type="button">Open guide</button></div>
             </div>
           </article>
 
-          <article class="item-card" data-type="Guide" data-search="pricing basics price formula cost time margin small business owner">
-            <div class="cover-art">
-              <div class="cover-head">Price from <span class="circled">numbers</span>, not guesses</div>
-              <svg viewBox="0 0 120 96" fill="none" stroke="#EAF6EF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M16 16h35l49 49-35 35-49-49z"/>
-                <circle cx="34" cy="34" r="6" stroke="#57C785"/>
-                <path d="M67 50v32M77 56c-3-4.5-18-4.5-18 2.5 0 8 19 4.5 19 12 0 6.5-16 7-20 2" stroke="#57C785"/>
-              </svg>
-            </div>
-            <div class="card-body">
-              <div class="card-cat">Small business</div>
-              <h3>Pricing basics</h3>
-              <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the pricing formula worksheet</p>
-              <div class="card-foot"><button class="btn btn-outline" type="button">Open</button></div>
-            </div>
-          </article>
 
           <article class="item-card" data-type="Guide" data-search="website setup online store homepage shop website basics small business">
             <div class="cover-art">
@@ -888,10 +966,11 @@
               </svg>
             </div>
             <div class="card-body">
-              <div class="card-cat">Small business</div>
+              <div class="card-cat">Running Your Shop</div>
               <h3>Website setup</h3>
+              <p class="line">The pages and details a shop site needs to bring in orders.</p>
               <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the homepage must-have checklist</p>
-              <div class="card-foot"><button class="btn btn-outline" type="button">Open</button></div>
+              <div class="card-foot"><button class="btn btn-outline" type="button">Open guide</button></div>
             </div>
           </article>
 
@@ -909,51 +988,31 @@
               </svg>
             </div>
             <div class="card-body">
-              <div class="card-cat">Small business</div>
+              <div class="card-cat">Running Your Shop</div>
               <h3>Order tracking</h3>
+              <p class="line">Every open job and its status, visible at a glance.</p>
               <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the order board template</p>
-              <div class="card-foot"><button class="btn btn-outline" type="button">Download</button></div>
+              <div class="card-foot"><button class="btn btn-outline" type="button">Download worksheet</button></div>
             </div>
           </article>
 
-          <article class="item-card" data-type="Guide" data-search="getting paid invoice deposit payment terms small business owner">
-            <div class="cover-art">
-              <div class="cover-head">Get <span class="circled">paid</span> without the chase</div>
-              <svg viewBox="0 0 120 96" fill="none" stroke="#EAF6EF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M32 8h38l16 16v64H32z"/>
-                <path d="M70 8v16h16"/>
-                <path d="M59 36v32M67 42c-3-4-15-4-15 2.5 0 7 16 4 16 11 0 6-13.5 6.5-17 1.5" stroke="#57C785"/>
-                <circle cx="88" cy="72" r="13" stroke="#57C785"/>
-                <path d="M82 72l4.5 4.5L95 67" stroke="#57C785"/>
-              </svg>
-            </div>
-            <div class="card-body">
-              <div class="card-cat">Small business</div>
-              <h3>Getting paid</h3>
-              <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes deposit terms and invoice wording</p>
-              <div class="card-foot"><button class="btn btn-outline" type="button">Open</button></div>
-            </div>
-          </article>
 
-          <article class="item-card" data-type="Worksheet" data-search="card fee credit card fee ach discount getting paid pricing worksheet small business">
-            <div class="cover-art">
-              <div class="cover-head">Stop eating the card <span class="circled">fee</span></div>
-              <svg viewBox="0 0 120 96" fill="none" stroke="#EAF6EF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="11" y="23" width="98" height="56" rx="7"/>
-                <path d="M11 39h98"/>
-                <path d="M21 62h22"/>
-                <path d="M97 55 L79 75" stroke="#57C785"/>
-                <circle cx="80" cy="59" r="3.5" stroke="#57C785"/>
-                <circle cx="94" cy="71" r="3.5" stroke="#57C785"/>
-              </svg>
-            </div>
-            <div class="card-body">
-              <div class="card-cat">Small business</div>
-              <h3>Card fee in your cost + ACH discount</h3>
-              <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the card fee vs ACH worksheet</p>
-              <div class="card-foot"><button class="btn btn-green" type="button">Open</button></div>
-            </div>
-          </article>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="works" aria-label="In the works">
+      <h2>In the works</h2>
+      <p class="works-sub">Member requests being turned into resources now. No dates promised; each one joins the shelf when it is ready.</p>
+      <div class="works-list">
+        <div class="works-item">
+          <div class="w-main"><strong>Cap job checklist, start to finish</strong><span class="w-from">From a member request</span></div>
+          <span class="tag">In progress</span>
+        </div>
+        <div class="works-item">
+          <div class="w-main"><strong>Team uniform quote template</strong><span class="w-from">From a member request</span></div>
+          <span class="tag">Planned</span>
         </div>
       </div>
     </div>
@@ -968,13 +1027,13 @@
   <section class="view" id="view-requests" role="tabpanel" aria-labelledby="tab-requests">
     <div class="page-head">
       <h1>Requests</h1>
-      <p>Ask for what you need. The monthly drops come from this list.</p>
+      <p>Tell us what would help your shop. Requests help shape future resources; submitting an idea doesn't guarantee it will be built.</p>
     </div>
 
     <div class="two-col">
       <div>
         <div class="panel">
-          <h2>Request a drop</h2>
+          <h2>Request a resource</h2>
           <p class="panel-sub">One line on what it is, one on the job it helps.</p>
           <form id="request-form" novalidate>
             <div class="field">
@@ -984,12 +1043,10 @@
             <div class="field">
               <label for="req-job">What job does it help with?</label>
               <select id="req-job" name="job">
-                <option>Pricing and quoting</option>
-                <option>Running the job</option>
-                <option>Customers</option>
-                <option>Small business</option>
-                <option>DTF</option>
-                <option>Patches</option>
+                <option>Pricing &amp; Profit</option>
+                <option>Customers &amp; Payments</option>
+                <option>Production &amp; Troubleshooting</option>
+                <option>Running Your Shop</option>
                 <option>Other</option>
               </select>
             </div>
@@ -1011,73 +1068,77 @@
           <ul class="request-list" id="request-list">
             <li class="request-item">
               <div class="req-title">Worked example of a small job, all numbers shown</div>
-              <div class="req-meta">Pricing and quoting &middot; November 2026</div>
-              <div class="tracker" role="img" aria-label="Status: Shipped">
+              <div class="req-meta">Pricing &amp; Profit &middot; November 2026</div>
+              <div class="tracker" role="img" aria-label="Status: Available">
                 <div class="tstep done"><span class="tdot"></span><span class="tlabel">Received</span></div>
-                <div class="tstep done"><span class="tdot"></span><span class="tlabel">On the list</span></div>
-                <div class="tstep done"><span class="tdot"></span><span class="tlabel">Building</span></div>
-                <div class="tstep done"><span class="tdot"></span><span class="tlabel">Shipped</span></div>
+                <div class="tstep done"><span class="tdot"></span><span class="tlabel">Under consideration</span></div>
+                <div class="tstep done"><span class="tdot"></span><span class="tlabel">Planned</span></div>
+                <div class="tstep done"><span class="tdot"></span><span class="tlabel">In progress</span></div>
+                <div class="tstep done"><span class="tdot"></span><span class="tlabel">Available</span></div>
               </div>
-              <a class="req-link" href="#" data-goto-shelf>Shipped as: 12-piece job, all numbers</a>
+              <a class="req-link" href="#" data-goto-shelf>On the shelf: 12-piece job, all numbers</a>
             </li>
             <li class="request-item">
               <div class="req-title">Checklist for cap jobs, start to finish</div>
-              <div class="req-meta">Running the job &middot; December 2026</div>
-              <div class="tracker" role="img" aria-label="Status: Building">
+              <div class="req-meta">Production &amp; Troubleshooting &middot; December 2026</div>
+              <div class="tracker" role="img" aria-label="Status: In progress">
                 <div class="tstep done"><span class="tdot"></span><span class="tlabel">Received</span></div>
-                <div class="tstep done"><span class="tdot"></span><span class="tlabel">On the list</span></div>
-                <div class="tstep current"><span class="tdot"></span><span class="tlabel">Building</span></div>
-                <div class="tstep"><span class="tdot"></span><span class="tlabel">Shipped</span></div>
+                <div class="tstep done"><span class="tdot"></span><span class="tlabel">Under consideration</span></div>
+                <div class="tstep done"><span class="tdot"></span><span class="tlabel">Planned</span></div>
+                <div class="tstep current"><span class="tdot"></span><span class="tlabel">In progress</span></div>
+                <div class="tstep"><span class="tdot"></span><span class="tlabel">Available</span></div>
               </div>
             </li>
             <li class="request-item">
               <div class="req-title">Template for quoting team uniforms</div>
-              <div class="req-meta">Pricing and quoting &middot; December 2026</div>
-              <div class="tracker" role="img" aria-label="Status: On the list">
+              <div class="req-meta">Pricing &amp; Profit &middot; December 2026</div>
+              <div class="tracker" role="img" aria-label="Status: Planned">
                 <div class="tstep done"><span class="tdot"></span><span class="tlabel">Received</span></div>
-                <div class="tstep current"><span class="tdot"></span><span class="tlabel">On the list</span></div>
-                <div class="tstep"><span class="tdot"></span><span class="tlabel">Building</span></div>
-                <div class="tstep"><span class="tdot"></span><span class="tlabel">Shipped</span></div>
+                <div class="tstep done"><span class="tdot"></span><span class="tlabel">Under consideration</span></div>
+                <div class="tstep current"><span class="tdot"></span><span class="tlabel">Planned</span></div>
+                <div class="tstep"><span class="tdot"></span><span class="tlabel">In progress</span></div>
+                <div class="tstep"><span class="tdot"></span><span class="tlabel">Available</span></div>
               </div>
             </li>
             <li class="request-item">
               <div class="req-title">What to say when a customer asks for a discount</div>
-              <div class="req-meta">Customers &middot; December 2026</div>
+              <div class="req-meta">Customers &amp; Payments &middot; December 2026</div>
               <div class="tracker" role="img" aria-label="Status: Received">
                 <div class="tstep current"><span class="tdot"></span><span class="tlabel">Received</span></div>
-                <div class="tstep"><span class="tdot"></span><span class="tlabel">On the list</span></div>
-                <div class="tstep"><span class="tdot"></span><span class="tlabel">Building</span></div>
-                <div class="tstep"><span class="tdot"></span><span class="tlabel">Shipped</span></div>
+                <div class="tstep"><span class="tdot"></span><span class="tlabel">Under consideration</span></div>
+                <div class="tstep"><span class="tdot"></span><span class="tlabel">Planned</span></div>
+                <div class="tstep"><span class="tdot"></span><span class="tlabel">In progress</span></div>
+                <div class="tstep"><span class="tdot"></span><span class="tlabel">Available</span></div>
               </div>
             </li>
           </ul>
         </div>
 
         <div class="panel">
-          <h2>Vote: next month's drop</h2>
-          <p class="panel-sub">Three finalists. One vote. Winner gets built.</p>
+          <h2>Help choose what's next</h2>
+          <p class="panel-sub">Pick the one you would use most. Votes help set priorities; they inform the pick rather than decide it.</p>
           <form id="poll-form">
-            <div class="poll-options" role="radiogroup" aria-label="Vote for next month's drop">
-              <label class="poll-option"><input type="radio" name="poll" value="0" /><span>Small order profit check worksheet</span></label>
-              <label class="poll-option"><input type="radio" name="poll" value="1" /><span>Cap job checklist, start to finish</span></label>
-              <label class="poll-option"><input type="radio" name="poll" value="2" /><span>The price increase letter, word for word</span></label>
+            <div class="poll-options" role="radiogroup" aria-label="Vote for what gets built next">
+              <label class="poll-option"><input type="radio" name="poll" value="0" /><span>DTF transfer storage and shelf life guide</span></label>
+              <label class="poll-option"><input type="radio" name="poll" value="1" /><span>The price increase letter, word for word</span></label>
+              <label class="poll-option"><input type="radio" name="poll" value="2" /><span>Hooping thick garments, step by step</span></label>
             </div>
             <button class="btn btn-green" type="submit" id="poll-submit" style="width:100%">Cast my vote</button>
           </form>
           <div class="poll-results" id="poll-results" aria-live="polite">
             <div class="result-row">
-              <div class="result-label"><span>Small order profit check worksheet<span class="your-vote" data-vote-badge="0" hidden>Your vote</span></span><span class="pct">46%</span></div>
+              <div class="result-label"><span>DTF transfer storage and shelf life guide<span class="your-vote" data-vote-badge="0" hidden>Your vote</span></span><span class="pct">46%</span></div>
               <div class="bar-track"><div class="bar-fill" data-bar="46"></div></div>
             </div>
             <div class="result-row">
-              <div class="result-label"><span>Cap job checklist, start to finish<span class="your-vote" data-vote-badge="1" hidden>Your vote</span></span><span class="pct">38%</span></div>
+              <div class="result-label"><span>The price increase letter, word for word<span class="your-vote" data-vote-badge="1" hidden>Your vote</span></span><span class="pct">38%</span></div>
               <div class="bar-track"><div class="bar-fill" data-bar="38"></div></div>
             </div>
             <div class="result-row">
-              <div class="result-label"><span>The price increase letter, word for word<span class="your-vote" data-vote-badge="2" hidden>Your vote</span></span><span class="pct">16%</span></div>
+              <div class="result-label"><span>Hooping thick garments, step by step<span class="your-vote" data-vote-badge="2" hidden>Your vote</span></span><span class="pct">16%</span></div>
               <div class="bar-track"><div class="bar-fill" data-bar="16"></div></div>
             </div>
-            <p class="poll-note">Vote counted. Winner becomes next month's drop.</p>
+            <p class="poll-note">Vote counted. Votes like yours help set what gets worked on next.</p>
           </div>
         </div>
       </div>
@@ -1099,7 +1160,7 @@
           <div class="mc-founder">FOUNDER</div>
         </div>
         <div class="mc-mid">
-          <span class="mc-price">$12/mo<small>Locked for life</small></span>
+          <span class="mc-price">$12/mo<small>Founding rate</small></span>
         </div>
         <div class="mc-bottom">
           <div class="mc-field">
@@ -1123,7 +1184,7 @@
         <button class="btn btn-ghost" type="button">See my invoices</button>
         <button class="btn btn-danger-ghost" type="button">Cancel membership</button>
       </div>
-      <p class="account-note"><strong>Next renewal January 4, 2027.</strong> Billing runs through Stripe, and downloads stay yours if you ever cancel.</p>
+      <p class="account-note"><strong>Next renewal January 4, 2027.</strong> Billing runs through Payhip. Your founding rate stays $12 a month for as long as your membership stays active. The shelf is yours to use while you are subscribed, and files you download are yours to keep. Tools bought separately from the Triple Thread Labs store are separate purchases, not part of this membership.</p>
     </div>
   </section>
 
@@ -1131,7 +1192,7 @@
 
 <footer>
   <div class="foot-brand">Triple Thread Labs</div>
-  One new resource a month. No community, no calls, no noise. Just the shelf.
+  Practical resources for your shop. A growing shelf, shaped by member requests.
 </footer>
 
 <script>
@@ -1223,7 +1284,7 @@
   var form = document.getElementById("request-form");
   var note = document.getElementById("form-note");
   var list = document.getElementById("request-list");
-  var stepLabels = ["Received", "On the list", "Building", "Shipped"];
+  var stepLabels = ["Received", "Under consideration", "Planned", "In progress", "Available"];
   function buildTracker(currentIndex){
     var tracker = document.createElement("div");
     tracker.className = "tracker";
