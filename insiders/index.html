@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Triple Thread Insiders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --green:#2D7A4F;
+    --green-mid:#3A9962;
+    --green-bright:#57C785;
+    --bg:#17181A;
+    --bg-2:#1D1F22;
+    --surface:#232528;
+    --surface-2:#2A2C2F;
+    --ink:#FFFFFF;
+    --ink-2:#C9CBC9;
+    --ink-3:#9A9C97;
+    --line:#33363B;
+    --amber:#E0B45C;
+    --radius:16px;
+    --radius-sm:10px;
+    --glow:0 0 24px rgba(58,153,98,.35);
+    --shadow:0 2px 6px rgba(0,0,0,.35), 0 14px 34px rgba(0,0,0,.35);
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:"DM Sans", system-ui, -apple-system, sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.5;
+    font-size:16px;
+    padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  h1,h2,h3,.oswald{
+    font-family:"Oswald", "DM Sans", sans-serif;
+    text-transform:uppercase;
+    letter-spacing:.02em;
+    margin:0;
+    line-height:1.12;
+  }
+  button{font:inherit}
+  button, [role="button"]{min-height:44px}
+  a{color:var(--green-bright)}
+  :focus-visible{outline:3px solid var(--green-mid); outline-offset:2px; border-radius:6px}
+
+  .mock-banner{
+    background:#26241B;
+    color:var(--amber);
+    text-align:center;
+    font-size:12.5px;
+    font-weight:700;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    padding:7px 16px;
+    border-bottom:1px solid rgba(224,180,92,.25);
+  }
+
+  .site-header{
+    background:#101112;
+    color:#fff;
+    position:relative;
+  }
+  .site-header::after{
+    content:"";
+    position:absolute; left:0; right:0; bottom:0; height:2px;
+    background:linear-gradient(90deg, transparent, var(--green-mid) 30%, var(--green-bright) 50%, var(--green-mid) 70%, transparent);
+    box-shadow:0 0 14px rgba(58,153,98,.8), 0 0 34px rgba(58,153,98,.4);
+  }
+  .header-inner{
+    max-width:1120px;
+    margin:0 auto;
+    padding:15px 20px 17px;
+    display:flex;
+    align-items:center;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .brand{display:flex; align-items:center; gap:12px; min-width:0}
+  .logo-mark{display:flex; flex-direction:column; gap:4px; flex:none}
+  .logo-mark span{display:block; height:5px; border-radius:2px; background:#fff}
+  .logo-mark span:nth-child(1){width:34px}
+  .logo-mark span:nth-child(2){width:24px; background:var(--green-mid); box-shadow:0 0 8px rgba(58,153,98,.9)}
+  .logo-mark span:nth-child(3){width:14px}
+  .brand-name{
+    font-family:"Oswald", sans-serif;
+    text-transform:uppercase;
+    font-size:19px;
+    font-weight:600;
+    letter-spacing:.05em;
+    line-height:1.1;
+    white-space:nowrap;
+  }
+  .brand-name small{
+    display:block;
+    font-family:"DM Sans", sans-serif;
+    text-transform:none;
+    letter-spacing:0;
+    font-size:12px;
+    font-weight:500;
+    color:var(--ink-3);
+    margin-top:2px;
+  }
+  .header-actions{margin-left:auto; display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+  .header-price{
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(58,153,98,.14);
+    border:1px solid rgba(58,153,98,.45);
+    color:#B9F0CE;
+    border-radius:999px;
+    padding:7px 14px;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:.04em;
+  }
+  .header-price::before{content:""; width:8px; height:8px; border-radius:50%; background:#8FD3AC; box-shadow:0 0 10px #8FD3AC}
+
+  main{max-width:1120px; margin:0 auto; padding:26px 20px 56px}
+
+  .btn{
+    appearance:none; border:0; cursor:pointer;
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    border-radius:10px;
+    padding:12px 22px;
+    font-weight:700; font-size:15px;
+    text-decoration:none;
+    min-height:48px;
+  }
+  .btn-green{background:var(--green); color:#fff; box-shadow:0 0 18px rgba(45,122,79,.45)}
+  .btn-green:hover{background:var(--green-mid)}
+  .btn-light{background:#fff; color:#14161a}
+  .btn-light:hover{background:#EDEFEA}
+  .btn-big{font-size:17px; padding:15px 30px; border-radius:12px; min-height:56px}
+
+  /* Hero */
+  .hero{
+    position:relative;
+    border-radius:20px;
+    overflow:hidden;
+    background:
+      radial-gradient(120% 160% at 85% -20%, rgba(87,199,133,.5), transparent 55%),
+      linear-gradient(120deg, #0E241A 0%, #1E5C3A 52%, #2D7A4F 100%);
+    border:1px solid rgba(87,199,133,.35);
+    box-shadow:0 18px 44px rgba(0,0,0,.5), 0 0 44px rgba(45,122,79,.28);
+    padding:clamp(26px, 5vw, 48px);
+    margin-bottom:34px;
+    isolation:isolate;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0; z-index:-1;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 46px, rgba(255,255,255,.055) 46px 47px),
+      repeating-linear-gradient(0deg, transparent 0 46px, rgba(255,255,255,.04) 46px 47px);
+  }
+  .hero::after{
+    content:"";
+    position:absolute; left:0; right:0; top:22px; height:0; z-index:-1;
+    border-top:2px dashed rgba(255,255,255,.22);
+  }
+  .hero-num{
+    position:absolute; right:2px; top:50%; transform:translateY(-54%);
+    font-family:"Oswald", sans-serif; font-weight:700;
+    font-size:clamp(120px, 22vw, 230px);
+    line-height:1;
+    color:rgba(255,255,255,.12);
+    z-index:-1;
+    user-select:none;
+  }
+  .hero-kicker{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+    color:#B9F0CE;
+    background:rgba(0,0,0,.28);
+    border:1px solid rgba(185,240,206,.4);
+    border-radius:999px;
+    padding:5px 12px;
+    margin-bottom:16px;
+  }
+  .hero-kicker::before{content:""; width:8px; height:8px; border-radius:50%; background:#8FD3AC; box-shadow:0 0 10px #8FD3AC}
+  .hero h1{
+    font-size:clamp(38px, 7.5vw, 64px);
+    font-weight:700;
+    color:#fff;
+    max-width:14ch;
+    text-shadow:0 2px 18px rgba(0,0,0,.35);
+  }
+  .hero .tagline{
+    color:#FFFFFF;
+    font-size:clamp(17px, 2.8vw, 21px);
+    font-weight:600;
+    line-height:1.4;
+    margin:16px 0 0;
+    max-width:52ch;
+  }
+  .hero .body-copy{
+    color:#DFF5E7;
+    margin:12px 0 0;
+    font-size:clamp(15px, 2.4vw, 16.5px);
+    max-width:58ch;
+  }
+  .hero-join{margin-top:26px; display:flex; flex-direction:column; align-items:flex-start; gap:10px}
+  .hero-join .under{font-size:13.5px; color:rgba(255,255,255,.78); margin:0; max-width:46ch}
+  .checkout-note{
+    display:none;
+    background:rgba(0,0,0,.32);
+    border:1px solid rgba(185,240,206,.45);
+    color:#DFF5E7;
+    border-radius:10px;
+    padding:10px 14px;
+    font-size:14px;
+    font-weight:600;
+    max-width:46ch;
+  }
+  .checkout-note.show{display:block}
+
+  /* Section heads */
+  .section-head{margin:38px 0 16px}
+  .section-head h2{font-size:clamp(21px, 4vw, 26px); font-weight:600; display:flex; align-items:center; gap:12px}
+  .section-head h2::after{content:""; flex:1; height:1px; background:var(--line)}
+  .section-head p{color:var(--ink-3); font-size:14px; margin:6px 0 0}
+
+  /* Square shelf tiles */
+  .tile-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:16px;
+  }
+  @media (max-width:900px){ .tile-grid{grid-template-columns:repeat(2, 1fr)} }
+  .tile{
+    position:relative;
+    aspect-ratio:1 / 1;
+    border-radius:var(--radius);
+    overflow:hidden;
+    border:1px solid var(--line);
+    box-shadow:var(--shadow);
+    isolation:isolate;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    padding:18px;
+  }
+  .tile::before{
+    content:"";
+    position:absolute; inset:0; z-index:-1;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 34px, rgba(255,255,255,.06) 34px 35px),
+      repeating-linear-gradient(0deg, transparent 0 34px, rgba(255,255,255,.045) 34px 35px);
+  }
+  .tile::after{
+    content:"";
+    position:absolute; left:0; right:0; top:16px; z-index:-1;
+    border-top:2px dashed rgba(255,255,255,.25);
+  }
+  .tile-1{background:linear-gradient(150deg, #173D28, #3A9962 150%)}
+  .tile-2{background:linear-gradient(150deg, #26282B, #1E5C3A 130%)}
+  .tile-3{background:linear-gradient(150deg, #2D7A4F, #173D28 95%)}
+  .tile-4{background:linear-gradient(150deg, #123B26, #2D7A4F 75%, #3A9962)}
+  .tile-num{
+    position:absolute; right:10px; top:-14px;
+    font-family:"Oswald", sans-serif; font-weight:700;
+    font-size:104px; line-height:1;
+    color:rgba(255,255,255,.2);
+    user-select:none;
+  }
+  .tile svg{
+    position:absolute; left:18px; top:20px;
+    width:44px; height:44px; color:#fff;
+    filter:drop-shadow(0 2px 8px rgba(0,0,0,.4));
+  }
+  .tile .tag{
+    align-self:flex-start;
+    font-size:11px; font-weight:700; letter-spacing:.07em; text-transform:uppercase;
+    background:rgba(0,0,0,.32); color:#B9F0CE;
+    border:1px solid rgba(185,240,206,.4);
+    border-radius:6px; padding:3px 8px;
+    margin-bottom:8px;
+  }
+  .tile h3{
+    font-size:clamp(16px, 2.2vw, 19px);
+    font-weight:600;
+    line-height:1.28;
+    text-transform:none;
+    letter-spacing:0;
+    font-family:"DM Sans", sans-serif;
+    text-shadow:0 1px 8px rgba(0,0,0,.35);
+  }
+  .plus-line{
+    margin:16px 0 0;
+    color:var(--ink-2);
+    font-size:15px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .plus-line::before{
+    content:"+";
+    flex:none;
+    width:26px; height:26px;
+    display:flex; align-items:center; justify-content:center;
+    border-radius:50%;
+    background:rgba(58,153,98,.16);
+    border:1px solid rgba(58,153,98,.45);
+    color:var(--green-bright);
+    font-weight:700;
+  }
+
+  /* Access strip */
+  .access-strip{
+    margin-top:30px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-left:4px solid var(--green-mid);
+    border-radius:12px;
+    padding:18px 20px;
+    box-shadow:var(--shadow);
+    display:flex; gap:14px; align-items:flex-start;
+  }
+  .access-strip svg{width:26px; height:26px; color:var(--green-bright); flex:none; margin-top:2px}
+  .access-strip p{margin:0; font-size:15.5px; color:var(--ink-2)}
+  .access-strip p strong{color:#fff}
+
+  /* Founding terms */
+  .founding{
+    margin-top:34px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:20px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+    display:grid;
+    grid-template-columns:300px 1fr;
+  }
+  @media (max-width:760px){ .founding{grid-template-columns:1fr} }
+  .founding-side{
+    position:relative;
+    background:
+      radial-gradient(130% 170% at 100% 0%, rgba(87,199,133,.5), transparent 55%),
+      linear-gradient(140deg, #2D7A4F 0%, #1C4630 55%, #14161A 115%);
+    padding:26px;
+    isolation:isolate;
+    overflow:hidden;
+  }
+  .founding-side::before{
+    content:"";
+    position:absolute; inset:0; z-index:-1;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 40px, rgba(255,255,255,.05) 40px 41px),
+      repeating-linear-gradient(0deg, transparent 0 40px, rgba(255,255,255,.04) 40px 41px);
+  }
+  .founding-side .f-label{
+    font-size:11.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#B9F0CE;
+  }
+  .founding-price{
+    font-family:"Oswald", sans-serif;
+    font-weight:700;
+    font-size:64px;
+    line-height:1;
+    margin:10px 0 2px;
+    text-shadow:0 2px 16px rgba(0,0,0,.35);
+  }
+  .founding-price small{font-size:20px; font-weight:600; color:#DFF5E7}
+  .founding-side .f-sub{font-size:13.5px; color:rgba(255,255,255,.75); margin:0 0 18px}
+  .spots{display:flex; flex-wrap:wrap; gap:6px; max-width:220px}
+  .spots span{width:14px; height:14px; border-radius:50%; background:rgba(255,255,255,.9); box-shadow:0 0 8px rgba(143,211,172,.7)}
+  .spots span.dim{background:rgba(255,255,255,.22); box-shadow:none}
+  .spots-label{font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#CFF5DC; margin-top:12px}
+  .founding-body{padding:26px 28px; display:flex; flex-direction:column}
+  .founding-body h2{font-size:21px; font-weight:600; margin-bottom:10px}
+  .founding-body p{color:var(--ink-2); font-size:15.5px; margin:0}
+  .founding-join{margin-top:auto; padding-top:22px; display:flex; flex-direction:column; align-items:flex-start; gap:10px}
+  .founding-join .under{font-size:13.5px; color:var(--ink-3); margin:0}
+
+  /* Locked shelf preview */
+  .locked-wrap{
+    position:relative;
+    border-radius:20px;
+    overflow:hidden;
+    border:1px solid var(--line);
+    background:var(--bg-2);
+    box-shadow:var(--shadow);
+  }
+  .locked-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:14px;
+    padding:20px;
+    filter:grayscale(.65) brightness(.82) blur(1px);
+    opacity:.88;
+    pointer-events:none;
+    user-select:none;
+  }
+  @media (max-width:760px){ .locked-grid{grid-template-columns:repeat(2, 1fr)} }
+  .locked-tile{
+    aspect-ratio:1 / 1;
+    border-radius:var(--radius);
+    border:1px solid var(--line);
+    position:relative;
+    overflow:hidden;
+    display:flex; flex-direction:column; justify-content:flex-end;
+    padding:14px;
+  }
+  .locked-tile .lt-num{
+    position:absolute; right:8px; top:-10px;
+    font-family:"Oswald", sans-serif; font-weight:700; font-size:76px; line-height:1;
+    color:rgba(255,255,255,.18);
+  }
+  .locked-tile .lt-bar{height:10px; border-radius:5px; background:rgba(255,255,255,.35); margin-top:8px}
+  .locked-tile .lt-bar.short{width:55%}
+  .locked-tile .lt-bar.long{width:85%}
+  .locked-overlay{
+    position:absolute; inset:0;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:14px;
+    text-align:center;
+    padding:24px;
+    background:radial-gradient(90% 90% at 50% 50%, rgba(23,24,26,.25), rgba(23,24,26,.72));
+  }
+  .lock-badge{
+    width:64px; height:64px; border-radius:50%;
+    background:var(--surface);
+    border:1.5px solid var(--green-mid);
+    box-shadow:var(--glow), var(--shadow);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .lock-badge svg{width:30px; height:30px; color:var(--green-bright)}
+  .locked-overlay p{
+    font-family:"Oswald", sans-serif;
+    text-transform:uppercase;
+    letter-spacing:.03em;
+    font-size:clamp(19px, 4vw, 26px);
+    font-weight:600;
+    margin:0;
+    max-width:26ch;
+    text-shadow:0 2px 14px rgba(0,0,0,.6);
+  }
+  .locked-overlay .btn{min-height:48px}
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:22px 20px 34px;
+    text-align:center;
+    color:var(--ink-3);
+    font-size:13.5px;
+  }
+  @media (max-width:640px){
+    .hero-num{font-size:104px; top:16%; transform:none; color:rgba(255,255,255,.07)}
+  }
+  footer .foot-brand{
+    font-family:"Oswald", sans-serif; text-transform:uppercase; letter-spacing:.05em;
+    color:var(--ink-2); font-size:13px; margin-bottom:4px;
+  }
+</style>
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+
+<div class="mock-banner">Mockup only, sample content, nothing here is live.</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="logo-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="brand-name">Triple Thread Insiders<small>Triple Thread Labs</small></div>
+    </div>
+    <div class="header-actions">
+      <span class="header-price">Founding: $12/month</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <span class="hero-num" aria-hidden="true">$12</span>
+    <span class="hero-kicker">Founding membership open</span>
+    <h1>Triple Thread Insiders</h1>
+    <p class="tagline">The shelf for working embroidery shops: templates, guides, and walkthroughs in one place, with something new added every month.</p>
+    <p class="body-copy">Insiders is the shelf where I keep the answers I use in my own shop. Templates, checklists, guides, and worked examples from Triple Thread Customs, all in one place, easy to find when you need them. Not a course, not a community. A reference shelf that grows, one new resource every month, and members request and vote on what gets built next.</p>
+    <div class="hero-join">
+      <a class="btn btn-light btn-big" href="/insiders/shelf/">Join Insiders, $12/month</a>
+      <p class="under">One new resource a month. No community, no calls, no noise. Just the shelf.</p>
+      <p class="checkout-note" data-checkout-note role="status">Test build: this button stands in for the checkout step and opens the member shelf.</p>
+    </div>
+  </section>
+
+  <!-- ============ ON THE SHELF ============ -->
+  <div class="section-head">
+    <h2>On the shelf at launch</h2>
+  </div>
+
+  <div class="tile-grid">
+    <article class="tile tile-1">
+      <span class="tile-num" aria-hidden="true">01</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 11.5l2.5 2.5 4.5-5"/></svg>
+      <span class="tag">Template</span>
+      <h3>Customer approval message templates</h3>
+    </article>
+    <article class="tile tile-2">
+      <span class="tile-num" aria-hidden="true">02</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.1-7 10-4-1.9-7-5.4-7-10V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>
+      <span class="tag">Template</span>
+      <h3>Customer-supplied garment policy template</h3>
+    </article>
+    <article class="tile tile-3">
+      <span class="tile-num" aria-hidden="true">03</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg>
+      <span class="tag">Playbook</span>
+      <h3>The rush request playbook</h3>
+    </article>
+    <article class="tile tile-4">
+      <span class="tile-num" aria-hidden="true">04</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2h16v20l-2.5-1.6L15 22l-2.5-1.6L10 22l-2.5-1.6L5 22z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="13" y2="15"/></svg>
+      <span class="tag">Walkthrough</span>
+      <h3>A worked 12-piece job breakdown, every number shown</h3>
+    </article>
+  </div>
+
+  <p class="plus-line">Plus the site guides, gathered here for reference.</p>
+
+  <div class="access-strip">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+    <p><strong>Join and the whole shelf is yours while you are a member.</strong> Downloads are yours to keep, anything you downloaded stays yours if you cancel.</p>
+  </div>
+
+  <!-- ============ FOUNDING TERMS ============ -->
+  <section class="founding" aria-label="Founding terms">
+    <div class="founding-side">
+      <div class="f-label">Founding price</div>
+      <div class="founding-price">$12<small> /month</small></div>
+      <p class="f-sub">Locked for as long as you stay.</p>
+      <div class="spots" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span class="dim"></span><span class="dim"></span><span class="dim"></span><span class="dim"></span><span class="dim"></span>
+        <span class="dim"></span><span class="dim"></span><span class="dim"></span><span class="dim"></span><span class="dim"></span>
+      </div>
+      <div class="spots-label">First 20 members only</div>
+    </div>
+    <div class="founding-body">
+      <h2>Founding terms</h2>
+      <p>The first 20 members join at $12 a month and keep that price for as long as they stay. Then the price goes up for everyone after. This is a pilot. If it does not earn its keep, I will close it and refund the final month.</p>
+      <div class="founding-join">
+        <a class="btn btn-green btn-big" href="/insiders/shelf/">Join Insiders, $12/month</a>
+        <p class="under">One new resource a month. No community, no calls, no noise. Just the shelf.</p>
+        <p class="checkout-note" data-checkout-note role="status">Test build: this button stands in for the checkout step and opens the member shelf.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LOCKED SHELF PREVIEW ============ -->
+  <div class="section-head">
+    <h2>The member shelf</h2>
+    <p>A look at what is waiting inside.</p>
+  </div>
+
+  <section class="locked-wrap" aria-label="Locked preview of the member shelf">
+    <div class="locked-grid" aria-hidden="true">
+      <div class="locked-tile tile-4"><span class="lt-num">01</span><div class="lt-bar long"></div><div class="lt-bar short"></div></div>
+      <div class="locked-tile tile-1"><span class="lt-num">02</span><div class="lt-bar long"></div><div class="lt-bar short"></div></div>
+      <div class="locked-tile tile-2"><span class="lt-num">03</span><div class="lt-bar long"></div><div class="lt-bar short"></div></div>
+      <div class="locked-tile tile-3"><span class="lt-num">04</span><div class="lt-bar long"></div><div class="lt-bar short"></div></div>
+      <div class="locked-tile tile-1"><span class="lt-num">05</span><div class="lt-bar long"></div><div class="lt-bar short"></div></div>
+      <div class="locked-tile tile-4"><span class="lt-num">06</span><div class="lt-bar long"></div><div class="lt-bar short"></div></div>
+    </div>
+    <div class="locked-overlay">
+      <div class="lock-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.6"/></svg>
+      </div>
+      <p>This is the actual shelf. Members see it open.</p>
+      <a class="btn btn-green" href="/insiders/shelf/">Join Insiders, $12/month</a>
+      <p class="checkout-note" data-checkout-note role="status" style="font-family:'DM Sans',sans-serif; text-transform:none; letter-spacing:0; font-size:14px">Test build: this button stands in for the checkout step and opens the member shelf.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-brand">Triple Thread Labs</div>
+  One new resource a month. No community, no calls, no noise. Just the shelf.
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var notes = Array.prototype.slice.call(document.querySelectorAll("[data-checkout-note]"));
+  document.querySelectorAll("[data-join]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      notes.forEach(function(n){ n.classList.add("show"); });
+      var note = btn.parentElement.querySelector("[data-checkout-note]");
+      if(note){ note.scrollIntoView({behavior:"smooth", block:"nearest"}); }
+    });
+  });
+})();
+</script>
+</body>
+</html>

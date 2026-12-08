@@ -1,0 +1,1226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Insiders Member Area Mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --green:#2D7A4F;
+    --green-mid:#3A9962;
+    --green-bright:#57C785;
+    --bg:#17181A;
+    --bg-2:#1D1F22;
+    --surface:#232528;
+    --surface-2:#2A2C2F;
+    --ink:#FFFFFF;
+    --ink-2:#C9CBC9;
+    --ink-3:#9A9C97;
+    --line:#33363B;
+    --amber:#E0B45C;
+    --radius:16px;
+    --radius-sm:10px;
+    --glow:0 0 24px rgba(58,153,98,.35);
+    --shadow:0 2px 6px rgba(0,0,0,.35), 0 14px 34px rgba(0,0,0,.35);
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:"DM Sans", system-ui, -apple-system, sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.5;
+    font-size:16px;
+  }
+  h1,h2,h3,.oswald{
+    font-family:"Oswald", "DM Sans", sans-serif;
+    text-transform:uppercase;
+    letter-spacing:.02em;
+    margin:0;
+    line-height:1.12;
+  }
+  button, input, select, textarea{font:inherit}
+  button, [role="button"], select, input:not([type="radio"]), textarea{min-height:44px}
+  a{color:var(--green-bright)}
+  :focus-visible{outline:3px solid var(--green-mid); outline-offset:2px; border-radius:6px}
+
+  /* Mockup banner */
+  .mock-banner{
+    background:#26241B;
+    color:var(--amber);
+    text-align:center;
+    font-size:12.5px;
+    font-weight:700;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    padding:7px 16px;
+    border-bottom:1px solid rgba(224,180,92,.25);
+  }
+
+  /* Header */
+  .site-header{
+    background:#101112;
+    color:#fff;
+    position:relative;
+  }
+  .site-header::after{
+    content:"";
+    position:absolute; left:0; right:0; bottom:0; height:2px;
+    background:linear-gradient(90deg, transparent, var(--green-mid) 30%, var(--green-bright) 50%, var(--green-mid) 70%, transparent);
+    box-shadow:0 0 14px rgba(58,153,98,.8), 0 0 34px rgba(58,153,98,.4);
+  }
+  .header-inner{
+    max-width:1120px;
+    margin:0 auto;
+    padding:15px 20px 17px;
+    display:flex;
+    align-items:center;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .brand{display:flex; align-items:center; gap:12px; min-width:0}
+  .logo-mark{display:flex; flex-direction:column; gap:4px; flex:none}
+  .logo-mark span{display:block; height:5px; border-radius:2px; background:#fff}
+  .logo-mark span:nth-child(1){width:34px}
+  .logo-mark span:nth-child(2){width:24px; background:var(--green-mid); box-shadow:0 0 8px rgba(58,153,98,.9)}
+  .logo-mark span:nth-child(3){width:14px}
+  .brand-name{
+    font-family:"Oswald", sans-serif;
+    text-transform:uppercase;
+    font-size:19px;
+    font-weight:600;
+    letter-spacing:.05em;
+    line-height:1.1;
+    white-space:nowrap;
+  }
+  .brand-name small{
+    display:block;
+    font-family:"DM Sans", sans-serif;
+    text-transform:none;
+    letter-spacing:0;
+    font-size:12px;
+    font-weight:500;
+    color:var(--ink-3);
+    margin-top:2px;
+  }
+  .header-actions{
+    margin-left:auto;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .member-chip{
+    display:flex; align-items:center; gap:10px;
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.14);
+    border-radius:999px;
+    padding:5px 14px 5px 5px;
+  }
+  .avatar{
+    width:32px; height:32px; border-radius:50%;
+    background:var(--green);
+    color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-family:"Oswald", sans-serif; font-size:13px; font-weight:600;
+    flex:none;
+    box-shadow:0 0 10px rgba(58,153,98,.55);
+  }
+  .member-chip .who{line-height:1.2}
+  .member-chip .who strong{display:block; font-size:13.5px}
+  .member-chip .who span{font-size:11.5px; color:var(--ink-3)}
+  .signout{
+    background:transparent;
+    border:1px solid rgba(255,255,255,.3);
+    color:#fff;
+    border-radius:999px;
+    padding:8px 16px;
+    min-height:40px;
+    font-weight:600;
+    font-size:14px;
+    cursor:pointer;
+  }
+  .signout:hover{border-color:#fff; background:rgba(255,255,255,.08)}
+
+  /* Tab bar */
+  .tabbar{
+    background:rgba(23,24,26,.92);
+    border-bottom:1px solid var(--line);
+    position:sticky; top:0; z-index:20;
+    backdrop-filter:blur(8px);
+  }
+  .tabbar-inner{
+    max-width:1120px; margin:0 auto; padding:0 20px;
+    display:flex; gap:4px;
+  }
+  .tab{
+    appearance:none; border:0; background:transparent;
+    font-family:"Oswald", sans-serif;
+    text-transform:uppercase; letter-spacing:.05em;
+    font-size:15px; font-weight:600;
+    color:var(--ink-3);
+    padding:14px 16px 12px;
+    min-height:48px;
+    cursor:pointer;
+    border-bottom:3px solid transparent;
+    margin-bottom:-1px;
+  }
+  .tab:hover{color:#fff}
+  .tab[aria-selected="true"]{color:var(--green-bright); border-bottom-color:var(--green-mid)}
+
+  main{max-width:1120px; margin:0 auto; padding:26px 20px 56px}
+  .view{display:none}
+  .view.active{display:block}
+
+  /* Buttons */
+  .btn{
+    appearance:none; border:0; cursor:pointer;
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    border-radius:10px;
+    padding:10px 20px;
+    font-weight:700; font-size:15px;
+    text-decoration:none;
+    min-height:44px;
+  }
+  .btn-green{background:var(--green); color:#fff; box-shadow:0 0 18px rgba(45,122,79,.45)}
+  .btn-green:hover{background:var(--green-mid)}
+  .btn-light{background:#fff; color:#14161a}
+  .btn-light:hover{background:#EDEFEA}
+  .btn-outline{
+    background:rgba(58,153,98,.08); color:var(--green-bright);
+    border:1.5px solid var(--green);
+  }
+  .btn-outline:hover{background:rgba(58,153,98,.18); box-shadow:var(--glow)}
+  .btn-ghost{
+    background:var(--surface-2); color:#fff;
+    border:1px solid var(--line);
+  }
+  .btn-ghost:hover{border-color:var(--ink-3)}
+  .btn-danger-ghost{
+    background:transparent; color:#E08A7A;
+    border:1px solid var(--line);
+  }
+  .btn-danger-ghost:hover{border-color:#B3402E}
+
+  /* Hero */
+  .welcome{margin-bottom:16px}
+  .welcome h1{font-size:clamp(24px, 4.5vw, 30px); font-weight:600}
+  .hero{
+    position:relative;
+    border-radius:20px;
+    overflow:hidden;
+    background:
+      radial-gradient(120% 160% at 85% -20%, rgba(87,199,133,.5), transparent 55%),
+      linear-gradient(120deg, #0E241A 0%, #1E5C3A 52%, #2D7A4F 100%);
+    border:1px solid rgba(87,199,133,.35);
+    box-shadow:0 18px 44px rgba(0,0,0,.5), 0 0 44px rgba(45,122,79,.28);
+    padding:clamp(26px, 5vw, 44px);
+    margin-bottom:30px;
+    isolation:isolate;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0; z-index:-1;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 46px, rgba(255,255,255,.055) 46px 47px),
+      repeating-linear-gradient(0deg, transparent 0 46px, rgba(255,255,255,.04) 46px 47px);
+  }
+  .hero::after{
+    content:"";
+    position:absolute; left:0; right:0; top:22px; height:0; z-index:-1;
+    border-top:2px dashed rgba(255,255,255,.22);
+  }
+  .hero-num{
+    position:absolute; right:6px; top:50%; transform:translateY(-54%);
+    font-family:"Oswald", sans-serif; font-weight:700;
+    font-size:clamp(150px, 26vw, 260px);
+    line-height:1;
+    color:rgba(255,255,255,.13);
+    z-index:-1;
+    user-select:none;
+  }
+  .hero-kicker{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+    color:#B9F0CE;
+    background:rgba(0,0,0,.28);
+    border:1px solid rgba(185,240,206,.4);
+    border-radius:999px;
+    padding:5px 12px;
+    margin-bottom:16px;
+  }
+  .hero-kicker::before{content:""; width:8px; height:8px; border-radius:50%; background:#8FD3AC; box-shadow:0 0 10px #8FD3AC}
+  .hero h2{
+    font-size:clamp(34px, 7vw, 58px);
+    font-weight:700;
+    color:#fff;
+    max-width:12ch;
+    text-shadow:0 2px 18px rgba(0,0,0,.35);
+  }
+  .hero p{color:#DFF5E7; margin:12px 0 22px; font-size:clamp(15px, 2.4vw, 17.5px); max-width:44ch}
+  .hero-meta{font-size:13px; color:rgba(255,255,255,.65); margin-top:14px; letter-spacing:.02em}
+
+  /* Latest drops rail */
+  .rail-head{
+    display:flex; align-items:baseline; gap:12px; flex-wrap:wrap;
+    margin-bottom:12px;
+  }
+  .rail-head h2{font-size:19px; font-weight:600}
+  .rail-head span{font-size:13px; color:var(--ink-3)}
+  .rail{
+    display:flex; gap:14px;
+    overflow-x:auto;
+    padding:6px 20px 14px;
+    margin:0 -20px 22px;
+    scroll-snap-type:x mandatory;
+    scrollbar-width:thin;
+    scrollbar-color:var(--green) transparent;
+  }
+  .rail-card{
+    flex:0 0 218px;
+    scroll-snap-align:start;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    background:var(--surface);
+    cursor:pointer;
+    text-align:left;
+    padding:0;
+    color:var(--ink);
+    box-shadow:var(--shadow);
+  }
+  .rail-card:hover{border-color:var(--green-mid)}
+  .rail-cover{height:118px; position:relative; overflow:hidden}
+  .rail-cover .cover-num{
+    position:absolute; right:8px; bottom:-16px;
+    font-family:"Oswald", sans-serif; font-weight:700; font-size:74px; line-height:1;
+    color:rgba(255,255,255,.22);
+  }
+  .rail-cover svg{position:absolute; left:14px; bottom:14px; width:34px; height:34px; color:#fff; opacity:.95}
+  .rail-body{padding:12px 14px 14px}
+  .rail-body strong{display:block; font-size:15px; line-height:1.3}
+  .rail-body span{font-size:12.5px; color:var(--green-bright); font-weight:700; letter-spacing:.06em; text-transform:uppercase}
+
+  /* Start strip */
+  .start-strip{
+    display:flex; flex-wrap:wrap; gap:12px; align-items:center;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-left:4px solid var(--green-mid);
+    border-radius:12px;
+    padding:14px 18px;
+    margin-bottom:30px;
+    box-shadow:var(--shadow);
+  }
+  .start-strip p{margin:0; flex:1 1 300px; font-size:15px; color:var(--ink-2)}
+  .start-strip p strong{color:#fff}
+
+  /* Shelf tools */
+  .shelf-tools{
+    display:flex; flex-wrap:wrap; gap:12px; align-items:center;
+    margin-bottom:6px;
+  }
+  .search-wrap{flex:1 1 260px; position:relative}
+  .search-wrap svg{
+    position:absolute; left:13px; top:50%; transform:translateY(-50%);
+    width:18px; height:18px; color:var(--ink-3); pointer-events:none;
+  }
+  #shelf-search{
+    width:100%;
+    padding:11px 14px 11px 40px;
+    border:1.5px solid var(--line);
+    border-radius:10px;
+    background:var(--surface);
+    color:#fff;
+    min-height:46px;
+  }
+  #shelf-search::placeholder{color:var(--ink-3)}
+  #shelf-search:focus{border-color:var(--green-mid); outline:none; box-shadow:var(--glow)}
+  .chips{display:flex; flex-wrap:wrap; gap:8px}
+  .chip{
+    appearance:none; cursor:pointer;
+    border:1.5px solid var(--line);
+    background:var(--surface);
+    color:var(--ink-2);
+    border-radius:999px;
+    padding:8px 16px;
+    min-height:40px;
+    font-weight:600; font-size:14px;
+  }
+  .chip:hover{border-color:var(--green-mid); color:#fff}
+  .chip[aria-pressed="true"]{
+    background:var(--green); border-color:var(--green-mid); color:#fff;
+    box-shadow:0 0 14px rgba(45,122,79,.5);
+  }
+
+  /* Shelf tiles */
+  .shelf-group{margin-top:32px}
+  .shelf-group h2{
+    font-size:19px; font-weight:600;
+    display:flex; align-items:center; gap:12px;
+  }
+  .shelf-group h2::after{content:""; flex:1; height:1px; background:var(--line)}
+  .card-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(250px, 1fr));
+    gap:16px;
+    margin-top:16px;
+  }
+  .item-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    display:flex; flex-direction:column;
+    box-shadow:var(--shadow);
+  }
+  .item-card:hover{border-color:rgba(58,153,98,.6)}
+  .cover{
+    position:relative;
+    aspect-ratio:16/10;
+    overflow:hidden;
+    isolation:isolate;
+  }
+  .cover::before{
+    content:"";
+    position:absolute; inset:0; z-index:0;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 34px, rgba(255,255,255,.06) 34px 35px),
+      repeating-linear-gradient(0deg, transparent 0 34px, rgba(255,255,255,.045) 34px 35px);
+  }
+  .cover::after{
+    content:"";
+    position:absolute; left:0; right:0; top:16px; z-index:0;
+    border-top:2px dashed rgba(255,255,255,.25);
+  }
+  .cover-1{background:linear-gradient(130deg, #123B26, #2D7A4F 70%, #3A9962)}
+  .cover-2{background:linear-gradient(130deg, #1D1F22, #2D7A4F 130%)}
+  .cover-3{background:linear-gradient(130deg, #2D7A4F, #173D28 90%)}
+  .cover-4{background:linear-gradient(130deg, #26282B, #1E5C3A 120%)}
+  .cover-5{background:linear-gradient(130deg, #173D28, #3A9962 140%)}
+  .cover-6{background:linear-gradient(130deg, #202226, #2D7A4F 150%)}
+  .cover-7{background:linear-gradient(130deg, #2D7A4F, #101112 110%)}
+  .cover-8{background:linear-gradient(130deg, #1A2E22, #3A9962 160%)}
+  .cover-num{
+    position:absolute; right:10px; bottom:-24px; z-index:1;
+    font-family:"Oswald", sans-serif; font-weight:700;
+    font-size:118px; line-height:1;
+    color:rgba(255,255,255,.2);
+    user-select:none;
+  }
+  .cover svg{
+    position:absolute; left:18px; bottom:16px; z-index:1;
+    width:46px; height:46px; color:#fff;
+    filter:drop-shadow(0 2px 8px rgba(0,0,0,.4));
+  }
+  .ribbon{
+    position:absolute; top:14px; left:-34px; z-index:2;
+    transform:rotate(-38deg);
+    background:var(--green-mid);
+    color:#fff;
+    font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+    padding:4px 40px;
+    box-shadow:0 0 16px rgba(87,199,133,.85), 0 2px 8px rgba(0,0,0,.4);
+  }
+  .card-body{padding:16px 18px 18px; display:flex; flex-direction:column; gap:7px; flex:1}
+  .card-top{display:flex; align-items:center; gap:8px}
+  .tag{
+    font-size:11px; font-weight:700; letter-spacing:.07em; text-transform:uppercase;
+    background:rgba(58,153,98,.16); color:var(--green-bright);
+    border:1px solid rgba(58,153,98,.4);
+    border-radius:6px; padding:3px 8px;
+  }
+  .card-date{margin-left:auto; font-size:12.5px; color:var(--ink-3)}
+  .item-card h3{font-size:18.5px; font-weight:600; line-height:1.25}
+  .item-card .line{color:var(--ink-2); font-size:14.5px; margin:0}
+  .item-card .card-foot{margin-top:auto; padding-top:10px}
+  .item-card .btn{width:100%}
+  .no-results{
+    display:none;
+    border:1.5px dashed var(--line);
+    border-radius:var(--radius);
+    padding:28px 24px;
+    text-align:center;
+    color:var(--ink-2);
+    margin-top:28px;
+    background:var(--surface);
+  }
+  .no-results.show{display:block}
+  .no-results strong{color:#fff; display:block; font-size:17px; margin-bottom:12px}
+
+  /* Requests */
+  .page-head{margin-bottom:22px}
+  .page-head h1{font-size:clamp(26px, 5vw, 34px); font-weight:600}
+  .page-head p{color:var(--ink-2); margin:6px 0 0; max-width:56ch}
+  .two-col{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+    align-items:start;
+  }
+  @media (max-width:820px){ .two-col{grid-template-columns:1fr} }
+  .panel{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:24px;
+    box-shadow:var(--shadow);
+  }
+  .panel + .panel{margin-top:20px}
+  .panel h2{font-size:19px; font-weight:600; margin-bottom:6px}
+  .panel .panel-sub{color:var(--ink-2); font-size:14.5px; margin:0 0 18px}
+  .field{margin-bottom:16px}
+  .field label{display:block; font-weight:700; font-size:14.5px; margin-bottom:6px}
+  .field input, .field select, .field textarea{
+    width:100%;
+    border:1.5px solid var(--line);
+    border-radius:10px;
+    background:var(--bg-2);
+    color:#fff;
+    padding:11px 13px;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    border-color:var(--green-mid); outline:none; box-shadow:var(--glow);
+  }
+  .field textarea{min-height:96px; resize:vertical}
+  .field .hint{font-size:13px; color:var(--ink-3); margin-top:5px}
+  .form-note{
+    display:none;
+    background:rgba(58,153,98,.16);
+    color:var(--green-bright);
+    border:1px solid rgba(58,153,98,.4);
+    border-radius:10px;
+    padding:12px 14px;
+    font-weight:600; font-size:14.5px;
+    margin-top:16px;
+  }
+  .form-note.show{display:block}
+
+  .request-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px}
+  .request-item{
+    border:1px solid var(--line);
+    border-radius:var(--radius-sm);
+    padding:15px 16px 13px;
+    background:var(--bg-2);
+  }
+  .request-item .req-title{font-weight:700; font-size:15.5px; line-height:1.35}
+  .request-item .req-meta{font-size:12.5px; color:var(--ink-3); margin-top:3px}
+  .request-item .req-link{font-size:13.5px; font-weight:600; margin-top:8px; display:inline-block}
+  .tracker{
+    display:flex; align-items:flex-start;
+    margin-top:14px;
+  }
+  .tstep{
+    flex:1;
+    display:flex; flex-direction:column; align-items:center; gap:6px;
+    position:relative;
+    text-align:center;
+  }
+  .tstep::before{
+    content:"";
+    position:absolute; top:6px; left:-50%;
+    width:100%; height:2px;
+    background:var(--line);
+  }
+  .tstep:first-child::before{display:none}
+  .tstep.done::before{background:var(--green-mid)}
+  .tdot{
+    width:13px; height:13px; border-radius:50%;
+    background:var(--surface-2);
+    border:2px solid var(--line);
+    position:relative; z-index:1;
+    flex:none;
+  }
+  .tstep.done .tdot{
+    background:var(--green-mid); border-color:var(--green-mid);
+    box-shadow:0 0 10px rgba(58,153,98,.7);
+  }
+  .tstep.current .tdot{
+    background:var(--bg); border-color:var(--green-bright);
+    box-shadow:0 0 0 3px rgba(87,199,133,.3), 0 0 12px rgba(87,199,133,.6);
+  }
+  .tlabel{font-size:10.5px; font-weight:600; letter-spacing:.03em; color:var(--ink-3); line-height:1.25}
+  .tstep.done .tlabel, .tstep.current .tlabel{color:var(--ink-2)}
+
+  .poll-options{display:flex; flex-direction:column; gap:10px; margin-bottom:16px}
+  .poll-option{
+    display:flex; gap:12px; align-items:flex-start;
+    border:1.5px solid var(--line);
+    border-radius:10px;
+    padding:13px 14px;
+    cursor:pointer;
+    min-height:48px;
+    background:var(--bg-2);
+  }
+  .poll-option:hover{border-color:var(--green-mid)}
+  .poll-option input[type="radio"]{width:20px; height:20px; margin-top:2px; accent-color:var(--green-mid); flex:none}
+  .poll-option span{font-weight:600; font-size:15px; line-height:1.4}
+  .poll-results{display:none}
+  .poll-results.show{display:block}
+  .result-row{margin-bottom:14px}
+  .result-row .result-label{
+    display:flex; justify-content:space-between; gap:12px;
+    font-size:14.5px; font-weight:600; margin-bottom:6px;
+  }
+  .result-row .result-label .pct{color:var(--green-bright); font-weight:700}
+  .bar-track{height:10px; border-radius:999px; background:var(--bg); overflow:hidden; border:1px solid var(--line)}
+  .bar-fill{height:100%; background:linear-gradient(90deg, var(--green), var(--green-mid)); border-radius:999px; width:0; transition:width .6s ease; box-shadow:0 0 10px rgba(58,153,98,.5)}
+  .poll-note{font-size:13.5px; color:var(--ink-3); margin:14px 0 0}
+  .your-vote{
+    display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase;
+    color:var(--green-bright); background:rgba(58,153,98,.16); border-radius:6px; padding:2px 7px; margin-left:8px; vertical-align:1px;
+  }
+  .your-vote[hidden]{display:none}
+
+  /* Account: member card */
+  .member-card-wrap{max-width:560px}
+  .member-card{
+    position:relative;
+    aspect-ratio:8/5;
+    border-radius:20px;
+    overflow:hidden;
+    background:
+      radial-gradient(130% 170% at 100% 0%, rgba(87,199,133,.55), transparent 55%),
+      linear-gradient(125deg, #2D7A4F 0%, #1C4630 48%, #14161A 100%);
+    border:1px solid rgba(87,199,133,.45);
+    box-shadow:0 22px 48px rgba(0,0,0,.55), 0 0 40px rgba(45,122,79,.3);
+    padding:clamp(20px, 4.5vw, 30px);
+    display:flex; flex-direction:column;
+    isolation:isolate;
+    margin-bottom:22px;
+  }
+  .member-card::before{
+    content:"";
+    position:absolute; inset:0; z-index:-1;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 40px, rgba(255,255,255,.05) 40px 41px),
+      repeating-linear-gradient(0deg, transparent 0 40px, rgba(255,255,255,.04) 40px 41px);
+  }
+  .member-card::after{
+    content:"";
+    position:absolute; left:0; right:0; top:26%; z-index:-1;
+    border-top:2px dashed rgba(255,255,255,.2);
+  }
+  .mc-top{display:flex; align-items:flex-start; gap:14px}
+  .mc-top .logo-mark span{background:#fff}
+  .mc-top .logo-mark span:nth-child(2){background:#8FD3AC; box-shadow:0 0 10px rgba(143,211,172,.9)}
+  .mc-brand{
+    font-family:"Oswald", sans-serif; text-transform:uppercase;
+    font-size:clamp(15px, 3.4vw, 19px); font-weight:600; letter-spacing:.06em; line-height:1.15;
+  }
+  .mc-brand small{display:block; font-family:"DM Sans", sans-serif; text-transform:none; letter-spacing:0; font-size:11.5px; font-weight:500; color:rgba(255,255,255,.7); margin-top:2px}
+  .mc-founder{
+    margin-left:auto;
+    font-family:"Oswald", sans-serif; font-weight:700;
+    font-size:clamp(15px, 3.6vw, 21px); letter-spacing:.22em;
+    color:#CFF5DC;
+    text-shadow:0 0 16px rgba(87,199,133,.8);
+  }
+  .mc-mid{margin-top:auto}
+  .mc-price{
+    display:inline-block;
+    font-family:"Oswald", sans-serif; font-weight:600;
+    font-size:clamp(17px, 4vw, 23px); letter-spacing:.04em;
+    background:rgba(0,0,0,.32);
+    border:1px solid rgba(255,255,255,.28);
+    border-radius:10px;
+    padding:6px 14px;
+  }
+  .mc-price small{font-family:"DM Sans", sans-serif; font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:#B9F0CE; margin-left:8px}
+  .mc-bottom{
+    display:flex; flex-wrap:wrap; gap:10px 28px; align-items:flex-end;
+    margin-top:16px;
+  }
+  .mc-field .mc-label{font-size:10.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.6); margin-bottom:2px}
+  .mc-field .mc-value{font-family:"Oswald", sans-serif; font-size:clamp(15px, 3.4vw, 18px); font-weight:600; letter-spacing:.08em}
+  .mc-status{
+    margin-left:auto;
+    display:inline-flex; align-items:center; gap:7px;
+    font-size:12.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+    color:#B9F0CE;
+  }
+  .mc-status::before{content:""; width:8px; height:8px; border-radius:50%; background:#8FD3AC; box-shadow:0 0 10px #8FD3AC}
+  .account-actions{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px}
+  .account-note{color:var(--ink-3); font-size:14px; margin:0}
+  .account-note strong{color:var(--ink-2)}
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:22px 20px 34px;
+    text-align:center;
+    color:var(--ink-3);
+    font-size:13.5px;
+  }
+  footer .foot-brand{
+    font-family:"Oswald", sans-serif; text-transform:uppercase; letter-spacing:.05em;
+    color:var(--ink-2); font-size:13px; margin-bottom:4px;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .bar-fill{transition:none}
+  }
+</style>
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+
+<div class="mock-banner">Mockup only, sample content, nothing here is live.</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="logo-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="brand-name">Triple Thread Insiders<small>Triple Thread Labs member shelf</small></div>
+    </div>
+    <div class="header-actions">
+      <div class="member-chip">
+        <div class="avatar" aria-hidden="true">FM</div>
+        <div class="who"><strong>Felipe M.</strong><span>Founding member</span></div>
+      </div>
+      <button class="signout" type="button" id="signout-btn">Sign out</button>
+    </div>
+  </div>
+</header>
+
+<nav class="tabbar" aria-label="Member area">
+  <div class="tabbar-inner" role="tablist">
+    <button class="tab" role="tab" id="tab-shelf" aria-selected="true" aria-controls="view-shelf" data-view="shelf" type="button">The Shelf</button>
+    <button class="tab" role="tab" id="tab-requests" aria-selected="false" aria-controls="view-requests" data-view="requests" type="button">Requests</button>
+    <button class="tab" role="tab" id="tab-account" aria-selected="false" aria-controls="view-account" data-view="account" type="button">My Account</button>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ============ SHELF VIEW ============ -->
+  <section class="view active" id="view-shelf" role="tabpanel" aria-labelledby="tab-shelf">
+    <div class="welcome">
+      <h1>Welcome back, Felipe</h1>
+    </div>
+
+    <div class="hero">
+      <span class="hero-num" aria-hidden="true">01</span>
+      <span class="hero-kicker">New this month</span>
+      <h2>12-piece job, all numbers</h2>
+      <p>A real left chest job, priced line by line.</p>
+      <div><button class="btn btn-light" type="button" data-scroll-to="card-breakdown">See the breakdown</button></div>
+      <div class="hero-meta">December 2026 &middot; Walkthrough &middot; From a member request</div>
+    </div>
+
+    <div class="rail-head">
+      <h2>Latest drops</h2>
+      <span>Swipe the newest additions</span>
+    </div>
+    <div class="rail" aria-label="Latest drops">
+      <button class="rail-card" type="button" data-scroll-to="card-breakdown">
+        <div class="rail-cover cover-1">
+          <span class="cover-num" aria-hidden="true">01</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2h16v20l-2.5-1.6L15 22l-2.5-1.6L10 22l-2.5-1.6L5 22z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="13" y2="15"/></svg>
+        </div>
+        <div class="rail-body"><span>New &middot; Walkthrough</span><strong>12-piece job, all numbers</strong></div>
+      </button>
+      <button class="rail-card" type="button" data-scroll-to="card-approval">
+        <div class="rail-cover cover-3">
+          <span class="cover-num" aria-hidden="true">03</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 11.5l2.5 2.5 4.5-5"/></svg>
+        </div>
+        <div class="rail-body"><span>New &middot; Template</span><strong>Customer approval messages</strong></div>
+      </button>
+      <button class="rail-card" type="button" data-scroll-to="card-garment">
+        <div class="rail-cover cover-4">
+          <span class="cover-num" aria-hidden="true">04</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.1-7 10-4-1.9-7-5.4-7-10V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>
+        </div>
+        <div class="rail-body"><span>New &middot; Template</span><strong>Customer-supplied garment policy</strong></div>
+      </button>
+      <button class="rail-card" type="button" data-scroll-to="card-profit">
+        <div class="rail-cover cover-2">
+          <span class="cover-num" aria-hidden="true">02</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.4 2.4 4.6-5.4"/></svg>
+        </div>
+        <div class="rail-body"><span>Worksheet</span><strong>Small order profit check</strong></div>
+      </button>
+      <button class="rail-card" type="button" data-scroll-to="card-rush">
+        <div class="rail-cover cover-5">
+          <span class="cover-num" aria-hidden="true">05</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg>
+        </div>
+        <div class="rail-body"><span>Template</span><strong>Rush request playbook</strong></div>
+      </button>
+    </div>
+
+    <div class="start-strip">
+      <p><strong>New here?</strong> Everything is grouped by job. Search it, grab it, get back to work.</p>
+      <button class="btn btn-green" type="button" data-goto="requests">Make a request</button>
+    </div>
+
+    <div class="shelf-tools">
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line></svg>
+        <input type="search" id="shelf-search" placeholder="Search the shelf, try pricing or caps" aria-label="Search the shelf" />
+      </div>
+      <div class="chips" role="group" aria-label="Filter by type">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-filter="Template" aria-pressed="false">Templates</button>
+        <button class="chip" type="button" data-filter="Guide" aria-pressed="false">Guides</button>
+        <button class="chip" type="button" data-filter="Walkthrough" aria-pressed="false">Walkthroughs</button>
+        <button class="chip" type="button" data-filter="Worksheet" aria-pressed="false">Worksheets</button>
+      </div>
+    </div>
+
+    <div id="shelf-groups">
+      <div class="shelf-group" data-group>
+        <h2>Pricing and quoting</h2>
+        <div class="card-grid">
+          <article class="item-card" id="card-breakdown" data-type="Walkthrough" data-search="worked 12 piece job breakdown pricing quoting numbers stitch count left chest">
+            <div class="cover cover-1">
+              <span class="ribbon">New</span>
+              <span class="cover-num" aria-hidden="true">01</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2h16v20l-2.5-1.6L15 22l-2.5-1.6L10 22l-2.5-1.6L5 22z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="13" y2="15"/></svg>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span class="tag">Walkthrough</span><span class="card-date">Dec 2026</span></div>
+              <h3>12-piece job, all numbers</h3>
+              <p class="line">Every cost and charge, line by line.</p>
+              <div class="card-foot"><button class="btn btn-green" type="button">Open</button></div>
+            </div>
+          </article>
+          <article class="item-card" id="card-profit" data-type="Worksheet" data-search="small order profit check worksheet pricing quoting minimum margin">
+            <div class="cover cover-2">
+              <span class="cover-num" aria-hidden="true">02</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.4 2.4 4.6-5.4"/></svg>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span class="tag">Worksheet</span><span class="card-date">Dec 2026</span></div>
+              <h3>Small order profit check</h3>
+              <p class="line">Know it pays before you say yes.</p>
+              <div class="card-foot"><button class="btn btn-outline" type="button">Download</button></div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="shelf-group" data-group>
+        <h2>Running the job</h2>
+        <div class="card-grid">
+          <article class="item-card" id="card-approval" data-type="Template" data-search="customer approval message templates proof sign off messages customers">
+            <div class="cover cover-3">
+              <span class="ribbon">New</span>
+              <span class="cover-num" aria-hidden="true">03</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 11.5l2.5 2.5 4.5-5"/></svg>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span class="tag">Template</span><span class="card-date">Dec 2026</span></div>
+              <h3>Customer approval messages</h3>
+              <p class="line">Proofs approved in writing, every time.</p>
+              <div class="card-foot"><button class="btn btn-outline" type="button">Download</button></div>
+            </div>
+          </article>
+          <article class="item-card" id="card-garment" data-type="Template" data-search="customer supplied garment policy template jackets bring your own blank damage">
+            <div class="cover cover-4">
+              <span class="ribbon">New</span>
+              <span class="cover-num" aria-hidden="true">04</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.1-7 10-4-1.9-7-5.4-7-10V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span class="tag">Template</span><span class="card-date">Dec 2026</span></div>
+              <h3>Customer-supplied garment policy</h3>
+              <p class="line">Your name on my exact shop policy.</p>
+              <div class="card-foot"><button class="btn btn-outline" type="button">Download</button></div>
+            </div>
+          </article>
+          <article class="item-card" id="card-rush" data-type="Template" data-search="rush request playbook template rush fee deadline same week">
+            <div class="cover cover-5">
+              <span class="cover-num" aria-hidden="true">05</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span class="tag">Template</span><span class="card-date">Dec 2026</span></div>
+              <h3>Rush request playbook</h3>
+              <p class="line">Price the rush. Send the reply.</p>
+              <div class="card-foot"><button class="btn btn-outline" type="button">Download</button></div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="shelf-group" data-group>
+        <h2>Guides, gathered for reference</h2>
+        <div class="card-grid">
+          <article class="item-card" data-type="Guide" data-search="needle guide needles fabric reference">
+            <div class="cover cover-6">
+              <span class="cover-num" aria-hidden="true">06</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5c-5 1-11 7-13.5 13.5L5 20l1.5-.5C13 17 18 10 19 5z"/><circle cx="15.5" cy="8.5" r="1.6"/></svg>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span class="tag">Guide</span><span class="card-date">Reference</span></div>
+              <h3>The needle guide</h3>
+              <p class="line">Right needle for every fabric.</p>
+              <div class="card-foot"><button class="btn btn-outline" type="button">Open</button></div>
+            </div>
+          </article>
+          <article class="item-card" data-type="Guide" data-search="stabilizer guide backing cutaway tearaway reference">
+            <div class="cover cover-7">
+              <span class="cover-num" aria-hidden="true">07</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span class="tag">Guide</span><span class="card-date">Reference</span></div>
+              <h3>The stabilizer guide</h3>
+              <p class="line">Cutaway or tearaway, settled fast.</p>
+              <div class="card-foot"><button class="btn btn-outline" type="button">Open</button></div>
+            </div>
+          </article>
+          <article class="item-card" data-type="Guide" data-search="thread break check order guide troubleshooting breaks">
+            <div class="cover cover-8">
+              <span class="cover-num" aria-hidden="true">08</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 1 5.6-3.9L17 5.7l1.4 1.4 3.1-3.1a4 4 0 0 1-5.4 5.6L7 18.7a2.1 2.1 0 0 1-3-3z"/></svg>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span class="tag">Guide</span><span class="card-date">Reference</span></div>
+              <h3>Thread break check order</h3>
+              <p class="line">Fastest fix first, no guessing.</p>
+              <div class="card-foot"><button class="btn btn-outline" type="button">Open</button></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="no-results" id="no-results" role="status">
+      <strong>Not on the shelf yet. Request it.</strong>
+      <button class="btn btn-green" type="button" data-goto="requests">Make a request</button>
+    </div>
+  </section>
+
+  <!-- ============ REQUESTS VIEW ============ -->
+  <section class="view" id="view-requests" role="tabpanel" aria-labelledby="tab-requests">
+    <div class="page-head">
+      <h1>Requests</h1>
+      <p>Ask for what you need. The monthly drops come from this list.</p>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <div class="panel">
+          <h2>Request a drop</h2>
+          <p class="panel-sub">One line on what it is, one on the job it helps.</p>
+          <form id="request-form" novalidate>
+            <div class="field">
+              <label for="req-what">What do you need?</label>
+              <input type="text" id="req-what" name="what" placeholder="Example: a checklist for cap jobs" required />
+            </div>
+            <div class="field">
+              <label for="req-job">What job does it help with?</label>
+              <select id="req-job" name="job">
+                <option>Pricing and quoting</option>
+                <option>Running the job</option>
+                <option>Customers</option>
+                <option>DTF</option>
+                <option>Patches</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="req-more">Tell me more</label>
+              <textarea id="req-more" name="more" placeholder="What happens in your shop that this would fix?"></textarea>
+              <div class="hint">A few lines is plenty.</div>
+            </div>
+            <button class="btn btn-green" type="submit" style="width:100%">Send request</button>
+            <div class="form-note" id="form-note" role="status">Got it. It is on your list below.</div>
+          </form>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel">
+          <h2>Your requests</h2>
+          <p class="panel-sub">Where each ask stands.</p>
+          <ul class="request-list" id="request-list">
+            <li class="request-item">
+              <div class="req-title">Worked example of a small job, all numbers shown</div>
+              <div class="req-meta">Pricing and quoting &middot; November 2026</div>
+              <div class="tracker" role="img" aria-label="Status: Shipped">
+                <div class="tstep done"><span class="tdot"></span><span class="tlabel">Received</span></div>
+                <div class="tstep done"><span class="tdot"></span><span class="tlabel">On the list</span></div>
+                <div class="tstep done"><span class="tdot"></span><span class="tlabel">Building</span></div>
+                <div class="tstep done"><span class="tdot"></span><span class="tlabel">Shipped</span></div>
+              </div>
+              <a class="req-link" href="#" data-goto-shelf>Shipped as: 12-piece job, all numbers</a>
+            </li>
+            <li class="request-item">
+              <div class="req-title">Checklist for cap jobs, start to finish</div>
+              <div class="req-meta">Running the job &middot; December 2026</div>
+              <div class="tracker" role="img" aria-label="Status: Building">
+                <div class="tstep done"><span class="tdot"></span><span class="tlabel">Received</span></div>
+                <div class="tstep done"><span class="tdot"></span><span class="tlabel">On the list</span></div>
+                <div class="tstep current"><span class="tdot"></span><span class="tlabel">Building</span></div>
+                <div class="tstep"><span class="tdot"></span><span class="tlabel">Shipped</span></div>
+              </div>
+            </li>
+            <li class="request-item">
+              <div class="req-title">Template for quoting team uniforms</div>
+              <div class="req-meta">Pricing and quoting &middot; December 2026</div>
+              <div class="tracker" role="img" aria-label="Status: On the list">
+                <div class="tstep done"><span class="tdot"></span><span class="tlabel">Received</span></div>
+                <div class="tstep current"><span class="tdot"></span><span class="tlabel">On the list</span></div>
+                <div class="tstep"><span class="tdot"></span><span class="tlabel">Building</span></div>
+                <div class="tstep"><span class="tdot"></span><span class="tlabel">Shipped</span></div>
+              </div>
+            </li>
+            <li class="request-item">
+              <div class="req-title">What to say when a customer asks for a discount</div>
+              <div class="req-meta">Customers &middot; December 2026</div>
+              <div class="tracker" role="img" aria-label="Status: Received">
+                <div class="tstep current"><span class="tdot"></span><span class="tlabel">Received</span></div>
+                <div class="tstep"><span class="tdot"></span><span class="tlabel">On the list</span></div>
+                <div class="tstep"><span class="tdot"></span><span class="tlabel">Building</span></div>
+                <div class="tstep"><span class="tdot"></span><span class="tlabel">Shipped</span></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h2>Vote: next month's drop</h2>
+          <p class="panel-sub">Three finalists. One vote. Winner gets built.</p>
+          <form id="poll-form">
+            <div class="poll-options" role="radiogroup" aria-label="Vote for next month's drop">
+              <label class="poll-option"><input type="radio" name="poll" value="0" /><span>Small order profit check worksheet</span></label>
+              <label class="poll-option"><input type="radio" name="poll" value="1" /><span>Cap job checklist, start to finish</span></label>
+              <label class="poll-option"><input type="radio" name="poll" value="2" /><span>The price increase letter, word for word</span></label>
+            </div>
+            <button class="btn btn-green" type="submit" id="poll-submit" style="width:100%">Cast my vote</button>
+          </form>
+          <div class="poll-results" id="poll-results" aria-live="polite">
+            <div class="result-row">
+              <div class="result-label"><span>Small order profit check worksheet<span class="your-vote" data-vote-badge="0" hidden>Your vote</span></span><span class="pct">46%</span></div>
+              <div class="bar-track"><div class="bar-fill" data-bar="46"></div></div>
+            </div>
+            <div class="result-row">
+              <div class="result-label"><span>Cap job checklist, start to finish<span class="your-vote" data-vote-badge="1" hidden>Your vote</span></span><span class="pct">38%</span></div>
+              <div class="bar-track"><div class="bar-fill" data-bar="38"></div></div>
+            </div>
+            <div class="result-row">
+              <div class="result-label"><span>The price increase letter, word for word<span class="your-vote" data-vote-badge="2" hidden>Your vote</span></span><span class="pct">16%</span></div>
+              <div class="bar-track"><div class="bar-fill" data-bar="16"></div></div>
+            </div>
+            <p class="poll-note">Vote counted. Winner becomes next month's drop.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ACCOUNT VIEW ============ -->
+  <section class="view" id="view-account" role="tabpanel" aria-labelledby="tab-account">
+    <div class="page-head">
+      <h1>My Account</h1>
+      <p>Your card, your price, your billing.</p>
+    </div>
+
+    <div class="member-card-wrap">
+      <div class="member-card">
+        <div class="mc-top">
+          <div class="logo-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="mc-brand">Triple Thread Insiders<small>Triple Thread Labs</small></div>
+          <div class="mc-founder">FOUNDER</div>
+        </div>
+        <div class="mc-mid">
+          <span class="mc-price">$12/mo<small>Locked for life</small></span>
+        </div>
+        <div class="mc-bottom">
+          <div class="mc-field">
+            <div class="mc-label">Member</div>
+            <div class="mc-value">FELIPE M.</div>
+          </div>
+          <div class="mc-field">
+            <div class="mc-label">Member No.</div>
+            <div class="mc-value">007</div>
+          </div>
+          <div class="mc-field">
+            <div class="mc-label">Since</div>
+            <div class="mc-value">DEC 2026</div>
+          </div>
+          <span class="mc-status">Active</span>
+        </div>
+      </div>
+
+      <div class="account-actions">
+        <button class="btn btn-green" type="button">Update my card</button>
+        <button class="btn btn-ghost" type="button">See my invoices</button>
+        <button class="btn btn-danger-ghost" type="button">Cancel membership</button>
+      </div>
+      <p class="account-note"><strong>Next renewal January 4, 2027.</strong> Billing runs through Stripe, and downloads stay yours if you ever cancel.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-brand">Triple Thread Labs</div>
+  One new resource a month. No community, no calls, no noise. Just the shelf.
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* View switching */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  var views = {
+    shelf: document.getElementById("view-shelf"),
+    requests: document.getElementById("view-requests"),
+    account: document.getElementById("view-account")
+  };
+  function showView(name){
+    tabs.forEach(function(t){
+      t.setAttribute("aria-selected", t.getAttribute("data-view") === name ? "true" : "false");
+    });
+    Object.keys(views).forEach(function(k){
+      views[k].classList.toggle("active", k === name);
+    });
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+  tabs.forEach(function(t){
+    t.addEventListener("click", function(){ showView(t.getAttribute("data-view")); });
+  });
+  document.querySelectorAll("[data-goto]").forEach(function(el){
+    el.addEventListener("click", function(){ showView(el.getAttribute("data-goto")); });
+  });
+  document.querySelectorAll("[data-goto-shelf]").forEach(function(el){
+    el.addEventListener("click", function(e){
+      e.preventDefault();
+      showView("shelf");
+    });
+  });
+  document.querySelectorAll("[data-scroll-to]").forEach(function(el){
+    el.addEventListener("click", function(){
+      var target = document.getElementById(el.getAttribute("data-scroll-to"));
+      if(target){ target.scrollIntoView({behavior:"smooth", block:"center"}); }
+    });
+  });
+  document.getElementById("signout-btn").addEventListener("click", function(){
+    this.textContent = "Signed out (mockup)";
+    var chip = this;
+    setTimeout(function(){ chip.textContent = "Sign out"; }, 2200);
+  });
+
+  /* Shelf search and filter */
+  var searchInput = document.getElementById("shelf-search");
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".item-card"));
+  var groups = Array.prototype.slice.call(document.querySelectorAll("[data-group]"));
+  var noResults = document.getElementById("no-results");
+  var activeFilter = "all";
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var visibleCount = 0;
+    cards.forEach(function(card){
+      var typeOk = activeFilter === "all" || card.getAttribute("data-type") === activeFilter;
+      var haystack = (card.getAttribute("data-search") + " " + card.textContent).toLowerCase();
+      var searchOk = q === "" || haystack.indexOf(q) !== -1;
+      var show = typeOk && searchOk;
+      card.style.display = show ? "" : "none";
+      if(show){ visibleCount++; }
+    });
+    groups.forEach(function(g){
+      var anyVisible = Array.prototype.some.call(g.querySelectorAll(".item-card"), function(c){
+        return c.style.display !== "none";
+      });
+      g.style.display = anyVisible ? "" : "none";
+    });
+    noResults.classList.toggle("show", visibleCount === 0);
+  }
+  searchInput.addEventListener("input", applyFilter);
+  chips.forEach(function(chip){
+    chip.addEventListener("click", function(){
+      chips.forEach(function(c){ c.setAttribute("aria-pressed", "false"); });
+      chip.setAttribute("aria-pressed", "true");
+      activeFilter = chip.getAttribute("data-filter");
+      applyFilter();
+    });
+  });
+
+  /* Request form */
+  var form = document.getElementById("request-form");
+  var note = document.getElementById("form-note");
+  var list = document.getElementById("request-list");
+  var stepLabels = ["Received", "On the list", "Building", "Shipped"];
+  function buildTracker(currentIndex){
+    var tracker = document.createElement("div");
+    tracker.className = "tracker";
+    tracker.setAttribute("role", "img");
+    tracker.setAttribute("aria-label", "Status: " + stepLabels[currentIndex]);
+    stepLabels.forEach(function(label, i){
+      var step = document.createElement("div");
+      step.className = "tstep" + (i < currentIndex ? " done" : (i === currentIndex ? " current" : ""));
+      var dot = document.createElement("span");
+      dot.className = "tdot";
+      var lab = document.createElement("span");
+      lab.className = "tlabel";
+      lab.textContent = label;
+      step.appendChild(dot);
+      step.appendChild(lab);
+      tracker.appendChild(step);
+    });
+    return tracker;
+  }
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var what = document.getElementById("req-what").value.trim();
+    var job = document.getElementById("req-job").value;
+    if(!what){
+      document.getElementById("req-what").focus();
+      return;
+    }
+    var li = document.createElement("li");
+    li.className = "request-item";
+    var title = document.createElement("div");
+    title.className = "req-title";
+    title.textContent = what;
+    var meta = document.createElement("div");
+    meta.className = "req-meta";
+    meta.textContent = job + " \u00B7 Just now";
+    li.appendChild(title);
+    li.appendChild(meta);
+    li.appendChild(buildTracker(0));
+    list.insertBefore(li, list.firstChild);
+    note.classList.add("show");
+    form.reset();
+    li.scrollIntoView({behavior:"smooth", block:"center"});
+  });
+
+  /* Poll */
+  var pollForm = document.getElementById("poll-form");
+  var pollResults = document.getElementById("poll-results");
+  pollForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    var chosen = pollForm.querySelector("input[name='poll']:checked");
+    if(!chosen){
+      pollForm.querySelector("input[name='poll']").focus();
+      return;
+    }
+    pollForm.style.display = "none";
+    pollResults.classList.add("show");
+    var badge = pollResults.querySelector("[data-vote-badge='" + chosen.value + "']");
+    if(badge){ badge.hidden = false; }
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        pollResults.querySelectorAll(".bar-fill").forEach(function(bar){
+          bar.style.width = bar.getAttribute("data-bar") + "%";
+        });
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
