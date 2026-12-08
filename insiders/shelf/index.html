@@ -209,104 +209,34 @@
   }
   .btn-danger-ghost:hover{border-color:#B3402E}
 
-  /* Hero */
+  /* Welcome + featured card */
   .welcome{margin-bottom:16px}
   .welcome h1{font-size:clamp(24px, 4.5vw, 30px); font-weight:600}
-  .hero{
-    position:relative;
-    border-radius:20px;
-    overflow:hidden;
-    background:
-      radial-gradient(120% 160% at 85% -20%, rgba(87,199,133,.5), transparent 55%),
-      linear-gradient(120deg, #0E241A 0%, #1E5C3A 52%, #2D7A4F 100%);
-    border:1px solid rgba(87,199,133,.35);
-    box-shadow:0 18px 44px rgba(0,0,0,.5), 0 0 44px rgba(45,122,79,.28);
-    padding:clamp(26px, 5vw, 44px);
+  .item-card.featured{
+    display:grid;
+    grid-template-columns:1.25fr 1fr;
     margin-bottom:30px;
-    isolation:isolate;
   }
-  .hero::before{
-    content:"";
-    position:absolute; inset:0; z-index:-1;
-    background:
-      repeating-linear-gradient(90deg, transparent 0 46px, rgba(255,255,255,.055) 46px 47px),
-      repeating-linear-gradient(0deg, transparent 0 46px, rgba(255,255,255,.04) 46px 47px);
+  .featured .cover-art{
+    aspect-ratio:auto;
+    min-height:264px;
+    border-bottom:0;
+    border-right:1px solid var(--line);
+    padding:30px;
   }
-  .hero::after{
-    content:"";
-    position:absolute; left:0; right:0; top:22px; height:0; z-index:-1;
-    border-top:2px dashed rgba(255,255,255,.22);
+  .featured .cover-head{font-size:clamp(32px, 5.4vw, 46px)}
+  .featured .cover-art svg{width:172px; height:138px}
+  .featured .card-body{padding:24px 26px 26px; justify-content:center}
+  .featured h3{font-size:clamp(23px, 3.4vw, 29px)}
+  .feat-line{color:var(--ink-2); font-size:15.5px; margin:0}
+  .feat-meta{font-size:13px; color:var(--ink-3); letter-spacing:.02em}
+  .featured .card-foot .btn{width:auto}
+  @media (max-width:720px){
+    .item-card.featured{grid-template-columns:1fr}
+    .featured .cover-art{min-height:210px; border-right:0; border-bottom:1px solid var(--line); padding:22px}
+    .featured .cover-art svg{width:118px; height:95px}
+    .featured .card-foot .btn{width:100%}
   }
-  .hero-num{
-    position:absolute; right:6px; top:50%; transform:translateY(-54%);
-    font-family:"Oswald", sans-serif; font-weight:700;
-    font-size:clamp(150px, 26vw, 260px);
-    line-height:1;
-    color:rgba(255,255,255,.13);
-    z-index:-1;
-    user-select:none;
-  }
-  .hero-kicker{
-    display:inline-flex; align-items:center; gap:8px;
-    font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
-    color:#B9F0CE;
-    background:rgba(0,0,0,.28);
-    border:1px solid rgba(185,240,206,.4);
-    border-radius:999px;
-    padding:5px 12px;
-    margin-bottom:16px;
-  }
-  .hero-kicker::before{content:""; width:8px; height:8px; border-radius:50%; background:#8FD3AC; box-shadow:0 0 10px #8FD3AC}
-  .hero h2{
-    font-size:clamp(34px, 7vw, 58px);
-    font-weight:700;
-    color:#fff;
-    max-width:12ch;
-    text-shadow:0 2px 18px rgba(0,0,0,.35);
-  }
-  .hero p{color:#DFF5E7; margin:12px 0 22px; font-size:clamp(15px, 2.4vw, 17.5px); max-width:44ch}
-  .hero-meta{font-size:13px; color:rgba(255,255,255,.65); margin-top:14px; letter-spacing:.02em}
-
-  /* Latest drops rail */
-  .rail-head{
-    display:flex; align-items:baseline; gap:12px; flex-wrap:wrap;
-    margin-bottom:12px;
-  }
-  .rail-head h2{font-size:19px; font-weight:600}
-  .rail-head span{font-size:13px; color:var(--ink-3)}
-  .rail{
-    display:flex; gap:14px;
-    overflow-x:auto;
-    padding:6px 20px 14px;
-    margin:0 -20px 22px;
-    scroll-snap-type:x mandatory;
-    scrollbar-width:thin;
-    scrollbar-color:var(--green) transparent;
-  }
-  .rail-card{
-    flex:0 0 218px;
-    scroll-snap-align:start;
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    overflow:hidden;
-    background:var(--surface);
-    cursor:pointer;
-    text-align:left;
-    padding:0;
-    color:var(--ink);
-    box-shadow:var(--shadow);
-  }
-  .rail-card:hover{border-color:var(--green-mid)}
-  .rail-cover{height:118px; position:relative; overflow:hidden}
-  .rail-cover .cover-num{
-    position:absolute; right:8px; bottom:-16px;
-    font-family:"Oswald", sans-serif; font-weight:700; font-size:74px; line-height:1;
-    color:rgba(255,255,255,.22);
-  }
-  .rail-cover svg{position:absolute; left:14px; bottom:14px; width:34px; height:34px; color:#fff; opacity:.95}
-  .rail-body{padding:12px 14px 14px}
-  .rail-body strong{display:block; font-size:15px; line-height:1.3}
-  .rail-body span{font-size:12.5px; color:var(--green-bright); font-weight:700; letter-spacing:.06em; text-transform:uppercase}
 
   /* Start strip */
   .start-strip{
@@ -382,119 +312,76 @@
     box-shadow:var(--shadow);
   }
   .item-card:hover{border-color:rgba(58,153,98,.6)}
-  .cover{
+  /* Illustrated covers: big headline type + line art on dark */
+  .cover-art{
     position:relative;
-    aspect-ratio:16/10;
+    aspect-ratio:16/9;
     overflow:hidden;
     isolation:isolate;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:18px;
+    background:
+      radial-gradient(120% 150% at 88% -10%, rgba(87,199,133,.30), transparent 55%),
+      linear-gradient(135deg, #12160F 0%, #1B2A20 58%, #25402F 100%);
+    border-bottom:1px solid var(--line);
   }
-  .cover::before{
+  .cover-art::before{
     content:"";
     position:absolute; inset:0; z-index:0;
     background:
-      repeating-linear-gradient(90deg, transparent 0 34px, rgba(255,255,255,.06) 34px 35px),
-      repeating-linear-gradient(0deg, transparent 0 34px, rgba(255,255,255,.045) 34px 35px);
+      repeating-linear-gradient(90deg, transparent 0 34px, rgba(255,255,255,.05) 34px 35px),
+      repeating-linear-gradient(0deg, transparent 0 34px, rgba(255,255,255,.04) 34px 35px);
   }
-  .cover::after{
+  .cover-art::after{
     content:"";
-    position:absolute; left:0; right:0; top:16px; z-index:0;
-    border-top:2px dashed rgba(255,255,255,.25);
+    position:absolute; left:0; right:0; top:14px; z-index:0;
+    border-top:2px dashed rgba(255,255,255,.18);
   }
-  .cover-1{background:linear-gradient(130deg, #123B26, #2D7A4F 70%, #3A9962)}
-  .cover-2{background:linear-gradient(130deg, #1D1F22, #2D7A4F 130%)}
-  .cover-3{background:linear-gradient(130deg, #2D7A4F, #173D28 90%)}
-  .cover-4{background:linear-gradient(130deg, #26282B, #1E5C3A 120%)}
-  .cover-5{background:linear-gradient(130deg, #173D28, #3A9962 140%)}
-  .cover-6{background:linear-gradient(130deg, #202226, #2D7A4F 150%)}
-  .cover-7{background:linear-gradient(130deg, #2D7A4F, #101112 110%)}
-  .cover-8{background:linear-gradient(130deg, #1A2E22, #3A9962 160%)}
-  .cover-num{
-    position:absolute; right:10px; bottom:-24px; z-index:1;
-    font-family:"Oswald", sans-serif; font-weight:700;
-    font-size:118px; line-height:1;
-    color:rgba(255,255,255,.2);
-    user-select:none;
-  }
-  .cover svg{
-    position:absolute; left:18px; bottom:16px; z-index:1;
-    width:46px; height:46px; color:#fff;
-    filter:drop-shadow(0 2px 8px rgba(0,0,0,.4));
-  }
-  /* Mini previews — a peek inside the actual tool / guide */
-  .mini{
-    position:absolute;
-    left:14px; top:14px; right:14px; bottom:14px;
-    background:#F8F9F6;
-    color:#18251E;
-    border-radius:10px;
-    box-shadow:0 12px 26px rgba(0,0,0,.42), 0 0 0 1px rgba(255,255,255,.65);
-    padding:10px 11px;
-    font-size:10.5px;
-    line-height:1.35;
-    overflow:hidden;
-    z-index:2;
-    display:flex;
-    flex-direction:column;
-    text-align:left;
-  }
-  .mini-head{
-    display:flex; justify-content:space-between; align-items:center; gap:8px;
-    font-family:"Oswald", sans-serif; font-size:9px; letter-spacing:.08em; text-transform:uppercase;
-    color:#2D7A4F; font-weight:700; border-bottom:1.5px solid #E3E9E3; padding-bottom:5px; margin-bottom:6px; white-space:nowrap;
-  }
-  .mini-head span:last-child{ color:#8A968C; font-family:"DM Sans", sans-serif; letter-spacing:0; text-transform:none; font-weight:600; font-size:9px}
-  .mini-row{ display:flex; justify-content:space-between; gap:8px; padding:2.6px 0; border-bottom:1px dotted #DDE3DD; }
-  .mini-row:last-child{border-bottom:0}
-  .mini-row b{font-weight:700}
-  .mini-row.total{ border-top:1.5px solid #18251E; border-bottom:0; margin-top:2px; padding-top:5px; font-weight:800}
-  .mini-row.total b{ color:#2D7A4F}
-  .mini-check{ display:flex; gap:6px; align-items:flex-start; padding:2.4px 0; font-size:10.5px}
-  .mini-check i{ width:13px; height:13px; flex:none; border-radius:3px; background:#2D7A4F; color:white; font-style:normal; display:flex; align-items:center; justify-content:center; font-size:9px; line-height:1; margin-top:1px; font-weight:800}
-  .mini-check i.empty{ background:white; border:1.5px solid #CBD5CB; color:transparent}
-  .mini-check.done span{ color:#718071; }
-  .bubble{ max-width:88%; padding:5px 7px; border-radius:8px; font-size:10px; line-height:1.3; margin-bottom:5px}
-  .bubble.left{ background:#E9EDE9; align-self:flex-start; border-bottom-left-radius:2px}
-  .bubble.right{ background:#2D7A4F; color:white; align-self:flex-end; border-bottom-right-radius:2px}
-  .bubble small{ display:block; opacity:.65; font-size:8.5px; margin-top:2px}
-  .doc-line{ height:6px; border-radius:99px; background:#DDE3DD; margin:4.5px 0}
-  .doc-line.short{ width:58%}
-  .doc-line.med{ width:82%}
-  .doc-line.dark{ background:#B9C6B9}
-  .doc-sig{ margin-top:auto; display:flex; justify-content:space-between; align-items:center; font-size:9px; color:#6B7A6E; border-top:1px solid #E2E8E2; padding-top:6px}
-  .browser-bar{ display:flex; gap:4px; align-items:center; background:#EDEFEA; margin:-10px -11px 8px; padding:6px 10px}
-  .browser-bar i{ width:7px; height:7px; border-radius:50%; background:#CBD5CB; display:block; flex:none}
-  .browser-bar i:first-child{ background:#E8A598}
-  .browser-bar i:nth-child(2){ background:#E0B45C}
-  .browser-bar i:nth-child(3){ background:#57C785}
-  .browser-bar em{ margin-left:4px; font-style:normal; background:white; border-radius:99px; font-size:8.5px; padding:2px 7px; color:#6B7A6E; flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-  .browser-hero{ background:#1E3A2A; color:white; border-radius:6px; padding:7px 8px; margin-bottom:6px}
-  .browser-hero strong{ display:block; font-size:10px; line-height:1.2}
-  .browser-hero span{ font-size:8.5px; opacity:.75}
-  .kanban{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:5px; flex:1; min-height:0}
-  .kanban-col{ background:#EEF1EE; border-radius:6px; padding:5px; overflow:hidden}
-  .kanban-col h5{ margin:0 0 4px; font-size:7.5px; letter-spacing:.06em; text-transform:uppercase; color:#2D7A4F; font-weight:800}
-  .kanban-card{ background:white; border:1px solid #E2E8E2; border-radius:4px; padding:4px 5px; font-size:8.5px; line-height:1.2; margin-bottom:4px; font-weight:700}
-  .kanban-card span{ display:block; font-weight:400; color:#7A877C; font-size:8px; margin-top:1px}
-  .pill{ display:inline-flex; font-size:8.5px; font-weight:700; letter-spacing:.03em; padding:2px 6px; border-radius:99px; line-height:1}
-  .pill-green{ background:#DFF5E7; color:#1E5C3A}
-  .pill-amber{ background:#FEF3C7; color:#92400E}
-  .pill-dark{ background:#18251E; color:white}
-  .invoice-highlight{ background:#1E3A2A; color:white; border-radius:6px; padding:6px 7px; display:flex; justify-content:space-between; align-items:center; margin-top:5px; font-size:10px}
-  .invoice-highlight b{ color:#8FD3AC}
-  .rail-cover .mini{ left:10px; right:10px; top:10px; bottom:10px; padding:7px 8px; font-size:9px; border-radius:8px}
-  .rail-cover .mini-head{ font-size:7.5px; margin-bottom:4px; padding-bottom:3px}
-  .rail-cover .mini-row{ padding:1.8px 0; font-size:9px}
-  .rail-cover .bubble{ font-size:8.5px; padding:4px 6px; margin-bottom:3px}
-  .rail-cover .mini-check{ font-size:9px; padding:1.6px 0}
-  .ribbon{
-    position:absolute; top:14px; left:-34px; z-index:2;
-    transform:rotate(-38deg);
-    background:var(--green-mid);
+  .cover-head{
+    font-family:"Oswald", sans-serif;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.01em;
+    font-size:21px;
+    line-height:1.16;
     color:#fff;
-    font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
-    padding:4px 40px;
-    box-shadow:0 0 16px rgba(87,199,133,.85), 0 2px 8px rgba(0,0,0,.4);
+    flex:1 1 auto;
+    min-width:0;
+    position:relative;
+    z-index:1;
+    text-shadow:0 2px 12px rgba(0,0,0,.4);
   }
+  .cover-head .circled{
+    display:inline-block;
+    border:2.5px solid var(--green-bright);
+    border-radius:50%;
+    padding:.01em .24em .07em;
+    transform:rotate(-2deg);
+    box-shadow:0 0 12px rgba(87,199,133,.35);
+    white-space:nowrap;
+  }
+  .cover-art svg{
+    width:102px; height:82px;
+    flex:none;
+    position:relative;
+    z-index:1;
+    filter:drop-shadow(0 2px 8px rgba(0,0,0,.45));
+  }
+  .card-cat{
+    font-size:12px; font-weight:700; letter-spacing:.09em; text-transform:uppercase;
+    color:var(--green-bright);
+  }
+  .includes{
+    display:flex; gap:8px; align-items:flex-start;
+    color:var(--ink-3); font-size:13.5px; line-height:1.45;
+    margin:2px 0 0;
+    border-top:1px solid var(--line);
+    padding-top:11px;
+  }
+  .includes svg{width:15px; height:15px; flex:none; margin-top:2px}
+  .shelf-count{color:var(--ink-3); font-size:14px; margin:12px 0 0}
   .card-body{padding:16px 18px 18px; display:flex; flex-direction:column; gap:7px; flex:1}
   .card-top{display:flex; align-items:center; gap:8px}
   .tag{
@@ -770,74 +657,25 @@
       <h1>Welcome back, Felipe</h1>
     </div>
 
-    <div class="hero">
-      <span class="hero-num" aria-hidden="true">01</span>
-      <span class="hero-kicker">New this month</span>
-      <h2>12-piece job, all numbers</h2>
-      <p>A real left chest job, priced line by line.</p>
-      <div><button class="btn btn-light" type="button" data-scroll-to="card-breakdown">See the breakdown</button></div>
-      <div class="hero-meta">December 2026 &middot; Walkthrough &middot; From a member request</div>
-    </div>
-
-    <div class="rail-head">
-      <h2>Latest drops</h2>
-      <span>Swipe the newest additions</span>
-    </div>
-    <div class="rail" aria-label="Latest drops">
-      <button class="rail-card" type="button" data-scroll-to="card-breakdown">
-        <div class="rail-cover cover-1">
-          <div class="mini" aria-hidden="true">
-            <div class="mini-head"><span>Job #1042</span><span>12 pcs</span></div>
-            <div class="mini-row"><span>Blanks</span><b>$84.00</b></div>
-            <div class="mini-row"><span>Stitching</span><b>$96.00</b></div>
-            <div class="mini-row total"><span>Charge</span><b>$228</b></div>
-          </div>
-        </div>
-        <div class="rail-body"><span>New &middot; Walkthrough</span><strong>12-piece job, all numbers</strong></div>
-      </button>
-      <button class="rail-card" type="button" data-scroll-to="card-approval">
-        <div class="rail-cover cover-3">
-          <div class="mini" aria-hidden="true">
-            <div class="bubble left">Here's your proof — look good?</div>
-            <div class="bubble right">Perfect, approved ✓</div>
-            <div class="bubble left" style="margin-bottom:0">Great, starting today.</div>
-          </div>
-        </div>
-        <div class="rail-body"><span>New &middot; Template</span><strong>Customer approval messages</strong></div>
-      </button>
-      <button class="rail-card" type="button" data-scroll-to="card-garment">
-        <div class="rail-cover cover-4">
-          <div class="mini" aria-hidden="true">
-            <div class="mini-head"><span>Policy</span><span>Sign</span></div>
-            <div class="doc-line dark"></div><div class="doc-line"></div><div class="doc-line med"></div><div class="doc-line short"></div>
-            <div class="doc-sig"><span>Customer ______</span><span>✓</span></div>
-          </div>
-        </div>
-        <div class="rail-body"><span>New &middot; Template</span><strong>Customer-supplied garment policy</strong></div>
-      </button>
-      <button class="rail-card" type="button" data-scroll-to="card-profit">
-        <div class="rail-cover cover-2">
-          <div class="mini" aria-hidden="true">
-            <div class="mini-head"><span>Profit check</span><span>✓ Pass</span></div>
-            <div class="mini-row"><span>Revenue</span><b>$180</b></div>
-            <div class="mini-row"><span>Costs</span><b>$97</b></div>
-            <div class="mini-row total"><span>Margin</span><b>46%</b></div>
-          </div>
-        </div>
-        <div class="rail-body"><span>Worksheet</span><strong>Small order profit check</strong></div>
-      </button>
-      <button class="rail-card" type="button" data-scroll-to="card-rush">
-        <div class="rail-cover cover-5">
-          <div class="mini" aria-hidden="true">
-            <div class="mini-head"><span>Rush reply</span><span>+35%</span></div>
-            <div class="mini-check"><i>✓</i><span>Check stock</span></div>
-            <div class="mini-check"><i>✓</i><span>Add rush fee</span></div>
-            <div class="mini-check"><i class="empty"></i><span>Send deadline</span></div>
-          </div>
-        </div>
-        <div class="rail-body"><span>Template</span><strong>Rush request playbook</strong></div>
-      </button>
-    </div>
+    <article class="item-card featured" id="card-breakdown" data-type="Walkthrough" data-search="worked 12 piece job breakdown pricing quoting numbers stitch count left chest">
+      <div class="cover-art">
+        <div class="cover-head">Price it with every <span class="circled">number</span></div>
+        <svg viewBox="0 0 120 96" fill="none" stroke="#EAF6EF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M40 8h40v62l-5 6-5-6-5 6-5-6-5 6-5-6-5 6V8z"/>
+          <path d="M49 22h22M49 34h22M49 46h13"/>
+          <path d="M49 60h9" stroke="#57C785"/>
+          <circle cx="70" cy="60" r="2.5" stroke="#57C785"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-cat">New this month &middot; Pricing</div>
+        <h3>12-piece job, all numbers</h3>
+        <p class="feat-line">A real left chest job, priced line by line.</p>
+        <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the line-by-line job worksheet, filled in</p>
+        <div class="card-foot"><button class="btn btn-green" type="button">Open the walkthrough</button></div>
+        <div class="feat-meta">December 2026 &middot; Walkthrough &middot; From a member request</div>
+      </div>
+    </article>
 
     <div class="start-strip">
       <p><strong>New here?</strong> Everything is grouped by job. Search it, grab it, get back to work.</p>
@@ -858,43 +696,25 @@
       </div>
     </div>
 
+    <p class="shelf-count" id="shelf-count" role="status">14 resources</p>
+
     <div id="shelf-groups">
       <div class="shelf-group" data-group>
         <h2>Pricing and quoting</h2>
         <div class="card-grid">
-          <article class="item-card" id="card-breakdown" data-type="Walkthrough" data-search="worked 12 piece job breakdown pricing quoting numbers stitch count left chest">
-            <div class="cover cover-1">
-              <span class="ribbon">New</span>
-              <div class="mini" aria-hidden="true">
-                <div class="mini-head"><span>Left chest — 12 pcs</span><span>Job #1042</span></div>
-                <div class="mini-row"><span>Blanks (12 × $7)</span><b>$84.00</b></div>
-                <div class="mini-row"><span>Stitch-out · 6,200 st</span><b>$96.00</b></div>
-                <div class="mini-row"><span>Hooping + trim</span><b>$24.00</b></div>
-                <div class="mini-row"><span>Digitizing</span><b>$25.00</b></div>
-                <div class="mini-row total"><span>You charge</span><b>$229.00</b></div>
-              </div>
-            </div>
-            <div class="card-body">
-              <div class="card-top"><span class="tag">Walkthrough</span><span class="card-date">Dec 2026</span></div>
-              <h3>12-piece job, all numbers</h3>
-              <p class="line">Every cost and charge, line by line.</p>
-              <div class="card-foot"><button class="btn btn-green" type="button">Open</button></div>
-            </div>
-          </article>
           <article class="item-card" id="card-profit" data-type="Worksheet" data-search="small order profit check worksheet pricing quoting minimum margin">
-            <div class="cover cover-2">
-              <div class="mini" aria-hidden="true">
-                <div class="mini-head"><span>Profit check</span><span class="pill pill-green">✓ Worth it</span></div>
-                <div class="mini-row"><span>What you'll charge</span><b>$180</b></div>
-                <div class="mini-row"><span>Blanks + thread</span><b>$62</b></div>
-                <div class="mini-row"><span>Your time (1.5 hr)</span><b>$35</b></div>
-                <div class="mini-row total"><span>Left over · 46%</span><b>$83</b></div>
-              </div>
+            <div class="cover-art">
+              <div class="cover-head">Know it <span class="circled">pays</span> before you sew</div>
+              <svg viewBox="0 0 120 96" fill="none" stroke="#EAF6EF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="50" cy="42" r="27"/>
+                <path d="M69 61 L90 84"/>
+                <path d="M37 43l9 9 17-19" stroke="#57C785"/>
+              </svg>
             </div>
             <div class="card-body">
-              <div class="card-top"><span class="tag">Worksheet</span><span class="card-date">Dec 2026</span></div>
+              <div class="card-cat">Pricing</div>
               <h3>Small order profit check</h3>
-              <p class="line">Know it pays before you say yes.</p>
+              <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the fill-in profit check worksheet</p>
               <div class="card-foot"><button class="btn btn-outline" type="button">Download</button></div>
             </div>
           </article>
@@ -905,53 +725,53 @@
         <h2>Running the job</h2>
         <div class="card-grid">
           <article class="item-card" id="card-approval" data-type="Template" data-search="customer approval message templates proof sign off messages customers">
-            <div class="cover cover-3">
-              <span class="ribbon">New</span>
-              <div class="mini" aria-hidden="true">
-                <div class="mini-head"><span>Messages</span><span>Customer</span></div>
-                <div class="bubble right">Hi Ana — here's your proof. Colors + placement look right?<small>You · 9:41 AM</small></div>
-                <div class="bubble left">Looks perfect! Approved ✓<small>Ana · 9:52 AM</small></div>
-                <div class="bubble right" style="margin-bottom:0">Perfect — starting today, ready Friday.</div>
-              </div>
+            <div class="cover-art">
+              <div class="cover-head">Get the <span class="circled">yes</span> in writing</div>
+              <svg viewBox="0 0 120 96" fill="none" stroke="#EAF6EF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="14" y="14" width="64" height="42" rx="9"/>
+                <path d="M30 56v15l17-15"/>
+                <path d="M33 35l9 9 18-19" stroke="#57C785"/>
+                <rect x="64" y="56" width="42" height="27" rx="8" stroke="#57C785"/>
+                <path d="M76 69h18"/>
+              </svg>
             </div>
             <div class="card-body">
-              <div class="card-top"><span class="tag">Template</span><span class="card-date">Dec 2026</span></div>
+              <div class="card-cat">Customers</div>
               <h3>Customer approval messages</h3>
-              <p class="line">Proofs approved in writing, every time.</p>
+              <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes 6 copy-and-send approval messages</p>
               <div class="card-foot"><button class="btn btn-outline" type="button">Download</button></div>
             </div>
           </article>
           <article class="item-card" id="card-garment" data-type="Template" data-search="customer supplied garment policy template jackets bring your own blank damage">
-            <div class="cover cover-4">
-              <span class="ribbon">New</span>
-              <div class="mini" aria-hidden="true">
-                <div class="mini-head"><span>Garment policy</span><span>Your shop name</span></div>
-                <div style="font-weight:800; font-size:11px; margin-bottom:2px">Customer-supplied garments</div>
-                <div class="doc-line dark"></div><div class="doc-line"></div><div class="doc-line med"></div><div class="doc-line"></div><div class="doc-line short"></div>
-                <div class="doc-sig"><span>✕ Sign here</span><span class="pill pill-green">Ready to print</span></div>
-              </div>
+            <div class="cover-art">
+              <div class="cover-head">Their jacket, your <span class="circled">rules</span></div>
+              <svg viewBox="0 0 120 96" fill="none" stroke="#EAF6EF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M42 13 L23 24 L30 45 L40 41 L40 84 L80 84 L80 41 L90 45 L97 24 L78 13 C73 24 47 24 42 13 Z"/>
+                <path d="M60 27v52" stroke="#57C785"/>
+                <path d="M47 84v-8M73 84v-8" stroke="#57C785"/>
+              </svg>
             </div>
             <div class="card-body">
-              <div class="card-top"><span class="tag">Template</span><span class="card-date">Dec 2026</span></div>
+              <div class="card-cat">Customers</div>
               <h3>Customer-supplied garment policy</h3>
-              <p class="line">Your name on my exact shop policy.</p>
+              <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the printable policy, ready to sign</p>
               <div class="card-foot"><button class="btn btn-outline" type="button">Download</button></div>
             </div>
           </article>
           <article class="item-card" id="card-rush" data-type="Template" data-search="rush request playbook template rush fee deadline same week">
-            <div class="cover cover-5">
-              <div class="mini" aria-hidden="true">
-                <div class="mini-head"><span>Rush playbook</span><span class="pill pill-amber">Due Fri</span></div>
-                <div class="mini-check done"><i>✓</i><span>Can we hit it? Check blanks + queue</span></div>
-                <div class="mini-check done"><i>✓</i><span>Quote it: base + 35% rush fee</span></div>
-                <div class="mini-check"><i>✓</i><span>Reply: “Yes — $___ , ready Fri 4pm”</span></div>
-                <div class="mini-check"><i class="empty"></i><span>Get deposit before you start</span></div>
-              </div>
+            <div class="cover-art">
+              <div class="cover-head">Charge for the <span class="circled">rush</span></div>
+              <svg viewBox="0 0 120 96" fill="none" stroke="#EAF6EF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M47 8h26M60 8v13"/>
+                <circle cx="60" cy="55" r="31"/>
+                <path d="M60 38v17l13 8" stroke="#57C785"/>
+                <path d="M14 34l9 3M12 56h10" stroke="#57C785"/>
+              </svg>
             </div>
             <div class="card-body">
-              <div class="card-top"><span class="tag">Template</span><span class="card-date">Dec 2026</span></div>
+              <div class="card-cat">Running the job</div>
               <h3>Rush request playbook</h3>
-              <p class="line">Price the rush. Send the reply.</p>
+              <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the rush fee checklist and reply scripts</p>
               <div class="card-foot"><button class="btn btn-outline" type="button">Download</button></div>
             </div>
           </article>
@@ -962,53 +782,52 @@
         <h2>Guides, gathered for reference</h2>
         <div class="card-grid">
           <article class="item-card" data-type="Guide" data-search="needle guide needles fabric reference">
-            <div class="cover cover-6">
-              <div class="mini" aria-hidden="true">
-                <div class="mini-head"><span>Needle chart</span><span>Fabric → Needle</span></div>
-                <div class="mini-row"><span>Tee / jersey</span><b>75/11 Ballpoint</b></div>
-                <div class="mini-row"><span>Cap / twill</span><b>75/11 Sharp</b></div>
-                <div class="mini-row"><span>Performance</span><b>70/10 Ballpoint</b></div>
-                <div class="mini-row"><span>Denim</span><b>90/14 Sharp</b></div>
-              </div>
+            <div class="cover-art">
+              <div class="cover-head">Right <span class="circled">needle</span>, first try</div>
+              <svg viewBox="0 0 120 96" fill="none" stroke="#EAF6EF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M24 86 L82 24"/>
+                <circle cx="79" cy="27" r="5"/>
+                <path d="M84 30 C102 44 62 54 82 80" stroke="#57C785"/>
+                <path d="M24 86l-6 6" stroke="#57C785"/>
+              </svg>
             </div>
             <div class="card-body">
-              <div class="card-top"><span class="tag">Guide</span><span class="card-date">Reference</span></div>
+              <div class="card-cat">Running the job</div>
               <h3>The needle guide</h3>
-              <p class="line">Right needle for every fabric.</p>
+              <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the fabric to needle chart</p>
               <div class="card-foot"><button class="btn btn-outline" type="button">Open</button></div>
             </div>
           </article>
           <article class="item-card" data-type="Guide" data-search="stabilizer guide backing cutaway tearaway reference">
-            <div class="cover cover-7">
-              <div class="mini" aria-hidden="true">
-                <div class="mini-head"><span>Stabilizer</span><span>Pick in 5 sec</span></div>
-                <div style="display:flex; gap:5px; margin-bottom:6px"><span class="pill pill-green">Stretchy → Cutaway</span><span class="pill pill-amber">Stable → Tearaway</span></div>
-                <div class="mini-row"><span>Hoodie</span><b>Cutaway ×1</b></div>
-                <div class="mini-row"><span>Cap</span><b>Tearaway ×2</b></div>
-                <div class="mini-row"><span>Tee</span><b>Cutaway ×1</b></div>
-              </div>
+            <div class="cover-art">
+              <div class="cover-head">Settle backing in <span class="circled">five</span> seconds</div>
+              <svg viewBox="0 0 120 96" fill="none" stroke="#EAF6EF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M60 10 L105 29 L60 48 L15 29 Z"/>
+                <path d="M15 47 L60 66 L105 47"/>
+                <path d="M15 65 L60 84 L105 65" stroke="#57C785"/>
+              </svg>
             </div>
             <div class="card-body">
-              <div class="card-top"><span class="tag">Guide</span><span class="card-date">Reference</span></div>
+              <div class="card-cat">Running the job</div>
               <h3>The stabilizer guide</h3>
-              <p class="line">Cutaway or tearaway, settled fast.</p>
+              <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the 5 second stabilizer picker</p>
               <div class="card-foot"><button class="btn btn-outline" type="button">Open</button></div>
             </div>
           </article>
           <article class="item-card" data-type="Guide" data-search="thread break check order guide troubleshooting breaks">
-            <div class="cover cover-8">
-              <div class="mini" aria-hidden="true">
-                <div class="mini-head"><span>Thread breaks</span><span>Check in order</span></div>
-                <div class="mini-check done"><i>1</i><span>Rethread top + bobbin</span></div>
-                <div class="mini-check done"><i>2</i><span>Change the needle</span></div>
-                <div class="mini-check"><i>3</i><span>Check tension + burrs</span></div>
-                <div class="mini-check"><i>4</i><span>Slow down, test sew</span></div>
-              </div>
+            <div class="cover-art">
+              <div class="cover-head">Fix breaks <span class="circled">in order</span></div>
+              <svg viewBox="0 0 120 96" fill="none" stroke="#EAF6EF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M36 12h42M36 84h42M43 12v72M71 12v72"/>
+                <path d="M43 30h28M43 44h28M43 58h28"/>
+                <path d="M71 38 C88 42 84 50 100 48" stroke="#57C785"/>
+                <path d="M92 42l7 6M99 42l-7 6" stroke="#57C785"/>
+              </svg>
             </div>
             <div class="card-body">
-              <div class="card-top"><span class="tag">Guide</span><span class="card-date">Reference</span></div>
+              <div class="card-cat">Running the job</div>
               <h3>Thread break check order</h3>
-              <p class="line">Fastest fix first, no guessing.</p>
+              <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the check in order fix list</p>
               <div class="card-foot"><button class="btn btn-outline" type="button">Open</button></div>
             </div>
           </article>
@@ -1019,110 +838,119 @@
         <h2>Small business owner resources</h2>
         <div class="card-grid">
           <article class="item-card" data-type="Guide" data-search="business setup checklist llc ein bank account sales tax getting started small business">
-            <div class="cover cover-1">
-              <span class="ribbon">New</span>
-              <div class="mini" aria-hidden="true">
-                <div class="mini-head"><span>Setup checklist</span><span>Start here</span></div>
-                <div class="mini-check done"><i>✓</i><span>Pick a name + register it</span></div>
-                <div class="mini-check done"><i>✓</i><span>EIN + business bank account</span></div>
-                <div class="mini-check done"><i>✓</i><span>Sales tax permit</span></div>
-                <div class="mini-check"><i class="empty"></i><span>Separate money from day one</span></div>
-              </div>
+            <div class="cover-art">
+              <div class="cover-head">Set up <span class="circled">right</span> from day one</div>
+              <svg viewBox="0 0 120 96" fill="none" stroke="#EAF6EF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="32" y="12" width="56" height="74" rx="5"/>
+                <rect x="48" y="6" width="24" height="13" rx="4" stroke="#57C785"/>
+                <path d="M42 36l5 5 9-10" stroke="#57C785"/>
+                <path d="M63 38h16"/>
+                <path d="M42 58l5 5 9-10" stroke="#57C785"/>
+                <path d="M63 60h16"/>
+                <path d="M42 78h37"/>
+              </svg>
             </div>
             <div class="card-body">
-              <div class="card-top"><span class="tag">Guide</span><span class="card-date">New</span></div>
+              <div class="card-cat">Small business</div>
               <h3>Get set up right</h3>
-              <p class="line">The boring stuff, in the right order.</p>
+              <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the setup checklist, in order</p>
               <div class="card-foot"><button class="btn btn-green" type="button">Open</button></div>
             </div>
           </article>
 
           <article class="item-card" data-type="Guide" data-search="pricing basics price formula cost time margin small business owner">
-            <div class="cover cover-3">
-              <div class="mini" aria-hidden="true">
-                <div class="mini-head"><span>Pricing basics</span><span>The formula</span></div>
-                <div class="mini-row"><span>Materials</span><b>$18</b></div>
-                <div class="mini-row"><span>Your time</span><b>$25</b></div>
-                <div class="mini-row"><span>Overhead + fees</span><b>$7</b></div>
-                <div class="mini-row total"><span>Price · not guess</span><b>$65+</b></div>
-              </div>
+            <div class="cover-art">
+              <div class="cover-head">Price from <span class="circled">numbers</span>, not guesses</div>
+              <svg viewBox="0 0 120 96" fill="none" stroke="#EAF6EF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 16h35l49 49-35 35-49-49z"/>
+                <circle cx="34" cy="34" r="6" stroke="#57C785"/>
+                <path d="M67 50v32M77 56c-3-4.5-18-4.5-18 2.5 0 8 19 4.5 19 12 0 6.5-16 7-20 2" stroke="#57C785"/>
+              </svg>
             </div>
             <div class="card-body">
-              <div class="card-top"><span class="tag">Guide</span><span class="card-date">New</span></div>
+              <div class="card-cat">Small business</div>
               <h3>Pricing basics</h3>
-              <p class="line">Cost + time + margin. No guessing.</p>
+              <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the pricing formula worksheet</p>
               <div class="card-foot"><button class="btn btn-outline" type="button">Open</button></div>
             </div>
           </article>
 
           <article class="item-card" data-type="Guide" data-search="website setup online store homepage shop website basics small business">
-            <div class="cover cover-4">
-              <div class="mini" aria-hidden="true">
-                <div class="browser-bar"><i></i><i></i><i></i><em>yourshop.com</em></div>
-                <div class="browser-hero"><strong>Custom embroidery, done right</strong><span>Order in 2 minutes →</span></div>
-                <div class="mini-row"><span>✓ Photos of real work</span><b>✓ Pricing</b></div>
-                <div class="mini-row"><span>✓ How to order</span><b>✓ Contact</b></div>
-              </div>
+            <div class="cover-art">
+              <div class="cover-head">A site that <span class="circled">sells</span> while you sew</div>
+              <svg viewBox="0 0 120 96" fill="none" stroke="#EAF6EF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="13" y="15" width="94" height="66" rx="6"/>
+                <path d="M13 31h94"/>
+                <circle cx="23" cy="23" r="2.5" fill="#57C785" stroke="none"/>
+                <circle cx="33" cy="23" r="2.5"/>
+                <rect x="23" y="41" width="34" height="28" rx="3" stroke="#57C785"/>
+                <path d="M67 46h30M67 57h30M67 68h20"/>
+              </svg>
             </div>
             <div class="card-body">
-              <div class="card-top"><span class="tag">Guide</span><span class="card-date">New</span></div>
+              <div class="card-cat">Small business</div>
               <h3>Website setup</h3>
-              <p class="line">A simple site that actually sells.</p>
+              <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the homepage must-have checklist</p>
               <div class="card-foot"><button class="btn btn-outline" type="button">Open</button></div>
             </div>
           </article>
 
           <article class="item-card" data-type="Worksheet" data-search="order tracking tracker board status orders small business workflow">
-            <div class="cover cover-2">
-              <div class="mini" aria-hidden="true">
-                <div class="mini-head"><span>Order board</span><span>This week</span></div>
-                <div class="kanban">
-                  <div class="kanban-col"><h5>New</h5><div class="kanban-card">Ana — 12 tees<span>Due Fri</span></div><div class="kanban-card">Lee — Caps<span>Quote</span></div></div>
-                  <div class="kanban-col"><h5>In work</h5><div class="kanban-card">Team hoodies<span>Stitching</span></div></div>
-                  <div class="kanban-col"><h5>Done</h5><div class="kanban-card">Church tees<span>✓ Paid</span></div><div class="kanban-card">Totes<span>✓ Paid</span></div></div>
-                </div>
-              </div>
+            <div class="cover-art">
+              <div class="cover-head">Every job on <span class="circled">one board</span></div>
+              <svg viewBox="0 0 120 96" fill="none" stroke="#EAF6EF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="13" y="13" width="27" height="70" rx="4"/>
+                <rect x="47" y="13" width="27" height="70" rx="4"/>
+                <rect x="81" y="13" width="27" height="70" rx="4"/>
+                <path d="M20 25h13M20 36h13"/>
+                <rect x="53" y="21" width="15" height="13" rx="2" stroke="#57C785"/>
+                <path d="M53 48h15M53 59h15"/>
+                <path d="M88 62l5 5 9-10" stroke="#57C785"/>
+              </svg>
             </div>
             <div class="card-body">
-              <div class="card-top"><span class="tag">Worksheet</span><span class="card-date">New</span></div>
+              <div class="card-cat">Small business</div>
               <h3>Order tracking</h3>
-              <p class="line">Every job, one board, nothing lost.</p>
+              <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the order board template</p>
               <div class="card-foot"><button class="btn btn-outline" type="button">Download</button></div>
             </div>
           </article>
 
           <article class="item-card" data-type="Guide" data-search="getting paid invoice deposit payment terms small business owner">
-            <div class="cover cover-5">
-              <div class="mini" aria-hidden="true">
-                <div class="mini-head"><span>Invoice #208</span><span class="pill pill-green">Paid</span></div>
-                <div class="mini-row"><span>Deposit (50%)</span><b>$115 ✓</b></div>
-                <div class="mini-row"><span>Balance on pickup</span><b>$114</b></div>
-                <div class="invoice-highlight"><span>Send → Get paid → Start</span><b>No chase</b></div>
-              </div>
+            <div class="cover-art">
+              <div class="cover-head">Get <span class="circled">paid</span> without the chase</div>
+              <svg viewBox="0 0 120 96" fill="none" stroke="#EAF6EF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M32 8h38l16 16v64H32z"/>
+                <path d="M70 8v16h16"/>
+                <path d="M59 36v32M67 42c-3-4-15-4-15 2.5 0 7 16 4 16 11 0 6-13.5 6.5-17 1.5" stroke="#57C785"/>
+                <circle cx="88" cy="72" r="13" stroke="#57C785"/>
+                <path d="M82 72l4.5 4.5L95 67" stroke="#57C785"/>
+              </svg>
             </div>
             <div class="card-body">
-              <div class="card-top"><span class="tag">Guide</span><span class="card-date">New</span></div>
+              <div class="card-cat">Small business</div>
               <h3>Getting paid</h3>
-              <p class="line">Deposits, invoices, no chasing money.</p>
+              <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes deposit terms and invoice wording</p>
               <div class="card-foot"><button class="btn btn-outline" type="button">Open</button></div>
             </div>
           </article>
 
           <article class="item-card" data-type="Worksheet" data-search="card fee credit card fee ach discount getting paid pricing worksheet small business">
-            <div class="cover cover-6">
-              <span class="ribbon">New</span>
-              <div class="mini" aria-hidden="true">
-                <div class="mini-head"><span>Card fee + ACH</span><span>Do the math</span></div>
-                <div class="mini-row"><span>Job price</span><b>$200.00</b></div>
-                <div class="mini-row"><span>Card fee (2.9% + 30¢)</span><b>-$6.10</b></div>
-                <div class="mini-row"><span>If they pay ACH</span><b>Save $4.10</b></div>
-                <div class="invoice-highlight"><span>Offer: Pay ACH, save 2%</span><b>$196</b></div>
-              </div>
+            <div class="cover-art">
+              <div class="cover-head">Stop eating the card <span class="circled">fee</span></div>
+              <svg viewBox="0 0 120 96" fill="none" stroke="#EAF6EF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="11" y="23" width="98" height="56" rx="7"/>
+                <path d="M11 39h98"/>
+                <path d="M21 62h22"/>
+                <path d="M97 55 L79 75" stroke="#57C785"/>
+                <circle cx="80" cy="59" r="3.5" stroke="#57C785"/>
+                <circle cx="94" cy="71" r="3.5" stroke="#57C785"/>
+              </svg>
             </div>
             <div class="card-body">
-              <div class="card-top"><span class="tag">Worksheet</span><span class="card-date">New</span></div>
+              <div class="card-cat">Small business</div>
               <h3>Card fee in your cost + ACH discount</h3>
-              <p class="line">Stop eating the fee. Reward ACH.</p>
+              <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the card fee vs ACH worksheet</p>
               <div class="card-foot"><button class="btn btn-green" type="button">Open</button></div>
             </div>
           </article>
@@ -1376,6 +1204,10 @@
       g.style.display = anyVisible ? "" : "none";
     });
     noResults.classList.toggle("show", visibleCount === 0);
+    var countEl = document.getElementById("shelf-count");
+    if(countEl){
+      countEl.textContent = visibleCount + (visibleCount === 1 ? " resource" : " resources");
+    }
   }
   searchInput.addEventListener("input", applyFilter);
   chips.forEach(function(chip){
