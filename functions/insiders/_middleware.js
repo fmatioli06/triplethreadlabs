@@ -8,6 +8,8 @@
 //   GATED:  /insiders/shelf/  and anything under it
 //           /insiders/rush/   (the interactive rush tool, a member page,
 //                              never public and never a download)
+//           /insiders/approval-templates/, /insiders/profit-check/ and
+//           /insiders/garment-policy/ (member resource pages)
 //           /insiders/files/* (direct file routes, if any are ever added)
 //   OPEN:   everything else under /insiders/
 //
@@ -30,6 +32,12 @@ function isGatedPath(pathname) {
     pathname.startsWith('/insiders/shelf/') ||
     pathname === '/insiders/rush' ||
     pathname.startsWith('/insiders/rush/') ||
+    pathname === '/insiders/approval-templates' ||
+    pathname.startsWith('/insiders/approval-templates/') ||
+    pathname === '/insiders/profit-check' ||
+    pathname.startsWith('/insiders/profit-check/') ||
+    pathname === '/insiders/garment-policy' ||
+    pathname.startsWith('/insiders/garment-policy/') ||
     pathname.startsWith('/insiders/files/')
   );
 }

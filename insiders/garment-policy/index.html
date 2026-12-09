@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Customer-Supplied Garment Policy | Triple Thread Insiders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>  :root{
+    --bg:#272727; --panel:#303030; --panel-2:#2b2b2b; --line:#454545;
+    --text:#f2f1ec; --muted:#bcbbb4;
+    --green:#2D7A4F; --green-bright:#3A9962; --green-soft:rgba(45,122,79,.22);
+    --amber:#c98f2d; --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;font-size:16px;line-height:1.5;padding:0 14px 44px}
+  .wrap{max-width:680px;margin:0 auto}
+  header{padding:26px 2px 6px}
+  .tag{display:inline-block;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#fff;background:var(--green);padding:5px 10px 4px;border-radius:6px;margin-bottom:12px}
+  h1{font-family:'Oswald',sans-serif;font-weight:600;font-size:30px;line-height:1.12;text-transform:uppercase;letter-spacing:.01em}
+  .sub{color:var(--muted);margin-top:8px;font-size:15px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px;margin-top:16px}
+  h2{font-family:'Oswald',sans-serif;font-weight:600;font-size:19px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+  h3{font-family:'Oswald',sans-serif;font-weight:600;font-size:15px;letter-spacing:.05em;text-transform:uppercase;color:var(--green-bright);margin-bottom:6px}
+  p{margin-bottom:10px}
+  .muted{color:var(--muted);font-size:14.5px}
+  .msg{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:14px;white-space:pre-wrap;font-size:15px;line-height:1.55;margin:10px 0}
+  .btn{display:inline-block;background:var(--green);color:#fff;border:none;border-radius:9px;padding:11px 18px;font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;text-decoration:none}
+  .btn:hover{background:var(--green-bright)}
+  .btn-ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--green-bright);background:var(--panel-2)}
+  .copied-note{color:var(--green-bright);font-size:13.5px;margin-left:10px;opacity:0;transition:opacity .2s}
+  .copied-note.show{opacity:1}
+  label{display:block;font-size:13.5px;color:var(--muted);margin:12px 0 5px}
+  input[type=number],input[type=text],input[type=date]{
+    width:100%;background:var(--panel-2);border:1px solid var(--line);border-radius:9px;
+    color:var(--text);font-size:16px;padding:11px 12px;font-family:'DM Sans',sans-serif;
+  }
+  input:focus{outline:2px solid var(--green-bright);outline-offset:0;border-color:var(--green-bright)}
+  .row{display:flex;gap:10px}
+  .row>div{flex:1}
+  .unknown{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:var(--muted)}
+  .unknown input{width:18px;height:18px;accent-color:var(--green)}
+  .result{background:var(--panel-2);border:1px solid var(--green-bright);border-radius:10px;padding:16px 14px;margin-top:16px}
+  .result .big{font-family:'Oswald',sans-serif;font-size:30px;font-weight:600}
+  .result.neg{border-color:var(--amber)}
+  .steps{counter-reset:step;list-style:none}
+  .steps li{padding:7px 0 7px 34px;position:relative}
+  .steps li::before{counter-increment:step;content:counter(step);position:absolute;left:0;top:6px;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;font-family:'Oswald',sans-serif;font-size:13px;display:flex;align-items:center;justify-content:center}
+  .foot{margin-top:22px;color:var(--muted);font-size:14px}
+  .foot a{color:var(--green-bright)}
+  .yn{display:flex;gap:8px;margin:8px 0 4px}
+  .yn button{flex:1;padding:12px;border-radius:9px;border:1px solid var(--line);background:var(--panel-2);color:var(--text);font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.06em;cursor:pointer}
+  .yn button.sel-yes{background:var(--green);border-color:var(--green-bright);color:#fff}
+  .yn button.sel-no{background:var(--amber);border-color:var(--amber);color:#fff}
+  .check{list-style:none}
+  .check li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--panel-2)}
+  .check li:last-child{border-bottom:none}
+  .check input{width:19px;height:19px;margin-top:2px;accent-color:var(--green)}
+  @media (max-width:520px){h1{font-size:25px}.row{flex-direction:column;gap:0}}
+
+  #sheet{background:#fff;color:#272727;border-radius:10px;padding:26px 24px;margin-top:14px;font-size:15px;line-height:1.55}
+  #sheet .shop{font-family:'Oswald',sans-serif;font-size:20px;font-weight:600;text-transform:uppercase;letter-spacing:.02em}
+  #sheet h4{font-family:'Oswald',sans-serif;font-size:16px;text-transform:uppercase;letter-spacing:.04em;color:#2D7A4F;margin:10px 0 8px}
+  #sheet ol{margin:8px 0 8px 20px}
+  #sheet li{margin-bottom:7px}
+  #sheet .fill{border-bottom:1px solid #999;min-width:130px;display:inline-block;padding:0 4px}
+  #sheet .sig{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:8px 22px;font-size:14px}
+  #sheet .sig div{border-top:1px solid #999;padding-top:4px;margin-top:22px}
+  @media print{
+    body{background:#fff;padding:0}
+    .no-print{display:none !important}
+    #sheet{border-radius:0;padding:8px 4px;margin:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="no-print">
+    <span class="tag">Triple Thread Insiders</span>
+    <h1>Customer-Supplied Garment Policy</h1>
+    <p class="sub">Fill in your details and the customer page below builds itself. Print it for the signature, or keep the printable PDF on hand.</p>
+  </header>
+
+  <div class="card no-print">
+    <h2>For you, the shop owner</h2>
+    <p>Share this policy before the first stitch on any garment the customer supplies: at the first inquiry if you can, and always before the garment is dropped off. Have the customer read and sign it, then keep the signed copy with the order record. A photo or scan of the signed page filed with the order is fine. One signed policy per customer covers repeat orders if you note the order reference on it each time.</p>
+    <p class="muted">The risk wording is a draft in plain language, written to set expectations clearly. It is not a legal guarantee, and wording like this is worth a local review before you rely on it.</p>
+  </div>
+
+  <div class="card no-print">
+    <h2>Your details</h2>
+    <label for="f-shop">Shop name</label>
+    <input type="text" id="f-shop" placeholder="Your shop name">
+    <div class="row">
+      <div><label for="f-customer">Customer name</label><input type="text" id="f-customer" placeholder="Customer name"></div>
+      <div><label for="f-order">Order reference</label><input type="text" id="f-order" placeholder="Order #"></div>
+    </div>
+    <div class="row">
+      <div><label for="f-garment">Garment description</label><input type="text" id="f-garment" placeholder="e.g. Navy hoodie, customer supplied"></div>
+      <div><label for="f-qty">Quantity</label><input type="text" id="f-qty" placeholder="1"></div>
+    </div>
+    <label for="f-date">Date</label>
+    <input type="text" id="f-date" placeholder="Date">
+    <p style="margin-top:14px"><button class="btn" id="print-btn" type="button">Print the customer page</button></p>
+  </div>
+
+  <div id="sheet">
+    <div class="shop" id="s-shop">[Shop name]</div>
+    <h4>Stitching garments you bring to us</h4>
+    <p>We are glad to stitch garments you supply. Please read this short page before you leave them with us, so we both know how it works.</p>
+    <p>Embroidery is done with needles at high speed, and garments are held under pressure in a hoop. We take care with every piece, but a garment we did not supply can behave in ways neither of us can fully predict, and there is always some risk of damage to the garment itself.</p>
+    <p>By leaving a garment with us, you acknowledge the following:</p>
+    <ol>
+      <li>Garments you supply are stitched at your own risk.</li>
+      <li>If a supplied garment is damaged during production, our responsibility is limited to the cost of the stitching service on that garment. We do not replace the garment or cover its purchase price or retail value.</li>
+      <li>We may decline an item we do not think can be stitched safely, including items that are very delicate, very thick, heavily structured, previously worn, or soiled, and we will return it to you unstitched.</li>
+      <li>We stitch the design, size, and placement you approved. Please check your proof carefully before approving.</li>
+    </ol>
+    <p>Thank you for understanding. Most supplied garments stitch without any problem, and we will always tell you up front if we see a risk with yours.</p>
+    <div class="sig">
+      <div>Customer name: <span id="s-customer"></span></div>
+      <div>Order reference: <span id="s-order"></span></div>
+      <div style="grid-column:1 / -1">Garment(s): <span id="s-garment"></span> &nbsp; Quantity: <span id="s-qty"></span></div>
+      <div>Signature</div>
+      <div>Date: <span id="s-date"></span></div>
+    </div>
+  </div>
+
+  <div class="card no-print">
+    <h2>The short message, for inquiries</h2>
+    <div class="msg">Happy to stitch your own garments. One thing to know before you drop them off: pieces you supply are stitched at your risk, and if something goes wrong our responsibility covers the stitching cost only, not the value of the garment. I will always tell you up front if a piece looks too delicate or too thick to stitch safely. I have a short policy page I will ask you to sign when you bring them in.</div>
+    <button class="btn btn-ghost" id="copy-msg" type="button">Copy message</button><span class="copied-note" id="note-msg">Copied</span>
+  </div>
+
+  <p class="foot no-print">Blank copies for the counter: <a href="/insiders/api/download/garment-policy">download the printable PDF</a>. Back to <a href="/insiders/shelf/">the shelf</a>.</p>
+</div>
+<script>
+var MSG = "Happy to stitch your own garments. One thing to know before you drop them off: pieces you supply are stitched at your risk, and if something goes wrong our responsibility covers the stitching cost only, not the value of the garment. I will always tell you up front if a piece looks too delicate or too thick to stitch safely. I have a short policy page I will ask you to sign when you bring them in.";
+function bind(field, target, fallback) {
+  var el = document.getElementById(field), out = document.getElementById(target);
+  function sync() { out.textContent = el.value.trim() ? el.value : (fallback || ""); }
+  el.addEventListener("input", sync); sync();
+}
+bind("f-shop", "s-shop", "[Shop name]");
+bind("f-customer", "s-customer");
+bind("f-order", "s-order");
+bind("f-garment", "s-garment");
+bind("f-qty", "s-qty");
+bind("f-date", "s-date");
+document.getElementById("print-btn").addEventListener("click", function () { window.print(); });
+document.getElementById("copy-msg").addEventListener("click", function () {
+  var btn = this;
+  function done() {
+    var note = document.getElementById("note-msg");
+    note.classList.add("show");
+    btn.textContent = "Copied";
+    setTimeout(function () { note.classList.remove("show"); btn.textContent = "Copy message"; }, 2000);
+  }
+  function fallback() {
+    var ta = document.createElement("textarea");
+    ta.value = MSG; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta); done();
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(MSG).then(done).catch(fallback);
+  } else { fallback(); }
+});
+</script>
+</body>
+</html>

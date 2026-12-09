@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Small Order Profit Check | Triple Thread Insiders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>  :root{
+    --bg:#272727; --panel:#303030; --panel-2:#2b2b2b; --line:#454545;
+    --text:#f2f1ec; --muted:#bcbbb4;
+    --green:#2D7A4F; --green-bright:#3A9962; --green-soft:rgba(45,122,79,.22);
+    --amber:#c98f2d; --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;font-size:16px;line-height:1.5;padding:0 14px 44px}
+  .wrap{max-width:680px;margin:0 auto}
+  header{padding:26px 2px 6px}
+  .tag{display:inline-block;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#fff;background:var(--green);padding:5px 10px 4px;border-radius:6px;margin-bottom:12px}
+  h1{font-family:'Oswald',sans-serif;font-weight:600;font-size:30px;line-height:1.12;text-transform:uppercase;letter-spacing:.01em}
+  .sub{color:var(--muted);margin-top:8px;font-size:15px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px;margin-top:16px}
+  h2{font-family:'Oswald',sans-serif;font-weight:600;font-size:19px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+  h3{font-family:'Oswald',sans-serif;font-weight:600;font-size:15px;letter-spacing:.05em;text-transform:uppercase;color:var(--green-bright);margin-bottom:6px}
+  p{margin-bottom:10px}
+  .muted{color:var(--muted);font-size:14.5px}
+  .msg{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:14px;white-space:pre-wrap;font-size:15px;line-height:1.55;margin:10px 0}
+  .btn{display:inline-block;background:var(--green);color:#fff;border:none;border-radius:9px;padding:11px 18px;font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;text-decoration:none}
+  .btn:hover{background:var(--green-bright)}
+  .btn-ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--green-bright);background:var(--panel-2)}
+  .copied-note{color:var(--green-bright);font-size:13.5px;margin-left:10px;opacity:0;transition:opacity .2s}
+  .copied-note.show{opacity:1}
+  label{display:block;font-size:13.5px;color:var(--muted);margin:12px 0 5px}
+  input[type=number],input[type=text],input[type=date]{
+    width:100%;background:var(--panel-2);border:1px solid var(--line);border-radius:9px;
+    color:var(--text);font-size:16px;padding:11px 12px;font-family:'DM Sans',sans-serif;
+  }
+  input:focus{outline:2px solid var(--green-bright);outline-offset:0;border-color:var(--green-bright)}
+  .row{display:flex;gap:10px}
+  .row>div{flex:1}
+  .unknown{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:var(--muted)}
+  .unknown input{width:18px;height:18px;accent-color:var(--green)}
+  .result{background:var(--panel-2);border:1px solid var(--green-bright);border-radius:10px;padding:16px 14px;margin-top:16px}
+  .result .big{font-family:'Oswald',sans-serif;font-size:30px;font-weight:600}
+  .result.neg{border-color:var(--amber)}
+  .steps{counter-reset:step;list-style:none}
+  .steps li{padding:7px 0 7px 34px;position:relative}
+  .steps li::before{counter-increment:step;content:counter(step);position:absolute;left:0;top:6px;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;font-family:'Oswald',sans-serif;font-size:13px;display:flex;align-items:center;justify-content:center}
+  .foot{margin-top:22px;color:var(--muted);font-size:14px}
+  .foot a{color:var(--green-bright)}
+  .yn{display:flex;gap:8px;margin:8px 0 4px}
+  .yn button{flex:1;padding:12px;border-radius:9px;border:1px solid var(--line);background:var(--panel-2);color:var(--text);font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.06em;cursor:pointer}
+  .yn button.sel-yes{background:var(--green);border-color:var(--green-bright);color:#fff}
+  .yn button.sel-no{background:var(--amber);border-color:var(--amber);color:#fff}
+  .check{list-style:none}
+  .check li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--panel-2)}
+  .check li:last-child{border-bottom:none}
+  .check input{width:19px;height:19px;margin-top:2px;accent-color:var(--green)}
+  @media (max-width:520px){h1{font-size:25px}.row{flex-direction:column;gap:0}}
+
+  .calc-out{font-size:15px}
+  .calc-out .line{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--line)}
+  .calc-out .line:last-child{border-bottom:none}
+  details{margin-top:6px}
+  summary{cursor:pointer;color:var(--green-bright);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="tag">Triple Thread Insiders</span>
+    <h1>Small Order Profit Check</h1>
+    <p class="sub">A check of a completed order, using what it actually cost. Run it after an order ships. Whole-order amounts everywhere. Enter 0 where an order truly had none of a cost. Leave a field blank, or tick "I don't know this yet," and the result will say the number is before unentered costs instead of pretending they were zero.</p>
+  </header>
+
+  <div class="card">
+    <h2>The order</h2>
+    <label for="revenue">What the customer paid, in dollars, not counting sales tax you collected</label>
+    <input type="number" id="revenue" min="0" step="0.01" inputmode="decimal" placeholder="0.00">
+    <label for="pieces">Pieces in the order (optional, for the per-piece number)</label>
+    <input type="number" id="pieces" min="0" step="1" inputmode="numeric" placeholder="">
+  </div>
+
+  <div class="card">
+    <h2>What the order cost</h2>
+
+    <label for="garments">Garments, whole order, in dollars</label>
+    <input type="number" id="garments" min="0" step="0.01" inputmode="decimal" placeholder="0.00">
+    <label class="unknown"><input type="checkbox" id="garments-unknown"> I don't know this yet</label>
+
+    <label for="supplies">Supplies combined, in dollars (thread, stabilizer, needles, bobbins, spray, packaging)</label>
+    <input type="number" id="supplies" min="0" step="0.01" inputmode="decimal" placeholder="0.00">
+    <details>
+      <summary>Break supplies down instead</summary>
+      <div class="row">
+        <div><label for="sup-thread">Thread $</label><input type="number" id="sup-thread" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+        <div><label for="sup-stab">Stabilizer $</label><input type="number" id="sup-stab" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+        <div><label for="sup-other">Other $</label><input type="number" id="sup-other" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+      </div>
+      <p class="muted" style="margin-top:6px">If you fill in any of these three, their total is used as the supplies cost.</p>
+    </details>
+    <label class="unknown"><input type="checkbox" id="supplies-unknown"> I don't know this yet</label>
+
+    <label for="digitizing">Digitizing or other outsourced work charged to this order, in dollars</label>
+    <input type="number" id="digitizing" min="0" step="0.01" inputmode="decimal" placeholder="0.00">
+    <p class="muted">Count what belongs to this order: the fee in full, or the share you assign to this order. Not spread over orders that have not happened yet.</p>
+    <label class="unknown"><input type="checkbox" id="digitizing-unknown"> I don't know this yet</label>
+
+    <label for="other">Other direct costs of this order, in dollars (payment fees, shipping you paid)</label>
+    <input type="number" id="other" min="0" step="0.01" inputmode="decimal" placeholder="0.00">
+    <label class="unknown"><input type="checkbox" id="other-unknown"> I don't know this yet</label>
+
+    <div class="row">
+      <div>
+        <label for="minutes">Your hands-on time, in minutes</label>
+        <input type="number" id="minutes" min="0" step="1" inputmode="numeric" placeholder="0">
+      </div>
+      <div>
+        <label for="rate">Your hourly labor rate, in dollars</label>
+        <input type="number" id="rate" min="0" step="0.01" inputmode="decimal" placeholder="0.00">
+      </div>
+    </div>
+    <p class="muted">Hands-on means hooping, loading, trimming, packing, and talking to the customer. Not the minutes the machine ran on its own.</p>
+    <label class="unknown"><input type="checkbox" id="labor-unknown"> I don't know this yet</label>
+
+    <label for="overhead">Overhead for this order, in dollars</label>
+    <input type="number" id="overhead" min="0" step="0.01" inputmode="decimal" placeholder="0.00">
+    <p class="muted">The shop's background cost: rent, utilities, software, insurance, machine upkeep. One simple method: a month of those costs divided by that month's orders gives a per-order figure. Any consistent method works. If a cost is already counted above, do not count it again here.</p>
+    <label class="unknown"><input type="checkbox" id="overhead-unknown"> I don't know this yet</label>
+  </div>
+
+  <div class="card">
+    <button class="btn" id="load-example" type="button">Load example</button>
+    <span class="muted" style="margin-left:8px">Sample numbers, labeled as such, so you can see how it reads.</span>
+    <div class="result" id="result" hidden>
+      <div class="muted" id="result-label">Amount remaining</div>
+      <div class="big" id="result-big">$0.00</div>
+      <div class="calc-out" id="result-lines"></div>
+      <p id="result-note" style="margin-top:10px"></p>
+      <p id="result-missing" style="margin-top:6px;color:var(--amber)"></p>
+    </div>
+    <p style="margin-top:16px"><strong>What would you change on the next similar order?</strong></p>
+    <input type="text" id="next-step" placeholder="One change, in one line">
+  </div>
+
+  <p class="foot">Prefer paper? <a href="/insiders/api/download/profit-check">Download the printable worksheet</a>. Back to <a href="/insiders/shelf/">the shelf</a>.</p>
+</div>
+<script>
+function num(id) {
+  var v = document.getElementById(id).value;
+  if (v === "" || v === null) return null;
+  var n = parseFloat(v);
+  return isNaN(n) ? null : n;
+}
+function money(n) {
+  var sign = n < 0 ? "-$" : "$";
+  return sign + Math.abs(n).toFixed(2);
+}
+var EXAMPLE = { revenue: 180, pieces: 6, garments: 42, supplies: 6.50, digitizing: 25, other: 5.20, minutes: 95, rate: 45, overhead: 14 };
+document.getElementById("load-example").addEventListener("click", function () {
+  Object.keys(EXAMPLE).forEach(function (k) { document.getElementById(k).value = EXAMPLE[k]; });
+  ["garments","supplies","digitizing","other","labor","overhead"].forEach(function (k) {
+    document.getElementById(k + "-unknown").checked = false;
+  });
+  ["sup-thread","sup-stab","sup-other"].forEach(function (k) { document.getElementById(k).value = ""; });
+  compute();
+});
+function compute() {
+  var revenue = num("revenue");
+  var pieces = num("pieces");
+  var missing = [];
+  function cost(id, label) {
+    if (document.getElementById(id + "-unknown").checked) { missing.push(label); return 0; }
+    var v = num(id);
+    if (v === null) { missing.push(label); return 0; }
+    return v;
+  }
+  var garments = cost("garments", "garments");
+  // supplies: detail fields override the combined field when any is filled
+  var dT = num("sup-thread"), dS = num("sup-stab"), dO = num("sup-other");
+  var supplies;
+  if (document.getElementById("supplies-unknown").checked) { missing.push("supplies"); supplies = 0; }
+  else if (dT !== null || dS !== null || dO !== null) { supplies = (dT || 0) + (dS || 0) + (dO || 0); }
+  else {
+    var sv = num("supplies");
+    if (sv === null) { missing.push("supplies"); supplies = 0; } else { supplies = sv; }
+  }
+  var digitizing = cost("digitizing", "digitizing or outsourced work");
+  var other = cost("other", "other direct costs");
+  var labor = 0;
+  if (document.getElementById("labor-unknown").checked) { missing.push("your hands-on labor"); }
+  else {
+    var mins = num("minutes"), rate = num("rate");
+    if (mins === null || rate === null) { missing.push("your hands-on labor"); }
+    else { labor = (mins / 60) * rate; }
+  }
+  var overhead = cost("overhead", "overhead");
+  var result = document.getElementById("result");
+  if (revenue === null) { result.hidden = true; return; }
+  var totalCosts = garments + supplies + digitizing + other + labor + overhead;
+  var remaining = revenue - totalCosts;
+  result.hidden = false;
+  result.classList.toggle("neg", remaining < 0);
+  document.getElementById("result-label").textContent =
+    missing.length ? "Amount remaining before unentered costs" : "Amount remaining after these costs and your labor";
+  document.getElementById("result-big").textContent = money(remaining) +
+    (pieces && pieces > 0 ? "  (" + money(remaining / pieces) + " per piece)" : "");
+  var lines = [
+    ["Revenue", revenue], ["Garments", -garments], ["Supplies", -supplies],
+    ["Digitizing / outsourced", -digitizing], ["Other direct costs", -other],
+    ["Your hands-on labor", -labor], ["Overhead", -overhead]
+  ];
+  document.getElementById("result-lines").innerHTML = lines.map(function (l) {
+    return '<div class="line"><span>' + l[0] + '</span><span>' + money(l[1]) + '</span></div>';
+  }).join("");
+  document.getElementById("result-note").textContent =
+    remaining > 0 ? "This order made money on these numbers." :
+    remaining < 0 ? "This order lost money on these numbers." :
+    "This order came out exactly even on these numbers.";
+  document.getElementById("result-missing").textContent =
+    missing.length ? "Not counted yet: " + missing.join(", ") + ". The amount above will drop once they are counted." : "";
+}
+document.querySelectorAll("input").forEach(function (el) {
+  el.addEventListener("input", compute);
+  el.addEventListener("change", compute);
+});
+compute();
+</script>
+</body>
+</html>
