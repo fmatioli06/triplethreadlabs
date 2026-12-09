@@ -148,6 +148,8 @@
     cursor:pointer;
   }
   .signout:hover{border-color:#fff; background:rgba(255,255,255,.08)}
+  .home-link{display:inline-flex; align-items:center; gap:6px; text-decoration:none}
+  .home-link svg{width:15px; height:15px}
 
   /* Tab bar */
   .tabbar{
@@ -198,6 +200,8 @@
     border:1.5px solid var(--green);
   }
   .btn-outline:hover{background:rgba(58,153,98,.18); box-shadow:var(--glow)}
+  .shelf-group[data-tone] .btn-outline{background:rgba(var(--tone-rgb),.08); color:var(--tone); border-color:rgba(var(--tone-rgb),.55)}
+  .shelf-group[data-tone] .btn-outline:hover{background:rgba(var(--tone-rgb),.18); box-shadow:0 0 24px rgba(var(--tone-rgb),.3)}
   .btn-ghost{
     background:var(--surface-2); color:#fff;
     border:1px solid var(--line);
@@ -251,6 +255,21 @@
   }
   .start-strip p{margin:0; flex:1 1 300px; font-size:15px; color:var(--ink-2)}
   .start-strip p strong{color:#fff}
+  .drop-strip{
+    border-left-color:var(--amber);
+    background:
+      radial-gradient(90% 180% at 0% 50%, rgba(224,180,92,.14), transparent 60%),
+      var(--surface);
+  }
+  .drop-badge{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:"Oswald", sans-serif; font-size:12px; font-weight:600; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--amber); border:1px solid rgba(224,180,92,.45); background:rgba(224,180,92,.1);
+    border-radius:999px; padding:5px 12px;
+  }
+  .drop-dot{width:8px; height:8px; border-radius:50%; background:var(--amber); box-shadow:0 0 0 0 rgba(224,180,92,.6); animation:dropPulse 2s ease-out infinite}
+  @keyframes dropPulse{0%{box-shadow:0 0 0 0 rgba(224,180,92,.55)}70%{box-shadow:0 0 0 9px rgba(224,180,92,0)}100%{box-shadow:0 0 0 0 rgba(224,180,92,0)}}
+  @media (prefers-reduced-motion:reduce){.drop-dot{animation:none}}
 
   /* Shelf tools */
   .shelf-tools{
@@ -312,8 +331,18 @@
     box-shadow:var(--shadow);
   }
   .item-card:hover{border-color:rgba(58,153,98,.6)}
-  .item-card.soon .cover-art{filter:grayscale(1); opacity:.55}
-  .item-card.soon .card-body{opacity:.55}
+  .item-card.soon .cover-art{filter:saturate(.7) brightness(.85)}
+  .item-card.soon .card-body{opacity:.72}
+  .item-card:hover{border-color:rgba(var(--tone-rgb),.6)}
+  /* Category tones: each shelf group gets its own color so the shelf isn't all one green.
+     Pricing stays brand green; the rest set their own values. */
+  .shelf-group,.item-card.featured{--tone:#57C785; --tone-rgb:87,199,133; --cv1:#12160F; --cv2:#1B2A20; --cv3:#25402F}
+  .shelf-group[data-tone="blue"]{--tone:#6FB0F0; --tone-rgb:111,176,240; --cv1:#0E131D; --cv2:#152238; --cv3:#1E3A5E}
+  .shelf-group[data-tone="amber"]{--tone:#E8B05C; --tone-rgb:232,176,92; --cv1:#17120B; --cv2:#2A1F12; --cv3:#47331A}
+  .shelf-group[data-tone="violet"]{--tone:#B096EA; --tone-rgb:176,150,234; --cv1:#13101B; --cv2:#211A33; --cv3:#352951}
+  .shelf-group h2{color:#fff}
+  .shelf-group h2::before{content:""; width:10px; height:10px; border-radius:3px; background:var(--tone); box-shadow:0 0 10px rgba(var(--tone-rgb),.6); flex:none}
+  .cover-art svg [stroke="#57C785"]{stroke:var(--tone)}
   .soon-badge{
     position:absolute; top:12px; right:12px; z-index:5;
     font-family:"Oswald", sans-serif; font-size:11px; font-weight:600; letter-spacing:.09em; text-transform:uppercase;
@@ -330,8 +359,8 @@
     gap:8px;
     padding:18px;
     background:
-      radial-gradient(120% 150% at 88% -10%, rgba(87,199,133,.30), transparent 55%),
-      linear-gradient(135deg, #12160F 0%, #1B2A20 58%, #25402F 100%);
+      radial-gradient(120% 150% at 88% -10%, rgba(var(--tone-rgb,87,199,133),.30), transparent 55%),
+      linear-gradient(135deg, var(--cv1,#12160F) 0%, var(--cv2,#1B2A20) 58%, var(--cv3,#25402F) 100%);
     border-bottom:1px solid var(--line);
   }
   .cover-art::before{
@@ -362,11 +391,11 @@
   }
   .cover-head .circled{
     display:inline-block;
-    border:2.5px solid var(--green-bright);
+    border:2.5px solid var(--tone, var(--green-bright));
     border-radius:50%;
     padding:.01em .24em .07em;
     transform:rotate(-2deg);
-    box-shadow:0 0 12px rgba(87,199,133,.35);
+    box-shadow:0 0 12px rgba(var(--tone-rgb,87,199,133),.35);
     white-space:nowrap;
   }
   .cover-art svg{
@@ -378,7 +407,7 @@
   }
   .card-cat{
     font-size:12px; font-weight:700; letter-spacing:.09em; text-transform:uppercase;
-    color:var(--green-bright);
+    color:var(--tone, var(--green-bright));
   }
   .includes{
     display:flex; gap:8px; align-items:flex-start;
@@ -666,6 +695,7 @@
       <div class="brand-name">Triple Thread Insiders<small>Triple Thread Labs member shelf</small></div>
     </div>
     <div class="header-actions">
+      <a class="signout home-link" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Main site</a>
       <div class="member-chip">
         <div class="avatar" aria-hidden="true">FM</div>
         <div class="who"><strong>Felipe M.</strong><span>Founding member</span></div>
@@ -707,14 +737,17 @@
         <h3>12-piece job, all numbers</h3>
         <p class="feat-line">See exactly how a 12-piece personalized jersey order makes its money, name and number on every piece, from blanks to final price.</p>
         <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes one illustrative 12-piece order priced line by line, with the method explained</p>
-        <div class="card-foot"><a class="btn btn-green" href="/insiders/api/download/job-breakdown">Open walkthrough</a></div>
+        <div class="card-foot"><a class="btn btn-green" href="/insiders/job-breakdown/">Open walkthrough</a></div>
         <div class="feat-meta">December 2026 &middot; Walkthrough &middot; From a member request</div>
       </div>
     </article>
 
-    <div class="start-strip">
-      <p><strong>Start here:</strong> Check the profit on your last small order with the Small Order Profit Check.</p>
-      <button class="btn btn-green" type="button" data-scroll-to="card-profit">Open the profit check</button>
+    <!-- DROP ANNOUNCEMENT. Edit the two lines below when a paid tool drops.
+         To add a button, uncomment the <a> and point it at the tool. -->
+    <div class="start-strip drop-strip">
+      <span class="drop-badge"><span class="drop-dot" aria-hidden="true"></span>Tool drop</span>
+      <p><strong>Paid tool drop coming soon.</strong> Members hear about it here first.</p>
+      <!-- <a class="btn btn-green" href="/tool-url/">See the drop</a> -->
     </div>
 
     <div class="shelf-tools">
@@ -794,7 +827,7 @@
         </div>
       </div>
 
-      <div class="shelf-group" data-group>
+      <div class="shelf-group" data-group data-tone="blue">
         <h2>Customers &amp; Payments</h2>
         <div class="card-grid">
           <article class="item-card" id="card-approval" data-type="Template" data-search="customer approval message templates proof sign off messages customers">
@@ -873,7 +906,7 @@
         </div>
       </div>
 
-      <div class="shelf-group" data-group>
+      <div class="shelf-group" data-group data-tone="amber">
         <h2>Production &amp; Troubleshooting</h2>
         <div class="card-grid">
           <article class="item-card" data-type="Guide" data-search="needle guide needles fabric reference">
@@ -934,7 +967,7 @@
         </div>
       </div>
 
-      <div class="shelf-group" data-group>
+      <div class="shelf-group" data-group data-tone="violet">
         <h2>Running Your Shop</h2>
         <div class="card-grid">
           <article class="item-card soon" data-type="Guide" data-search="business setup checklist llc ein bank account sales tax getting started small business">

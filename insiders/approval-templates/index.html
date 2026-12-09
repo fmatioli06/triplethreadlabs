@@ -2,157 +2,385 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
 <title>Customer Approval Messages | Triple Thread Insiders</title>
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-<style>  :root{
-    --bg:#272727; --panel:#303030; --panel-2:#2b2b2b; --line:#454545;
-    --text:#f2f1ec; --muted:#bcbbb4;
-    --green:#2D7A4F; --green-bright:#3A9962; --green-soft:rgba(45,122,79,.22);
-    --amber:#c98f2d; --radius:14px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-  body{background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;font-size:16px;line-height:1.5;padding:0 14px 44px}
-  .wrap{max-width:680px;margin:0 auto}
-  header{padding:26px 2px 6px}
-  .tag{display:inline-block;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#fff;background:var(--green);padding:5px 10px 4px;border-radius:6px;margin-bottom:12px}
-  h1{font-family:'Oswald',sans-serif;font-weight:600;font-size:30px;line-height:1.12;text-transform:uppercase;letter-spacing:.01em}
-  .sub{color:var(--muted);margin-top:8px;font-size:15px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px;margin-top:16px}
-  h2{font-family:'Oswald',sans-serif;font-weight:600;font-size:19px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
-  h3{font-family:'Oswald',sans-serif;font-weight:600;font-size:15px;letter-spacing:.05em;text-transform:uppercase;color:var(--green-bright);margin-bottom:6px}
-  p{margin-bottom:10px}
-  .muted{color:var(--muted);font-size:14.5px}
-  .msg{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:14px;white-space:pre-wrap;font-size:15px;line-height:1.55;margin:10px 0}
-  .btn{display:inline-block;background:var(--green);color:#fff;border:none;border-radius:9px;padding:11px 18px;font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;text-decoration:none}
-  .btn:hover{background:var(--green-bright)}
-  .btn-ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
-  .btn-ghost:hover{border-color:var(--green-bright);background:var(--panel-2)}
-  .copied-note{color:var(--green-bright);font-size:13.5px;margin-left:10px;opacity:0;transition:opacity .2s}
-  .copied-note.show{opacity:1}
-  label{display:block;font-size:13.5px;color:var(--muted);margin:12px 0 5px}
-  input[type=number],input[type=text],input[type=date]{
-    width:100%;background:var(--panel-2);border:1px solid var(--line);border-radius:9px;
-    color:var(--text);font-size:16px;padding:11px 12px;font-family:'DM Sans',sans-serif;
-  }
-  input:focus{outline:2px solid var(--green-bright);outline-offset:0;border-color:var(--green-bright)}
-  .row{display:flex;gap:10px}
-  .row>div{flex:1}
-  .unknown{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:var(--muted)}
-  .unknown input{width:18px;height:18px;accent-color:var(--green)}
-  .result{background:var(--panel-2);border:1px solid var(--green-bright);border-radius:10px;padding:16px 14px;margin-top:16px}
-  .result .big{font-family:'Oswald',sans-serif;font-size:30px;font-weight:600}
-  .result.neg{border-color:var(--amber)}
-  .steps{counter-reset:step;list-style:none}
-  .steps li{padding:7px 0 7px 34px;position:relative}
-  .steps li::before{counter-increment:step;content:counter(step);position:absolute;left:0;top:6px;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;font-family:'Oswald',sans-serif;font-size:13px;display:flex;align-items:center;justify-content:center}
-  .foot{margin-top:22px;color:var(--muted);font-size:14px}
-  .foot a{color:var(--green-bright)}
-  .yn{display:flex;gap:8px;margin:8px 0 4px}
-  .yn button{flex:1;padding:12px;border-radius:9px;border:1px solid var(--line);background:var(--panel-2);color:var(--text);font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.06em;cursor:pointer}
-  .yn button.sel-yes{background:var(--green);border-color:var(--green-bright);color:#fff}
-  .yn button.sel-no{background:var(--amber);border-color:var(--amber);color:#fff}
-  .check{list-style:none}
-  .check li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--panel-2)}
-  .check li:last-child{border-bottom:none}
-  .check input{width:19px;height:19px;margin-top:2px;accent-color:var(--green)}
-  @media (max-width:520px){h1{font-size:25px}.row{flex-direction:column;gap:0}}
+<link rel="stylesheet" href="/insiders/assets/member.css">
+<style>
+  .picker{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+  .pick{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;min-height:64px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);cursor:pointer;transition:border-color .15s,background .15s}
+  .pick:hover{border-color:var(--green-mid)}
+  .pick strong{font-size:14px}
+  .pick span{font-size:12.5px;color:var(--ink-3);line-height:1.35}
+  .pick[aria-pressed="true"]{border-color:var(--green-bright);background:var(--green-soft)}
+  .pick--main{grid-column:1/-1}
+  .pick--main strong::after{content:"Start here";margin-left:8px;font-family:var(--font-head);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--green-bright);border:1px solid rgba(87,199,133,.4);border-radius:999px;padding:1px 7px;vertical-align:1px}
+  .msg-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .msg-head .seg{width:180px}
+  .toggle{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--ink-2);cursor:pointer;min-height:44px}
+  .toggle input{appearance:none;width:38px;height:22px;min-height:0;border-radius:999px;background:var(--surface-3);border:1px solid var(--line-2);position:relative;cursor:pointer;transition:background .2s;flex:none}
+  .toggle input::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--ink-2);transition:transform .2s,background .2s}
+  .toggle input:checked{background:var(--green)}
+  .toggle input:checked::after{transform:translateX(16px);background:#fff}
+  .subject{font-size:13.5px;color:var(--ink-3);margin-bottom:8px}
+  .subject b{color:var(--ink-2);font-weight:500}
+  .how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+  .how div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--ink-2)}
+  .how b{display:block;font-family:var(--font-head);text-transform:uppercase;letter-spacing:.06em;color:var(--green-bright);font-size:13px;margin-bottom:2px;font-weight:600}
+  @media (max-width:720px){.how{grid-template-columns:1fr}}
+  @media (max-width:420px){.picker{grid-template-columns:1fr}}
 </style>
 </head>
-<body>
-<div class="wrap">
-  <header>
-    <span class="tag">Triple Thread Insiders</span>
-    <h1>Customer Approval Messages</h1>
-    <p class="sub">Get the customer's yes in writing before you stitch. Start with the complete message. It covers a whole order in one send.</p>
-  </header>
+<body data-tone="blue">
+<header class="tt-header">
+  <div class="tt-header__inner">
+    <a class="brand" href="/insiders/shelf/" aria-label="Triple Thread Insiders shelf">
+      <div class="logo-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="brand-name">Triple Thread Insiders<small>Member tool</small></div>
+    </a>
+    <a class="tt-header__back" href="/insiders/shelf/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span class="hide-sm">Back to the shelf</span><span class="show-sm">Shelf</span></a>
+  </div>
+</header>
 
-  <div class="card">
-    <h2>How to use these</h2>
-    <ol class="steps">
-      <li>Choose a message.</li>
-      <li>Replace the brackets and attach the relevant proof.</li>
-      <li>Send it and save the customer's response.</li>
-    </ol>
-    <p class="muted" style="margin-top:8px">Remove any line that does not apply to the order. Production starts after the written approval.</p>
+<main class="page">
+  <section class="hero">
+    <div class="hero__text">
+      <div class="eyebrow">Customers &amp; Payments &middot; Member tool</div>
+      <h1>Customer Approval Messages</h1>
+      <p class="hero__lede">Get the customer's yes in writing before you stitch. Fill in the order once and every message writes itself, ready to copy into a text or email.</p>
+      <div class="saved-note">Saves on this device as you type</div>
+    </div>
+    <div class="hero__actions no-print">
+      <button class="btn btn--quiet" type="button" id="new-order">Start a new order</button>
+      <a class="btn btn--ghost" href="/insiders/api/download/approval-templates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Printable PDF</a>
+    </div>
+  </section>
+
+  <div class="how">
+    <div><b>1. Fill the order</b>Only what you know. Anything blank stays as a highlighted [bracket].</div>
+    <div><b>2. Pick a message</b>The complete approval covers a whole order in one send.</div>
+    <div><b>3. Send and save the yes</b>Attach the proof. Production starts after the written reply.</div>
   </div>
 
-  <div class="card">
-    <h3>The complete order approval message</h3>
-    <div class="msg">Hi [customer name], here is the proof for your order [order reference]. Before I start production, please check everything below:
-
-Artwork: proof [version] attached.
-Spelling and personalization, exactly as it will stitch: [names or text, spelled out]
-Design size: [width] x [height]
-Placement: [placement]
-Thread color: [color]
-Quantity and sizes: [quantity and sizes]
-Order total: [$ amount]
-
-If it all looks right, reply &quot;approved&quot; and I will schedule production, with completion planned for [completion date]. If anything needs changing, tell me now and I will update the proof first. A reply by [approval deadline] keeps your spot on schedule.</div>
-    <button class="btn" data-copy="main">Copy message</button><span class="copied-note" id="note-main">Copied</span>
+  <div class="sample-banner" id="sample-banner" hidden>
+    <span>Sample order loaded: 12 team jerseys for Marcus. Replace it with your order.</span>
+    <button class="btn btn--ghost btn--sm" type="button" id="banner-clear">Clear and start mine</button>
   </div>
 
-  <div class="card" style="background:transparent;border-style:dashed">
-    <h2>Optional follow-ups</h2>
-    <p class="muted">For one detail at a time, when the complete message is more than the moment needs. You do not need to send every message for every order.</p>
-  </div>
-    <div class="card">
-      <h3>Spelling and personalization check</h3>
-      <div class="msg">Hi [customer name], quick check before I stitch. Here is the personalization exactly as it will read: [text, spelled out]. Please check it letter by letter. Reply &quot;correct&quot; and I will run it as written.</div>
-      <button class="btn btn-ghost" data-copy="f0">Copy message</button><span class="copied-note" id="note-f0">Copied</span>
-    </div>
-    <div class="card">
-      <h3>Thread color check</h3>
-      <div class="msg">Hi [customer name], for [the design] I am planning to use [color name or description] thread. Photo attached so you can see it against the [garment color] garment. Reply &quot;approved&quot; if that color works, or tell me what you would rather see.</div>
-      <button class="btn btn-ghost" data-copy="f1">Copy message</button><span class="copied-note" id="note-f1">Copied</span>
-    </div>
-    <div class="card">
-      <h3>Placement check</h3>
-      <div class="msg">Hi [customer name], placement check. The design will sit [placement], about [size] wide, positioned like the photo attached. Reply &quot;approved&quot; and I will stitch it there. If you want it moved or resized, now is the easy time to say so.</div>
-      <button class="btn btn-ghost" data-copy="f2">Copy message</button><span class="copied-note" id="note-f2">Copied</span>
-    </div>
-    <div class="card">
-      <h3>Approval reminder</h3>
-      <div class="msg">Hi [customer name], floating this back up. Your order [order reference] is waiting on your approval before I can start. Your spot is held until [day], after that I have to move to the next job and your date may slide. A quick &quot;approved&quot; is all I need.</div>
-      <button class="btn btn-ghost" data-copy="f3">Copy message</button><span class="copied-note" id="note-f3">Copied</span>
-    </div>
-    <div class="card">
-      <h3>Final confirmation</h3>
-      <div class="msg">Hi [customer name], your approval is in and production is scheduled. Order [order reference]: [quantity] pieces, total [$ amount], planned completion [completion date]. If anything changes on your end, tell me as soon as you can. Thank you for the order.</div>
-      <button class="btn btn-ghost" data-copy="f4">Copy message</button><span class="copied-note" id="note-f4">Copied</span>
+  <div class="layout layout--wide-aside">
+    <div class="stack" id="form">
+      <section class="panel">
+        <div class="panel__head"><span class="step">1</span><h2>The order</h2></div>
+        <div class="grid-2">
+          <div class="field">
+            <label class="field__label" for="name">Customer first name</label>
+            <div class="input"><input type="text" id="name" data-save placeholder="Marcus" autocomplete="off"></div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="ref">Order reference</label>
+            <div class="input"><input type="text" id="ref" data-save placeholder="#1042" autocomplete="off"></div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label class="field__label" for="design">Design, in your words</label>
+            <div class="input"><input type="text" id="design" data-save placeholder="the Wildcats crest"></div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="version">Proof version</label>
+            <div class="input"><input type="text" id="version" data-save placeholder="1"></div>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field__label" for="text">Personalization, spelled exactly as it will stitch <span class="opt">optional</span></label>
+          <div class="input"><textarea id="text" data-save rows="3" placeholder="RIVERA 7, CHEN 12, O'BRIEN 21"></textarea></div>
+          <div class="field__hint">Names, numbers, dates, monograms. Leave blank if the order has none and the line drops out.</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel__head"><span class="step">2</span><h2>How it will stitch</h2></div>
+        <div class="grid-2">
+          <div class="field">
+            <label class="field__label" for="width">Width</label>
+            <div class="input"><input type="text" inputmode="decimal" id="width" data-save placeholder="3.5"><span class="input__suf">in</span></div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="height">Height</label>
+            <div class="input"><input type="text" inputmode="decimal" id="height" data-save placeholder="3"><span class="input__suf">in</span></div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label class="field__label" for="placement">Placement</label>
+            <div class="input">
+              <select id="placement" data-save>
+                <option value="">Choose one</option>
+                <option>on the left chest</option>
+                <option>on the right chest</option>
+                <option>centered on the front</option>
+                <option>centered on the back</option>
+                <option>on the front of the cap</option>
+                <option>on the left sleeve</option>
+                <option>on the right sleeve</option>
+                <option value="custom">Somewhere else</option>
+              </select>
+            </div>
+          </div>
+          <div class="field" id="placement-custom-field" hidden>
+            <label class="field__label" for="placement-custom">Describe it</label>
+            <div class="input"><input type="text" id="placement-custom" data-save placeholder="on the back of the collar"></div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label class="field__label" for="thread">Thread color</label>
+            <div class="input"><input type="text" id="thread" data-save placeholder="white and gold"></div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="garment">Garment color</label>
+            <div class="input"><input type="text" id="garment" data-save placeholder="navy"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel__head"><span class="step">3</span><h2>Quantity, price, dates</h2></div>
+        <div class="field">
+          <label class="field__label" for="qty">Quantity and sizes</label>
+          <div class="input"><input type="text" id="qty" data-save placeholder="12 jerseys: 4 S, 5 M, 3 L"></div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label class="field__label" for="total">Order total</label>
+            <div class="input"><span class="input__pre">$</span><input type="text" inputmode="decimal" id="total" data-save placeholder="461"></div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="signoff">Sign off as</label>
+            <div class="input"><input type="text" id="signoff" data-save placeholder="Felipe, Triple Thread"></div>
+            <div class="field__hint">Kept when you start a new order.</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label class="field__label" for="deadline">Approve by</label>
+            <div class="input"><input type="date" id="deadline" data-save></div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="done">Planned completion</label>
+            <div class="input"><input type="date" id="done" data-save></div>
+          </div>
+        </div>
+      </section>
     </div>
 
-  <p class="foot">Prefer paper? <a href="/insiders/api/download/approval-templates">Download the printable PDF</a>. Back to <a href="/insiders/shelf/">the shelf</a>.</p>
-</div>
+    <aside class="aside-sticky">
+      <section class="panel" style="animation-delay:.08s">
+        <div class="picker" id="picker" role="group" aria-label="Choose a message">
+          <button class="pick pick--main" type="button" data-m="main" aria-pressed="true"><strong>Complete order approval</strong><span>Every detail of the order, one yes.</span></button>
+          <button class="pick" type="button" data-m="spelling" aria-pressed="false"><strong>Spelling check</strong><span>Names and text, letter by letter.</span></button>
+          <button class="pick" type="button" data-m="color" aria-pressed="false"><strong>Thread color</strong><span>One color, against the garment.</span></button>
+          <button class="pick" type="button" data-m="placement" aria-pressed="false"><strong>Placement</strong><span>Where it sits and how big.</span></button>
+          <button class="pick" type="button" data-m="reminder" aria-pressed="false"><strong>Approval reminder</strong><span>They went quiet on the proof.</span></button>
+          <button class="pick" type="button" data-m="final" aria-pressed="false"><strong>Final confirmation</strong><span>The yes is in, here's the plan.</span></button>
+        </div>
+
+        <div class="msg-head">
+          <div class="seg" id="channel"><button data-v="text">Text</button><button data-v="email">Email</button></div>
+          <label class="toggle" id="drop-wrap"><input type="checkbox" id="drop" data-save>Leave out lines I haven't filled</label>
+        </div>
+        <div class="subject" id="subject" hidden></div>
+        <div class="msg" id="msg" aria-live="polite"></div>
+        <div class="msg__meta">
+          <button class="btn btn--primary" type="button" id="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Copy message</button>
+          <button class="btn btn--ghost" type="button" id="copy-subject" hidden>Copy subject</button>
+          <span class="count" id="count"></span>
+        </div>
+        <div class="notice notice--info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><div>Attach the proof, then save their reply with the order. A screenshot of the text is enough if anything is ever questioned.</div></div>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<footer class="tt-foot">
+  <span>Customer Approval Messages &middot; Triple Thread Insiders</span>
+  <a href="/insiders/shelf/">Back to the shelf</a>
+</footer>
+
+<script src="/insiders/assets/member.js"></script>
 <script>
-var MSGS = {"main": "Hi [customer name], here is the proof for your order [order reference]. Before I start production, please check everything below:\n\nArtwork: proof [version] attached.\nSpelling and personalization, exactly as it will stitch: [names or text, spelled out]\nDesign size: [width] x [height]\nPlacement: [placement]\nThread color: [color]\nQuantity and sizes: [quantity and sizes]\nOrder total: [$ amount]\n\nIf it all looks right, reply \"approved\" and I will schedule production, with completion planned for [completion date]. If anything needs changing, tell me now and I will update the proof first. A reply by [approval deadline] keeps your spot on schedule.", "f0": "Hi [customer name], quick check before I stitch. Here is the personalization exactly as it will read: [text, spelled out]. Please check it letter by letter. Reply \"correct\" and I will run it as written.", "f1": "Hi [customer name], for [the design] I am planning to use [color name or description] thread. Photo attached so you can see it against the [garment color] garment. Reply \"approved\" if that color works, or tell me what you would rather see.", "f2": "Hi [customer name], placement check. The design will sit [placement], about [size] wide, positioned like the photo attached. Reply \"approved\" and I will stitch it there. If you want it moved or resized, now is the easy time to say so.", "f3": "Hi [customer name], floating this back up. Your order [order reference] is waiting on your approval before I can start. Your spot is held until [day], after that I have to move to the next job and your date may slide. A quick \"approved\" is all I need.", "f4": "Hi [customer name], your approval is in and production is scheduled. Order [order reference]: [quantity] pieces, total [$ amount], planned completion [completion date]. If anything changes on your end, tell me as soon as you can. Thank you for the order."};
-document.querySelectorAll("[data-copy]").forEach(function (btn) {
-  btn.addEventListener("click", function () {
-    var key = btn.getAttribute("data-copy");
-    var text = MSGS[key];
-    function done() {
-      var note = document.getElementById("note-" + key);
-      note.classList.add("show");
-      var old = btn.textContent;
-      btn.textContent = "Copied";
-      setTimeout(function () { note.classList.remove("show"); btn.textContent = old; }, 2000);
-    }
-    function fallback() {
-      var ta = document.createElement("textarea");
-      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand("copy"); } catch (e) {}
-      document.body.removeChild(ta); done();
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done).catch(fallback);
-    } else { fallback(); }
-  });
-});
+(function () {
+  'use strict';
+  var $ = TT.$, $$ = TT.$$;
+  var draft = TT.store('approval:draft');
+  var state = { message: 'main', channel: 'text' };
+  var peek = TT.peek('Your message', '#msg', 'View');
+
+  /* Templates. {token} is replaced with what the member typed, or shown as a
+     highlighted [blank]. A line starting with "?" can be dropped when its
+     tokens are empty and the "leave out" toggle is on. */
+  var T = {
+    main: [
+      'Hi {name}, here is the proof for your order {ref}. Before I start production, please check everything below:',
+      '',
+      'Artwork: proof {version} attached.',
+      '?Spelling and personalization, exactly as it will stitch: {text}',
+      '?Design size: {size}',
+      '?Placement: {placement}',
+      '?Thread color: {thread}',
+      '?Quantity and sizes: {qty}',
+      '?Order total: {total}',
+      '',
+      'If it all looks right, reply "approved" and I will schedule production, with completion planned for {done}. If anything needs changing, tell me now and I will update the proof first. A reply by {deadline} keeps your spot on schedule.'
+    ],
+    spelling: ['Hi {name}, quick check before I stitch. Here is the personalization exactly as it will read: {text}. Please check it letter by letter. Reply "correct" and I will run it as written.'],
+    color: ['Hi {name}, for {design} I am planning to use {thread} thread. Photo attached so you can see it against the {garment} garment. Reply "approved" if that color works, or tell me what you would rather see.'],
+    placement: ['Hi {name}, placement check. The design will sit {placement}, about {widthText} wide, positioned like the photo attached. Reply "approved" and I will stitch it there. If you want it moved or resized, now is the easy time to say so.'],
+    reminder: ['Hi {name}, floating this back up. Your order {ref} is waiting on your approval before I can start. Your spot is held until {deadline}, after that I have to move to the next job and your date may slide. A quick "approved" is all I need.'],
+    final: ['Hi {name}, your approval is in and production is scheduled. Order {ref}: {qty}, total {total}, planned completion {done}. If anything changes on your end, tell me as soon as you can. Thank you for the order.']
+  };
+  var SUBJECTS = {
+    main: 'Proof for order {ref}: your approval before I stitch',
+    spelling: 'Order {ref}: quick spelling check',
+    color: 'Order {ref}: thread color check',
+    placement: 'Order {ref}: placement check',
+    reminder: 'Order {ref}: waiting on your approval',
+    final: 'Order {ref}: approved and scheduled'
+  };
+  var BLANKS = { name: 'customer name', ref: 'order reference', version: 'version', text: 'names or text, spelled out', size: 'width x height',
+    placement: 'placement', thread: 'thread color', qty: 'quantity and sizes', total: '$ amount', done: 'completion date', deadline: 'approval deadline',
+    design: 'the design', garment: 'garment color', widthText: 'size' };
+
+  function inches(v) { return v ? v.replace(/\s*(in|inches|")$/i, '') + ' in' : ''; }
+  function values() {
+    var v = function (id) { return $('#' + id).value.trim(); };
+    var w = v('width'), h = v('height');
+    var place = $('#placement').value === 'custom' ? v('placement-custom') : $('#placement').value;
+    var total = TT.num('total');
+    return {
+      name: v('name'), ref: v('ref'), version: v('version'), text: v('text').replace(/\s*\n+\s*/g, ', '),
+      size: w && h ? inches(w) + ' wide x ' + inches(h) + ' tall' : w ? inches(w) + ' wide' : h ? inches(h) + ' tall' : '',
+      widthText: inches(w), placement: place, thread: v('thread'), garment: v('garment'), qty: v('qty'),
+      total: total === null ? '' : TT.money(total, { whole: true }), design: v('design'),
+      done: TT.niceDate($('#done').value), deadline: TT.niceDate($('#deadline').value)
+    };
+  }
+
+  /* Turn a template into parts: plain text, filled values, and blanks. */
+  function build(lines, vals, drop) {
+    var parts = [];
+    lines.forEach(function (line, i) {
+      var optional = line.charAt(0) === '?';
+      if (optional) line = line.slice(1);
+      var tokens = line.match(/\{(\w+)\}/g) || [];
+      if (optional && drop && tokens.some(function (t) { return !vals[t.slice(1, -1)]; })) return;
+      line.split(/(\{\w+\})/).forEach(function (seg) {
+        var m = seg.match(/^\{(\w+)\}$/);
+        if (!m) { if (seg) parts.push({ t: seg }); }
+        else if (vals[m[1]]) parts.push({ v: vals[m[1]] });
+        else parts.push({ b: BLANKS[m[1]] || m[1] });
+      });
+      if (i < lines.length - 1) parts.push({ t: '\n' });
+    });
+    return parts;
+  }
+  function withSignoff(parts) {
+    if (state.channel !== 'email') return parts;
+    var s = $('#signoff').value.trim();
+    return parts.concat([{ t: '\n\nThanks,\n' }, s ? { v: s } : { b: 'your name' }]);
+  }
+  function toText(parts) { return parts.map(function (p) { return p.t !== undefined ? p.t : p.v !== undefined ? p.v : '[' + p.b + ']'; }).join(''); }
+  function toHtml(parts) {
+    return parts.map(function (p) {
+      if (p.t !== undefined) return TT.esc(p.t);
+      if (p.v !== undefined) return '<mark>' + TT.esc(p.v) + '</mark>';
+      return '<span class="blank">[' + TT.esc(p.b) + ']</span>';
+    }).join('');
+  }
+
+  function current() {
+    var vals = values();
+    var body = withSignoff(build(T[state.message], vals, $('#drop').checked));
+    var subject = build([SUBJECTS[state.message]], vals, false);
+    return { body: body, subject: subject };
+  }
+
+  function render() {
+    $('#placement-custom-field').hidden = $('#placement').value !== 'custom';
+    $('#drop-wrap').hidden = state.message !== 'main';
+    var c = current();
+    $('#msg').innerHTML = toHtml(c.body);
+    var email = state.channel === 'email';
+    $('#subject').hidden = !email;
+    $('#copy-subject').hidden = !email;
+    if (email) $('#subject').innerHTML = 'Subject: <b>' + toHtml(c.subject) + '</b>';
+    var blanks = c.body.filter(function (p) { return p.b !== undefined; }).length;
+    var cnt = $('#count');
+    cnt.textContent = blanks ? blanks + ' blank' + (blanks > 1 ? 's' : '') + ' left. Fill ' + (blanks > 1 ? 'them' : 'it') + ' in the form, or after you paste.' : 'Every detail filled. Ready to send.';
+    cnt.className = 'count' + (blanks ? ' is-warn' : '');
+    peek(blanks ? blanks + ' blank' + (blanks > 1 ? 's' : '') + ' left' : 'Ready to send');
+    $$('#picker .pick').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-m') === state.message)); });
+  }
+
+  /* ---------- saving ---------- */
+  var saveDraft = TT.debounce(function () { draft.save({ fields: TT.collect(document), state: state }); }, 250);
+  function restore(s) {
+    TT.apply(document, s.fields || {});
+    state = Object.assign({ message: 'main', channel: 'text' }, s.state || {});
+    TT.setSeg($('#channel'), state.channel);
+  }
+  function addDays(n) {
+    var d = new Date(); d.setDate(d.getDate() + n);
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function loadExample() {
+    restore({ fields: {
+      name: 'Marcus', ref: '#1042', design: 'the Wildcats crest', version: '1', text: "RIVERA 7, CHEN 12, O'BRIEN 21, and 9 more on the attached list",
+      width: '3.5', height: '3', placement: 'on the left chest', 'placement-custom': '', thread: 'white and gold', garment: 'navy',
+      qty: '12 jerseys: 4 S, 5 M, 3 L', total: '461', signoff: '', deadline: addDays(2), done: addDays(9), drop: false
+    }, state: { message: 'main', channel: 'text' } });
+    $('#sample-banner').hidden = false;
+    render(); saveDraft();
+  }
+  function newOrder() {
+    var keep = { signoff: $('#signoff').value, drop: $('#drop').checked };
+    $$('[data-save]').forEach(function (el) { if (el.type === 'checkbox') el.checked = false; else el.value = ''; });
+    $('#signoff').value = keep.signoff; $('#drop').checked = keep.drop;
+    state.message = 'main';
+    $('#sample-banner').hidden = true;
+    render(); saveDraft();
+    $('#name').focus();
+  }
+
+  function init() {
+    TT.seg($('#channel'), function (v) { state.channel = v; render(); saveDraft(); });
+    $$('#picker .pick').forEach(function (b) {
+      b.addEventListener('click', function () { state.message = b.getAttribute('data-m'); render(); saveDraft(); TT.pop($('#msg')); });
+    });
+    document.addEventListener('input', function (e) {
+      if (e.target.matches('input,textarea,select')) { if (e.target.id !== 'drop') $('#sample-banner').hidden = true; render(); saveDraft(); }
+    });
+    document.addEventListener('change', function (e) { if (e.target.matches('select,input[type=date],input[type=checkbox]')) { render(); saveDraft(); } });
+    $('#copy').addEventListener('click', function () {
+      var c = current();
+      var blanks = c.body.some(function (p) { return p.b !== undefined; });
+      TT.copy(toText(c.body), this, blanks ? 'Copied. Fill the [brackets] before you send.' : 'Copied. Attach the proof and send.');
+    });
+    $('#copy-subject').addEventListener('click', function () { TT.copy(toText(current().subject), this, 'Subject copied'); });
+    $('#banner-clear').addEventListener('click', newOrder);
+    $('#new-order').addEventListener('click', function () { if (confirm('Clear this order and start a new one? Your sign-off stays.')) newOrder(); });
+
+    var saved = draft.load(null);
+    if (saved && saved.fields && Object.keys(saved.fields).some(function (k) { return saved.fields[k] && k !== 'drop' && k !== 'signoff'; })) { restore(saved); render(); }
+    else loadExample();
+  }
+  init();
+})();
 </script>
 </body>
 </html>

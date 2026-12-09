@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<title>12-Piece Job, All Numbers | Triple Thread Insiders</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/insiders/assets/member.css">
+<style>
+  .mode{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+  .mode .seg{width:340px;max-width:100%}
+  .mode p{margin:0;color:var(--ink-3);font-size:14px}
+  .why{color:var(--ink-2);font-size:14.5px;margin:-4px 0 16px}
+  .math{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:4px;padding:12px 14px;border-radius:12px;background:var(--bg-2);border:1px dashed var(--line-2);font-size:14px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+  .math b{font-family:var(--font-head);font-weight:600;font-size:1.125rem;color:var(--ink);letter-spacing:.02em}
+  .tip{font-size:13.5px;color:var(--ink-3);margin-top:12px;padding-left:12px;border-left:2px solid var(--green)}
+  .tip strong{color:var(--ink-2)}
+
+  /* Receipt */
+  .receipt{background:#FDFCF8;color:#1B1C1E;border-radius:14px;padding:22px 22px 18px;box-shadow:var(--shadow);position:relative;animation:rise .45s .1s ease both}
+  .receipt::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:10px;
+    background:linear-gradient(-45deg,transparent 6px,#FDFCF8 0) 0 0/14px 10px repeat-x,linear-gradient(45deg,transparent 6px,#FDFCF8 0) 0 0/14px 10px repeat-x}
+  .receipt__head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #1B1C1E;padding-bottom:10px;margin-bottom:6px}
+  .receipt__head h2{font-size:1.125rem;color:#111}
+  .receipt__head span{font-size:12px;color:#6A6C68}
+  .r-row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:14px;font-variant-numeric:tabular-nums;border-bottom:1px dotted #C9CBC5}
+  .r-row span:first-child{color:#3A3B39}
+  .r-row small{display:block;color:#8A8C88;font-size:11.5px}
+  .r-row.sub{border-bottom:1px solid #1B1C1E;font-weight:700}
+  .r-row.add span:last-child::before{content:"+ ";color:#8A8C88}
+  .r-row.dim{color:#8A8C88}
+  .r-big{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0 2px}
+  .r-big span:first-child{font-family:var(--font-head);text-transform:uppercase;letter-spacing:.04em;font-size:1rem}
+  .r-big b{font-family:var(--font-head);font-size:2rem;font-weight:600;font-variant-numeric:tabular-nums;color:#111}
+  .r-each{text-align:right;color:#2D7A4F;font-weight:700;font-size:14px}
+  .keep{margin-top:22px}
+</style>
+</head>
+<body>
+<header class="tt-header">
+  <div class="tt-header__inner">
+    <a class="brand" href="/insiders/shelf/" aria-label="Triple Thread Insiders shelf">
+      <div class="logo-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="brand-name">Triple Thread Insiders<small>Member walkthrough</small></div>
+    </a>
+    <a class="tt-header__back" href="/insiders/shelf/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span class="hide-sm">Back to the shelf</span><span class="show-sm">Shelf</span></a>
+  </div>
+</header>
+
+<main class="page">
+  <section class="hero">
+    <div class="hero__text">
+      <div class="eyebrow">Pricing &amp; Profit &middot; Walkthrough</div>
+      <h1>12-Piece Job, All Numbers</h1>
+      <p class="hero__lede">One personalized jersey order priced line by line: a stitched crest on the front, each player's name and number on the back. Every number is shown, and every number is yours to change.</p>
+    </div>
+    <div class="hero__actions no-print">
+      <button class="btn btn--ghost" type="button" id="print"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>Print</button>
+      <a class="btn btn--ghost" href="/insiders/api/download/job-breakdown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>PDF with blank worksheet</a>
+    </div>
+  </section>
+
+  <div class="mode no-print">
+    <div class="seg" id="mode"><button data-v="example">The jersey example</button><button data-v="mine">Run my own job</button></div>
+    <p id="mode-note"></p>
+  </div>
+
+  <div class="layout">
+    <div class="stack" id="form">
+      <section class="panel">
+        <div class="panel__head"><span class="step">1</span><h2>The blanks</h2></div>
+        <p class="why">Buy one spare. A crooked hoop on piece nine shouldn't mean a second supplier order and a late team.</p>
+        <div class="grid-3">
+          <div class="field"><label class="field__label" for="qty">Pieces ordered</label><div class="input"><input type="text" inputmode="numeric" id="qty" data-save><span class="input__suf">pcs</span></div></div>
+          <div class="field"><label class="field__label" for="spares">Spares</label><div class="input"><input type="text" inputmode="numeric" id="spares" data-save><span class="input__suf">pcs</span></div></div>
+          <div class="field"><label class="field__label" for="blank">Cost each</label><div class="input"><span class="input__pre">$</span><input type="text" inputmode="decimal" id="blank" data-save></div></div>
+        </div>
+        <div class="math"><span id="m-blanks"></span><b id="v-blanks"></b></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel__head"><span class="step">2</span><h2>The crest, front</h2></div>
+        <p class="why">Stitch count drives two costs: the thread and backing it eats, and the machine time it takes. Both get counted.</p>
+        <div class="grid-3">
+          <div class="field"><label class="field__label" for="stitches">Stitch count</label><div class="input"><input type="text" inputmode="numeric" id="stitches" data-save></div></div>
+          <div class="field"><label class="field__label" for="spm">Real speed</label><div class="input"><input type="text" inputmode="numeric" id="spm" data-save><span class="input__suf">st/min</span></div><div class="field__hint">With color changes and trims, not the machine's top speed.</div></div>
+          <div class="field"><label class="field__label" for="thread">Thread + backing</label><div class="input"><span class="input__pre">$</span><input type="text" inputmode="decimal" id="thread" data-save><span class="input__suf">/pc</span></div></div>
+        </div>
+        <div class="math"><span id="m-thread"></span><b id="v-thread"></b></div>
+        <div class="math" style="margin-top:8px"><span id="m-run"></span><b id="v-run"></b></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel__head"><span class="step">3</span><h2>Name and number, back</h2></div>
+        <p class="why">Every back is different, so this is a per-piece transfer. Order them off one gang sheet and divide the sheet by the names on it.</p>
+        <div class="field" style="max-width:260px"><label class="field__label" for="transfer">Transfer cost each</label><div class="input"><span class="input__pre">$</span><input type="text" inputmode="decimal" id="transfer" data-save><span class="input__suf">/pc</span></div></div>
+        <div class="math"><span id="m-transfer"></span><b id="v-transfer"></b></div>
+        <p class="tip"><strong>Check the spelling list twice.</strong> On a personalized order, one wrong name is a whole new jersey, transfer, and run.</p>
+      </section>
+
+      <section class="panel">
+        <div class="panel__head"><span class="step">4</span><h2>Your hands-on time</h2></div>
+        <p class="why">The machine runs on its own. You don't. Hooping, loading, trimming, pressing, the proof back-and-forth, and packing are all paid time.</p>
+        <div class="grid-3">
+          <div class="field"><label class="field__label" for="minPer">Per piece</label><div class="input"><input type="text" inputmode="numeric" id="minPer" data-save><span class="input__suf">min</span></div><div class="field__hint">Hoop, trim, press.</div></div>
+          <div class="field"><label class="field__label" for="minFixed">Once per order</label><div class="input"><input type="text" inputmode="numeric" id="minFixed" data-save><span class="input__suf">min</span></div><div class="field__hint">Proof, setup, packing.</div></div>
+          <div class="field"><label class="field__label" for="rate">Your rate</label><div class="input"><span class="input__pre">$</span><input type="text" inputmode="decimal" id="rate" data-save><span class="input__suf">/hr</span></div></div>
+        </div>
+        <div class="math"><span id="m-labor"></span><b id="v-labor"></b></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel__head"><span class="step">5</span><h2>Machine and shop time</h2></div>
+        <p class="why">Needles, oil, repairs, the payment on the machine, the light bill. One simple way to carry it: a dollar figure for every hour the machine runs.</p>
+        <div class="field" style="max-width:260px"><label class="field__label" for="shopRate">Shop cost per machine hour</label><div class="input"><span class="input__pre">$</span><input type="text" inputmode="decimal" id="shopRate" data-save><span class="input__suf">/hr</span></div></div>
+        <div class="math"><span id="m-shop"></span><b id="v-shop"></b></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel__head"><span class="step">6</span><h2>Profit, fees, rounding</h2></div>
+        <p class="why">Profit is set as a share of the price, not a markup on cost. Then the card fee is built in so the customer's payment doesn't eat it. Then round up to a clean number.</p>
+        <div class="grid-3">
+          <div class="field"><label class="field__label" for="margin">Profit</label><div class="input"><input type="text" inputmode="decimal" id="margin" data-save><span class="input__suf">% of price</span></div></div>
+          <div class="field"><label class="field__label" for="feePct">Card fee</label><div class="input"><input type="text" inputmode="decimal" id="feePct" data-save><span class="input__suf">%</span></div></div>
+          <div class="field"><label class="field__label" for="feeFixed">Plus</label><div class="input"><span class="input__pre">$</span><input type="text" inputmode="decimal" id="feeFixed" data-save><span class="input__suf">/order</span></div></div>
+        </div>
+        <div class="field">
+          <div class="field__label">Round the per-piece price up to</div>
+          <div class="seg" id="round"><button data-v="0">Don't round</button><button data-v="0.5">Next 50&cent;</button><button data-v="1">Next $1</button><button data-v="5">Next $5</button></div>
+        </div>
+        <div class="math"><span id="m-price"></span><b id="v-price"></b></div>
+        <p class="tip"><strong>Why divide, not multiply?</strong> Adding 25% to cost leaves you 20% of the price. Dividing cost by 0.75 leaves you the full 25%.</p>
+      </section>
+
+      <section class="panel">
+        <div class="panel__head"><span class="step">7</span><h2>One-time setup</h2></div>
+        <p class="why">Digitizing the crest happens once. Show it as its own line and a reorder next season is cheaper, which customers notice.</p>
+        <div class="grid-2">
+          <div class="field"><label class="field__label" for="digitizing">Digitizing</label><div class="input"><span class="input__pre">$</span><input type="text" inputmode="decimal" id="digitizing" data-save></div></div>
+          <div class="field">
+            <div class="field__label">Charge it as</div>
+            <div class="seg" id="setupMode"><button data-v="line">Its own line</button><button data-v="fold">Inside the price</button></div>
+          </div>
+        </div>
+        <div class="math"><span id="m-setup"></span><b id="v-setup"></b></div>
+      </section>
+    </div>
+
+    <aside class="aside-sticky">
+      <div class="receipt" id="receipt" aria-live="polite">
+        <div class="receipt__head"><h2 id="rc-title">Jersey order</h2><span id="rc-qty"></span></div>
+        <div class="r-row"><span>Blanks<small id="rc-blanks-s"></small></span><span id="rc-blanks"></span></div>
+        <div class="r-row"><span>Thread + backing</span><span id="rc-thread"></span></div>
+        <div class="r-row"><span>Name + number transfers</span><span id="rc-transfer"></span></div>
+        <div class="r-row"><span>Your time<small id="rc-labor-s"></small></span><span id="rc-labor"></span></div>
+        <div class="r-row"><span>Machine + shop time<small id="rc-shop-s"></small></span><span id="rc-shop"></span></div>
+        <div class="r-row" id="rc-fold-row" hidden><span>Digitizing, folded in</span><span id="rc-fold"></span></div>
+        <div class="r-row sub"><span>Cost to make it</span><span id="rc-cost"></span></div>
+        <div class="r-row add"><span>Profit<small id="rc-profit-s"></small></span><span id="rc-profit"></span></div>
+        <div class="r-row add"><span>Card fee covered</span><span id="rc-fee"></span></div>
+        <div class="r-row add"><span>Rounding up<small id="rc-round-s"></small></span><span id="rc-round"></span></div>
+        <div class="r-row sub"><span>Order price</span><span id="rc-order"></span></div>
+        <div class="r-row add" id="rc-setup-row"><span>Digitizing setup, one time</span><span id="rc-setup"></span></div>
+        <div class="r-big"><span>Customer pays</span><b id="rc-total"></b></div>
+        <div class="r-each" id="rc-each"></div>
+      </div>
+
+      <section class="result keep" id="keep">
+        <div class="result__label">What the shop keeps</div>
+        <div class="result__big" id="k-profit"></div>
+        <div class="result__sub" id="k-sub"></div>
+        <div class="stats">
+          <div class="stat"><div class="stat__k">Real profit margin</div><div class="stat__v" id="k-margin"></div><div class="stat__s">On the jersey price, after the actual card fee</div></div>
+          <div class="stat"><div class="stat__k">Your real hourly</div><div class="stat__v" id="k-hourly"></div><div class="stat__s">Pay plus profit, per hands-on hour</div></div>
+        </div>
+        <button class="btn btn--primary btn--block" type="button" id="copy-quote" style="margin-top:16px">Copy the quote for the customer</button>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<footer class="tt-foot">
+  <span>12-Piece Job, All Numbers &middot; Triple Thread Insiders</span>
+  <a href="/insiders/shelf/">Back to the shelf</a>
+</footer>
+
+<script src="/insiders/assets/member.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = TT.$, $$ = TT.$$, num = TT.num, money = TT.money;
+  var mine = TT.store('job-breakdown:mine');
+
+  /* The worked example. Illustrative numbers for a 12-piece personalized jersey order. */
+  var EXAMPLE = {
+    fields: { qty: '12', spares: '1', blank: '14.50', stitches: '7500', spm: '650', thread: '0.45', transfer: '3.25',
+      minPer: '7', minFixed: '45', rate: '30', shopRate: '12', margin: '25', feePct: '2.9', feeFixed: '0.30', digitizing: '35' },
+    round: '0.5', setupMode: 'line'
+  };
+  var peek = TT.peek('Customer pays', '#receipt', 'Receipt');
+  var mode = 'example', round = EXAMPLE.round, setupMode = EXAMPLE.setupMode;
+
+  function n(id, d) { var v = num(id); return v === null ? (d || 0) : v; }
+
+  /* The method, in order:
+     cost  = blanks + thread + transfers + hands-on pay + machine-hour shop cost (+ digitizing if folded in)
+     price = cost / (1 - profit%)                   profit as a share of the price
+     price = (price + fixed fee) / (1 - fee%)       card fee built in
+     each  = price / pieces, rounded UP to the chosen step
+     total = each x pieces (+ digitizing as its own line) */
+  function calculate() {
+    var q = Math.max(0, n('qty')), sp = Math.max(0, n('spares'));
+    var blanks = (q + sp) * n('blank');
+    var thread = q * n('thread');
+    var transfer = q * n('transfer');
+    var spm = n('spm');
+    var runMinEach = spm > 0 ? n('stitches') / spm : 0;
+    var runHours = runMinEach * q / 60;
+    var handsMin = n('minPer') * q + n('minFixed');
+    var labor = handsMin / 60 * n('rate');
+    var shop = runHours * n('shopRate');
+    var dig = n('digitizing');
+    var folded = setupMode === 'fold' ? dig : 0;
+    var cost = blanks + thread + transfer + labor + shop + folded;
+    var m = Math.min(Math.max(n('margin'), 0), 90) / 100;
+    var beforeFee = cost / (1 - m);
+    var feePct = Math.min(Math.max(n('feePct'), 0), 20) / 100, feeFixed = n('feeFixed');
+    var withFee = (beforeFee + feeFixed) / (1 - feePct);
+    var step = parseFloat(round) || 0;
+    var eachRaw = q ? withFee / q : 0;
+    var each = step ? Math.ceil(eachRaw / step - 1e-9) * step : eachRaw;
+    var order = each * q;
+    var setupLine = setupMode === 'line' ? dig : 0;
+    var total = order + setupLine;
+    var actualFee = total > 0 ? total * feePct + feeFixed : 0;
+    var keep = total - actualFee - cost - setupLine;
+    var handsHours = handsMin / 60;
+    return {
+      q: q, sp: sp, blanks: blanks, thread: thread, transfer: transfer, runMinEach: runMinEach, runHours: runHours, handsMin: handsMin, labor: labor, shop: shop,
+      dig: dig, folded: folded, cost: cost, m: m, profitPlanned: beforeFee - cost, feeCovered: withFee - beforeFee, rounding: order - withFee,
+      each: each, order: order, setupLine: setupLine, total: total, actualFee: actualFee, keep: keep,
+      realMargin: order ? keep / order : 0, hourly: handsHours ? (keep + labor) / handsHours : null
+    };
+  }
+
+  function hm(min) { var h = Math.floor(min / 60), mm = Math.round(min % 60); return (h ? h + ' hr ' : '') + mm + ' min'; }
+  function set(id, text) { var el = document.getElementById(id); if (el) el.textContent = text; }
+
+  function render() {
+    var r = calculate();
+    // step math lines
+    set('m-blanks', (r.q + r.sp) + ' jerseys × ' + money(n('blank')));
+    set('v-blanks', money(r.blanks));
+    set('m-thread', r.q + ' pieces × ' + money(n('thread')) + ' thread and backing');
+    set('v-thread', money(r.thread));
+    set('m-run', n('stitches').toLocaleString() + ' stitches ÷ ' + n('spm') + ' a minute = ' + r.runMinEach.toFixed(1) + ' min each, × ' + r.q + ' pieces');
+    set('v-run', hm(r.runHours * 60));
+    set('m-transfer', r.q + ' backs × ' + money(n('transfer')));
+    set('v-transfer', money(r.transfer));
+    set('m-labor', '(' + n('minPer') + ' min × ' + r.q + ' + ' + n('minFixed') + ' min) = ' + hm(r.handsMin) + ' at ' + money(n('rate'), { whole: true }) + '/hr');
+    set('v-labor', money(r.labor));
+    set('m-shop', hm(r.runHours * 60) + ' of machine time × ' + money(n('shopRate'), { whole: true }) + '/hr');
+    set('v-shop', money(r.shop));
+    var step = parseFloat(round) || 0;
+    set('m-price', money(r.cost) + ' ÷ ' + (1 - r.m).toFixed(2) + ', fee built in, ' + (step ? 'rounded up to ' + money(r.each) + ' each' : money(r.each) + ' each'));
+    set('v-price', money(r.order));
+    set('m-setup', setupMode === 'line' ? 'Shown once on the quote, at cost' : 'Folded into the cost in step 6, so it earns profit too');
+    set('v-setup', money(r.dig));
+
+    // receipt
+    set('rc-title', mode === 'example' ? 'Jersey order' : 'Your job');
+    set('rc-qty', r.q + ' pieces');
+    set('rc-blanks', money(r.blanks)); set('rc-blanks-s', (r.q + r.sp) + ' incl. ' + r.sp + ' spare');
+    set('rc-thread', money(r.thread)); set('rc-transfer', money(r.transfer));
+    set('rc-labor', money(r.labor)); set('rc-labor-s', hm(r.handsMin));
+    set('rc-shop', money(r.shop)); set('rc-shop-s', hm(r.runHours * 60) + ' machine time');
+    $('#rc-fold-row').hidden = setupMode !== 'fold'; set('rc-fold', money(r.folded));
+    set('rc-cost', money(r.cost));
+    set('rc-profit', money(r.profitPlanned)); set('rc-profit-s', TT.pct(r.m) + ' of the price');
+    set('rc-fee', money(r.feeCovered));
+    set('rc-round', money(r.rounding)); set('rc-round-s', step ? 'to ' + money(r.each) + ' each' : 'none');
+    set('rc-order', money(r.order));
+    $('#rc-setup-row').hidden = setupMode !== 'line'; set('rc-setup', money(r.setupLine));
+    TT.countTo($('#rc-total'), r.total, function (x) { return money(x); });
+    set('rc-each', r.q ? money(r.each) + ' a jersey' + (r.setupLine ? ' + ' + money(r.setupLine) + ' setup' : '') : '');
+
+    peek(money(r.total) + ' \u00b7 keep ' + money(r.keep));
+    // what you keep
+    TT.countTo($('#k-profit'), r.keep, function (x) { return money(x); });
+    set('k-sub', 'After every cost, the card fee on ' + money(r.total) + ' (' + money(r.actualFee) + '), and ' + money(r.labor) + ' paid to you for your time.');
+    var km = $('#k-margin');
+    km.textContent = TT.pct(r.realMargin, 1);
+    km.className = 'stat__v ' + (r.keep < 0 ? 'is-bad' : r.realMargin + 0.005 < r.m ? 'is-warn' : 'is-good');
+    set('k-hourly', r.hourly === null ? '—' : money(r.hourly) + '/hr');
+    $('#keep').className = 'result keep' + (r.keep < 0 ? ' is-bad' : '');
+  }
+
+  function quoteText() {
+    var r = calculate();
+    return 'Hi, here is the quote for your ' + r.q + ' jerseys: the crest stitched on the front and each player’s name and number on the back.\n\n' +
+      money(r.each) + ' each × ' + r.q + ' = ' + money(r.order) + '\n' +
+      (r.setupLine ? 'One-time digitizing for the crest: ' + money(r.setupLine) + ' (not charged again on reorders)\n' : '') +
+      'Total: ' + money(r.total) + '\n\nSend me the final name and number list and I will send a proof before anything is stitched.';
+  }
+
+  /* ---------- modes ---------- */
+  function fill(data) {
+    TT.apply($('#form'), data.fields);
+    round = data.round; setupMode = data.setupMode;
+    TT.setSeg($('#round'), round); TT.setSeg($('#setupMode'), setupMode);
+  }
+  function setMode(m, fromTyping) {
+    mode = m;
+    TT.setSeg($('#mode'), m);
+    if (m === 'example') { fill(EXAMPLE); set('mode-note', 'Illustrative numbers. Change any of them and it becomes your own job, saved on this device.'); }
+    else {
+      if (!fromTyping) fill(mine.load(null) || EXAMPLE);
+      set('mode-note', 'Your numbers, saved on this device. Switch back anytime to see the example.');
+    }
+    render();
+  }
+  var save = TT.debounce(function () { if (mode === 'mine') mine.save({ fields: TT.collect($('#form')), round: round, setupMode: setupMode }); }, 250);
+  function edited() { if (mode === 'example') setMode('mine', true); render(); save(); }
+
+  function init() {
+    TT.seg($('#mode'), function (v) { setMode(v); });
+    TT.seg($('#round'), function (v) { round = v; edited(); });
+    TT.seg($('#setupMode'), function (v) { setupMode = v; edited(); });
+    $('#form').addEventListener('input', edited);
+    $('#copy-quote').addEventListener('click', function () { TT.copy(quoteText(), this, 'Quote copied. Add their name and send.'); });
+    $('#print').addEventListener('click', function () { window.print(); });
+    setMode(mine.load(null) ? 'mine' : 'example');
+  }
+  init();
+})();
+</script>
+</body>
+</html>
