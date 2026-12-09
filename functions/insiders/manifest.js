@@ -78,7 +78,7 @@ export const ITEMS = [
     // until both are true; a hidden entry 404s in the download endpoints.
     slug: 'gang-sheet-builder',
     title: 'DTF Gang Sheet Builder',
-    category: 'Production & Troubleshooting',
+    category: 'DTF',
     type: 'tool',
     description: 'Lay out a gang sheet without wasting transfers. (Not loaded yet.)',
     fileKey: null, // TBD on hookup day, once the in-membership deliverable is chosen
