@@ -55,7 +55,7 @@ function lockedPage(email) {
     your access, no new account needed.
   </p>
   <p style="margin-top:28px;">
-    <a href="https://payhip.com/b/58Ek4" style="display:inline-block;background:#2D7A4F;color:#fff;padding:12px 22px;border-radius:6px;text-decoration:none;">Manage or restart my membership</a>
+    <a href="https://payhip.com/TripleThreadLabs/b-account/settings?tab=subscriptions" style="display:inline-block;background:#2D7A4F;color:#fff;padding:12px 22px;border-radius:6px;text-decoration:none;">Manage or restart my membership</a>
     <a href="/insiders/api/signout" style="display:inline-block;margin-left:12px;color:#C9C9C4;">Sign out</a>
   </p>
 </main>
