@@ -124,7 +124,7 @@ export async function onRequestPost(context) {
 
   // Tentative lifecycle handling: only act on words we actually see in a
   // real payload. 'paid' is the one event the task spec guarantees.
-  if (type.includes('refund') || type.includes('cancel')) {
+  if (type.includes('refund') || type.includes('cancel') || type.includes('deleted')) {
     await env.DB.prepare(
       `UPDATE members SET status = 'canceled', updated_at = ? WHERE email = ?`,
     ).bind(now, email).run();
