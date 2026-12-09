@@ -102,5 +102,40 @@ export async function onRequest(context) {
   // Stash who this is for any downstream function that wants it.
   context.data.insidersUser = session.user;
   context.data.insidersMember = session.member;
-  return next();
+  const res = await next();
+  return personalize(res, session);
+}
+
+// Fill [data-member="..."] slots in member pages with the signed-in member's
+// own details, so nobody sees a hardcoded name. The members table has no
+// name column, so the email stands in for one.
+function personalize(res, session) {
+  const type = res.headers.get('Content-Type') || '';
+  if (!type.includes('text/html')) return res;
+
+  const email = (session.user && session.user.email) || '';
+  const member = session.member || {};
+  const joined = member.joined_at ? new Date(member.joined_at * 1000) : null;
+  const fmt = (opts) => joined.toLocaleDateString('en-US', { ...opts, timeZone: 'UTC' });
+  const values = {
+    email: email || 'Member',
+    initial: (email.charAt(0) || 'M').toUpperCase(),
+    since: joined ? `Member since ${fmt({ month: 'long', year: 'numeric' })}` : 'Insider',
+    'since-short': joined ? fmt({ month: 'short', year: 'numeric' }).toUpperCase() : '\u2014',
+    status: { active: 'Active', past_due: 'Payment due', canceled: 'Canceled' }[member.status] || 'Active',
+  };
+
+  const out = new HTMLRewriter()
+    .on('[data-member]', {
+      element(el) {
+        const key = el.getAttribute('data-member');
+        if (Object.prototype.hasOwnProperty.call(values, key)) el.setInnerContent(values[key]);
+      },
+    })
+    .transform(res);
+
+  // Personalized now, so keep it out of shared caches.
+  const headers = new Headers(out.headers);
+  headers.set('Cache-Control', 'private, no-store');
+  return new Response(out.body, { status: out.status, statusText: out.statusText, headers });
 }

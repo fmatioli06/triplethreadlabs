@@ -8,7 +8,7 @@
 <title>Triple Thread Insiders</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet" />
 <style>
   :root{
     --green:#2D7A4F;
@@ -546,21 +546,34 @@
   }
 </style>
 <meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="/insiders/assets/site-header.css">
 </head>
 <body>
 
-<header class="site-header">
-  <div class="header-inner">
-    <div class="brand">
-      <div class="logo-mark" aria-hidden="true"><span></span><span></span><span></span></div>
-      <div class="brand-name">Triple Thread Insiders<small>Triple Thread Labs</small></div>
-    </div>
-    <div class="header-actions">
-      <span class="header-price">Founding: $12/month</span>
-      <a href="/insiders/signin/" style="color:#7FC79A; font-weight:600; margin-left:16px;">Member sign in</a>
-    </div>
-  </div>
+<header class="ttl-header">
+  <a href="/" class="ttl-logo" aria-label="Triple Thread Labs home"><span class="ttl-logo__mark" aria-hidden="true"><span></span><span></span><span></span></span><span class="ttl-logo__text"><span class="ttl-logo__triple">Triple</span><span class="ttl-logo__word"><span class="ttl-logo__thread">thread</span><span class="ttl-logo__labs">labs</span><span class="ttl-logo__dot">.</span></span></span></a>
+  <a class="ttl-tag" href="/insiders/">Insiders</a>
+  <nav class="ttl-nav" aria-label="Primary">
+    <a class="ttl-nav__item" href="/tools/">Tools</a>
+    <a class="ttl-nav__item" href="/guides/">Guides</a>
+    <a class="ttl-nav__item" href="/embroidery-pricing-calculator/">Embroidery calc</a>
+    <a class="ttl-nav__item" href="/dtf-pricing-calculator/">DTF calc</a>
+    <a class="ttl-nav__item" href="/about/">About</a>
+    <a class="ttl-nav__item is-current" href="/insiders/" aria-current="page">Insiders</a>
+    <a class="ttl-cta" href="/insiders/signin/">Member sign in</a>
+  </nav>
+  <button class="ttl-toggle" id="ttlToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="ttlOverlay"><span></span><span></span><span></span></button>
 </header>
+<div class="ttl-overlay" id="ttlOverlay">
+  <button class="ttl-overlay__close" id="ttlClose" type="button" aria-label="Close menu">&times;</button>
+  <a href="/tools/">Tools</a>
+  <a href="/guides/">Guides</a>
+  <a href="/embroidery-pricing-calculator/">Free embroidery calculator</a>
+  <a href="/dtf-pricing-calculator/">Free DTF calculator</a>
+  <a href="/about/">About</a>
+  <a href="/insiders/">Insiders</a>
+  <a class="ttl-overlay__member" href="/insiders/signin/">Member sign in</a>
+</div>
 
 <main>
 
@@ -722,5 +735,6 @@
   });
 })();
 </script>
+<script src="/insiders/assets/site-header.js"></script>
 </body>
 </html>

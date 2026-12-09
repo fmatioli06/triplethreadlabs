@@ -1,0 +1,57 @@
+/* Main-site header for every Insiders page, so moving between triplethreadlabs.com
+   and the member area feels like one site. Copied from /assets/styles.css
+   (logo, nav, CTA, mobile overlay) and scoped under .ttl-* so it can't clash
+   with page styles. Needs Oswald, DM Sans, and Playfair Display italic 700. */
+
+.ttl-header{
+  --ttl-black:#111111; --ttl-mid:#888480; --ttl-ink:#F0EFEC; --ttl-green:#2D7A4F; --ttl-green-mid:#3A9962;
+  height:68px; display:flex; align-items:center; gap:16px; padding:0 40px;
+  background:var(--ttl-black); border-bottom:1px solid rgba(255,255,255,.09);
+  position:relative; z-index:20; font-family:"DM Sans",system-ui,sans-serif;
+}
+.ttl-header a{text-decoration:none}
+
+/* Logo */
+.ttl-logo{display:flex; align-items:center; gap:10px; flex:none}
+.ttl-logo__mark{display:flex; flex-direction:column; gap:3px; flex-shrink:0}
+.ttl-logo__mark span{display:block; height:2px; border-radius:100px; background:#DDDBD7}
+.ttl-logo__mark span:nth-child(1){width:38px}
+.ttl-logo__mark span:nth-child(2){width:27px; background:var(--ttl-green-mid)}
+.ttl-logo__mark span:nth-child(3){width:17px}
+.ttl-logo__text{display:flex; flex-direction:column; gap:2px}
+.ttl-logo__triple{font-family:"Oswald",sans-serif; font-weight:700; font-size:9px; letter-spacing:2.5px; text-transform:uppercase; color:var(--ttl-mid); line-height:1.2}
+.ttl-logo__word{display:flex; align-items:baseline; line-height:1; gap:4px}
+.ttl-logo__thread{font-family:"Playfair Display",serif; font-style:italic; font-weight:700; font-size:21px; color:var(--ttl-ink)}
+.ttl-logo__labs{font-weight:700; font-size:21px; letter-spacing:-.3px; color:var(--ttl-ink)}
+.ttl-logo__dot{font-weight:700; font-size:21px; color:var(--ttl-green-mid)}
+
+/* "Insiders" tag next to the logo: you're in the member part of the same site */
+.ttl-tag{font-family:"Oswald",sans-serif; font-weight:600; font-size:10.5px; letter-spacing:2px; text-transform:uppercase;
+  color:#7FD3A0; border:1px solid rgba(58,153,98,.55); background:rgba(45,122,79,.14); border-radius:999px; padding:4px 10px 3px; white-space:nowrap}
+
+/* Nav */
+.ttl-nav{margin-left:auto; display:flex; align-items:center; gap:30px}
+.ttl-nav__item{font-family:"Oswald",sans-serif; font-weight:500; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--ttl-mid); transition:color 150ms ease}
+.ttl-nav__item:hover,.ttl-nav__item.is-current{color:var(--ttl-ink)}
+.ttl-cta{font-family:"Oswald",sans-serif; font-weight:600; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:#fff;
+  background:var(--ttl-green); padding:9px 16px; border-radius:6px; transition:background 150ms ease; white-space:nowrap; border:0; cursor:pointer; line-height:1.5}
+.ttl-cta:hover{background:var(--ttl-green-mid)}
+.ttl-cta--ghost{background:transparent; border:1px solid rgba(255,255,255,.25)}
+.ttl-cta--ghost:hover{background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.5)}
+
+/* Mobile */
+.ttl-toggle{display:none; margin-left:auto; flex-direction:column; gap:4px; width:44px; height:44px; align-items:center; justify-content:center; background:none; border:0; cursor:pointer; padding:0}
+.ttl-toggle span{display:block; width:20px; height:1.5px; background:var(--ttl-ink)}
+.ttl-overlay{display:none; position:fixed; inset:0; background:#111; z-index:200; padding:24px 20px; flex-direction:column; gap:28px}
+.ttl-overlay.is-open{display:flex}
+.ttl-overlay__close{align-self:flex-end; color:#fff; font-size:28px; line-height:1; background:none; border:0; cursor:pointer; width:44px; height:44px}
+.ttl-overlay a,.ttl-overlay button.ttl-overlay__link{font-family:"Oswald",sans-serif; font-weight:500; font-size:18px; letter-spacing:2px; text-transform:uppercase; color:#F0EFEC; text-decoration:none; background:none; border:0; padding:0; text-align:left; cursor:pointer}
+.ttl-overlay .ttl-overlay__member{color:#7FD3A0}
+
+@media (max-width:900px){
+  .ttl-header{padding:0 20px; height:58px}
+  .ttl-nav{display:none}
+  .ttl-toggle{display:flex}
+}
+@media (max-width:380px){ .ttl-tag{display:none} }
+@media print{ .ttl-header,.ttl-overlay{display:none!important} }

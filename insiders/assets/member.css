@@ -294,3 +294,8 @@ table.data tr:hover td{background:var(--surface-2)}
 @media (max-width:960px){.peek{display:flex}.page{padding-bottom:110px}}
 @media (max-width:480px){.show-sm{display:inline}}
 @media print{.peek{display:none!important}}
+
+/* Back link under the shared site header on member tool pages */
+.crumb{display:inline-flex;align-items:center;gap:6px;min-height:40px;margin:-8px 0 12px;color:var(--ink-2);font-size:14px;font-weight:700;text-decoration:none}
+.crumb:hover{color:var(--ink)}
+.crumb svg{width:16px;height:16px}
