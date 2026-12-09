@@ -29,7 +29,8 @@
 //   event, period_end = now + 1 calendar month (an ESTIMATE; Payhip owns
 //   the real renewal date), payhip_order_id from the event.
 
-import { normalizeEmail, nowSeconds, timingSafeEqual } from '../_lib/crypto.js';
+import { normalizeEmail, nowSeconds, timingSafeEqual, randomToken, sha256Hex } from '../_lib/crypto.js';
+import { MAGIC_LINK_TTL_SECONDS } from '../_lib/auth.js';
 
 function addOneMonth(epochSeconds) {
   const d = new Date(epochSeconds * 1000);
@@ -78,6 +79,67 @@ function extractEvent(payload) {
     data.id, data.order_id, data.subscription_id, payload.order_id, payload.id,
   );
   return { eventType: String(eventType), email, productId, orderId, productKeys };
+}
+
+// Welcome email for a brand-new member, sent by us (Resend) the moment the
+// join lands. Payhip's own email points at the Payhip product page, which is
+// a dead end for a member looking for the shelf; this one carries a one-click
+// sign-in link straight to the shelf plus the shelf address to bookmark.
+// Best effort: a failed send must never fail the webhook.
+async function sendWelcomeEmail(env, request, email, now) {
+  if (!env.RESEND_API_KEY || !env.MAIL_FROM) return;
+  try {
+    const rawToken = randomToken();
+    const tokenHash = await sha256Hex(rawToken);
+    await env.DB.prepare(
+      'INSERT INTO magic_links (token_hash, email, expires_at, used_at, created_at) VALUES (?, ?, ?, NULL, ?)',
+    )
+      .bind(tokenHash, email, now + MAGIC_LINK_TTL_SECONDS, now)
+      .run();
+
+    const origin = new URL(request.url).origin;
+    const link = `${origin}/insiders/api/signin-verify?token=${encodeURIComponent(rawToken)}`;
+    const shelf = `${origin}/insiders/shelf/`;
+    const html = [
+      '<p>You&rsquo;re in. Welcome to Triple Thread Insiders.</p>',
+      '<p>Your member shelf is where everything lives: templates, tools, and walkthroughs for your shop, in one place.</p>',
+      `<p><a href="${link}">Open your shelf</a> &mdash; this sign-in link works once and expires in 15 minutes. After you click it, this browser stays signed in for 30 days.</p>`,
+      `<p>Bookmark the shelf: <a href="${shelf}">${shelf}</a>. Any time you need back in, open it and request a fresh sign-in link with this email.</p>`,
+      '<p>&mdash; Felipe, Triple Thread Labs</p>',
+    ].join('\n');
+    const text = [
+      "You're in. Welcome to Triple Thread Insiders.",
+      '',
+      'Your member shelf is where everything lives: templates, tools, and walkthroughs for your shop, in one place.',
+      '',
+      `Open your shelf: ${link}`,
+      'This sign-in link works once and expires in 15 minutes. After you click it, this browser stays signed in for 30 days.',
+      '',
+      `Bookmark the shelf: ${shelf}`,
+      'Any time you need back in, open it and request a fresh sign-in link with this email.',
+      '',
+      '- Felipe, Triple Thread Labs',
+    ].join('\n');
+
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${env.RESEND_API_KEY}`,
+        'Content-Type': 'application/json',
+        'User-Agent': 'Mozilla/5.0 (compatible; TTL-Insiders/1.0)',
+      },
+      body: JSON.stringify({
+        from: env.MAIL_FROM,
+        to: email,
+        subject: 'Welcome to Triple Thread Insiders: your shelf is ready',
+        html,
+        text,
+      }),
+    });
+    if (!res.ok) console.error('insiders welcome email failed', res.status);
+  } catch (err) {
+    console.error('insiders welcome email error', err && err.message ? err.message : err);
+  }
 }
 
 export async function onRequestPost(context) {
@@ -159,7 +221,12 @@ export async function onRequestPost(context) {
     return Response.json({ ok: true, action: 'past-due' });
   }
 
-  // Default path: treat it as a payment. Upsert as active.
+  // Default path: treat it as a payment. Upsert as active. A member row
+  // that does not exist yet means a brand-new join: send our welcome email.
+  const existing = await env.DB.prepare('SELECT email FROM members WHERE email = ?')
+    .bind(email)
+    .first();
+
   await env.DB.prepare(
     'INSERT INTO users (email, created_at) VALUES (?, ?) ON CONFLICT (email) DO NOTHING',
   ).bind(email, now).run();
@@ -175,6 +242,8 @@ export async function onRequestPost(context) {
   )
     .bind(email, event.orderId ? String(event.orderId) : null, now, addOneMonth(now), now)
     .run();
+
+  if (!existing) await sendWelcomeEmail(env, request, email, now);
 
   return Response.json({ ok: true, action: 'activated' });
 }
