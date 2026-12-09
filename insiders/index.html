@@ -775,6 +775,14 @@
       if(note){ note.scrollIntoView({behavior:"smooth", block:"nearest"}); }
     });
   });
+  // Remember this browser just started an Insiders join, so the shared
+  // thank-you page (one redirect for every product) can show its Insiders
+  // version after checkout instead of the generic download message.
+  document.querySelectorAll('a[href*="payhip.com/order?link=58Ek4"]').forEach(function(btn){
+    btn.addEventListener("click", function(){
+      try { localStorage.setItem("ttl_insiders_joined", String(Date.now())); } catch(e){}
+    });
+  });
 })();
 </script>
 </body>

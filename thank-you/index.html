@@ -187,7 +187,29 @@ fbq('track', 'Lead');
   // Purchases (Payhip redirect) land here with ?src=order — one shared
   // redirect URL for every product, so swap the copy client-side instead
   // of needing a page per product.
-  if (new URLSearchParams(location.search).get('src') === 'order') {
+  // Insiders joins get a dedicated version: the join page plants a fresh
+  // localStorage flag when a join button is clicked.
+  var insidersJoined = false;
+  try {
+    var joinedTs = parseInt(localStorage.getItem('ttl_insiders_joined') || '0', 10);
+    if (joinedTs && (Date.now() - joinedTs) < 2 * 60 * 60 * 1000) insidersJoined = true;
+    if (insidersJoined) localStorage.removeItem('ttl_insiders_joined');
+  } catch (e) {}
+
+  if (new URLSearchParams(location.search).get('src') === 'order' && insidersJoined) {
+    document.title = "You're in — Triple Thread Insiders";
+    document.getElementById('tyHeadline').textContent = "You're in.";
+    document.getElementById('tySub').textContent = "Welcome to Triple Thread Insiders. Your shelf is ready: open it, sign in with the email you joined with, and bookmark it. That is where everything lives.";
+
+    document.getElementById('tyNudge1Icon').innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>';
+    document.getElementById('tyNudge1Title').textContent = 'Your member shelf';
+    document.getElementById('tyNudge1Desc').textContent = 'Templates, tools, and walkthroughs for your shop in one place, with new additions shaped by member requests.';
+    document.getElementById('tyNudge1Link').textContent = 'Open your shelf →';
+    document.getElementById('tyNudge1Link').href = '/insiders/shelf/';
+
+    document.getElementById('tyNudge2').style.display = 'none';
+    document.getElementById('tyNudge3').style.display = 'none';
+  } else if (new URLSearchParams(location.search).get('src') === 'order') {
     document.title = "You're all set — Triple Thread Labs";
     document.getElementById('tyHeadline').textContent = "You're all set.";
     document.getElementById('tySub').textContent = "Check your email for your download link and receipt. If it doesn't show up in a few minutes, check spam before reaching out.";
