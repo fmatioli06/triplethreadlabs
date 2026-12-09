@@ -2,247 +2,425 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
 <title>The Rush Request Playbook | Triple Thread Insiders</title>
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-<style>  :root{
-    --bg:#272727; --panel:#303030; --panel-2:#2b2b2b; --line:#454545;
-    --text:#f2f1ec; --muted:#bcbbb4;
-    --green:#2D7A4F; --green-bright:#3A9962; --green-soft:rgba(45,122,79,.22);
-    --amber:#c98f2d; --radius:14px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-  body{background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;font-size:16px;line-height:1.5;padding:0 14px 44px}
-  .wrap{max-width:680px;margin:0 auto}
-  header{padding:26px 2px 6px}
-  .tag{display:inline-block;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#fff;background:var(--green);padding:5px 10px 4px;border-radius:6px;margin-bottom:12px}
-  h1{font-family:'Oswald',sans-serif;font-weight:600;font-size:30px;line-height:1.12;text-transform:uppercase;letter-spacing:.01em}
-  .sub{color:var(--muted);margin-top:8px;font-size:15px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px;margin-top:16px}
-  h2{font-family:'Oswald',sans-serif;font-weight:600;font-size:19px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
-  h3{font-family:'Oswald',sans-serif;font-weight:600;font-size:15px;letter-spacing:.05em;text-transform:uppercase;color:var(--green-bright);margin-bottom:6px}
-  p{margin-bottom:10px}
-  .muted{color:var(--muted);font-size:14.5px}
-  .msg{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:14px;white-space:pre-wrap;font-size:15px;line-height:1.55;margin:10px 0}
-  .btn{display:inline-block;background:var(--green);color:#fff;border:none;border-radius:9px;padding:11px 18px;font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;text-decoration:none}
-  .btn:hover{background:var(--green-bright)}
-  .btn-ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
-  .btn-ghost:hover{border-color:var(--green-bright);background:var(--panel-2)}
-  .copied-note{color:var(--green-bright);font-size:13.5px;margin-left:10px;opacity:0;transition:opacity .2s}
-  .copied-note.show{opacity:1}
-  label{display:block;font-size:13.5px;color:var(--muted);margin:12px 0 5px}
-  input[type=number],input[type=text],input[type=date]{
-    width:100%;background:var(--panel-2);border:1px solid var(--line);border-radius:9px;
-    color:var(--text);font-size:16px;padding:11px 12px;font-family:'DM Sans',sans-serif;
-  }
-  input:focus{outline:2px solid var(--green-bright);outline-offset:0;border-color:var(--green-bright)}
-  .row{display:flex;gap:10px}
-  .row>div{flex:1}
-  .unknown{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:var(--muted)}
-  .unknown input{width:18px;height:18px;accent-color:var(--green)}
-  .result{background:var(--panel-2);border:1px solid var(--green-bright);border-radius:10px;padding:16px 14px;margin-top:16px}
-  .result .big{font-family:'Oswald',sans-serif;font-size:30px;font-weight:600}
-  .result.neg{border-color:var(--amber)}
-  .steps{counter-reset:step;list-style:none}
-  .steps li{padding:7px 0 7px 34px;position:relative}
-  .steps li::before{counter-increment:step;content:counter(step);position:absolute;left:0;top:6px;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;font-family:'Oswald',sans-serif;font-size:13px;display:flex;align-items:center;justify-content:center}
-  .foot{margin-top:22px;color:var(--muted);font-size:14px}
-  .foot a{color:var(--green-bright)}
-  .yn{display:flex;gap:8px;margin:8px 0 4px}
-  .yn button{flex:1;padding:12px;border-radius:9px;border:1px solid var(--line);background:var(--panel-2);color:var(--text);font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.06em;cursor:pointer}
-  .yn button.sel-yes{background:var(--green);border-color:var(--green-bright);color:#fff}
-  .yn button.sel-no{background:var(--amber);border-color:var(--amber);color:#fff}
-  .check{list-style:none}
-  .check li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--panel-2)}
-  .check li:last-child{border-bottom:none}
-  .check input{width:19px;height:19px;margin-top:2px;accent-color:var(--green)}
-  @media (max-width:520px){h1{font-size:25px}.row{flex-direction:column;gap:0}}
-
-  .verdict{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:12px;font-size:15px}
-  .verdict.yes{border-color:var(--green-bright)}
-  .verdict.no{border-color:var(--amber)}
-  .calc-out .line{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--line)}
-  .calc-out .line:last-child{border-bottom:none}
-  .calc-out .total{font-family:'Oswald',sans-serif;font-size:19px}
+<link rel="stylesheet" href="/insiders/assets/member.css">
+<style>
+  .q{padding:14px 0;border-bottom:1px solid var(--line)}
+  .q:first-of-type{padding-top:0}
+  .q:last-of-type{border-bottom:0}
+  .q__text{font-weight:700;margin-bottom:4px}
+  .q__hint{font-size:13px;color:var(--ink-3);margin-bottom:10px}
+  .q .seg{max-width:280px}
+  .timeline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px;font-size:14px;color:var(--ink-2)}
+  .timeline strong{color:var(--ink)}
+  .squeeze{height:8px;border-radius:999px;background:var(--bg-2);overflow:hidden;margin-top:10px;position:relative}
+  .squeeze span{display:block;height:100%;background:linear-gradient(90deg,var(--amber),#E58A5C);border-radius:999px;transition:width .3s}
+  .prem-custom{margin-top:10px;max-width:220px}
+  .summary-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+  .summary-row:last-child{border-bottom:0}
+  .summary-row span:first-child{color:var(--ink-2)}
+  .status-dot{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+  .status-dot::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ink-3)}
+  .status-dot.is-good{color:var(--green-bright)} .status-dot.is-good::before{background:var(--green-bright)}
+  .status-dot.is-warn{color:var(--amber)} .status-dot.is-warn::before{background:var(--amber)}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <span class="tag">Triple Thread Insiders</span>
-    <h1>The Rush Request Playbook</h1>
-    <p class="sub">Decide fast, price the rush honestly, answer the customer. Three steps, top to bottom.</p>
-  </header>
-
-  <div class="card">
-    <h2>1. The quick decision</h2>
-    <p><strong>Can I fit this into my available production time?</strong></p>
-    <div class="yn" data-q="q1"><button type="button" data-v="yes">Yes</button><button type="button" data-v="no">No</button></div>
-    <p><strong>Can I obtain the materials with enough time to finish?</strong></p>
-    <div class="yn" data-q="q2"><button type="button" data-v="yes">Yes</button><button type="button" data-v="no">No</button></div>
-    <p><strong>Can I meet the deadline without breaking existing commitments?</strong></p>
-    <div class="yn" data-q="q3"><button type="button" data-v="yes">Yes</button><button type="button" data-v="no">No</button></div>
-    <div class="verdict" id="verdict" hidden></div>
+<header class="tt-header">
+  <div class="tt-header__inner">
+    <a class="brand" href="/insiders/shelf/" aria-label="Triple Thread Insiders shelf">
+      <div class="logo-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="brand-name">Triple Thread Insiders<small>Member tool</small></div>
+    </a>
+    <a class="tt-header__back" href="/insiders/shelf/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span class="hide-sm">Back to the shelf</span><span class="show-sm">Shelf</span></a>
   </div>
+</header>
 
-  <div class="card">
-    <h2>2. The rush fee</h2>
-    <p class="muted">Three separate parts. The labor already inside the normal price is not counted again. Additional rush labor means hours outside your normal schedule, or work the rush itself creates.</p>
-    <label for="normal">Normal order price, in dollars</label>
-    <input type="number" id="normal" min="0" step="0.01" inputmode="decimal" placeholder="0.00">
-    <label for="ship">Additional cost: expedited shipping, in dollars</label>
-    <input type="number" id="ship" min="0" step="0.01" inputmode="decimal" placeholder="0.00">
-    <div class="row">
-      <div><label for="hours">Additional rush hours</label><input type="number" id="hours" min="0" step="0.25" inputmode="decimal" placeholder="0"></div>
-      <div><label for="rate">Your hourly rate, in dollars</label><input type="number" id="rate" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+<main class="page">
+  <section class="hero">
+    <div class="hero__text">
+      <div class="eyebrow">Customers &amp; Payments &middot; Member tool</div>
+      <h1>The Rush Request Playbook</h1>
+      <p class="hero__lede">A customer wants it sooner. Decide in three questions, price the rush so you're not paying for it, run the safety check, and send the reply. Top to bottom, about two minutes.</p>
+      <div class="saved-note">Saves on this device as you type</div>
     </div>
-    <label for="othercost">Additional cost: anything else the rush causes, in dollars</label>
-    <input type="number" id="othercost" min="0" step="0.01" inputmode="decimal" placeholder="0.00">
-    <label for="premium">Rush premium you choose to add, in dollars (zero is a valid choice)</label>
-    <input type="number" id="premium" min="0" step="0.01" inputmode="decimal" placeholder="0.00">
-    <div class="calc-out" style="margin-top:14px">
-      <div class="line"><span>Additional costs caused by the rush</span><span id="out-addl">$0.00</span></div>
-      <div class="line"><span>Rush fee (additional costs + premium)</span><span id="out-fee">$0.00</span></div>
-      <div class="line total"><span>Final customer total</span><span id="out-total">$0.00</span></div>
+    <div class="hero__actions no-print">
+      <button class="btn btn--quiet" type="button" id="new-rush">Start a new request</button>
+      <a class="btn btn--ghost" href="/insiders/api/download/rush-playbook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Printable PDF</a>
     </div>
-    <p style="margin-top:12px"><button class="btn btn-ghost" id="load-example" type="button">Load the worked example</button></p>
-    <p class="muted">The example: 20 polos needed in three days instead of ten. Normal price $300. The rush adds $18 expedited shipping and 3 evening hours at $50, so additional costs are $168. No premium, so the fee is $168 and the total is $468. Quoting less than the $168 means choosing to absorb part of the rush cost. Say so out loud if you do.</p>
-    <p class="muted">Collect the full amount, fee included, before production starts.</p>
+  </section>
+
+  <div class="sample-banner" id="sample-banner" hidden>
+    <span>Worked example loaded: 20 polos wanted in 3 days instead of 10. Swap in your own request.</span>
+    <button class="btn btn--ghost btn--sm" type="button" id="banner-clear">Clear and start mine</button>
   </div>
 
-  <div class="card">
-    <h2>3. Before you say yes</h2>
-    <ul class="check">
-      <li><input type="checkbox"><span>Deadline written down as a date and a time</span></li>
-      <li><input type="checkbox"><span>Materials in hand, or delivery confirmed with a buffer day</span></li>
-      <li><input type="checkbox"><span>Proof approved by the customer in writing</span></li>
-      <li><input type="checkbox"><span>Capacity confirmed: what this job moves, and that the move is safe</span></li>
-      <li><input type="checkbox"><span>Rush fee quoted as its own line and agreed</span></li>
-      <li><input type="checkbox"><span>Full payment collected before production starts</span></li>
-      <li><input type="checkbox"><span>A plan for what happens if something breaks mid-job</span></li>
-    </ul>
-  </div>
+  <div class="layout">
+    <div class="stack" id="form">
+      <section class="panel">
+        <div class="panel__head"><span class="step">1</span><h2>The quick decision</h2></div>
+        <div class="q">
+          <div class="q__text">Can I fit this into my available production time?</div>
+          <div class="q__hint">Count real machine and hands-on hours between now and the date, not hope.</div>
+          <div class="seg seg--yn" data-q="q1"><button data-v="yes">Yes</button><button data-v="no">No</button></div>
+        </div>
+        <div class="q">
+          <div class="q__text">Can I get the materials in time to finish?</div>
+          <div class="q__hint">Blanks, thread colors, backing, transfers. Confirmed delivery, plus a buffer day.</div>
+          <div class="seg seg--yn" data-q="q2"><button data-v="yes">Yes</button><button data-v="no">No</button></div>
+        </div>
+        <div class="q">
+          <div class="q__text">Can I meet it without breaking a promise to someone else?</div>
+          <div class="q__hint">If this job pushes another customer late, the answer is no.</div>
+          <div class="seg seg--yn" data-q="q3"><button data-v="yes">Yes</button><button data-v="no">No</button></div>
+        </div>
+        <div id="verdict"></div>
+      </section>
 
-  <div class="card">
-    <h2>4. Replies</h2>
-    <div class="row">
-      <div><label for="deadline">Requested deadline</label><input type="text" id="deadline" placeholder="e.g. Friday at noon"></div>
-      <div><label for="earliest">Earliest date you can promise</label><input type="text" id="earliest" placeholder="e.g. next Tuesday"></div>
+      <section class="panel">
+        <div class="panel__head"><span class="step">2</span><h2>The request</h2></div>
+        <div class="grid-2">
+          <div class="field">
+            <label class="field__label" for="customer">Customer first name</label>
+            <div class="input"><input type="text" id="customer" data-save placeholder="Dana" autocomplete="off"></div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="job">The job</label>
+            <div class="input"><input type="text" id="job" data-save placeholder="20 embroidered polos" autocomplete="off"></div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label class="field__label" for="deadline">They want it by</label>
+            <div class="input"><input type="date" id="deadline" data-save></div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="turnaround">Your normal turnaround</label>
+            <div class="input"><input type="text" inputmode="numeric" id="turnaround" data-save placeholder="10"><span class="input__suf">days</span></div>
+          </div>
+        </div>
+        <div id="timeline"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel__head"><span class="step">3</span><h2>Price the rush</h2></div>
+        <p class="panel__intro">The labor already inside your normal price is not counted again. Rush hours are time outside your normal schedule, or work the rush itself creates.</p>
+        <div class="field">
+          <label class="field__label" for="normal">Normal price for this job</label>
+          <div class="input"><span class="input__pre">$</span><input type="text" inputmode="decimal" id="normal" data-save placeholder="300"></div>
+        </div>
+        <hr class="divider">
+        <div class="field">
+          <label class="field__label" for="ship">Expedited shipping on materials</label>
+          <div class="input"><span class="input__pre">$</span><input type="text" inputmode="decimal" id="ship" data-save placeholder="18"></div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label class="field__label" for="hours">Extra rush hours</label>
+            <div class="input"><input type="text" inputmode="decimal" id="hours" data-save placeholder="3"><span class="input__suf">hrs</span></div>
+            <div class="field__hint">Evenings, weekends, the shuffle of moving other jobs.</div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="rate">Your hourly rate</label>
+            <div class="input"><span class="input__pre">$</span><input type="text" inputmode="decimal" id="rate" data-save placeholder="50"><span class="input__suf">/hr</span></div>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field__label" for="othercost">Anything else the rush causes <span class="opt">optional</span></label>
+          <div class="input"><span class="input__pre">$</span><input type="text" inputmode="decimal" id="othercost" data-save placeholder="0"></div>
+          <div class="field__hint">Faster return shipping, a local blank at retail price, outsourced digitizing on a rush.</div>
+        </div>
+        <hr class="divider">
+        <div class="field">
+          <div class="field__label">Rush premium on top <span class="opt">your call, zero is fine</span></div>
+          <div class="seg" id="premium-seg" data-value="0">
+            <button data-v="0">None</button><button data-v="10">10%</button><button data-v="20">20%</button><button data-v="30">30%</button><button data-v="custom">$ amount</button>
+          </div>
+          <div class="input prem-custom" id="prem-custom-wrap" hidden><span class="input__pre">$</span><input type="text" inputmode="decimal" id="premium" data-save placeholder="25"></div>
+          <div class="field__hint" id="prem-hint">A percent of the normal price. It pays for the stress and the jobs you pushed back.</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel__head"><span class="step">4</span><h2>Before you say yes</h2><span class="panel__aside" style="font-size:13px;color:var(--ink-3)" id="check-count">0 of 7</span></div>
+        <div class="progress" style="margin-bottom:8px"><span id="check-bar" style="width:0"></span></div>
+        <ul class="checklist" id="checklist">
+          <li><label><input type="checkbox" data-save id="c1"><span>Deadline written down as a date and a time<small>"Friday" means noon to one person and 5pm to another.</small></span></label></li>
+          <li><label><input type="checkbox" data-save id="c2"><span>Materials in hand, or delivery confirmed with a buffer day</span></label></li>
+          <li><label><input type="checkbox" data-save id="c3"><span>Proof approved by the customer in writing</span></label></li>
+          <li><label><input type="checkbox" data-save id="c4"><span>Capacity confirmed<small>You know what this job moves, and that the move is safe.</small></span></label></li>
+          <li><label><input type="checkbox" data-save id="c5"><span>Rush fee quoted as its own line and agreed</span></label></li>
+          <li><label><input type="checkbox" data-save id="c6"><span>Full payment collected before production starts</span></label></li>
+          <li><label><input type="checkbox" data-save id="c7"><span>A plan if something breaks mid-job<small>A spare blank, a backup needle and bobbin case, who you'd call.</small></span></label></li>
+        </ul>
+      </section>
+
+      <section class="panel">
+        <div class="panel__head"><span class="step">5</span><h2>The reply</h2></div>
+        <div class="tabs" role="tablist" id="tabs">
+          <button role="tab" aria-selected="true" data-tab="accept">Accept with fee</button>
+          <button role="tab" aria-selected="false" data-tab="decline">Decline the date</button>
+          <button role="tab" aria-selected="false" data-tab="offer">Offer a later date</button>
+        </div>
+        <div class="field" id="earliest-field" hidden>
+          <label class="field__label" for="earliest">Earliest date you can promise</label>
+          <div class="inline-actions">
+            <div class="input" style="flex:1;min-width:200px"><input type="date" id="earliest" data-save></div>
+            <button class="btn btn--ghost btn--sm" type="button" id="use-normal">Use my normal turnaround</button>
+          </div>
+        </div>
+        <div class="msg" id="reply" aria-live="polite"></div>
+        <div id="reply-note"></div>
+        <div class="msg__meta">
+          <button class="btn btn--primary" type="button" id="copy-reply"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Copy reply</button>
+          <span class="count" id="blank-count"></span>
+        </div>
+      </section>
     </div>
-    <h3 style="margin-top:16px">Accept, with the fee</h3>
-    <div class="msg" id="reply-accept"></div>
-    <button class="btn" data-copy="accept" type="button">Copy message</button><span class="copied-note" id="note-accept">Copied</span>
-    <h3 style="margin-top:18px">Decline the deadline</h3>
-    <div class="msg" id="reply-decline"></div>
-    <button class="btn btn-ghost" data-copy="decline" type="button">Copy message</button><span class="copied-note" id="note-decline">Copied</span>
-    <h3 style="margin-top:18px">Offer the earliest date</h3>
-    <div class="msg" id="reply-offer"></div>
-    <button class="btn btn-ghost" data-copy="offer" type="button">Copy message</button><span class="copied-note" id="note-offer">Copied</span>
-    <p class="muted" style="margin-top:10px">The no-rush-fee line in the third reply only holds when the earliest date sits inside your normal turnaround. If it is still a squeeze, price it with the fee section above instead.</p>
-  </div>
 
-  <p class="foot">Prefer paper? <a href="/insiders/api/download/rush-playbook">Download the printable PDF</a>. Back to <a href="/insiders/shelf/">the shelf</a>.</p>
-</div>
+    <aside class="aside-sticky">
+      <section class="result" id="result" aria-live="polite">
+        <div class="result__label">Customer total with rush</div>
+        <div class="result__big" id="r-total">$0.00</div>
+        <div class="result__sub" id="r-sub">Enter the normal price to build the quote.</div>
+        <div class="lines">
+          <div class="lines__row"><span>Normal price</span><span id="r-normal">$0.00</span></div>
+          <div class="lines__row"><span>Expedited shipping</span><span id="r-ship">$0.00</span></div>
+          <div class="lines__row"><span id="r-hours-label">Rush hours</span><span id="r-hours">$0.00</span></div>
+          <div class="lines__row"><span>Other rush costs</span><span id="r-other">$0.00</span></div>
+          <div class="lines__row"><span>Premium</span><span id="r-prem">$0.00</span></div>
+          <div class="lines__row is-total"><span>Rush fee</span><span id="r-fee">$0.00</span></div>
+        </div>
+        <div id="r-note"></div>
+        <hr class="divider">
+        <div class="summary-row"><span>Decision</span><span class="status-dot" id="r-decision">Not answered</span></div>
+        <div class="summary-row"><span>Safety check</span><span class="status-dot" id="r-check">0 of 7</span></div>
+        <button class="btn btn--primary btn--block" type="button" id="copy-quick" style="margin-top:14px">Copy the reply</button>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<footer class="tt-foot">
+  <span>The Rush Request Playbook &middot; Triple Thread Insiders</span>
+  <a href="/insiders/shelf/">Back to the shelf</a>
+</footer>
+
+<script src="/insiders/assets/member.js"></script>
 <script>
-function num(id) {
-  var v = document.getElementById(id).value;
-  if (v === "" || v === null) return 0;
-  var n = parseFloat(v);
-  return isNaN(n) ? 0 : n;
-}
-function money(n) { return "$" + n.toFixed(2); }
-function moneyShort(n) { return "$" + (Number.isInteger(n) ? String(n) : n.toFixed(2)); }
-var answers = {};
-document.querySelectorAll(".yn").forEach(function (group) {
-  var q = group.getAttribute("data-q");
-  group.querySelectorAll("button").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      answers[q] = btn.getAttribute("data-v");
-      group.querySelectorAll("button").forEach(function (b) { b.classList.remove("sel-yes", "sel-no"); });
-      btn.classList.add(btn.getAttribute("data-v") === "yes" ? "sel-yes" : "sel-no");
-      showVerdict();
-    });
-  });
-});
-function showVerdict() {
-  var box = document.getElementById("verdict");
-  var vals = ["q1", "q2", "q3"].map(function (q) { return answers[q]; });
-  if (vals.indexOf(undefined) >= 0) { box.hidden = true; return; }
-  box.hidden = false;
-  if (vals.indexOf("no") >= 0) {
-    box.className = "verdict no";
-    box.textContent = "A no in there means the date does not work as asked. Decline it, or offer the earliest date you can stand behind, using the replies below.";
-  } else {
-    box.className = "verdict yes";
-    box.textContent = "Three yeses. Price the rush below, run the checklist, then send the accept reply.";
+(function () {
+  'use strict';
+  var $ = TT.$, $$ = TT.$$, num = TT.num, money = TT.money;
+  var draft = TT.store('rush:draft');
+  var ICON_ALERT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/></svg>';
+  var state = { answers: {}, premium: '0', tab: 'accept' };
+  var peek = TT.peek('Customer total with rush', '#result', 'Quote');
+
+  function addDays(n) {
+    var d = new Date(); d.setDate(d.getDate() + n);
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   }
-}
-function replies() {
-  var normal = num("normal"), fee = parseFloat(document.getElementById("out-fee").dataset.v || "0");
-  var total = parseFloat(document.getElementById("out-total").dataset.v || "0");
-  var deadline = document.getElementById("deadline").value.trim() || "[date]";
-  var earliest = document.getElementById("earliest").value.trim() || "[earliest date]";
-  return {
-    accept: "I can do it. To hit " + deadline + " I have to bring the materials in fast and work outside my normal schedule, so there is a rush fee of " + moneyShort(fee) + " on top of the job price of " + moneyShort(normal) + ", for a total of " + moneyShort(total) + ". If that works, I need your approval and payment today so I can order and start. Reply \"go ahead\" and I will send the payment link.",
-    decline: "I checked honestly and I cannot hit " + deadline + " without cutting corners or making another customer late, and I do not want to hand you work I am not proud of. The earliest date I can promise and stand behind is " + earliest + ".",
-    offer: deadline + " is tighter than I can do well. What I can do is " + earliest + ", done right, for the normal price of " + moneyShort(normal) + " with no rush fee. Want me to book you for that date?"
-  };
-}
-function compute() {
-  var normal = num("normal");
-  var addl = num("ship") + num("hours") * num("rate") + num("othercost");
-  var fee = addl + num("premium");
-  var total = normal + fee;
-  document.getElementById("out-addl").textContent = money(addl);
-  var feeEl = document.getElementById("out-fee");
-  feeEl.textContent = money(fee); feeEl.dataset.v = fee;
-  var totalEl = document.getElementById("out-total");
-  totalEl.textContent = money(total); totalEl.dataset.v = total;
-  var r = replies();
-  document.getElementById("reply-accept").textContent = r.accept;
-  document.getElementById("reply-decline").textContent = r.decline;
-  document.getElementById("reply-offer").textContent = r.offer;
-}
-document.getElementById("load-example").addEventListener("click", function () {
-  document.getElementById("normal").value = 300;
-  document.getElementById("ship").value = 18;
-  document.getElementById("hours").value = 3;
-  document.getElementById("rate").value = 50;
-  document.getElementById("othercost").value = 0;
-  document.getElementById("premium").value = 0;
-  compute();
-});
-document.querySelectorAll("input").forEach(function (el) {
-  el.addEventListener("input", compute);
-  el.addEventListener("change", compute);
-});
-document.querySelectorAll("[data-copy]").forEach(function (btn) {
-  btn.addEventListener("click", function () {
-    var key = btn.getAttribute("data-copy");
-    var text = replies()[key];
-    function done() {
-      var note = document.getElementById("note-" + key);
-      note.classList.add("show");
-      var old = btn.textContent;
-      btn.textContent = "Copied";
-      setTimeout(function () { note.classList.remove("show"); btn.textContent = old; }, 2000);
+  function moneyShort(n) { return TT.money(n, { whole: true }); }
+
+  /* Rush fee = additional costs the rush causes + an optional premium.
+     Additional = expedited shipping + (rush hours x rate) + other.
+     Premium = a % of the normal price, or a flat dollar amount. */
+  function calculate() {
+    var normal = num('normal') || 0;
+    var ship = num('ship') || 0, hours = num('hours') || 0, rate = num('rate') || 0, other = num('othercost') || 0;
+    var laborCost = hours * rate;
+    var addl = ship + laborCost + other;
+    var prem = state.premium === 'custom' ? (num('premium') || 0) : normal * (parseFloat(state.premium) || 0) / 100;
+    var fee = addl + prem;
+    return { normal: normal, ship: ship, hours: hours, rate: rate, labor: laborCost, other: other, addl: addl, prem: prem, fee: fee, total: normal + fee, hasNormal: num('normal') !== null };
+  }
+
+  function decision() {
+    var v = ['q1', 'q2', 'q3'].map(function (q) { return state.answers[q]; });
+    if (v.indexOf(undefined) >= 0 || v.indexOf(null) >= 0) return 'open';
+    return v.indexOf('no') >= 0 ? 'no' : 'yes';
+  }
+
+  /* Each piece of a message is either filled text or a visible blank. */
+  function part(v, blank) { return v ? { t: v } : { b: blank }; }
+  function buildReply(r) {
+    var name = $('#customer').value.trim();
+    var dl = $('#deadline').value, early = $('#earliest').value;
+    var hi = name ? 'Hi ' + name + ', ' : 'Hi, ';
+    var dlText = dl ? TT.niceDate(dl) : '';
+    var earlyText = early ? TT.niceDate(early) : '';
+    var job = $('#job').value.trim();
+    if (state.tab === 'accept') {
+      return [{ t: hi + 'I can do it. To have ' + (job ? 'your ' + job : 'it') + ' ready by ' }, part(dlText, 'the date'),
+        { t: ' I have to bring the materials in fast and work outside my normal schedule, so there is a rush fee of ' }, part(r.hasNormal ? moneyShort(r.fee) : '', '$ fee'),
+        { t: ' on top of the job price of ' }, part(r.hasNormal ? moneyShort(r.normal) : '', '$ price'), { t: ', for a total of ' }, part(r.hasNormal ? moneyShort(r.total) : '', '$ total'),
+        { t: '.\n\nIf that works, I need your approval and payment today so I can order and start. Reply "go ahead" and I will send the payment link.' }];
     }
-    function fallback() {
-      var ta = document.createElement("textarea");
-      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand("copy"); } catch (e) {}
-      document.body.removeChild(ta); done();
+    if (state.tab === 'decline') {
+      return [{ t: hi + 'I checked honestly and I cannot hit ' }, part(dlText, 'the date'),
+        { t: ' without cutting corners or making another customer late, and I do not want to hand you work I am not proud of. The earliest date I can promise and stand behind is ' }, part(earlyText, 'earliest date'), { t: '.' }];
     }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done).catch(fallback);
-    } else { fallback(); }
-  });
-});
-compute();
+    return [{ t: hi }, part(dlText, 'the date'), { t: ' is tighter than I can do well. What I can do is ' }, part(earlyText, 'earliest date'),
+      { t: ', done right, for the normal price of ' }, part(r.hasNormal ? moneyShort(r.normal) : '', '$ price'), { t: ' with no rush fee. Want me to book you for that date?' }];
+  }
+  function partsToText(parts) { return parts.map(function (p) { return p.t !== undefined ? p.t : '[' + p.b + ']'; }).join(''); }
+  function partsToHtml(parts) {
+    return parts.map(function (p, i) {
+      if (p.b !== undefined) return '<span class="blank">[' + TT.esc(p.b) + ']</span>';
+      return i % 2 === 1 ? '<mark>' + TT.esc(p.t) + '</mark>' : TT.esc(p.t);
+    }).join('');
+  }
+
+  function render() {
+    var r = calculate();
+    // decision
+    var d = decision();
+    var v = $('#verdict');
+    if (d === 'open') v.innerHTML = '';
+    else if (d === 'no') v.innerHTML = '<div class="notice notice--warn">' + ICON_ALERT + '<div><strong>Not as asked.</strong> A no means the date doesn’t work. Decline it, or offer the earliest date you can stand behind. The replies in step 5 are ready for both.</div></div>';
+    else v.innerHTML = '<div class="notice notice--good">' + TT.ICON_CHECK + '<div><strong>Three yeses.</strong> Price the rush, run the safety check, then send the accept reply.</div></div>';
+    var rd = $('#r-decision');
+    rd.textContent = d === 'open' ? 'Not answered' : d === 'yes' ? 'Can take it' : 'Not as asked';
+    rd.className = 'status-dot' + (d === 'yes' ? ' is-good' : d === 'no' ? ' is-warn' : '');
+
+    // timeline: how squeezed is this
+    var dl = $('#deadline').value, ta = num('turnaround');
+    var tl = $('#timeline');
+    if (dl) {
+      var days = TT.daysBetween(TT.today(), dl);
+      if (days < 0) tl.innerHTML = '<div class="notice notice--bad">' + ICON_ALERT + '<div>That date has already passed. Check it with the customer.</div></div>';
+      else {
+        var html = '<div class="timeline"><span><strong>' + (days === 0 ? 'Today' : days + ' day' + (days === 1 ? '' : 's')) + '</strong> from now</span>';
+        if (ta) {
+          var share = Math.min(1, days / ta);
+          html += '<span>&middot;</span><span>' + (days >= ta ? '<strong>Inside your normal ' + ta + ' days.</strong> This may not be a rush at all.' : '<strong>' + Math.round((1 - share) * 100) + '% less time</strong> than your normal ' + ta + ' days') + '</span></div>';
+          if (days < ta) html += '<div class="squeeze" aria-hidden="true"><span style="width:' + Math.max(4, share * 100) + '%"></span></div>';
+        } else html += '</div>';
+        tl.innerHTML = html;
+      }
+    } else tl.innerHTML = '';
+
+    // money
+    var set = function (id, n) { $(id).textContent = money(n); };
+    TT.countTo($('#r-total'), r.total, function (x) { return money(x); });
+    peek(money(r.total) + ' \u00b7 fee ' + money(r.fee));
+    set('#r-normal', r.normal); set('#r-ship', r.ship); set('#r-hours', r.labor); set('#r-other', r.other); set('#r-prem', r.prem); set('#r-fee', r.fee);
+    $('#r-hours-label').textContent = r.hours ? 'Rush hours (' + r.hours + ' × ' + money(r.rate, { whole: true }) + ')' : 'Rush hours';
+    $('#r-sub').textContent = r.hasNormal
+      ? (r.normal ? 'The rush adds ' + TT.pct(r.fee / r.normal) + ' to the normal price.' : '')
+      : 'Enter the normal price to build the quote.';
+    var note = '';
+    if (r.hasNormal && r.addl > 0 && r.prem === 0) note = '<div class="notice notice--info">' + ICON_ALERT + '<div>This fee only covers what the rush costs you. Quoting less than ' + money(r.addl) + ' means paying part of it yourself. If you do, say so out loud.</div></div>';
+    if (r.hasNormal && r.addl === 0 && r.prem === 0) note = '<div class="notice notice--warn">' + ICON_ALERT + '<div>No rush costs entered yet. If the rush truly costs you nothing, it may not be a rush.</div></div>';
+    $('#r-note').innerHTML = note;
+    $('#prem-hint').textContent = state.premium === 'custom' ? 'A flat dollar amount on top of your costs.' : 'A percent of the normal price. It pays for the stress and the jobs you pushed back.';
+    $('#prem-custom-wrap').hidden = state.premium !== 'custom';
+
+    // checklist
+    var boxes = $$('#checklist input'), done = boxes.filter(function (b) { return b.checked; }).length;
+    $('#check-count').textContent = done + ' of ' + boxes.length;
+    $('#check-bar').style.width = (done / boxes.length * 100) + '%';
+    var rc = $('#r-check');
+    rc.textContent = done + ' of ' + boxes.length;
+    rc.className = 'status-dot' + (done === boxes.length ? ' is-good' : done ? ' is-warn' : '');
+
+    // reply
+    $('#earliest-field').hidden = state.tab === 'accept';
+    var parts = buildReply(r);
+    $('#reply').innerHTML = partsToHtml(parts);
+    var blanks = parts.filter(function (p) { return p.b !== undefined; }).length;
+    var bc = $('#blank-count');
+    bc.textContent = blanks ? blanks + ' blank' + (blanks > 1 ? 's' : '') + ' left to fill' : 'Ready to send';
+    bc.className = 'count' + (blanks ? ' is-warn' : '');
+    var rn = '';
+    if (state.tab === 'offer' && $('#earliest').value && ta) {
+      var gap = TT.daysBetween(TT.today(), $('#earliest').value);
+      if (gap < ta) rn = '<div class="notice notice--warn">' + ICON_ALERT + '<div>That date is still ' + (ta - gap) + ' day' + (ta - gap === 1 ? '' : 's') + ' inside your normal turnaround, so "no rush fee" gives the rush away. Pick a later date, or use the accept reply with a fee.</div></div>';
+    }
+    if (state.tab === 'accept' && d === 'no') rn = '<div class="notice notice--warn">' + ICON_ALERT + '<div>Your answers in step 1 say this date doesn’t work. Decline it or offer a later date instead.</div></div>';
+    $('#reply-note').innerHTML = rn;
+    $('#copy-quick').textContent = state.tab === 'accept' ? 'Copy the accept reply' : state.tab === 'decline' ? 'Copy the decline reply' : 'Copy the later-date reply';
+  }
+
+  /* ---------- saving ---------- */
+  function snapshot() { return { fields: TT.collect(document), state: state }; }
+  var saveDraft = TT.debounce(function () { draft.save(snapshot()); }, 250);
+  function restore(s) {
+    TT.apply(document, s.fields || {});
+    state = Object.assign({ answers: {}, premium: '0', tab: 'accept' }, s.state || {});
+    $$('[data-q]').forEach(function (g) { TT.setSeg(g, state.answers[g.getAttribute('data-q')] || null); });
+    TT.setSeg($('#premium-seg'), state.premium);
+    setTab(state.tab);
+  }
+  function setTab(t) {
+    state.tab = t;
+    $$('#tabs [data-tab]').forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-tab') === t)); });
+  }
+  function loadExample() {
+    restore({
+      fields: { customer: 'Dana', job: '20 embroidered polos', deadline: addDays(3), turnaround: '10', normal: '300', ship: '18', hours: '3', rate: '50', othercost: '0', premium: '', earliest: addDays(10) },
+      state: { answers: { q1: 'yes', q2: 'yes', q3: 'yes' }, premium: '0', tab: 'accept' }
+    });
+    $$('#checklist input').forEach(function (b) { b.checked = false; });
+    $('#sample-banner').hidden = false;
+    render(); saveDraft();
+  }
+  function clearAll() {
+    $$('[data-save]').forEach(function (el) { if (el.type === 'checkbox') el.checked = false; else el.value = ''; });
+    restore({ fields: {}, state: { answers: {}, premium: '0', tab: 'accept' } });
+    $('#sample-banner').hidden = true;
+    render(); saveDraft();
+    $('#customer').focus();
+  }
+
+  function copyReply(btn) {
+    var parts = buildReply(calculate());
+    var blanks = parts.filter(function (p) { return p.b !== undefined; }).length;
+    TT.copy(partsToText(parts), btn, blanks ? 'Copied. Fill the [brackets] before you send.' : 'Copied. Paste it into your reply.');
+  }
+
+  function init() {
+    $$('[data-q]').forEach(function (g) {
+      TT.seg(g, function (v) { state.answers[g.getAttribute('data-q')] = v; $('#sample-banner').hidden = true; render(); saveDraft(); });
+    });
+    TT.seg($('#premium-seg'), function (v) {
+      state.premium = v; render(); saveDraft();
+      if (v === 'custom') $('#premium').focus();
+    });
+    $$('#tabs [data-tab]').forEach(function (b) {
+      b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); render(); saveDraft(); });
+    });
+    document.addEventListener('input', function (e) { if (e.target.matches('input')) { $('#sample-banner').hidden = true; render(); saveDraft(); } });
+    document.addEventListener('change', function (e) { if (e.target.matches('input[type=checkbox],input[type=date]')) { render(); saveDraft(); } });
+    $('#use-normal').addEventListener('click', function () {
+      var ta = num('turnaround');
+      if (!ta) { TT.toast('Enter your normal turnaround first'); $('#turnaround').focus(); return; }
+      $('#earliest').value = addDays(ta); render(); saveDraft();
+    });
+    $('#copy-reply').addEventListener('click', function () { copyReply(this); });
+    $('#copy-quick').addEventListener('click', function () { copyReply(this); });
+    $('#banner-clear').addEventListener('click', clearAll);
+    $('#new-rush').addEventListener('click', function () {
+      if (confirm('Clear this request and start a new one? Your hourly rate and turnaround stay.')) {
+        var rate = $('#rate').value, ta = $('#turnaround').value;
+        clearAll();
+        $('#rate').value = rate; $('#turnaround').value = ta; render(); saveDraft();
+      }
+    });
+
+    var saved = draft.load(null);
+    if (saved && saved.fields && Object.keys(saved.fields).some(function (k) { return saved.fields[k] !== '' && saved.fields[k] !== false; })) { restore(saved); render(); }
+    else loadExample();
+  }
+  init();
+})();
 </script>
 </body>
 </html>

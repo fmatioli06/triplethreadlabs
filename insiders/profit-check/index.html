@@ -2,233 +2,546 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
 <title>Small Order Profit Check | Triple Thread Insiders</title>
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-<style>  :root{
-    --bg:#272727; --panel:#303030; --panel-2:#2b2b2b; --line:#454545;
-    --text:#f2f1ec; --muted:#bcbbb4;
-    --green:#2D7A4F; --green-bright:#3A9962; --green-soft:rgba(45,122,79,.22);
-    --amber:#c98f2d; --radius:14px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-  body{background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;font-size:16px;line-height:1.5;padding:0 14px 44px}
-  .wrap{max-width:680px;margin:0 auto}
-  header{padding:26px 2px 6px}
-  .tag{display:inline-block;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#fff;background:var(--green);padding:5px 10px 4px;border-radius:6px;margin-bottom:12px}
-  h1{font-family:'Oswald',sans-serif;font-weight:600;font-size:30px;line-height:1.12;text-transform:uppercase;letter-spacing:.01em}
-  .sub{color:var(--muted);margin-top:8px;font-size:15px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px;margin-top:16px}
-  h2{font-family:'Oswald',sans-serif;font-weight:600;font-size:19px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
-  h3{font-family:'Oswald',sans-serif;font-weight:600;font-size:15px;letter-spacing:.05em;text-transform:uppercase;color:var(--green-bright);margin-bottom:6px}
-  p{margin-bottom:10px}
-  .muted{color:var(--muted);font-size:14.5px}
-  .msg{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:14px;white-space:pre-wrap;font-size:15px;line-height:1.55;margin:10px 0}
-  .btn{display:inline-block;background:var(--green);color:#fff;border:none;border-radius:9px;padding:11px 18px;font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;text-decoration:none}
-  .btn:hover{background:var(--green-bright)}
-  .btn-ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
-  .btn-ghost:hover{border-color:var(--green-bright);background:var(--panel-2)}
-  .copied-note{color:var(--green-bright);font-size:13.5px;margin-left:10px;opacity:0;transition:opacity .2s}
-  .copied-note.show{opacity:1}
-  label{display:block;font-size:13.5px;color:var(--muted);margin:12px 0 5px}
-  input[type=number],input[type=text],input[type=date]{
-    width:100%;background:var(--panel-2);border:1px solid var(--line);border-radius:9px;
-    color:var(--text);font-size:16px;padding:11px 12px;font-family:'DM Sans',sans-serif;
-  }
-  input:focus{outline:2px solid var(--green-bright);outline-offset:0;border-color:var(--green-bright)}
-  .row{display:flex;gap:10px}
-  .row>div{flex:1}
-  .unknown{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:var(--muted)}
-  .unknown input{width:18px;height:18px;accent-color:var(--green)}
-  .result{background:var(--panel-2);border:1px solid var(--green-bright);border-radius:10px;padding:16px 14px;margin-top:16px}
-  .result .big{font-family:'Oswald',sans-serif;font-size:30px;font-weight:600}
-  .result.neg{border-color:var(--amber)}
-  .steps{counter-reset:step;list-style:none}
-  .steps li{padding:7px 0 7px 34px;position:relative}
-  .steps li::before{counter-increment:step;content:counter(step);position:absolute;left:0;top:6px;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;font-family:'Oswald',sans-serif;font-size:13px;display:flex;align-items:center;justify-content:center}
-  .foot{margin-top:22px;color:var(--muted);font-size:14px}
-  .foot a{color:var(--green-bright)}
-  .yn{display:flex;gap:8px;margin:8px 0 4px}
-  .yn button{flex:1;padding:12px;border-radius:9px;border:1px solid var(--line);background:var(--panel-2);color:var(--text);font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.06em;cursor:pointer}
-  .yn button.sel-yes{background:var(--green);border-color:var(--green-bright);color:#fff}
-  .yn button.sel-no{background:var(--amber);border-color:var(--amber);color:#fff}
-  .check{list-style:none}
-  .check li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--panel-2)}
-  .check li:last-child{border-bottom:none}
-  .check input{width:19px;height:19px;margin-top:2px;accent-color:var(--green)}
-  @media (max-width:520px){h1{font-size:25px}.row{flex-direction:column;gap:0}}
-
-  .calc-out{font-size:15px}
-  .calc-out .line{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--line)}
-  .calc-out .line:last-child{border-bottom:none}
-  details{margin-top:6px}
-  summary{cursor:pointer;color:var(--green-bright);font-size:14px}
+<link rel="stylesheet" href="/insiders/assets/member.css">
+<style>
+  .history-sum{display:flex;flex-wrap:wrap;gap:8px 24px;margin:4px 0 14px;font-size:14px;color:var(--ink-2)}
+  .history-sum strong{color:var(--ink);font-family:var(--font-head);font-weight:600;font-size:1.05rem;letter-spacing:.02em}
+  .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700}
+  .pill--good{background:var(--green-soft);color:var(--green-bright)}
+  .pill--warn{background:var(--amber-soft);color:var(--amber)}
+  .pill--bad{background:var(--red-soft);color:var(--red)}
+  .gap-line{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--bg-2);border:1px solid var(--line);font-size:14.5px;color:var(--ink-2)}
+  .gap-line strong{color:var(--ink)}
+  .mini-calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end}
+  .mini-calc .field{margin:0}
+  @media (max-width:560px){.mini-calc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mini-calc .btn{grid-column:1/-1}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <span class="tag">Triple Thread Insiders</span>
-    <h1>Small Order Profit Check</h1>
-    <p class="sub">A check of a completed order, using what it actually cost. Run it after an order ships. Whole-order amounts everywhere.</p>
-  </header>
+<header class="tt-header">
+  <div class="tt-header__inner">
+    <a class="brand" href="/insiders/shelf/" aria-label="Triple Thread Insiders shelf">
+      <div class="logo-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="brand-name">Triple Thread Insiders<small>Member tool</small></div>
+    </a>
+    <a class="tt-header__back" href="/insiders/shelf/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span class="hide-sm">Back to the shelf</span><span class="show-sm">Shelf</span></a>
+  </div>
+</header>
 
-  <div class="card">
-    <h2>The order</h2>
-    <label for="revenue">What the customer paid, in dollars, not counting sales tax you collected</label>
-    <input type="number" id="revenue" min="0" step="0.01" inputmode="decimal" placeholder="0.00">
-    <label for="pieces">Pieces in the order (optional, for the per-piece number)</label>
-    <input type="number" id="pieces" min="0" step="1" inputmode="numeric" placeholder="">
+<main class="page">
+  <section class="hero">
+    <div class="hero__text">
+      <div class="eyebrow">Pricing &amp; Profit &middot; Member tool</div>
+      <h1>Small Order Profit Check</h1>
+      <p class="hero__lede">Run a finished order through what it actually cost. You get what was left after paying yourself, your real hourly pay, and the price that would have hit your target.</p>
+      <div class="saved-note">Saves on this device as you type</div>
+    </div>
+    <div class="hero__actions no-print">
+      <a class="btn btn--ghost" href="/insiders/api/download/profit-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Excel version</a>
+    </div>
+  </section>
+
+  <div class="sample-banner" id="sample-banner" hidden>
+    <span>Sample order loaded: 6 hoodies, left chest logo. Swap in an order you already shipped.</span>
+    <button class="btn btn--ghost btn--sm" type="button" id="banner-clear">Clear and start mine</button>
   </div>
 
-  <div class="card">
-    <h2>What the order cost</h2>
-    <p class="muted">Enter 0 where an order truly had none of a cost. Leave a line blank, or tick "I don't know this yet," and the result will say it is before unentered costs instead of pretending they were zero.</p>
+  <div class="layout">
+    <div class="stack" id="form">
+      <section class="panel">
+        <div class="panel__head"><span class="step">1</span><h2>The order</h2></div>
+        <div class="field">
+          <label class="field__label" for="order-name">Order name <span class="opt">optional</span></label>
+          <div class="input"><input type="text" id="order-name" data-save placeholder="6 hoodies, left chest logo" autocomplete="off"></div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label class="field__label" for="revenue">What the customer paid</label>
+            <div class="input"><span class="input__pre">$</span><input type="text" inputmode="decimal" id="revenue" data-save placeholder="180.00"></div>
+            <div class="field__hint">The whole order, not counting sales tax you collected.</div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="pieces">Pieces <span class="opt">optional</span></label>
+            <div class="input"><input type="text" inputmode="numeric" id="pieces" data-save placeholder="6"><span class="input__suf">pcs</span></div>
+            <div class="field__hint">Adds per-piece numbers.</div>
+          </div>
+        </div>
+      </section>
 
-    <label for="garments">Garments, whole order, in dollars</label>
-    <input type="number" id="garments" min="0" step="0.01" inputmode="decimal" placeholder="0.00">
-    <label class="unknown"><input type="checkbox" id="garments-unknown"> I don't know this yet</label>
+      <section class="panel">
+        <div class="panel__head"><span class="step">2</span><h2>What it cost</h2></div>
+        <p class="panel__intro">Whole-order amounts. Enter 0 where an order truly had none of a cost. If you don't know a number yet, tap the chip under it and the result says so instead of treating it as zero.</p>
 
-    <label for="supplies">Supplies combined, in dollars (thread, stabilizer, needles, bobbins, spray, packaging)</label>
-    <input type="number" id="supplies" min="0" step="0.01" inputmode="decimal" placeholder="0.00">
-    <details>
-      <summary>Break supplies down instead</summary>
-      <div class="row">
-        <div><label for="sup-thread">Thread $</label><input type="number" id="sup-thread" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div>
-        <div><label for="sup-stab">Stabilizer $</label><input type="number" id="sup-stab" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div>
-        <div><label for="sup-other">Other $</label><input type="number" id="sup-other" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div>
-      </div>
-      <p class="muted" style="margin-top:6px">If you fill in any of these three, their total is used as the supplies cost.</p>
-    </details>
-    <label class="unknown"><input type="checkbox" id="supplies-unknown"> I don't know this yet</label>
+        <div class="field" data-cost="garments">
+          <label class="field__label" for="garments">Garments</label>
+          <div class="input"><span class="input__pre">$</span><input type="text" inputmode="decimal" id="garments" data-save placeholder="42.00"></div>
+          <button class="chip" type="button" data-unknown="garments" aria-pressed="false">I don't know this yet</button>
+        </div>
 
-    <label for="digitizing">Digitizing or other outsourced work charged to this order, in dollars</label>
-    <input type="number" id="digitizing" min="0" step="0.01" inputmode="decimal" placeholder="0.00">
-    <p class="muted">Count what belongs to this order: the fee in full, or the share you assign to this order. Not spread over orders that have not happened yet.</p>
-    <label class="unknown"><input type="checkbox" id="digitizing-unknown"> I don't know this yet</label>
+        <div class="field" data-cost="supplies">
+          <label class="field__label" for="supplies">Supplies</label>
+          <div class="input"><span class="input__pre">$</span><input type="text" inputmode="decimal" id="supplies" data-save placeholder="6.50"></div>
+          <div class="field__hint">Thread, stabilizer, needles, bobbins, spray, packaging.</div>
+          <details class="helper" id="sup-helper">
+            <summary>Break supplies down instead</summary>
+            <div class="helper__body">
+              <div class="grid-3">
+                <div class="field"><label class="field__label" for="sup-thread">Thread</label><div class="input"><span class="input__pre">$</span><input type="text" inputmode="decimal" id="sup-thread" data-save placeholder="0.00"></div></div>
+                <div class="field"><label class="field__label" for="sup-stab">Stabilizer</label><div class="input"><span class="input__pre">$</span><input type="text" inputmode="decimal" id="sup-stab" data-save placeholder="0.00"></div></div>
+                <div class="field"><label class="field__label" for="sup-other">Other</label><div class="input"><span class="input__pre">$</span><input type="text" inputmode="decimal" id="sup-other" data-save placeholder="0.00"></div></div>
+              </div>
+              <div class="field__hint">Fill any of these and their total replaces the supplies number above.</div>
+            </div>
+          </details>
+          <button class="chip" type="button" data-unknown="supplies" aria-pressed="false">I don't know this yet</button>
+        </div>
 
-    <label for="other">Other direct costs of this order, in dollars (payment fees, shipping you paid)</label>
-    <input type="number" id="other" min="0" step="0.01" inputmode="decimal" placeholder="0.00">
-    <label class="unknown"><input type="checkbox" id="other-unknown"> I don't know this yet</label>
+        <div class="field" data-cost="digitizing">
+          <label class="field__label" for="digitizing">Digitizing or outsourced work</label>
+          <div class="input"><span class="input__pre">$</span><input type="text" inputmode="decimal" id="digitizing" data-save placeholder="25.00"></div>
+          <div class="field__hint">What belongs to this order: the full fee, or the share you assign to it. Not spread over orders that haven't happened.</div>
+          <button class="chip" type="button" data-unknown="digitizing" aria-pressed="false">I don't know this yet</button>
+        </div>
 
-    <div class="row">
-      <div>
-        <label for="minutes">Your hands-on time, in minutes</label>
-        <input type="number" id="minutes" min="0" step="1" inputmode="numeric" placeholder="0">
-      </div>
-      <div>
-        <label for="rate">Your hourly labor rate, in dollars</label>
-        <input type="number" id="rate" min="0" step="0.01" inputmode="decimal" placeholder="0.00">
+        <div class="field" data-cost="other">
+          <label class="field__label" for="other">Other direct costs</label>
+          <div class="input"><span class="input__pre">$</span><input type="text" inputmode="decimal" id="other" data-save placeholder="5.20"></div>
+          <div class="field__hint">Payment processing fees, shipping you paid, anything else this order caused.</div>
+          <div class="inline-actions">
+            <button class="chip" type="button" data-unknown="other" aria-pressed="false">I don't know this yet</button>
+            <button class="btn btn--quiet btn--sm" type="button" id="add-card-fee" style="margin-top:8px">+ Add a card fee (2.9% + 30&cent;)</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel__head"><span class="step">3</span><h2>Your time and the shop</h2></div>
+        <div class="grid-2">
+          <div class="field">
+            <label class="field__label" for="minutes">Hands-on time</label>
+            <div class="input"><input type="text" inputmode="numeric" id="minutes" data-save placeholder="95"><span class="input__suf">min</span></div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="rate">Your hourly rate</label>
+            <div class="input"><span class="input__pre">$</span><input type="text" inputmode="decimal" id="rate" data-save placeholder="45"><span class="input__suf">/hr</span></div>
+          </div>
+        </div>
+        <div class="field__hint" style="margin-top:-6px">Hands-on is hooping, loading, trimming, packing, and talking to the customer. Not the minutes the machine ran on its own.</div>
+        <button class="chip" type="button" data-unknown="labor" aria-pressed="false">I don't know this yet</button>
+
+        <hr class="divider">
+
+        <div class="field" data-cost="overhead">
+          <label class="field__label" for="overhead">Overhead for this order</label>
+          <div class="input"><span class="input__pre">$</span><input type="text" inputmode="decimal" id="overhead" data-save placeholder="14.00"></div>
+          <div class="field__hint">Rent, utilities, software, insurance, machine upkeep. If a cost is already counted above, leave it out here.</div>
+          <details class="helper">
+            <summary>Work out a per-order number</summary>
+            <div class="helper__body">
+              <div class="mini-calc">
+                <div class="field"><label class="field__label" for="oh-month">Monthly overhead</label><div class="input"><span class="input__pre">$</span><input type="text" inputmode="decimal" id="oh-month" data-save placeholder="420"></div></div>
+                <div class="field"><label class="field__label" for="oh-orders">Orders a month</label><div class="input"><input type="text" inputmode="numeric" id="oh-orders" data-save placeholder="30"></div></div>
+                <button class="btn btn--ghost" type="button" id="oh-use">Use <span id="oh-out">$0.00</span></button>
+              </div>
+            </div>
+          </details>
+          <button class="chip" type="button" data-unknown="overhead" aria-pressed="false">I don't know this yet</button>
+        </div>
+
+        <hr class="divider">
+
+        <div class="field">
+          <label class="field__label" for="target">What you aim to keep, after paying yourself</label>
+          <div class="input" style="max-width:220px"><input type="text" inputmode="decimal" id="target" data-save placeholder="20"><span class="input__suf">% of the price</span></div>
+          <div class="field__hint">Profit on top of your hourly pay. Many small shops aim for 15 to 30%.</div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="aside-sticky">
+      <section class="result" id="result" aria-live="polite">
+        <div class="result__label" id="r-label">Left after costs and your pay</div>
+        <div class="result__big" id="r-big">$0.00</div>
+        <div class="result__sub" id="r-sub"></div>
+        <div id="r-badges"></div>
+        <div class="result__empty" id="r-empty">Enter what the customer paid to see the result.</div>
+
+        <div id="r-body">
+          <div class="stackbar" id="r-bar" aria-hidden="true"></div>
+          <div class="legend" id="r-legend"></div>
+
+          <div class="stats">
+            <div class="stat"><div class="stat__k">Profit margin</div><div class="stat__v" id="s-margin">&mdash;</div><div class="stat__s" id="s-margin-s"></div></div>
+            <div class="stat"><div class="stat__k">Your real hourly pay</div><div class="stat__v" id="s-hourly">&mdash;</div><div class="stat__s" id="s-hourly-s"></div></div>
+            <div class="stat"><div class="stat__k">Total costs</div><div class="stat__v" id="s-costs">&mdash;</div><div class="stat__s" id="s-costs-s"></div></div>
+            <div class="stat"><div class="stat__k">Price that hits target</div><div class="stat__v" id="s-target">&mdash;</div><div class="stat__s" id="s-target-s"></div></div>
+          </div>
+
+          <div class="gap-line" id="r-gap"></div>
+          <div id="r-missing"></div>
+
+          <details class="helper" style="margin-top:14px">
+            <summary>Line by line</summary>
+            <div class="helper__body"><div class="lines" id="r-lines" style="margin-top:0"></div></div>
+          </details>
+
+          <hr class="divider">
+          <div class="field">
+            <label class="field__label" for="next-step">One change for the next order like this</label>
+            <div class="input"><input type="text" id="next-step" data-save placeholder="Charge the digitizing as its own line"></div>
+          </div>
+          <button class="btn btn--primary btn--block" type="button" id="save-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>Save this check</button>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <section class="panel" id="history" style="margin-top:24px" hidden>
+    <div class="panel__head">
+      <h2>Your saved checks</h2>
+      <div class="panel__aside inline-actions">
+        <button class="btn btn--ghost btn--sm" type="button" id="export-csv">Export CSV</button>
       </div>
     </div>
-    <p class="muted">Hands-on means hooping, loading, trimming, packing, and talking to the customer. Not the minutes the machine ran on its own.</p>
-    <label class="unknown"><input type="checkbox" id="labor-unknown"> I don't know this yet</label>
-
-    <label for="overhead">Overhead for this order, in dollars</label>
-    <input type="number" id="overhead" min="0" step="0.01" inputmode="decimal" placeholder="0.00">
-    <p class="muted">The shop's background cost: rent, utilities, software, insurance, machine upkeep. One simple method: a month of those costs divided by that month's orders gives a per-order figure. Any consistent method works. If a cost is already counted above, do not count it again here.</p>
-    <label class="unknown"><input type="checkbox" id="overhead-unknown"> I don't know this yet</label>
-  </div>
-
-  <div class="card">
-    <button class="btn" id="load-example" type="button">Load example</button>
-    <span class="muted" style="margin-left:8px">Sample numbers, labeled as such, so you can see how it reads.</span>
-    <div class="result" id="result" hidden>
-      <div class="muted" id="result-label">Amount remaining</div>
-      <div class="big" id="result-big">$0.00</div>
-      <div class="calc-out" id="result-lines"></div>
-      <p id="result-note" style="margin-top:10px"></p>
-      <p id="result-missing" style="margin-top:6px;color:var(--amber)"></p>
+    <div class="history-sum" id="history-sum"></div>
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>Order</th><th>Saved</th><th class="r">Paid</th><th class="r">Left</th><th class="r">Margin</th><th class="r">Real $/hr</th><th class="r"><span class="sr-only">Actions</span></th></tr></thead>
+        <tbody id="history-rows"></tbody>
+      </table>
     </div>
-    <p style="margin-top:16px"><strong>What would you change on the next similar order?</strong></p>
-    <input type="text" id="next-step" placeholder="One change, in one line">
-  </div>
+    <p class="field__hint" style="margin-top:12px">Saved on this device only. Export a CSV now and then to keep a copy.</p>
+  </section>
+</main>
 
-  <p class="foot">Want your own copy to keep? <a href="/insiders/api/download/profit-check">Download the Excel version</a>, same math, yours to reuse. Back to <a href="/insiders/shelf/">the shelf</a>.</p>
-</div>
+<footer class="tt-foot">
+  <span>Small Order Profit Check &middot; Triple Thread Insiders</span>
+  <a href="/insiders/shelf/">Back to the shelf</a>
+</footer>
+
+<script src="/insiders/assets/member.js"></script>
 <script>
-function num(id) {
-  var v = document.getElementById(id).value;
-  if (v === "" || v === null) return null;
-  var n = parseFloat(v);
-  return isNaN(n) ? null : n;
-}
-function money(n) {
-  var sign = n < 0 ? "-$" : "$";
-  return sign + Math.abs(n).toFixed(2);
-}
-var EXAMPLE = { revenue: 180, pieces: 6, garments: 42, supplies: 6.50, digitizing: 25, other: 5.20, minutes: 95, rate: 45, overhead: 14 };
-document.getElementById("load-example").addEventListener("click", function () {
-  Object.keys(EXAMPLE).forEach(function (k) { document.getElementById(k).value = EXAMPLE[k]; });
-  ["garments","supplies","digitizing","other","labor","overhead"].forEach(function (k) {
-    document.getElementById(k + "-unknown").checked = false;
-  });
-  ["sup-thread","sup-stab","sup-other"].forEach(function (k) { document.getElementById(k).value = ""; });
-  compute();
-});
-function compute() {
-  var revenue = num("revenue");
-  var pieces = num("pieces");
-  var missing = [];
-  function cost(id, label) {
-    if (document.getElementById(id + "-unknown").checked) { missing.push(label); return 0; }
-    var v = num(id);
-    if (v === null) { missing.push(label); return 0; }
-    return v;
+(function () {
+  'use strict';
+  var $ = TT.$, $$ = TT.$$, num = TT.num, money = TT.money;
+  var draft = TT.store('profit-check:draft');
+  var history = TT.store('profit-check:history');
+  var COSTS = ['garments', 'supplies', 'digitizing', 'other', 'labor', 'overhead'];
+  var LABELS = { garments: 'Garments', supplies: 'Supplies', digitizing: 'Digitizing / outsourced', other: 'Other direct costs', labor: 'Your hands-on pay', overhead: 'Overhead' };
+  var COLORS = { garments: 'var(--c1)', supplies: 'var(--c2)', digitizing: 'var(--c3)', other: 'var(--c4)', labor: 'var(--c5)', overhead: 'var(--c6)' };
+
+  var EXAMPLE = {
+    'order-name': '6 hoodies, left chest logo', revenue: '180', pieces: '6', garments: '42', supplies: '6.50',
+    digitizing: '25', other: '5.20', minutes: '95', rate: '45', overhead: '14', target: '20',
+    'next-step': '', 'sup-thread': '', 'sup-stab': '', 'sup-other': ''
+  };
+
+  var unknown = {};
+  var peek = TT.peek('Left after costs and your pay', '#result', 'Details');
+  var lastResult = null;
+
+  function setUnknown(key, on) {
+    unknown[key] = !!on;
+    var chip = $('[data-unknown="' + key + '"]');
+    if (chip) chip.setAttribute('aria-pressed', String(!!on));
+    var fieldIds = key === 'labor' ? ['minutes', 'rate'] : [key];
+    fieldIds.forEach(function (id) { var el = document.getElementById(id); if (el) el.closest('.input').classList.toggle('is-unknown', !!on); });
   }
-  var garments = cost("garments", "garments");
-  // supplies: detail fields override the combined field when any is filled
-  var dT = num("sup-thread"), dS = num("sup-stab"), dO = num("sup-other");
-  var supplies;
-  if (document.getElementById("supplies-unknown").checked) { missing.push("supplies"); supplies = 0; }
-  else if (dT !== null || dS !== null || dO !== null) { supplies = (dT || 0) + (dS || 0) + (dO || 0); }
-  else {
-    var sv = num("supplies");
-    if (sv === null) { missing.push("supplies"); supplies = 0; } else { supplies = sv; }
+
+  /* The core math. Kept identical to the Excel companion:
+     left = paid - (garments + supplies + digitizing + other + labor + overhead)
+     labor = hands-on minutes / 60 x hourly rate
+     A cost that is blank or marked unknown counts as 0 AND is listed as missing. */
+  function calculate() {
+    var revenue = num('revenue');
+    var pieces = num('pieces');
+    var target = num('target');
+    if (target === null) target = 20;
+    target = Math.min(Math.max(target, 0), 95) / 100;
+
+    var missing = [];
+    var amounts = {};
+    function take(key, val) {
+      if (unknown[key] || val === null) { missing.push(key); amounts[key] = 0; }
+      else amounts[key] = val;
+    }
+    take('garments', num('garments'));
+
+    var dT = num('sup-thread'), dS = num('sup-stab'), dO = num('sup-other');
+    var hasDetail = dT !== null || dS !== null || dO !== null;
+    take('supplies', hasDetail ? (dT || 0) + (dS || 0) + (dO || 0) : num('supplies'));
+    $('#supplies').closest('.input').classList.toggle('is-unknown', hasDetail || !!unknown.supplies);
+
+    take('digitizing', num('digitizing'));
+    take('other', num('other'));
+    var mins = num('minutes'), rate = num('rate');
+    take('labor', mins === null || rate === null ? null : (mins / 60) * rate);
+    take('overhead', num('overhead'));
+
+    var costs = COSTS.reduce(function (s, k) { return s + amounts[k]; }, 0);
+    var left = revenue === null ? null : revenue - costs;
+    var hours = !unknown.labor && mins ? mins / 60 : null;
+
+    return {
+      revenue: revenue, pieces: pieces && pieces > 0 ? pieces : null, target: target, amounts: amounts,
+      missing: missing, costs: costs, left: left,
+      margin: revenue ? left / revenue : null,
+      hourly: hours && missing.indexOf('labor') < 0 ? (left + amounts.labor) / hours : null,
+      targetPrice: target < 1 ? costs / (1 - target) : null,
+      rate: rate, hours: hours
+    };
   }
-  var digitizing = cost("digitizing", "digitizing or outsourced work");
-  var other = cost("other", "other direct costs");
-  var labor = 0;
-  if (document.getElementById("labor-unknown").checked) { missing.push("your hands-on labor"); }
-  else {
-    var mins = num("minutes"), rate = num("rate");
-    if (mins === null || rate === null) { missing.push("your hands-on labor"); }
-    else { labor = (mins / 60) * rate; }
+
+  function render() {
+    var r = calculate();
+    lastResult = r;
+    var box = $('#result');
+    var has = r.revenue !== null;
+    $('#r-empty').hidden = has;
+    $('#r-body').hidden = !has;
+    $('#r-sub').hidden = !has;
+    $('#r-badges').hidden = !has;
+    if (!has) { box.className = 'result'; $('#r-big').textContent = '$0.00'; peek('Enter what they paid'); return; }
+
+    var incomplete = r.missing.length > 0;
+    $('#r-label').textContent = incomplete ? 'Left before unentered costs' : 'Left after costs and your pay';
+    TT.countTo($('#r-big'), r.left, function (v) { return money(v); });
+    $('#r-sub').textContent = r.pieces
+      ? money(r.left / r.pieces) + ' per piece across ' + r.pieces + ' pieces, on top of ' + money(r.amounts.labor) + ' paid to you.'
+      : 'On top of the ' + money(r.amounts.labor) + ' your hands-on time paid you.';
+
+    // Verdict, always as words plus color
+    var state, badge;
+    if (r.left < 0) { state = 'bad'; badge = '<span class="badge badge--bad">' + ICON_X + 'Lost money</span>'; }
+    else if (r.margin < r.target) { state = 'warn'; badge = '<span class="badge badge--warn">' + ICON_ALERT + 'Under your ' + TT.pct(r.target) + ' target</span>'; }
+    else { state = 'good'; badge = '<span class="badge badge--good">' + TT.ICON_CHECK + 'Hit your target</span>'; }
+    if (incomplete) badge += ' <span class="badge badge--muted">' + r.missing.length + ' cost' + (r.missing.length > 1 ? 's' : '') + ' not counted</span>';
+    $('#r-badges').innerHTML = badge;
+    peek(money(r.left) + ' \u00b7 ' + TT.pct(r.margin, 1), incomplete ? 'Left before unentered costs' : 'Left after costs and your pay');
+    box.className = 'result' + (state === 'bad' ? ' is-bad' : state === 'warn' ? ' is-warn' : '');
+
+    // Where the money went: costs plus what was left, as shares of the bigger of paid or spent
+    var base = Math.max(r.revenue, r.costs) || 1;
+    var bar = '', legend = '';
+    COSTS.forEach(function (k) {
+      var a = r.amounts[k];
+      if (a > 0) {
+        bar += '<span style="width:' + (a / base * 100) + '%;background:' + COLORS[k] + '"></span>';
+        legend += '<span><i style="background:' + COLORS[k] + '"></i>' + LABELS[k] + ' ' + TT.pct(a / r.revenue || 0) + '</span>';
+      }
+    });
+    if (r.left > 0) {
+      bar += '<span style="width:' + (r.left / base * 100) + '%;background:var(--green-bright)"></span>';
+      legend += '<span><i style="background:var(--green-bright)"></i>Left ' + TT.pct(r.margin) + '</span>';
+    }
+    $('#r-bar').innerHTML = bar;
+    $('#r-legend').innerHTML = legend;
+
+    // Stats
+    var m = $('#s-margin');
+    m.textContent = TT.pct(r.margin, 1);
+    m.className = 'stat__v ' + (state === 'good' ? 'is-good' : state === 'warn' ? 'is-warn' : 'is-bad');
+    $('#s-margin-s').textContent = 'Target ' + TT.pct(r.target);
+
+    var h = $('#s-hourly');
+    if (r.hourly === null) { h.textContent = '—'; h.className = 'stat__v'; $('#s-hourly-s').textContent = 'Needs your time and rate'; }
+    else {
+      h.textContent = money(r.hourly) + '/hr';
+      h.className = 'stat__v ' + (r.rate !== null && r.hourly >= r.rate ? 'is-good' : 'is-warn');
+      $('#s-hourly-s').textContent = 'Your pay plus profit, per hands-on hour';
+    }
+    $('#s-costs').textContent = money(r.costs);
+    $('#s-costs-s').textContent = r.pieces ? money(r.costs / r.pieces) + ' per piece' : TT.pct(r.costs / r.revenue) + ' of the price';
+    $('#s-target').textContent = r.targetPrice === null ? '—' : money(r.targetPrice);
+    $('#s-target-s').textContent = r.pieces && r.targetPrice !== null ? money(r.targetPrice / r.pieces) + ' per piece' : 'To keep ' + TT.pct(r.target);
+
+    // The plain-English gap line
+    var gap = r.targetPrice - r.revenue;
+    var g = $('#r-gap');
+    if (r.targetPrice === null) g.hidden = true;
+    else {
+      g.hidden = false;
+      if (gap > 0.005) {
+        g.innerHTML = 'To keep ' + TT.pct(r.target) + ', this order needed <strong>' + money(r.targetPrice) + '</strong>. That’s <strong>' + money(gap) + ' more</strong>' +
+          (r.pieces ? ', or ' + money(gap / r.pieces) + ' a piece' : '') + '.' + (incomplete ? ' Higher once the missing costs are in.' : '');
+      } else {
+        g.innerHTML = 'You charged <strong>' + money(-gap) + ' above</strong> the price that keeps ' + TT.pct(r.target) + '. Price the next one like it the same way.' + (incomplete ? ' Check again once the missing costs are in.' : '');
+      }
+    }
+
+    // Missing costs, named
+    $('#r-missing').innerHTML = incomplete
+      ? '<div class="notice notice--warn">' + ICON_ALERT + '<div><strong>Not counted yet:</strong> ' + r.missing.map(function (k) { return LABELS[k].toLowerCase(); }).join(', ') + '. The amount left will drop once they’re in.</div></div>'
+      : '';
+
+    // Line by line
+    var rows = '<div class="lines__row"><span>Customer paid</span><span>' + money(r.revenue) + '</span></div>';
+    COSTS.forEach(function (k) {
+      var miss = r.missing.indexOf(k) >= 0;
+      rows += '<div class="lines__row' + (miss ? ' is-missing' : '') + '"><span>' + LABELS[k] + '</span><span>' + (miss ? 'not entered' : money(-r.amounts[k])) + '</span></div>';
+    });
+    rows += '<div class="lines__row is-total"><span>Left</span><span>' + money(r.left) + '</span></div>';
+    $('#r-lines').innerHTML = rows;
   }
-  var overhead = cost("overhead", "overhead");
-  var result = document.getElementById("result");
-  if (revenue === null) { result.hidden = true; return; }
-  var totalCosts = garments + supplies + digitizing + other + labor + overhead;
-  var remaining = revenue - totalCosts;
-  result.hidden = false;
-  result.classList.toggle("neg", remaining < 0);
-  document.getElementById("result-label").textContent =
-    missing.length ? "Amount remaining before unentered costs" : "Amount remaining after these costs and your labor";
-  document.getElementById("result-big").textContent = money(remaining) +
-    (pieces && pieces > 0 ? "  (" + money(remaining / pieces) + " per piece)" : "");
-  var lines = [
-    ["Revenue", revenue], ["Garments", -garments], ["Supplies", -supplies],
-    ["Digitizing / outsourced", -digitizing], ["Other direct costs", -other],
-    ["Your hands-on labor", -labor], ["Overhead", -overhead]
-  ];
-  document.getElementById("result-lines").innerHTML = lines.map(function (l) {
-    return '<div class="line"><span>' + l[0] + '</span><span>' + money(l[1]) + '</span></div>';
-  }).join("");
-  document.getElementById("result-note").textContent =
-    remaining > 0 ? "This order made money on these numbers." :
-    remaining < 0 ? "This order lost money on these numbers." :
-    "This order came out exactly even on these numbers.";
-  document.getElementById("result-missing").textContent =
-    missing.length ? "Not counted yet: " + missing.join(", ") + ". The amount above will drop once they are counted." : "";
-}
-document.querySelectorAll("input").forEach(function (el) {
-  el.addEventListener("input", compute);
-  el.addEventListener("change", compute);
-});
-compute();
+
+  var ICON_ALERT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/></svg>';
+  var ICON_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>';
+
+  /* ---------- saving ---------- */
+  function snapshot() { return { fields: TT.collect($('#form')), extra: { 'next-step': $('#next-step').value }, unknown: unknown }; }
+  var saveDraft = TT.debounce(function () { draft.save(snapshot()); }, 250);
+
+  function loadState(s) {
+    TT.apply(document, s.fields || {});
+    if (s.extra) $('#next-step').value = s.extra['next-step'] || '';
+    unknown = {};
+    COSTS.forEach(function (k) { setUnknown(k, s.unknown && s.unknown[k]); });
+    if ((s.fields || {})['sup-thread'] || (s.fields || {})['sup-stab'] || (s.fields || {})['sup-other']) $('#sup-helper').open = true;
+  }
+
+  function loadExample() {
+    var fields = {};
+    Object.keys(EXAMPLE).forEach(function (k) { fields[k] = EXAMPLE[k]; });
+    loadState({ fields: fields, extra: { 'next-step': '' }, unknown: {} });
+    $('#sample-banner').hidden = false;
+    render(); saveDraft();
+  }
+  function clearAll() {
+    $$('[data-save]').forEach(function (el) { if (el.type === 'checkbox') el.checked = false; else el.value = ''; });
+    $('#target').value = '20';
+    COSTS.forEach(function (k) { setUnknown(k, false); });
+    $('#sample-banner').hidden = true;
+    render(); saveDraft();
+    $('#revenue').focus();
+  }
+
+  /* ---------- history ---------- */
+  function rows() { return history.load([]); }
+  function renderHistory() {
+    var list = rows();
+    var sec = $('#history');
+    sec.hidden = list.length === 0;
+    if (!list.length) return;
+    var tb = '';
+    list.forEach(function (c) {
+      var st = c.left < 0 ? 'bad' : c.margin < c.target ? 'warn' : 'good';
+      tb += '<tr><td>' + TT.esc(c.name || 'Untitled order') + (c.missing ? ' <span class="pill pill--warn" title="Some costs were not entered">incomplete</span>' : '') + (c.note ? '<div class="field__hint" style="margin:2px 0 0;white-space:normal">Next time: ' + TT.esc(c.note) + '</div>' : '') + '</td>' +
+        '<td>' + TT.esc(c.saved) + '</td><td class="r">' + money(c.revenue) + '</td><td class="r">' + money(c.left) + '</td>' +
+        '<td class="r"><span class="pill pill--' + st + '">' + TT.pct(c.margin, 1) + '</span></td>' +
+        '<td class="r">' + (c.hourly === null ? '—' : money(c.hourly)) + '</td>' +
+        '<td class="r"><button class="icon-btn" type="button" data-load="' + c.id + '" aria-label="Open this check" title="Open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>' +
+        '<button class="icon-btn" type="button" data-del="' + c.id + '" aria-label="Delete this check" title="Delete"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button></td></tr>';
+    });
+    $('#history-rows').innerHTML = tb;
+    var complete = list.filter(function (c) { return !c.missing && c.revenue > 0; });
+    var totPaid = complete.reduce(function (s, c) { return s + c.revenue; }, 0);
+    var totLeft = complete.reduce(function (s, c) { return s + c.left; }, 0);
+    var losers = complete.filter(function (c) { return c.left < 0; }).length;
+    $('#history-sum').innerHTML = complete.length
+      ? '<span>Complete checks <strong>' + complete.length + '</strong></span><span>Overall margin <strong>' + TT.pct(totLeft / totPaid, 1) + '</strong></span><span>Total left <strong>' + money(totLeft) + '</strong></span><span>Lost money <strong>' + losers + '</strong></span>'
+      : '<span>Totals show once a check has every cost entered.</span>';
+  }
+  function saveCheck() {
+    var r = lastResult;
+    if (!r || r.revenue === null) { TT.toast('Enter what the customer paid first'); $('#revenue').focus(); return; }
+    var list = rows();
+    var d = new Date();
+    list.unshift({
+      id: String(Date.now()), name: $('#order-name').value.trim(), saved: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+      revenue: r.revenue, costs: r.costs, left: r.left, margin: r.margin, target: r.target, hourly: r.hourly,
+      pieces: r.pieces, missing: r.missing.length, note: $('#next-step').value.trim(), state: snapshot()
+    });
+    history.save(list.slice(0, 100));
+    renderHistory();
+    $('#sample-banner').hidden = true;
+    TT.toast('Saved to your checks below');
+  }
+  function exportCsv() {
+    var head = ['Order', 'Saved', 'Paid', 'Costs', 'Left', 'Margin %', 'Real hourly', 'Pieces', 'Costs not entered', 'Next time'];
+    var lines = [head.join(',')];
+    rows().forEach(function (c) {
+      lines.push([c.name, c.saved, c.revenue.toFixed(2), c.costs.toFixed(2), c.left.toFixed(2), (c.margin * 100).toFixed(1),
+        c.hourly === null ? '' : c.hourly.toFixed(2), c.pieces || '', c.missing, c.note].map(function (v) {
+        v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+      }).join(','));
+    });
+    TT.downloadText('profit-checks-' + TT.today() + '.csv', lines.join('\n'), 'text/csv;charset=utf-8');
+  }
+
+  /* ---------- wiring ---------- */
+  function init() {
+    $$('[data-unknown]').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var k = chip.getAttribute('data-unknown');
+        setUnknown(k, !unknown[k]); render(); saveDraft();
+      });
+    });
+    document.addEventListener('input', function (e) {
+      if (!e.target.matches('input')) return;
+      if (e.target.id === 'oh-month' || e.target.id === 'oh-orders') updateOverheadHelper();
+      // typing a value into a field marked unknown means it's known now
+      var f = e.target.closest('[data-cost]');
+      if (f && unknown[f.getAttribute('data-cost')] && e.target.value !== '') setUnknown(f.getAttribute('data-cost'), false);
+      if ((e.target.id === 'minutes' || e.target.id === 'rate') && unknown.labor && e.target.value !== '') setUnknown('labor', false);
+      $('#sample-banner').hidden = true;
+      render(); saveDraft();
+    });
+    $('#add-card-fee').addEventListener('click', function () {
+      var paid = num('revenue');
+      if (paid === null) { TT.toast('Enter what the customer paid first'); $('#revenue').focus(); return; }
+      var fee = Math.round((paid * 0.029 + 0.30) * 100) / 100;
+      $('#other').value = ((num('other') || 0) + fee).toFixed(2);
+      setUnknown('other', false);
+      render(); saveDraft();
+      TT.toast('Added ' + money(fee) + ' card fee');
+    });
+    function updateOverheadHelper() {
+      var m = num('oh-month'), o = num('oh-orders');
+      $('#oh-out').textContent = m !== null && o ? money(m / o) : '$0.00';
+    }
+    $('#oh-use').addEventListener('click', function () {
+      var m = num('oh-month'), o = num('oh-orders');
+      if (m === null || !o) { TT.toast('Enter both numbers first'); return; }
+      $('#overhead').value = (m / o).toFixed(2);
+      setUnknown('overhead', false); render(); saveDraft();
+    });
+    $('#banner-clear').addEventListener('click', clearAll);
+    $('#save-check').addEventListener('click', saveCheck);
+    $('#export-csv').addEventListener('click', exportCsv);
+    $('#history-rows').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      var list = rows();
+      if (b.dataset.load) {
+        var c = list.filter(function (x) { return x.id === b.dataset.load; })[0];
+        if (c) { loadState(c.state); $('#sample-banner').hidden = true; render(); saveDraft(); window.scrollTo({ top: 0, behavior: 'smooth' }); TT.toast('Opened ' + (c.name || 'that check')); }
+      } else if (b.dataset.del) {
+        if (!confirm('Delete this saved check?')) return;
+        history.save(list.filter(function (x) { return x.id !== b.dataset.del; }));
+        renderHistory();
+      }
+    });
+
+    var saved = draft.load(null);
+    if (saved && saved.fields && Object.keys(saved.fields).some(function (k) { return saved.fields[k] !== '' && k !== 'target'; })) {
+      loadState(saved);
+      if (!$('#target').value) $('#target').value = '20';
+      render();
+    } else {
+      loadExample();
+    }
+    updateOverheadHelper();
+    renderHistory();
+  }
+  init();
+})();
 </script>
 </body>
 </html>

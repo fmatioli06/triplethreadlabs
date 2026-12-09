@@ -9,7 +9,8 @@
 //           /insiders/rush/   (the interactive rush tool, a member page,
 //                              never public and never a download)
 //           /insiders/approval-templates/, /insiders/profit-check/ and
-//           /insiders/garment-policy/ (member resource pages)
+//           /insiders/garment-policy/ and /insiders/job-breakdown/
+//           (member resource pages)
 //           /insiders/files/* (direct file routes, if any are ever added)
 //   OPEN:   everything else under /insiders/
 //
@@ -38,6 +39,8 @@ function isGatedPath(pathname) {
     pathname.startsWith('/insiders/profit-check/') ||
     pathname === '/insiders/garment-policy' ||
     pathname.startsWith('/insiders/garment-policy/') ||
+    pathname === '/insiders/job-breakdown' ||
+    pathname.startsWith('/insiders/job-breakdown/') ||
     pathname.startsWith('/insiders/files/')
   );
 }
