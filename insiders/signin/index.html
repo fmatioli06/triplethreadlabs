@@ -7,7 +7,7 @@
 <title>Member sign in | Triple Thread Insiders</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Oswald:wght@500;600&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box}
   body{margin:0;font-family:'DM Sans',system-ui,sans-serif;background:#17181A;color:#F2F2F0;min-height:100vh;display:flex;flex-direction:column}
@@ -34,8 +34,33 @@
   [hidden]{display:none !important}
 </style>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<link rel="stylesheet" href="/insiders/assets/site-header.css">
 </head>
 <body>
+<header class="ttl-header">
+  <a href="/" class="ttl-logo" aria-label="Triple Thread Labs home"><span class="ttl-logo__mark" aria-hidden="true"><span></span><span></span><span></span></span><span class="ttl-logo__text"><span class="ttl-logo__triple">Triple</span><span class="ttl-logo__word"><span class="ttl-logo__thread">thread</span><span class="ttl-logo__labs">labs</span><span class="ttl-logo__dot">.</span></span></span></a>
+  <a class="ttl-tag" href="/insiders/">Insiders</a>
+  <nav class="ttl-nav" aria-label="Primary">
+    <a class="ttl-nav__item" href="/tools/">Tools</a>
+    <a class="ttl-nav__item" href="/guides/">Guides</a>
+    <a class="ttl-nav__item" href="/embroidery-pricing-calculator/">Embroidery calc</a>
+    <a class="ttl-nav__item" href="/dtf-pricing-calculator/">DTF calc</a>
+    <a class="ttl-nav__item" href="/about/">About</a>
+    <a class="ttl-nav__item is-current" href="/insiders/" aria-current="page">Insiders</a>
+    <a class="ttl-cta" href="/insiders/">Join Insiders</a>
+  </nav>
+  <button class="ttl-toggle" id="ttlToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="ttlOverlay"><span></span><span></span><span></span></button>
+</header>
+<div class="ttl-overlay" id="ttlOverlay">
+  <button class="ttl-overlay__close" id="ttlClose" type="button" aria-label="Close menu">&times;</button>
+  <a href="/tools/">Tools</a>
+  <a href="/guides/">Guides</a>
+  <a href="/embroidery-pricing-calculator/">Free embroidery calculator</a>
+  <a href="/dtf-pricing-calculator/">Free DTF calculator</a>
+  <a href="/about/">About</a>
+  <a href="/insiders/">Insiders</a>
+  <a class="ttl-overlay__member" href="/insiders/">Join Insiders</a>
+</div>
 <div class="wrap">
   <main class="card">
     <div class="mark" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -106,5 +131,6 @@
     });
   });
 </script>
+<script src="/insiders/assets/site-header.js"></script>
 </body>
 </html>
