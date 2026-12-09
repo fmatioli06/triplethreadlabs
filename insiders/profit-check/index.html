@@ -12,14 +12,6 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/insiders/assets/member.css">
 <style>
-  .history-sum{display:flex;flex-wrap:wrap;gap:8px 24px;margin:4px 0 14px;font-size:14px;color:var(--ink-2)}
-  .history-sum strong{color:var(--ink);font-family:var(--font-head);font-weight:600;font-size:1.05rem;letter-spacing:.02em}
-  .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700}
-  .pill--good{background:var(--green-soft);color:var(--green-bright)}
-  .pill--warn{background:var(--amber-soft);color:var(--amber)}
-  .pill--bad{background:var(--red-soft);color:var(--red)}
-  .gap-line{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--bg-2);border:1px solid var(--line);font-size:14.5px;color:var(--ink-2)}
-  .gap-line strong{color:var(--ink)}
   .mini-calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end}
   .mini-calc .field{margin:0}
   @media (max-width:560px){.mini-calc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mini-calc .btn{grid-column:1/-1}}
@@ -41,8 +33,8 @@
     <div class="hero__text">
       <div class="eyebrow">Pricing &amp; Profit &middot; Member tool</div>
       <h1>Small Order Profit Check</h1>
-      <p class="hero__lede">Run a finished order through what it actually cost. You get what was left after paying yourself, your real hourly pay, and the price that would have hit your target.</p>
-      <div class="saved-note">Saves on this device as you type</div>
+      <p class="hero__lede">Run a finished order through what it actually cost. You get what was left after paying yourself, your real hourly pay, and where the money went.</p>
+      <div class="saved-note">Your last check stays on this device</div>
     </div>
     <div class="hero__actions no-print">
       <a class="btn btn--ghost" href="/insiders/api/download/profit-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Excel version</a>
@@ -159,9 +151,9 @@
         <hr class="divider">
 
         <div class="field">
-          <label class="field__label" for="target">What you aim to keep, after paying yourself</label>
+          <label class="field__label" for="target">Your profit goal, after paying yourself</label>
           <div class="input" style="max-width:220px"><input type="text" inputmode="decimal" id="target" data-save placeholder="20"><span class="input__suf">% of the price</span></div>
-          <div class="field__hint">Profit on top of your hourly pay. Many small shops aim for 15 to 30%.</div>
+          <div class="field__hint">Used for the verdict only: did this order clear your goal or not.</div>
         </div>
       </section>
     </div>
@@ -182,10 +174,9 @@
             <div class="stat"><div class="stat__k">Profit margin</div><div class="stat__v" id="s-margin">&mdash;</div><div class="stat__s" id="s-margin-s"></div></div>
             <div class="stat"><div class="stat__k">Your real hourly pay</div><div class="stat__v" id="s-hourly">&mdash;</div><div class="stat__s" id="s-hourly-s"></div></div>
             <div class="stat"><div class="stat__k">Total costs</div><div class="stat__v" id="s-costs">&mdash;</div><div class="stat__s" id="s-costs-s"></div></div>
-            <div class="stat"><div class="stat__k">Price that hits target</div><div class="stat__v" id="s-target">&mdash;</div><div class="stat__s" id="s-target-s"></div></div>
+            <div class="stat"><div class="stat__k">Paid to you</div><div class="stat__v" id="s-pay">&mdash;</div><div class="stat__s" id="s-pay-s"></div></div>
           </div>
 
-          <div class="gap-line" id="r-gap"></div>
           <div id="r-missing"></div>
 
           <details class="helper" style="margin-top:14px">
@@ -198,28 +189,11 @@
             <label class="field__label" for="next-step">One change for the next order like this</label>
             <div class="input"><input type="text" id="next-step" data-save placeholder="Charge the digitizing as its own line"></div>
           </div>
-          <button class="btn btn--primary btn--block" type="button" id="save-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>Save this check</button>
         </div>
       </section>
     </aside>
   </div>
 
-  <section class="panel" id="history" style="margin-top:24px" hidden>
-    <div class="panel__head">
-      <h2>Your saved checks</h2>
-      <div class="panel__aside inline-actions">
-        <button class="btn btn--ghost btn--sm" type="button" id="export-csv">Export CSV</button>
-      </div>
-    </div>
-    <div class="history-sum" id="history-sum"></div>
-    <div class="table-wrap">
-      <table class="data">
-        <thead><tr><th>Order</th><th>Saved</th><th class="r">Paid</th><th class="r">Left</th><th class="r">Margin</th><th class="r">Real $/hr</th><th class="r"><span class="sr-only">Actions</span></th></tr></thead>
-        <tbody id="history-rows"></tbody>
-      </table>
-    </div>
-    <p class="field__hint" style="margin-top:12px">Saved on this device only. Export a CSV now and then to keep a copy.</p>
-  </section>
 </main>
 
 <footer class="tt-foot">
@@ -233,7 +207,6 @@
   'use strict';
   var $ = TT.$, $$ = TT.$$, num = TT.num, money = TT.money;
   var draft = TT.store('profit-check:draft');
-  var history = TT.store('profit-check:history');
   var COSTS = ['garments', 'supplies', 'digitizing', 'other', 'labor', 'overhead'];
   var LABELS = { garments: 'Garments', supplies: 'Supplies', digitizing: 'Digitizing / outsourced', other: 'Other direct costs', labor: 'Your hands-on pay', overhead: 'Overhead' };
   var COLORS = { garments: 'var(--c1)', supplies: 'var(--c2)', digitizing: 'var(--c3)', other: 'var(--c4)', labor: 'var(--c5)', overhead: 'var(--c6)' };
@@ -295,7 +268,6 @@
       missing: missing, costs: costs, left: left,
       margin: revenue ? left / revenue : null,
       hourly: hours && missing.indexOf('labor') < 0 ? (left + amounts.labor) / hours : null,
-      targetPrice: target < 1 ? costs / (1 - target) : null,
       rate: rate, hours: hours
     };
   }
@@ -360,22 +332,8 @@
     }
     $('#s-costs').textContent = money(r.costs);
     $('#s-costs-s').textContent = r.pieces ? money(r.costs / r.pieces) + ' per piece' : TT.pct(r.costs / r.revenue) + ' of the price';
-    $('#s-target').textContent = r.targetPrice === null ? '—' : money(r.targetPrice);
-    $('#s-target-s').textContent = r.pieces && r.targetPrice !== null ? money(r.targetPrice / r.pieces) + ' per piece' : 'To keep ' + TT.pct(r.target);
-
-    // The plain-English gap line
-    var gap = r.targetPrice - r.revenue;
-    var g = $('#r-gap');
-    if (r.targetPrice === null) g.hidden = true;
-    else {
-      g.hidden = false;
-      if (gap > 0.005) {
-        g.innerHTML = 'To keep ' + TT.pct(r.target) + ', this order needed <strong>' + money(r.targetPrice) + '</strong>. That’s <strong>' + money(gap) + ' more</strong>' +
-          (r.pieces ? ', or ' + money(gap / r.pieces) + ' a piece' : '') + '.' + (incomplete ? ' Higher once the missing costs are in.' : '');
-      } else {
-        g.innerHTML = 'You charged <strong>' + money(-gap) + ' above</strong> the price that keeps ' + TT.pct(r.target) + '. Price the next one like it the same way.' + (incomplete ? ' Check again once the missing costs are in.' : '');
-      }
-    }
+    $('#s-pay').textContent = r.missing.indexOf('labor') >= 0 ? '\u2014' : money(r.amounts.labor);
+    $('#s-pay-s').textContent = r.hours ? 'Hands-on time at your rate' : 'Needs your time and rate';
 
     // Missing costs, named
     $('#r-missing').innerHTML = incomplete
@@ -423,59 +381,6 @@
     $('#revenue').focus();
   }
 
-  /* ---------- history ---------- */
-  function rows() { return history.load([]); }
-  function renderHistory() {
-    var list = rows();
-    var sec = $('#history');
-    sec.hidden = list.length === 0;
-    if (!list.length) return;
-    var tb = '';
-    list.forEach(function (c) {
-      var st = c.left < 0 ? 'bad' : c.margin < c.target ? 'warn' : 'good';
-      tb += '<tr><td>' + TT.esc(c.name || 'Untitled order') + (c.missing ? ' <span class="pill pill--warn" title="Some costs were not entered">incomplete</span>' : '') + (c.note ? '<div class="field__hint" style="margin:2px 0 0;white-space:normal">Next time: ' + TT.esc(c.note) + '</div>' : '') + '</td>' +
-        '<td>' + TT.esc(c.saved) + '</td><td class="r">' + money(c.revenue) + '</td><td class="r">' + money(c.left) + '</td>' +
-        '<td class="r"><span class="pill pill--' + st + '">' + TT.pct(c.margin, 1) + '</span></td>' +
-        '<td class="r">' + (c.hourly === null ? '—' : money(c.hourly)) + '</td>' +
-        '<td class="r"><button class="icon-btn" type="button" data-load="' + c.id + '" aria-label="Open this check" title="Open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>' +
-        '<button class="icon-btn" type="button" data-del="' + c.id + '" aria-label="Delete this check" title="Delete"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button></td></tr>';
-    });
-    $('#history-rows').innerHTML = tb;
-    var complete = list.filter(function (c) { return !c.missing && c.revenue > 0; });
-    var totPaid = complete.reduce(function (s, c) { return s + c.revenue; }, 0);
-    var totLeft = complete.reduce(function (s, c) { return s + c.left; }, 0);
-    var losers = complete.filter(function (c) { return c.left < 0; }).length;
-    $('#history-sum').innerHTML = complete.length
-      ? '<span>Complete checks <strong>' + complete.length + '</strong></span><span>Overall margin <strong>' + TT.pct(totLeft / totPaid, 1) + '</strong></span><span>Total left <strong>' + money(totLeft) + '</strong></span><span>Lost money <strong>' + losers + '</strong></span>'
-      : '<span>Totals show once a check has every cost entered.</span>';
-  }
-  function saveCheck() {
-    var r = lastResult;
-    if (!r || r.revenue === null) { TT.toast('Enter what the customer paid first'); $('#revenue').focus(); return; }
-    var list = rows();
-    var d = new Date();
-    list.unshift({
-      id: String(Date.now()), name: $('#order-name').value.trim(), saved: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
-      revenue: r.revenue, costs: r.costs, left: r.left, margin: r.margin, target: r.target, hourly: r.hourly,
-      pieces: r.pieces, missing: r.missing.length, note: $('#next-step').value.trim(), state: snapshot()
-    });
-    history.save(list.slice(0, 100));
-    renderHistory();
-    $('#sample-banner').hidden = true;
-    TT.toast('Saved to your checks below');
-  }
-  function exportCsv() {
-    var head = ['Order', 'Saved', 'Paid', 'Costs', 'Left', 'Margin %', 'Real hourly', 'Pieces', 'Costs not entered', 'Next time'];
-    var lines = [head.join(',')];
-    rows().forEach(function (c) {
-      lines.push([c.name, c.saved, c.revenue.toFixed(2), c.costs.toFixed(2), c.left.toFixed(2), (c.margin * 100).toFixed(1),
-        c.hourly === null ? '' : c.hourly.toFixed(2), c.pieces || '', c.missing, c.note].map(function (v) {
-        v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
-      }).join(','));
-    });
-    TT.downloadText('profit-checks-' + TT.today() + '.csv', lines.join('\n'), 'text/csv;charset=utf-8');
-  }
-
   /* ---------- wiring ---------- */
   function init() {
     $$('[data-unknown]').forEach(function (chip) {
@@ -514,20 +419,6 @@
       setUnknown('overhead', false); render(); saveDraft();
     });
     $('#banner-clear').addEventListener('click', clearAll);
-    $('#save-check').addEventListener('click', saveCheck);
-    $('#export-csv').addEventListener('click', exportCsv);
-    $('#history-rows').addEventListener('click', function (e) {
-      var b = e.target.closest('button'); if (!b) return;
-      var list = rows();
-      if (b.dataset.load) {
-        var c = list.filter(function (x) { return x.id === b.dataset.load; })[0];
-        if (c) { loadState(c.state); $('#sample-banner').hidden = true; render(); saveDraft(); window.scrollTo({ top: 0, behavior: 'smooth' }); TT.toast('Opened ' + (c.name || 'that check')); }
-      } else if (b.dataset.del) {
-        if (!confirm('Delete this saved check?')) return;
-        history.save(list.filter(function (x) { return x.id !== b.dataset.del; }));
-        renderHistory();
-      }
-    });
 
     var saved = draft.load(null);
     if (saved && saved.fields && Object.keys(saved.fields).some(function (k) { return saved.fields[k] !== '' && k !== 'target'; })) {
@@ -538,7 +429,6 @@
       loadExample();
     }
     updateOverheadHelper();
-    renderHistory();
   }
   init();
 })();
