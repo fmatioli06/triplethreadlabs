@@ -115,6 +115,8 @@
         <div class="opt-list">
           <label class="opt-row"><input type="checkbox" data-save id="x-count" checked><span>Count and check at drop-off<small>You note quantity and any existing damage together.</small></span></label>
           <label class="opt-row"><input type="checkbox" data-save id="x-spare"><span>Ask for a spare garment<small>Lets you test stitch, and covers one misfire.</small></span></label>
+          <label class="opt-row"><input type="checkbox" data-save id="x-pickup"><span>Pickup window<small>How long you hold finished pieces.</small>
+            <span class="input"><input type="text" inputmode="numeric" id="x-pickup-days" data-save placeholder="30"><span class="input__suf">days</span></span></span></label>
         </div>
       </section>
 
@@ -221,6 +223,10 @@
     lines.push('We may decline an item we don’t think can be stitched safely' + (d.length ? ', including items that are ' + TT.esc(joinList(d)) : '') + ', and we’ll return it to you unstitched.');
     if ($('#x-count').checked) lines.push('We count your garments with you at drop-off and note any existing damage, stains, or wear before we start.');
     if ($('#x-spare').checked) lines.push('When you can, please bring one spare garment of the same kind. It lets us test the design first and covers a misfire.');
+    if ($('#x-pickup').checked) {
+      var days = TT.num('x-pickup-days');
+      lines.push('Please pick up finished garments within <span class="s-ph">' + (days ? days : '__') + '</span> days. After that we can’t guarantee storage.');
+    }
     lines.push('We stitch the design, size, and placement you approved. Please check your proof carefully before approving.');
     return lines;
   }
