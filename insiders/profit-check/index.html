@@ -73,7 +73,7 @@
   <header>
     <span class="tag">Triple Thread Insiders</span>
     <h1>Small Order Profit Check</h1>
-    <p class="sub">A check of a completed order, using what it actually cost. Run it after an order ships. Whole-order amounts everywhere. Enter 0 where an order truly had none of a cost. Leave a field blank, or tick "I don't know this yet," and the result will say the number is before unentered costs instead of pretending they were zero.</p>
+    <p class="sub">A check of a completed order, using what it actually cost. Run it after an order ships. Whole-order amounts everywhere.</p>
   </header>
 
   <div class="card">
@@ -86,6 +86,7 @@
 
   <div class="card">
     <h2>What the order cost</h2>
+    <p class="muted">Enter 0 where an order truly had none of a cost. Leave a line blank, or tick "I don't know this yet," and the result will say it is before unentered costs instead of pretending they were zero.</p>
 
     <label for="garments">Garments, whole order, in dollars</label>
     <input type="number" id="garments" min="0" step="0.01" inputmode="decimal" placeholder="0.00">
@@ -146,7 +147,7 @@
     <input type="text" id="next-step" placeholder="One change, in one line">
   </div>
 
-  <p class="foot">Prefer paper? <a href="/insiders/api/download/profit-check">Download the printable worksheet</a>. Back to <a href="/insiders/shelf/">the shelf</a>.</p>
+  <p class="foot">Want your own copy to keep? <a href="/insiders/api/download/profit-check">Download the Excel version</a>, same math, yours to reuse. Back to <a href="/insiders/shelf/">the shelf</a>.</p>
 </div>
 <script>
 function num(id) {
