@@ -50,27 +50,34 @@ function parseBody(rawText) {
   return out;
 }
 
-// Pull the fields we need out of whatever shape Payhip actually sends.
-// Every candidate name here is a guess until hookup day proves it.
+// Pull the fields we need out of Payhip's payload. Shape verified against a
+// real 'paid' event on 2026-12-09: top-level { id (order id), email, type },
+// and items[0] = { product_key: '58Ek4', product_id: '10873303',
+// product_name: 'Triple Thread Insiders' }. The old parser read the order id
+// as the product id, so the first real join was ignored as 'other-product'.
+// Lifecycle events (refunded, subscription.*) are unverified; fallbacks stay.
 function extractEvent(payload) {
   const data = payload.data || payload.object || payload;
   const pick = (...values) => values.find((v) => v !== undefined && v !== null && v !== '');
+  const items = (Array.isArray(data.items) && data.items) || (Array.isArray(payload.items) && payload.items) || [];
+  const item = items[0] || {};
+  const productKeys = items.map((i) => i && i.product_key).filter(Boolean).map(String);
 
   const eventType = pick(
     payload.event, payload.event_type, payload.type, data.event, data.type, 'paid',
   );
   const email = pick(
-    data.buyer_email, data.customer_email, data.email,
+    data.email, data.buyer_email, data.customer_email,
     data.buyer && data.buyer.email, payload.buyer_email, payload.email,
   );
   const productId = pick(
-    data.product_id, data.product && data.product.id, data.product_key,
-    payload.product_id, data.id,
+    item.product_key, item.product_id,
+    data.product_key, data.product_id, data.product && data.product.id, payload.product_id,
   );
   const orderId = pick(
-    data.order_id, data.subscription_id, data.id, payload.order_id, payload.id,
+    data.id, data.order_id, data.subscription_id, payload.order_id, payload.id,
   );
-  return { eventType: String(eventType), email, productId, orderId };
+  return { eventType: String(eventType), email, productId, orderId, productKeys };
 }
 
 export async function onRequestPost(context) {
@@ -118,7 +125,11 @@ export async function onRequestPost(context) {
   // Payhip account (every tool Felipe sells) must be ignored, loudly in logs
   // and silently in the response, so Payhip does not retry forever.
   const expectedProduct = env.PAYHIP_INSIDERS_PRODUCT_ID || '58Ek4';
-  if (event.productId && String(event.productId) !== String(expectedProduct)) {
+  if (event.productKeys && event.productKeys.length) {
+    if (!event.productKeys.includes(String(expectedProduct))) {
+      return Response.json({ ok: true, ignored: 'other-product' });
+    }
+  } else if (event.productId && String(event.productId) !== String(expectedProduct)) {
     return Response.json({ ok: true, ignored: 'other-product' });
   }
 
