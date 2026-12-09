@@ -37,25 +37,17 @@ function addOneMonth(epochSeconds) {
   return Math.floor(d.getTime() / 1000);
 }
 
-// Try JSON first, then form-encoded. Returns a flat-ish object.
-async function readPayload(request) {
-  const contentType = request.headers.get('Content-Type') || '';
-  if (contentType.includes('application/json')) {
-    return (await request.json().catch(() => ({}))) || {};
+// Parse a raw body: JSON first, then form-encoded. Returns a flat-ish object.
+function parseBody(rawText) {
+  if (!rawText) return {};
+  try { return JSON.parse(rawText) || {}; } catch { /* not JSON */ }
+  const out = {};
+  for (const [key, value] of new URLSearchParams(rawText).entries()) out[key] = value;
+  // Some senders nest the real payload in a single field; try to unwrap.
+  if (typeof out.data === 'string') {
+    try { return JSON.parse(out.data); } catch { /* keep the flat form */ }
   }
-  if (contentType.includes('form')) {
-    const form = await request.formData().catch(() => null);
-    if (!form) return {};
-    const out = {};
-    for (const [key, value] of form.entries()) out[key] = value;
-    // Some senders nest the real payload in a single field; try to unwrap.
-    if (typeof out.data === 'string') {
-      try { return JSON.parse(out.data); } catch { /* keep the flat form */ }
-    }
-    return out;
-  }
-  const text = await request.text().catch(() => '');
-  try { return JSON.parse(text); } catch { return {}; }
+  return out;
 }
 
 // Pull the fields we need out of whatever shape Payhip actually sends.
@@ -91,8 +83,27 @@ export async function onRequestPost(context) {
     return new Response('Unauthorized', { status: 401 });
   }
 
-  const payload = await readPayload(request);
+  const rawText = await request.text().catch(() => '');
+  const payload = parseBody(rawText);
   const event = extractEvent(payload);
+
+  // Record every authorized event so the real Payhip payload shape can be
+  // verified against extractEvent() after the first live events land.
+  try {
+    await env.DB.prepare(
+      'INSERT INTO webhook_events (received_at, event_type, product_id, email, raw) VALUES (?, ?, ?, ?, ?)',
+    )
+      .bind(
+        nowSeconds(),
+        event.eventType || null,
+        event.productId ? String(event.productId) : null,
+        event.email ? normalizeEmail(event.email) : null,
+        rawText.slice(0, 8000),
+      )
+      .run();
+  } catch (err) {
+    console.error('payhip-webhook: event log failed', err);
+  }
 
   // Until the payload is verified, log the shape (keys only, no secrets, no
   // full emails) so hookup day can pin the parser quickly.
