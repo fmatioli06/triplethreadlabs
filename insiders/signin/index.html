@@ -33,6 +33,7 @@
   footer{padding:22px 20px;text-align:center;color:#6E726E;font-size:13px}
   [hidden]{display:none !important}
 </style>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -47,6 +48,7 @@
       <form id="signin-form">
         <label for="email">Email</label>
         <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@yourshop.com">
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGoF8PTY_EutT85k" style="margin:16px 0 4px"></div>
         <button id="send-btn" type="submit">Email me a sign-in link</button>
       </form>
       <p class="note">Not a member yet? <a href="/insiders/">See what is on the shelf</a>.</p>
@@ -80,13 +82,24 @@
     var btn = document.getElementById("send-btn");
     btn.disabled = true;
     btn.textContent = "Sending...";
+    var tokenInput = document.querySelector('input[name="cf-turnstile-response"]');
+    var token = tokenInput ? tokenInput.value : "";
     fetch("/insiders/api/signin-request", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: document.getElementById("email").value })
-    }).then(function () {
-      document.getElementById("form-block").hidden = true;
-      document.getElementById("sent-block").hidden = false;
+      body: JSON.stringify({ email: document.getElementById("email").value, turnstileToken: token })
+    }).then(function (res) {
+      if (res.ok) {
+        document.getElementById("form-block").hidden = true;
+        document.getElementById("sent-block").hidden = false;
+        return;
+      }
+      var box = document.getElementById("error-box");
+      box.textContent = "Please complete the check on the page and try again.";
+      box.hidden = false;
+      btn.disabled = false;
+      btn.textContent = "Email me a sign-in link";
+      if (window.turnstile) { try { turnstile.reset(); } catch (err) {} }
     }).catch(function () {
       document.getElementById("form-block").hidden = true;
       document.getElementById("sent-block").hidden = false;
