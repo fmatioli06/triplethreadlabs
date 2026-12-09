@@ -312,6 +312,13 @@
     box-shadow:var(--shadow);
   }
   .item-card:hover{border-color:rgba(58,153,98,.6)}
+  .item-card.soon .cover-art{filter:grayscale(1); opacity:.55}
+  .item-card.soon .card-body{opacity:.55}
+  .soon-badge{
+    position:absolute; top:12px; right:12px; z-index:5;
+    font-family:"Oswald", sans-serif; font-size:11px; font-weight:600; letter-spacing:.09em; text-transform:uppercase;
+    background:#333437; color:#d7d8da; border:1px solid #5a5b5f; border-radius:999px; padding:4px 11px;
+  }
   /* Illustrated covers: big headline type + line art on dark */
   .cover-art{
     position:relative;
@@ -747,8 +754,8 @@
               <div class="card-foot"><a class="btn btn-outline" href="/insiders/api/download/profit-check">Download worksheet</a></div>
             </div>
           </article>
-          <article class="item-card" data-type="Guide" data-search="pricing basics price formula cost time margin small business owner">
-            <div class="cover-art">
+          <article class="item-card soon" data-type="Guide" data-search="pricing basics price formula cost time margin small business owner">
+            <div class="cover-art"><span class="soon-badge">Coming soon</span>
               <div class="cover-head">Price from <span class="circled">numbers</span>, not guesses</div>
               <svg viewBox="0 0 120 96" fill="none" stroke="#EAF6EF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M16 16h35l49 49-35 35-49-49z"/>
@@ -761,11 +768,11 @@
               <h3>Pricing basics</h3>
               <p class="line">Build every price from your real costs, time, and margin.</p>
               <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the pricing formula worksheet</p>
-              <div class="card-foot"><button class="btn btn-outline" type="button">Open guide</button></div>
+              <div class="card-foot"><button class="btn btn-outline" type="button" disabled>Coming soon</button></div>
             </div>
           </article>
-          <article class="item-card" data-type="Worksheet" data-search="card fee credit card fee ach discount getting paid pricing worksheet small business">
-            <div class="cover-art">
+          <article class="item-card soon" data-type="Worksheet" data-search="card fee credit card fee ach discount getting paid pricing worksheet small business">
+            <div class="cover-art"><span class="soon-badge">Coming soon</span>
               <div class="cover-head">Stop eating the card <span class="circled">fee</span></div>
               <svg viewBox="0 0 120 96" fill="none" stroke="#EAF6EF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="11" y="23" width="98" height="56" rx="7"/>
@@ -781,7 +788,7 @@
               <h3>Card fee in your cost + ACH discount</h3>
               <p class="line">Build the card fee into your cost instead of eating it, and give customers a reason to pay by ACH.</p>
               <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the card fee vs ACH worksheet</p>
-              <div class="card-foot"><button class="btn btn-outline" type="button">Download worksheet</button></div>
+              <div class="card-foot"><button class="btn btn-outline" type="button" disabled>Coming soon</button></div>
             </div>
           </article>
         </div>
@@ -844,8 +851,8 @@
               <div class="card-foot"><a class="btn btn-outline" href="/insiders/api/download/rush-playbook">Get template</a> <a class="btn btn-outline" href="/insiders/api/download/rush-tool">Open the interactive version</a></div>
             </div>
           </article>
-          <article class="item-card" data-type="Guide" data-search="getting paid invoice deposit payment terms small business owner">
-            <div class="cover-art">
+          <article class="item-card soon" data-type="Guide" data-search="getting paid invoice deposit payment terms small business owner">
+            <div class="cover-art"><span class="soon-badge">Coming soon</span>
               <div class="cover-head">Get <span class="circled">paid</span> without the chase</div>
               <svg viewBox="0 0 120 96" fill="none" stroke="#EAF6EF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M32 8h38l16 16v64H32z"/>
@@ -860,7 +867,7 @@
               <h3>Getting paid</h3>
               <p class="line">Deposits, terms, and invoice wording that stop the payment chase.</p>
               <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes deposit terms and invoice wording</p>
-              <div class="card-foot"><button class="btn btn-outline" type="button">Open guide</button></div>
+              <div class="card-foot"><button class="btn btn-outline" type="button" disabled>Coming soon</button></div>
             </div>
           </article>
         </div>
@@ -885,7 +892,7 @@
               <p class="line">Match the needle to the fabric on the first try.</p>
               <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the fabric to needle chart</p>
               <p class="pub-note">Also available free on triplethreadlabs.com.</p>
-              <div class="card-foot"><button class="btn btn-ghost" type="button">Open guide</button></div>
+              <div class="card-foot"><a class="btn btn-ghost" href="/needle-guide/">Open guide</a></div>
             </div>
           </article>
           <article class="item-card" data-type="Guide" data-search="stabilizer guide backing cutaway tearaway reference">
@@ -903,11 +910,11 @@
               <p class="line">Pick the right backing in seconds instead of guessing.</p>
               <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the 5 second stabilizer picker</p>
               <p class="pub-note">Also available free on triplethreadlabs.com.</p>
-              <div class="card-foot"><button class="btn btn-ghost" type="button">Open guide</button></div>
+              <div class="card-foot"><a class="btn btn-ghost" href="/stabilizer-guide/">Open guide</a></div>
             </div>
           </article>
-          <article class="item-card" data-type="Guide" data-search="thread break check order guide troubleshooting breaks">
-            <div class="cover-art">
+          <article class="item-card soon" data-type="Guide" data-search="thread break check order guide troubleshooting breaks">
+            <div class="cover-art"><span class="soon-badge">Coming soon</span>
               <div class="cover-head">Fix breaks <span class="circled">in order</span></div>
               <svg viewBox="0 0 120 96" fill="none" stroke="#EAF6EF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M36 12h42M36 84h42M43 12v72M71 12v72"/>
@@ -921,7 +928,7 @@
               <h3>Thread break check order</h3>
               <p class="line">Work through breaks in the order that fixes them fastest.</p>
               <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the check in order fix list</p>
-              <div class="card-foot"><button class="btn btn-outline" type="button">Open guide</button></div>
+              <div class="card-foot"><button class="btn btn-outline" type="button" disabled>Coming soon</button></div>
             </div>
           </article>
         </div>
@@ -930,8 +937,8 @@
       <div class="shelf-group" data-group>
         <h2>Running Your Shop</h2>
         <div class="card-grid">
-          <article class="item-card" data-type="Guide" data-search="business setup checklist llc ein bank account sales tax getting started small business">
-            <div class="cover-art">
+          <article class="item-card soon" data-type="Guide" data-search="business setup checklist llc ein bank account sales tax getting started small business">
+            <div class="cover-art"><span class="soon-badge">Coming soon</span>
               <div class="cover-head">Set up <span class="circled">right</span> from day one</div>
               <svg viewBox="0 0 120 96" fill="none" stroke="#EAF6EF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="32" y="12" width="56" height="74" rx="5"/>
@@ -948,13 +955,13 @@
               <h3>Get set up right</h3>
               <p class="line">Business setup basics, handled in the right order from day one.</p>
               <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the setup checklist, in order</p>
-              <div class="card-foot"><button class="btn btn-outline" type="button">Open guide</button></div>
+              <div class="card-foot"><button class="btn btn-outline" type="button" disabled>Coming soon</button></div>
             </div>
           </article>
 
 
-          <article class="item-card" data-type="Guide" data-search="website setup online store homepage shop website basics small business">
-            <div class="cover-art">
+          <article class="item-card soon" data-type="Guide" data-search="website setup online store homepage shop website basics small business">
+            <div class="cover-art"><span class="soon-badge">Coming soon</span>
               <div class="cover-head">A site that <span class="circled">sells</span> while you sew</div>
               <svg viewBox="0 0 120 96" fill="none" stroke="#EAF6EF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="13" y="15" width="94" height="66" rx="6"/>
@@ -970,12 +977,12 @@
               <h3>Website setup</h3>
               <p class="line">The pages and details a shop site needs to bring in orders.</p>
               <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the homepage must-have checklist</p>
-              <div class="card-foot"><button class="btn btn-outline" type="button">Open guide</button></div>
+              <div class="card-foot"><button class="btn btn-outline" type="button" disabled>Coming soon</button></div>
             </div>
           </article>
 
-          <article class="item-card" data-type="Worksheet" data-search="order tracking tracker board status orders small business workflow">
-            <div class="cover-art">
+          <article class="item-card soon" data-type="Worksheet" data-search="order tracking tracker board status orders small business workflow">
+            <div class="cover-art"><span class="soon-badge">Coming soon</span>
               <div class="cover-head">Every job on <span class="circled">one board</span></div>
               <svg viewBox="0 0 120 96" fill="none" stroke="#EAF6EF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="13" y="13" width="27" height="70" rx="4"/>
@@ -992,7 +999,7 @@
               <h3>Order tracking</h3>
               <p class="line">Every open job and its status, visible at a glance.</p>
               <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the order board template</p>
-              <div class="card-foot"><button class="btn btn-outline" type="button">Download worksheet</button></div>
+              <div class="card-foot"><button class="btn btn-outline" type="button" disabled>Coming soon</button></div>
             </div>
           </article>
 
