@@ -285,6 +285,17 @@
   .founder__attrib span { font-weight: 300; color: var(--mid-gray); }
 
   /* Reviews */
+  .insiders-band { background: #17181A; color: #F0EFEC; padding: 56px 40px 60px; }
+  .insiders-band__inner { max-width: 1100px; margin: 0 auto; }
+  .insiders-band h2 { margin: 0 0 10px; font-size: 34px; line-height: 1.05; color: #FFFFFF; }
+  .insiders-band__lead { margin: 0 0 22px; font-size: 16.5px; font-weight: 300; color: #C9C7C2; max-width: 640px; }
+  .insiders-band__points { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 26px; padding: 0; list-style: none; }
+  .insiders-band__points li { border: 1px solid #3A3C3E; border-radius: 999px; padding: 7px 14px; font-size: 13.5px; color: #F0EFEC; }
+  .insiders-band__row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .insiders-band__price { font-size: 15px; color: #C9C7C2; }
+  .insiders-band__price strong { color: #FFFFFF; font-size: 17px; }
+  .ib-btn { display: inline-block; background: var(--green); color: #FFFFFF; font-weight: 600; font-size: 15px; padding: 12px 22px; border-radius: 2px; text-decoration: none; }
+  @media (max-width: 700px){ .insiders-band { padding: 40px 20px 44px; } .insiders-band h2 { font-size: 27px; } }
   .reviews { background: var(--page-bg); padding: 60px 40px 68px; border-top: 1px solid var(--line-on-offwhite); }
   .reviews__head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 24px; gap: 20px; flex-wrap: wrap; }
   .reviews__head h2 { margin: 0; font-size: 34px; line-height: 1; }
@@ -568,6 +579,22 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
 </section>
 
 <!-- REVIEWS -->
+<section class="insiders-band reveal">
+  <div class="insiders-band__inner">
+    <h2>Triple Thread Insiders</h2>
+    <p class="insiders-band__lead">The member shelf for embroidery shops: templates, walkthroughs, and worked examples in one place, and it keeps growing.</p>
+    <ul class="insiders-band__points">
+      <li>New drops, shaped by member requests</li>
+      <li>Surprise tool drops for members</li>
+      <li>Tools that live on the shelf</li>
+    </ul>
+    <div class="insiders-band__row">
+      <a class="ib-btn" href="/insiders/">See what is inside</a>
+      <span class="insiders-band__price"><strong>$12 a month</strong> at the founding rate, first 20 members</span>
+    </div>
+  </div>
+</section>
+
 <section class="reviews reveal">
   <div class="reviews__head">
     <h2>What people have to say about our tools</h2>
@@ -638,6 +665,7 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
     <a href="/about/">About</a>
     <a href="mailto:hello@triplethreadlabs.com">Contact</a>
     <a href="/policies/">Policies</a>
+    <a href="/insiders/">Join Insiders</a>
     <a href="/insiders/signin/">Insiders sign in</a>
   </div>
 </footer>
