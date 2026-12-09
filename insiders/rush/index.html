@@ -22,7 +22,6 @@
   .timeline strong{color:var(--ink)}
   .squeeze{height:8px;border-radius:999px;background:var(--bg-2);overflow:hidden;margin-top:10px;position:relative}
   .squeeze span{display:block;height:100%;background:linear-gradient(90deg,var(--amber),#E58A5C);border-radius:999px;transition:width .3s}
-  .prem-custom{margin-top:10px;max-width:220px}
   .summary-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
   .summary-row:last-child{border-bottom:0}
   .summary-row span:first-child{color:var(--ink-2)}
@@ -139,12 +138,9 @@
         </div>
         <hr class="divider">
         <div class="field">
-          <div class="field__label">Rush premium on top <span class="opt">your call, zero is fine</span></div>
-          <div class="seg" id="premium-seg" data-value="0">
-            <button data-v="0">None</button><button data-v="10">10%</button><button data-v="20">20%</button><button data-v="30">30%</button><button data-v="custom">$ amount</button>
-          </div>
-          <div class="input prem-custom" id="prem-custom-wrap" hidden><span class="input__pre">$</span><input type="text" inputmode="decimal" id="premium" data-save placeholder="25"></div>
-          <div class="field__hint" id="prem-hint">A percent of the normal price. It pays for the stress and the jobs you pushed back.</div>
+          <label class="field__label" for="premium">Rush premium you choose to add <span class="opt">zero is a valid choice</span></label>
+          <div class="input" style="max-width:220px"><span class="input__pre">$</span><input type="text" inputmode="decimal" id="premium" data-save placeholder="0"></div>
+          <div class="field__hint">A flat amount on top of what the rush costs you. Your call.</div>
         </div>
       </section>
 
@@ -231,13 +227,13 @@
 
   /* Rush fee = additional costs the rush causes + an optional premium.
      Additional = expedited shipping + (rush hours x rate) + other.
-     Premium = a % of the normal price, or a flat dollar amount. */
+     Premium = a flat dollar amount the member chooses. */
   function calculate() {
     var normal = num('normal') || 0;
     var ship = num('ship') || 0, hours = num('hours') || 0, rate = num('rate') || 0, other = num('othercost') || 0;
     var laborCost = hours * rate;
     var addl = ship + laborCost + other;
-    var prem = state.premium === 'custom' ? (num('premium') || 0) : normal * (parseFloat(state.premium) || 0) / 100;
+    var prem = num('premium') || 0;
     var fee = addl + prem;
     return { normal: normal, ship: ship, hours: hours, rate: rate, labor: laborCost, other: other, addl: addl, prem: prem, fee: fee, total: normal + fee, hasNormal: num('normal') !== null };
   }
@@ -320,8 +316,6 @@
     if (r.hasNormal && r.addl > 0 && r.prem === 0) note = '<div class="notice notice--info">' + ICON_ALERT + '<div>This fee only covers what the rush costs you. Quoting less than ' + money(r.addl) + ' means paying part of it yourself. If you do, say so out loud.</div></div>';
     if (r.hasNormal && r.addl === 0 && r.prem === 0) note = '<div class="notice notice--warn">' + ICON_ALERT + '<div>No rush costs entered yet. If the rush truly costs you nothing, it may not be a rush.</div></div>';
     $('#r-note').innerHTML = note;
-    $('#prem-hint').textContent = state.premium === 'custom' ? 'A flat dollar amount on top of your costs.' : 'A percent of the normal price. It pays for the stress and the jobs you pushed back.';
-    $('#prem-custom-wrap').hidden = state.premium !== 'custom';
 
     // checklist
     var boxes = $$('#checklist input'), done = boxes.filter(function (b) { return b.checked; }).length;
@@ -356,7 +350,6 @@
     TT.apply(document, s.fields || {});
     state = Object.assign({ answers: {}, premium: '0', tab: 'accept' }, s.state || {});
     $$('[data-q]').forEach(function (g) { TT.setSeg(g, state.answers[g.getAttribute('data-q')] || null); });
-    TT.setSeg($('#premium-seg'), state.premium);
     setTab(state.tab);
   }
   function setTab(t) {
@@ -365,7 +358,7 @@
   }
   function loadExample() {
     restore({
-      fields: { customer: 'Dana', job: '20 embroidered polos', deadline: addDays(3), turnaround: '10', normal: '300', ship: '18', hours: '3', rate: '50', othercost: '0', premium: '', earliest: addDays(10) },
+      fields: { customer: 'Dana', job: '20 embroidered polos', deadline: addDays(3), turnaround: '10', normal: '300', ship: '18', hours: '3', rate: '50', othercost: '0', premium: '0', earliest: addDays(10) },
       state: { answers: { q1: 'yes', q2: 'yes', q3: 'yes' }, premium: '0', tab: 'accept' }
     });
     $$('#checklist input').forEach(function (b) { b.checked = false; });
@@ -389,10 +382,6 @@
   function init() {
     $$('[data-q]').forEach(function (g) {
       TT.seg(g, function (v) { state.answers[g.getAttribute('data-q')] = v; $('#sample-banner').hidden = true; render(); saveDraft(); });
-    });
-    TT.seg($('#premium-seg'), function (v) {
-      state.premium = v; render(); saveDraft();
-      if (v === 'custom') $('#premium').focus();
     });
     $$('#tabs [data-tab]').forEach(function (b) {
       b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); render(); saveDraft(); });
