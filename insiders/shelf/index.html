@@ -1072,53 +1072,7 @@
         <div class="panel">
           <h2>Your requests</h2>
           <p class="panel-sub">Where each ask stands.</p>
-          <ul class="request-list" id="request-list">
-            <li class="request-item">
-              <div class="req-title">Worked example of a small job, all numbers shown</div>
-              <div class="req-meta">Pricing &amp; Profit &middot; November 2026</div>
-              <div class="tracker" role="img" aria-label="Status: Available">
-                <div class="tstep done"><span class="tdot"></span><span class="tlabel">Received</span></div>
-                <div class="tstep done"><span class="tdot"></span><span class="tlabel">Under consideration</span></div>
-                <div class="tstep done"><span class="tdot"></span><span class="tlabel">Planned</span></div>
-                <div class="tstep done"><span class="tdot"></span><span class="tlabel">In progress</span></div>
-                <div class="tstep done"><span class="tdot"></span><span class="tlabel">Available</span></div>
-              </div>
-              <a class="req-link" href="#" data-goto-shelf>On the shelf: 12-piece job, all numbers</a>
-            </li>
-            <li class="request-item">
-              <div class="req-title">Checklist for cap jobs, start to finish</div>
-              <div class="req-meta">Production &amp; Troubleshooting &middot; December 2026</div>
-              <div class="tracker" role="img" aria-label="Status: In progress">
-                <div class="tstep done"><span class="tdot"></span><span class="tlabel">Received</span></div>
-                <div class="tstep done"><span class="tdot"></span><span class="tlabel">Under consideration</span></div>
-                <div class="tstep done"><span class="tdot"></span><span class="tlabel">Planned</span></div>
-                <div class="tstep current"><span class="tdot"></span><span class="tlabel">In progress</span></div>
-                <div class="tstep"><span class="tdot"></span><span class="tlabel">Available</span></div>
-              </div>
-            </li>
-            <li class="request-item">
-              <div class="req-title">Template for quoting team uniforms</div>
-              <div class="req-meta">Pricing &amp; Profit &middot; December 2026</div>
-              <div class="tracker" role="img" aria-label="Status: Planned">
-                <div class="tstep done"><span class="tdot"></span><span class="tlabel">Received</span></div>
-                <div class="tstep done"><span class="tdot"></span><span class="tlabel">Under consideration</span></div>
-                <div class="tstep current"><span class="tdot"></span><span class="tlabel">Planned</span></div>
-                <div class="tstep"><span class="tdot"></span><span class="tlabel">In progress</span></div>
-                <div class="tstep"><span class="tdot"></span><span class="tlabel">Available</span></div>
-              </div>
-            </li>
-            <li class="request-item">
-              <div class="req-title">What to say when a customer asks for a discount</div>
-              <div class="req-meta">Customers &amp; Payments &middot; December 2026</div>
-              <div class="tracker" role="img" aria-label="Status: Received">
-                <div class="tstep current"><span class="tdot"></span><span class="tlabel">Received</span></div>
-                <div class="tstep"><span class="tdot"></span><span class="tlabel">Under consideration</span></div>
-                <div class="tstep"><span class="tdot"></span><span class="tlabel">Planned</span></div>
-                <div class="tstep"><span class="tdot"></span><span class="tlabel">In progress</span></div>
-                <div class="tstep"><span class="tdot"></span><span class="tlabel">Available</span></div>
-              </div>
-            </li>
-          </ul>
+          <ul class="request-list" id="request-list"></ul>
         </div>
 
         <div class="panel">
@@ -1134,16 +1088,16 @@
           </form>
           <div class="poll-results" id="poll-results" aria-live="polite">
             <div class="result-row">
-              <div class="result-label"><span>DTF transfer storage and shelf life guide<span class="your-vote" data-vote-badge="0" hidden>Your vote</span></span><span class="pct">46%</span></div>
-              <div class="bar-track"><div class="bar-fill" data-bar="46"></div></div>
+              <div class="result-label"><span>DTF transfer storage and shelf life guide<span class="your-vote" data-vote-badge="0" hidden>Your vote</span></span><span class="pct">0%</span></div>
+              <div class="bar-track"><div class="bar-fill" data-bar="0"></div></div>
             </div>
             <div class="result-row">
-              <div class="result-label"><span>The price increase letter, word for word<span class="your-vote" data-vote-badge="1" hidden>Your vote</span></span><span class="pct">38%</span></div>
-              <div class="bar-track"><div class="bar-fill" data-bar="38"></div></div>
+              <div class="result-label"><span>The price increase letter, word for word<span class="your-vote" data-vote-badge="1" hidden>Your vote</span></span><span class="pct">0%</span></div>
+              <div class="bar-track"><div class="bar-fill" data-bar="0"></div></div>
             </div>
             <div class="result-row">
-              <div class="result-label"><span>Hooping thick garments, step by step<span class="your-vote" data-vote-badge="2" hidden>Your vote</span></span><span class="pct">16%</span></div>
-              <div class="bar-track"><div class="bar-fill" data-bar="16"></div></div>
+              <div class="result-label"><span>Hooping thick garments, step by step<span class="your-vote" data-vote-badge="2" hidden>Your vote</span></span><span class="pct">0%</span></div>
+              <div class="bar-track"><div class="bar-fill" data-bar="0"></div></div>
             </div>
             <p class="poll-note">Vote counted. Votes like yours help set what gets worked on next.</p>
           </div>
@@ -1283,7 +1237,7 @@
     });
   });
 
-  /* Request form */
+  /* Request form + your requests (backed by /insiders/api/requests) */
   var form = document.getElementById("request-form");
   var note = document.getElementById("form-note");
   var list = document.getElementById("request-list");
@@ -1307,34 +1261,117 @@
     });
     return tracker;
   }
-  form.addEventListener("submit", function(e){
-    e.preventDefault();
-    var what = document.getElementById("req-what").value.trim();
-    var job = document.getElementById("req-job").value;
-    if(!what){
-      document.getElementById("req-what").focus();
-      return;
-    }
+  function renderRequest(req){
     var li = document.createElement("li");
     li.className = "request-item";
     var title = document.createElement("div");
     title.className = "req-title";
-    title.textContent = what;
+    title.textContent = req.what;
     var meta = document.createElement("div");
     meta.className = "req-meta";
-    meta.textContent = job + " \u00B7 Just now";
+    var when = req.created_at ? new Date(req.created_at * 1000).toLocaleDateString("en-US", {month: "long", year: "numeric"}) : "Just now";
+    meta.textContent = (req.job || "Other") + " \u00B7 " + when;
     li.appendChild(title);
     li.appendChild(meta);
-    li.appendChild(buildTracker(0));
-    list.insertBefore(li, list.firstChild);
+    var idx = stepLabels.indexOf(req.status);
+    li.appendChild(buildTracker(idx < 0 ? 0 : idx));
+    return li;
+  }
+  function renderEmptyRequests(){
+    list.innerHTML = "";
+    var li = document.createElement("li");
+    li.className = "request-item";
+    var title = document.createElement("div");
+    title.className = "req-title";
+    title.textContent = "No requests yet";
+    var meta = document.createElement("div");
+    meta.className = "req-meta";
+    meta.textContent = "When you send one, it lands here with its status.";
+    li.appendChild(title);
+    li.appendChild(meta);
+    list.appendChild(li);
+  }
+  function loadRequests(){
+    fetch("/insiders/api/requests", {headers: {"Accept": "application/json"}})
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(data){
+        if(!data || !data.ok){ renderEmptyRequests(); return; }
+        if(!data.requests.length){ renderEmptyRequests(); return; }
+        list.innerHTML = "";
+        data.requests.forEach(function(req){ list.appendChild(renderRequest(req)); });
+      })
+      .catch(function(){ renderEmptyRequests(); });
+  }
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var what = document.getElementById("req-what").value.trim();
+    var job = document.getElementById("req-job").value;
+    var more = document.getElementById("req-more").value.trim();
+    if(!what){
+      document.getElementById("req-what").focus();
+      return;
+    }
+    note.textContent = "Sending\u2026";
     note.classList.add("show");
-    form.reset();
-    li.scrollIntoView({behavior:"smooth", block:"center"});
+    fetch("/insiders/api/requests", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({what: what, job: job, more: more})
+    })
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        if(!data || !data.ok){ throw new Error("save failed"); }
+        var empty = list.querySelector(".request-item .req-title");
+        if(empty && empty.textContent === "No requests yet"){ list.innerHTML = ""; }
+        var li = renderRequest(data.request);
+        list.insertBefore(li, list.firstChild);
+        note.textContent = "Got it. It is on your list below.";
+        form.reset();
+        li.scrollIntoView({behavior:"smooth", block:"center"});
+      })
+      .catch(function(){
+        note.textContent = "That did not go through. Try again in a moment.";
+      });
   });
+  loadRequests();
 
-  /* Poll */
+  /* Poll (backed by /insiders/api/poll) */
   var pollForm = document.getElementById("poll-form");
   var pollResults = document.getElementById("poll-results");
+  var pollState = null;
+  function renderPoll(){
+    if(!pollState){ return; }
+    pollResults.querySelectorAll(".result-row").forEach(function(row, i){
+      var opt = pollState.options[i];
+      if(!opt){ return; }
+      var pct = pollState.total ? Math.round((opt.votes / pollState.total) * 100) : 0;
+      var pctEl = row.querySelector(".pct");
+      if(pctEl){ pctEl.textContent = pct + "%"; }
+      var bar = row.querySelector(".bar-fill");
+      if(bar){ bar.setAttribute("data-bar", String(pct)); bar.style.width = pct + "%"; }
+      var badge = row.querySelector("[data-vote-badge]");
+      if(badge){ badge.hidden = pollState.myVote !== opt.idx; }
+    });
+  }
+  function showPollResults(){
+    pollForm.style.display = "none";
+    pollResults.classList.add("show");
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){ renderPoll(); });
+    });
+  }
+  fetch("/insiders/api/poll", {headers: {"Accept": "application/json"}})
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(data){
+      if(!data || !data.ok){ return; }
+      pollState = data;
+      if(pollState.myVote !== null && pollState.myVote !== undefined){
+        var radio = pollForm.querySelector("input[name='poll'][value='" + pollState.myVote + "']");
+        if(radio){ radio.checked = true; }
+        showPollResults();
+      }
+    })
+    .catch(function(){});
   pollForm.addEventListener("submit", function(e){
     e.preventDefault();
     var chosen = pollForm.querySelector("input[name='poll']:checked");
@@ -1342,17 +1379,18 @@
       pollForm.querySelector("input[name='poll']").focus();
       return;
     }
-    pollForm.style.display = "none";
-    pollResults.classList.add("show");
-    var badge = pollResults.querySelector("[data-vote-badge='" + chosen.value + "']");
-    if(badge){ badge.hidden = false; }
-    requestAnimationFrame(function(){
-      requestAnimationFrame(function(){
-        pollResults.querySelectorAll(".bar-fill").forEach(function(bar){
-          bar.style.width = bar.getAttribute("data-bar") + "%";
-        });
-      });
-    });
+    fetch("/insiders/api/poll", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({option: parseInt(chosen.value, 10)})
+    })
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        if(!data || !data.ok){ return; }
+        pollState = data;
+        showPollResults();
+      })
+      .catch(function(){});
   });
 })();
 </script>
