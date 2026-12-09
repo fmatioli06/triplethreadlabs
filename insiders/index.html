@@ -227,15 +227,6 @@
   .section-head h2{font-size:clamp(21px, 4vw, 26px); font-weight:600; display:flex; align-items:center; gap:12px}
   .section-head h2::after{content:""; flex:1; height:1px; background:var(--line)}
   .section-head p{color:var(--ink-3); font-size:14px; margin:6px 0 0}
-  .sum-list{list-style:none; margin:0 0 8px; padding:0}
-  .sum-list li{padding:13px 2px; border-bottom:1px solid var(--line); font-size:15.5px; line-height:1.5; color:var(--ink-2)}
-  .sum-list li:first-child{padding-top:2px}
-  .sum-list strong{color:var(--ink); font-weight:600}
-  .join-box{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:28px; text-align:center; margin:34px 0 8px}
-  .join-box__price{font-family:Oswald, sans-serif; font-size:44px; font-weight:600; color:var(--ink); line-height:1}
-  .join-box__price small{font-size:17px; color:var(--ink-3); font-weight:400}
-  .join-box__terms{color:var(--ink-2); font-size:14.5px; margin:10px auto 20px; max-width:440px; line-height:1.55}
-
 
   /* Square shelf tiles */
   .tile-grid{
@@ -587,38 +578,124 @@
     </div>
   </section>
 
-  <!-- ============ WHAT'S ON THE SHELF ============ -->
+  <!-- ============ ON THE SHELF ============ -->
   <div class="section-head">
-    <h2>What's on the shelf</h2>
+    <h2>On the shelf at launch</h2>
   </div>
-  <ul class="sum-list">
-    <li><strong>Customer approval message templates.</strong> One complete approval message, plus follow-ups, ready to copy.</li>
-    <li><strong>Customer-supplied garment policy.</strong> A fill-in policy that prints clean, signed before the first stitch.</li>
-    <li><strong>The rush request playbook.</strong> Decide fast, price the rush, reply in writing.</li>
-    <li><strong>Small Order Profit Check.</strong> Run a finished order against what it actually cost.</li>
-    <li><strong>A worked 12-piece job breakdown.</strong> Every number shown, line by line.</li>
-    <li><strong>Plus the site guides</strong> gathered in one place, and small business basics added as members ask for them.</li>
-  </ul>
+
+  <div class="tile-grid">
+    <article class="tile tile-1">
+      <span class="tile-num" aria-hidden="true">01</span>
+      <div class="preview" aria-hidden="true">
+        <div class="pv-bubble">Here is your proof. Does it look right?</div>
+        <div class="pv-bubble mine">Approved, go ahead</div>
+        <div class="pv-bubble">Perfect, starting today</div>
+      </div>
+      <span class="tag">Template</span>
+      <h3>Customer approval message templates</h3>
+    </article>
+    <article class="tile tile-2">
+      <span class="tile-num" aria-hidden="true">02</span>
+      <div class="preview" aria-hidden="true">
+        <div class="pv-title">Garment policy</div>
+        <div class="pv-line w90"></div>
+        <div class="pv-line w70"></div>
+        <div class="pv-line w55"></div>
+        <div class="pv-sign">Signed before drop off</div>
+      </div>
+      <span class="tag">Template</span>
+      <h3>Customer-supplied garment policy template</h3>
+    </article>
+    <article class="tile tile-3">
+      <span class="tile-num" aria-hidden="true">03</span>
+      <div class="preview" aria-hidden="true">
+        <div class="pv-step"><span>1</span> Add the rush fee</div>
+        <div class="pv-step"><span>2</span> Confirm the date in writing</div>
+        <div class="pv-step"><span>3</span> Paid before it stitches</div>
+      </div>
+      <span class="tag">Playbook</span>
+      <h3>The rush request playbook</h3>
+    </article>
+    <article class="tile tile-4">
+      <span class="tile-num" aria-hidden="true">04</span>
+      <div class="preview" aria-hidden="true">
+        <div class="pv-row"><span>12 garments</span><b>$96</b></div>
+        <div class="pv-row"><span>Stitching</span><b>$180</b></div>
+        <div class="pv-row"><span>Digitizing</span><b>$25</b></div>
+        <div class="pv-row total"><span>Job total</span><b>$301</b></div>
+      </div>
+      <span class="tag">Walkthrough</span>
+      <h3>A worked 12-piece job breakdown, every number shown</h3>
+    </article>
+  </div>
+
+  <p class="plus-line">Plus the site guides, gathered here for reference, and small business basics added as members ask for them.</p>
 
   <!-- ============ HOW IT KEEPS GROWING ============ -->
   <div class="section-head">
     <h2>And it keeps moving</h2>
+    <p>The shelf is not a one-time bundle. Paid tools drop free for members in short windows, new resources land as drops, and some tools live right on the shelf. No fixed schedule; members hear first.</p>
   </div>
-  <ul class="sum-list">
-    <li><strong>Free tool drops.</strong> Paid tools open to members at no cost, a few hours at a time. When the window closes, it closes.</li>
-    <li><strong>New drops.</strong> Resources land on the shelf as they are built. No fixed schedule; members hear first.</li>
-    <li><strong>Member tools.</strong> Some tools run right on the shelf in your browser, yours to use while you are a member.</li>
-    <li><strong>Your requests steer it.</strong> Members request and vote on what gets built next.</li>
-  </ul>
 
-  <!-- ============ FOUNDING TERMS ============ -->
-  <section class="join-box" aria-label="Founding terms">
-    <div class="join-box__price">$12<small> /month</small></div>
-    <p class="join-box__terms">Founding rate, first 20 members. The rate stays locked while your membership stays active. Cancel anytime.</p>
-    <a class="btn btn-light btn-big" href="https://payhip.com/order?link=58Ek4&pricing_plan=lKzy2aa5BX">Join Insiders, $12/month</a>
-    <p class="checkout-note" data-checkout-note role="status">Joining takes you to checkout. Your shelf link is waiting inside as soon as you are in.</p>
+  <div class="tile-grid">
+    <article class="tile tile-1">
+      <span class="tile-num" aria-hidden="true">11</span>
+      <div class="preview" aria-hidden="true">
+        <div class="pv-row"><span>Paid tool</span><b>Members $0</b></div>
+        <div class="pv-row"><span>Window</span><b>A few hours</b></div>
+        <div class="pv-sign">Gone when the window closes</div>
+      </div>
+      <span class="tag">Free tool drops</span>
+      <h3>Paid tools go free for members, a few hours at a time</h3>
+    </article>
+    <article class="tile tile-3">
+      <span class="tile-num" aria-hidden="true">12</span>
+      <div class="preview" aria-hidden="true">
+        <div class="pv-step"><span>1</span> Requested by members</div>
+        <div class="pv-step"><span>2</span> In the works</div>
+        <div class="pv-step"><span>3</span> Dropped on the shelf</div>
+      </div>
+      <span class="tag">Drops</span>
+      <h3>New resources land on the shelf as they are built</h3>
+    </article>
+    <article class="tile tile-2">
+      <span class="tile-num" aria-hidden="true">13</span>
+      <div class="preview" aria-hidden="true">
+        <div class="pv-step"><span>1</span> Open the shelf</div>
+        <div class="pv-step"><span>2</span> Use it in your browser</div>
+        <div class="pv-step"><span>3</span> Nothing to download</div>
+      </div>
+      <span class="tag">Member tools</span>
+      <h3>Tools that run on the shelf while you are a member</h3>
+    </article>
+  </div>
+
+    <!-- ============ FOUNDING TERMS ============ -->
+<section class="founding" aria-label="Founding terms">
+    <div class="founding-side">
+      <div class="f-label">Founding price</div>
+      <div class="founding-price">$12<small> /month</small></div>
+      <p class="f-sub">Locked for as long as you stay.</p>
+      <div class="spots" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span class="dim"></span><span class="dim"></span><span class="dim"></span><span class="dim"></span><span class="dim"></span>
+        <span class="dim"></span><span class="dim"></span><span class="dim"></span><span class="dim"></span><span class="dim"></span>
+      </div>
+      <div class="spots-label">First 20 members only</div>
+    </div>
+    <div class="founding-body">
+      <h2>Founding terms</h2>
+      <p>The first 20 members join at $12 a month and keep that price for as long as they stay. Then the price goes up for everyone after. This is a pilot. If it does not earn its keep, I will close it and refund the final month.</p>
+      <div class="founding-join">
+        <a class="btn btn-green btn-big" href="https://payhip.com/order?link=58Ek4&pricing_plan=lKzy2aa5BX">Join Insiders, $12/month</a>
+        <p class="under">Practical resources for your shop. A growing shelf, shaped by member requests.</p>
+        <p class="checkout-note" data-checkout-note role="status">Joining takes you to checkout. Your shelf link is waiting inside as soon as you are in.</p>
+      </div>
+    </div>
   </section>
 
+  <!-- ============ LOCKED SHELF PREVIEW ============ -->
 <footer>
   <div class="foot-brand">Triple Thread Labs</div>
   Practical resources for your shop. A growing shelf, shaped by member requests.
