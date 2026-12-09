@@ -34,17 +34,54 @@ function genericResponse() {
   );
 }
 
-async function readEmail(request) {
+async function readPayload(request) {
   const contentType = request.headers.get('Content-Type') || '';
   if (contentType.includes('application/json')) {
     const body = await request.json().catch(() => ({}));
-    return body.email;
+    return { email: body.email, turnstileToken: body.turnstileToken || body['cf-turnstile-response'] };
   }
   if (contentType.includes('form')) {
     const form = await request.formData().catch(() => null);
-    return form ? form.get('email') : null;
+    return {
+      email: form ? form.get('email') : null,
+      turnstileToken: form ? form.get('cf-turnstile-response') : null,
+    };
   }
-  return null;
+  return { email: null, turnstileToken: null };
+}
+
+// Cloudflare Turnstile check. Enforced only once TURNSTILE_SECRET_KEY is
+// set in the Pages environment; until then the endpoint behaves as before
+// (in-code rate limit only), so wiring the secret in later needs no deploy
+// of this file. When configured, a missing or failed token is a hard stop:
+// it reveals nothing about the roster, it just refuses the request.
+async function verifyTurnstile(env, token, request) {
+  if (!env.TURNSTILE_SECRET_KEY) return true;
+  if (!token) return false;
+  try {
+    const body = new URLSearchParams({
+      secret: env.TURNSTILE_SECRET_KEY,
+      response: String(token),
+    });
+    const ip = request.headers.get('CF-Connecting-IP');
+    if (ip) body.set('remoteip', ip);
+    const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      body,
+    });
+    const data = await res.json().catch(() => ({}));
+    return data.success === true;
+  } catch (err) {
+    console.error('Turnstile verify failed', err && err.message ? err.message : err);
+    return false;
+  }
+}
+
+function turnstileResponse() {
+  return Response.json(
+    { ok: false, message: 'Please complete the check on the page and try again.' },
+    { status: 400, headers: { 'Cache-Control': 'no-store' } },
+  );
 }
 
 async function sendMagicLinkEmail(env, email, link) {
@@ -80,10 +117,15 @@ async function sendMagicLinkEmail(env, email, link) {
 
 export async function onRequestPost(context) {
   const { request, env } = context;
-  const email = normalizeEmail(await readEmail(request));
+  const payload = await readPayload(request);
+  const email = normalizeEmail(payload.email);
 
   // Anything malformed still gets the generic response.
   if (!looksLikeEmail(email)) return genericResponse();
+
+  if (!(await verifyTurnstile(env, payload.turnstileToken, request))) {
+    return turnstileResponse();
+  }
 
   const member = await env.DB.prepare('SELECT * FROM members WHERE email = ?')
     .bind(email)
