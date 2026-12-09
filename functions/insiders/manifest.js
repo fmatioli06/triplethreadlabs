@@ -49,17 +49,6 @@ export const ITEMS = [
     status: 'live',
   },
   {
-    slug: 'rush-tool',
-    title: 'Rush request tool (interactive)',
-    category: 'Running Your Shop',
-    type: 'tool',
-    description: 'The playbook as a guided tool: the test, the fee math, and the scripts, filled in as you go.',
-    fileKey: 'rush-playbook/Rush-Request-Playbook.html',
-    fileName: 'Rush-Request-Playbook.html',
-    contentType: 'text/html; charset=utf-8',
-    status: 'live',
-  },
-  {
     slug: 'profit-check',
     title: 'Small Order Profit Check',
     category: 'Pricing & Profit',

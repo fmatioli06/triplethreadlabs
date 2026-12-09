@@ -6,6 +6,8 @@
 // so the first job here is deciding what is actually gated:
 //
 //   GATED:  /insiders/shelf/  and anything under it
+//           /insiders/rush/   (the interactive rush tool, a member page,
+//                              never public and never a download)
 //           /insiders/files/* (direct file routes, if any are ever added)
 //   OPEN:   everything else under /insiders/
 //
@@ -26,6 +28,8 @@ function isGatedPath(pathname) {
   return (
     pathname === '/insiders/shelf' ||
     pathname.startsWith('/insiders/shelf/') ||
+    pathname === '/insiders/rush' ||
+    pathname.startsWith('/insiders/rush/') ||
     pathname.startsWith('/insiders/files/')
   );
 }
