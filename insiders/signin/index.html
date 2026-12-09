@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Member sign in | Triple Thread Insiders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'DM Sans',system-ui,sans-serif;background:#17181A;color:#F2F2F0;min-height:100vh;display:flex;flex-direction:column}
+  .wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:48px 20px}
+  .card{width:100%;max-width:440px;background:#232528;border:1px solid #34373B;border-radius:14px;padding:36px 32px}
+  .mark{display:flex;gap:4px;margin-bottom:18px}
+  .mark span{display:block;height:3px;background:#DDDBD7;border-radius:2px}
+  .mark span:nth-child(1){width:38px}
+  .mark span:nth-child(2){width:27px;background:#3A9962}
+  .mark span:nth-child(3){width:17px}
+  h1{font-family:'Oswald',sans-serif;font-weight:600;font-size:27px;line-height:1.15;margin:0 0 10px}
+  p{line-height:1.6;color:#C9C9C4;margin:0 0 16px;font-size:15.5px}
+  label{display:block;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#9BA39C;margin:18px 0 8px}
+  input{width:100%;padding:13px 14px;border-radius:8px;border:1px solid #45494E;background:#17181A;color:#F2F2F0;font-size:16px;font-family:inherit}
+  input:focus{outline:2px solid #2D7A4F;outline-offset:1px}
+  button{width:100%;margin-top:16px;padding:14px;border:0;border-radius:8px;background:#2D7A4F;color:#fff;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer}
+  button:hover{background:#3A9962}
+  button:disabled{opacity:.6;cursor:default}
+  .note{font-size:13.5px;color:#9BA39C;margin-top:16px}
+  .alert{background:#3A2E1E;border:1px solid #8A6D3B;color:#F0D9A8;border-radius:8px;padding:12px 14px;font-size:14.5px;line-height:1.5;margin-bottom:18px}
+  .ok{background:#1E3325;border:1px solid #2D7A4F;color:#BFE3CC;border-radius:8px;padding:12px 14px;font-size:14.5px;line-height:1.5;margin-bottom:18px}
+  a{color:#7FC79A}
+  footer{padding:22px 20px;text-align:center;color:#6E726E;font-size:13px}
+  [hidden]{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <main class="card">
+    <div class="mark" aria-hidden="true"><span></span><span></span><span></span></div>
+    <h1>Member sign in</h1>
+
+    <div id="error-box" class="alert" hidden></div>
+
+    <div id="form-block">
+      <p>Enter the email you joined with. We will send you a one-time sign-in link, no password needed. The link works once and expires in 15 minutes.</p>
+      <form id="signin-form">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@yourshop.com">
+        <button id="send-btn" type="submit">Email me a sign-in link</button>
+      </form>
+      <p class="note">Not a member yet? <a href="/insiders/">See what is on the shelf</a>.</p>
+    </div>
+
+    <div id="sent-block" hidden>
+      <div class="ok">If that email is on the member list, a sign-in link is on its way.</div>
+      <p>Open the email from Triple Thread Insiders and click the link. It works once and expires in 15 minutes. If it expires, come back here and request a fresh one.</p>
+      <p class="note">Nothing arrived after a few minutes? Check spam, then <a href="/insiders/signin/">request another link</a>.</p>
+    </div>
+  </main>
+</div>
+<footer>Triple Thread Labs &middot; Triple Thread Insiders</footer>
+<script>
+  var errors = {
+    "missing-link": "That link was incomplete. Request a fresh sign-in link below.",
+    "bad-link": "That sign-in link did not check out. Request a fresh one below.",
+    "used-link": "That link was already used. Sign-in links work once, so request a fresh one below.",
+    "expired-link": "That link expired. Sign-in links last 15 minutes, so request a fresh one below.",
+    "membership-closed": "That email's membership is not active right now, so the shelf stays closed. If a payment failed, updating your card where you joined reopens it."
+  };
+  var params = new URLSearchParams(window.location.search);
+  var err = params.get("error");
+  if (err && errors[err]) {
+    var box = document.getElementById("error-box");
+    box.textContent = errors[err];
+    box.hidden = false;
+  }
+  document.getElementById("signin-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var btn = document.getElementById("send-btn");
+    btn.disabled = true;
+    btn.textContent = "Sending...";
+    fetch("/insiders/api/signin-request", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: document.getElementById("email").value })
+    }).then(function () {
+      document.getElementById("form-block").hidden = true;
+      document.getElementById("sent-block").hidden = false;
+    }).catch(function () {
+      document.getElementById("form-block").hidden = true;
+      document.getElementById("sent-block").hidden = false;
+    });
+  });
+</script>
+</body>
+</html>
