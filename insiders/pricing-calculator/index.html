@@ -19,6 +19,7 @@
   #form .grid-2 .field{margin-bottom:0}
   @media (max-width:560px){#form .grid-2{gap:16px 14px}}
   .input.is-needed{border-color:var(--amber); box-shadow:0 0 0 3px rgba(224,180,92,.18)}
+  .field__needed{margin-top:6px;font-size:13.5px;font-weight:700;color:var(--amber)}
 </style>
 <link rel="stylesheet" href="/insiders/assets/site-header.css">
 </head>
@@ -122,6 +123,7 @@
         <div class="field">
           <label class="field__label" for="target">Profit target</label>
           <div class="input"><input type="text" inputmode="decimal" id="target" autocomplete="off"><span class="input__suf">% of the price</span></div>
+          <div class="field__needed" id="target-needed" hidden>Needed to see your price</div>
           <div class="field__hint">The share of the price, before any rush fee, that you keep after your costs.</div>
         </div>
       </section>
@@ -181,32 +183,66 @@
     $('#rush-pre').hidden = rushUnit !== 'flat';
     $('#rush-suf').hidden = rushUnit === 'flat';
 
-    var ready = pieces !== null && pieces >= 1 && target !== null && target >= 0 && target < 100;
+    var piecesOk = pieces !== null && pieces >= 1;
+    var ready = piecesOk && target !== null && target >= 0 && target < 100;
     $('#r-empty').hidden = ready;
-    $('#r-body').hidden = !ready;
     // Say exactly which field is holding the price back.
     var missing = [];
     if (pieces === null) missing.push('the number of pieces');
     if (target === null) missing.push('your profit target');
+    var preview = piecesOk && target === null;
     var msg;
     if (pieces !== null && pieces < 1) msg = 'Pieces has to be at least 1.';
     else if (target !== null && (target < 0 || target >= 100)) msg = 'The profit target has to be between 0% and 99% of the price.';
+    else if (preview) msg = 'Your costs are in. Add your profit target to see the price.';
     else if (missing.length) msg = 'Add ' + missing.join(' and ') + ' to see the price.';
     else msg = '';
     $('#r-empty').textContent = msg;
     $('#pieces').closest('.input').classList.toggle('is-needed', pieces === null && missing.length < 2 && target !== null);
     $('#target').closest('.input').classList.toggle('is-needed', target === null && pieces !== null);
-    if (!ready) { $('#r-big').textContent = '\u2014'; $('#r-sub').textContent = ''; peek(missing.length === 2 ? 'Add pieces and target' : pieces === null ? 'Add pieces' : target === null ? 'Add profit target' : 'Check the target'); return; }
+    var tneed = $('#target-needed'); if (tneed) tneed.hidden = !(target === null && piecesOk);
 
-    pieces = Math.floor(pieces);
+    // Job-level costs, line by line. Computed before the price so the cost
+    // breakdown can show live while the profit target is still missing.
     var stitches = val('stitches'), stitchCost = val('stitch-cost');
     var garmentEach = val('garment'), digitizing = val('digitizing'), other = val('other');
+    var garments = 0, stitchEach = 0, stitching = 0, cost = 0;
+    if (piecesOk) {
+      var pcount = Math.floor(pieces);
+      garments = garmentEach * pcount;
+      stitchEach = (stitches / 1000) * stitchCost;
+      stitching = stitchEach * pcount;
+      cost = garments + stitching + digitizing + other;
+    }
 
-    // Job-level costs, line by line.
-    var garments = garmentEach * pieces;
-    var stitchEach = (stitches / 1000) * stitchCost;
-    var stitching = stitchEach * pieces;
-    var cost = garments + stitching + digitizing + other;
+    if (!ready) {
+      $('#r-big').textContent = '\u2014'; $('#r-sub').textContent = '';
+      if (preview) {
+        $('#r-body').hidden = false;
+        $('#s-cost').textContent = money(cost / pcount);
+        $('#s-profit').textContent = '\u2014';
+        $('#s-total').textContent = '\u2014';
+        $('#s-margin').textContent = '\u2014';
+        $('#s-margin-s').textContent = '';
+        var pnotes = '';
+        if (stitches > 0 && num('stitch-cost') === null) pnotes += '<div class="notice notice--warn">Add your stitching cost per 1,000 stitches to count the stitches in the cost.</div>';
+        $('#r-notes').innerHTML = pnotes;
+        var phtml = '';
+        phtml += row('Garments (' + fmtInt(pcount) + ' &times; ' + money(garmentEach) + ')', garments);
+        phtml += row('Stitching (' + fmtInt(pcount) + ' &times; ' + fmtInt(stitches) + ' stitches at ' + money(stitchCost) + ' per 1,000)', stitching);
+        phtml += row('Digitizing fee', digitizing);
+        phtml += row('Other job costs', other);
+        phtml += row('Total cost', cost, 'is-total');
+        $('#r-lines').innerHTML = phtml;
+      } else {
+        $('#r-body').hidden = true;
+      }
+      peek(missing.length === 2 ? 'Add pieces and target' : pieces === null ? 'Add pieces' : target === null ? 'Add profit target' : 'Check the target');
+      return;
+    }
+    $('#r-body').hidden = false;
+
+    pieces = Math.floor(pieces);
 
     // Price that keeps the target share of the price after costs.
     var t = target / 100;
