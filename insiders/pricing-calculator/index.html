@@ -54,7 +54,7 @@
     <div class="hero__text">
       <div class="eyebrow">Pricing &amp; Profit &middot; Member tool</div>
       <h1>Member Pricing Calculator</h1>
-      <p class="hero__lede">Put in your own costs and your profit target. You get the price per piece and every line that goes into it.</p>
+      <p class="hero__lede">Price a whole job from what it really costs you: the blank, thread, supplies, your time at the machine and around it, digitizing and overhead. Your profit and selling fees go on top. You get the price per piece and every line behind it.</p>
     </div>
     <div class="hero__actions no-print">
       <button class="btn btn--ghost" type="button" id="btn-clear">Clear</button>
@@ -75,22 +75,54 @@
             <div class="input"><input type="text" inputmode="numeric" id="stitches" autocomplete="off"></div>
           </div>
         </div>
+        <div class="field__hint" style="margin:-6px 0 16px">Stitch count only sets how much thread the job uses and how long the machine runs. It is not the price.</div>
+        <div class="grid-2">
+          <div class="field">
+            <label class="field__label" for="speed">Machine speed</label>
+            <div class="input"><input type="text" inputmode="numeric" id="speed" autocomplete="off"><span class="input__suf">stitches/min</span></div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="handling">Handling, per piece</label>
+            <div class="input"><input type="text" inputmode="decimal" id="handling" autocomplete="off"><span class="input__suf">min</span></div>
+          </div>
+        </div>
+        <div class="field__hint" style="margin-top:-8px">Use the speed your machine really averages on a job. Handling is everything around the run: hooping, trimming, checking, folding, packing.</div>
+      </section>
+
+      <section class="panel">
+        <div class="panel__head"><span class="step">2</span><h2>Your rates</h2></div>
         <div class="field">
-          <label class="field__label" for="stitch-cost">Your stitching cost, per 1,000 stitches</label>
-          <div class="input"><span class="input__pre">$</span><input type="text" inputmode="decimal" id="stitch-cost" autocomplete="off"></div>
-          <div class="field__hint">What 1,000 stitches costs your shop: machine time, thread, your time. Use your own number.</div>
+          <label class="field__label" for="labor">Your labor rate, per hour</label>
+          <div class="input"><span class="input__pre">$</span><input type="text" inputmode="decimal" id="labor" autocomplete="off"></div>
+          <div class="field__hint">Pay yourself like an employee. It covers run time and handling time.</div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label class="field__label" for="thread">Thread, per 1,000 stitches</label>
+            <div class="input"><span class="input__pre">$</span><input type="text" inputmode="decimal" id="thread" autocomplete="off"></div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="stabilizer">Stabilizer and supplies, per piece</label>
+            <div class="input"><span class="input__pre">$</span><input type="text" inputmode="decimal" id="stabilizer" autocomplete="off"></div>
+          </div>
+        </div>
+        <div class="field__hint" style="margin:-8px 0 16px">Thread is what the thread itself costs you, often $0.25 to $0.35 per 1,000. Supplies are backing, topper, needles and bobbins, often $0.40 to $0.75 a piece.</div>
+        <div class="field">
+          <label class="field__label" for="overhead">Overhead</label>
+          <div class="input"><input type="text" inputmode="decimal" id="overhead" autocomplete="off"><span class="input__suf">% of costs</span></div>
+          <div class="field__hint">Rent, power, software, ruined blanks. Added on top of the job's costs. The pricing guide uses 10%.</div>
         </div>
       </section>
 
       <section class="panel">
-        <div class="panel__head"><span class="step">2</span><h2>Costs</h2></div>
+        <div class="panel__head"><span class="step">3</span><h2>Job costs</h2></div>
         <div class="field">
-          <label class="field__label" for="garment">Garment or blank cost, per piece</label>
+          <label class="field__label" for="garment">Garment or blank, per piece</label>
           <div class="input"><span class="input__pre">$</span><input type="text" inputmode="decimal" id="garment" autocomplete="off"></div>
         </div>
         <div class="grid-2">
           <div class="field">
-            <label class="field__label" for="digitizing">Digitizing fee, for the job</label>
+            <label class="field__label" for="digitizing">Digitizing, for the job</label>
             <div class="input"><span class="input__pre">$</span><input type="text" inputmode="decimal" id="digitizing" autocomplete="off"></div>
           </div>
           <div class="field">
@@ -98,11 +130,22 @@
             <div class="input"><span class="input__pre">$</span><input type="text" inputmode="decimal" id="other" autocomplete="off"></div>
           </div>
         </div>
-        <div class="field__hint" style="margin-top:-8px">Other job costs are anything else this one job causes, like shipping you pay or a card fee. Leave a field blank if the job has none.</div>
+        <div class="field__hint" style="margin-top:-8px">Digitizing is what you paid a digitizer, or what your own time on it is worth. Other job costs are anything else this job causes, like shipping you pay. Leave a field blank if the job has none.</div>
       </section>
 
       <section class="panel">
-        <div class="panel__head"><span class="step">3</span><h2>Rush and profit</h2></div>
+        <div class="panel__head"><span class="step">4</span><h2>Profit, fees and rush</h2></div>
+        <div class="grid-2">
+          <div class="field">
+            <label class="field__label" for="target">Profit target</label>
+            <div class="input"><input type="text" inputmode="decimal" id="target" autocomplete="off"><span class="input__suf">% of price</span></div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="fees">Selling fees</label>
+            <div class="input"><input type="text" inputmode="decimal" id="fees" autocomplete="off"><span class="input__suf">%</span></div>
+          </div>
+        </div>
+        <div class="field__hint" style="margin:-8px 0 16px">Profit target is the share of the price you keep after costs. Selling fees are what the platform or card processor takes from the sale. Etsy runs about 9 to 11% all in. Local cash is 0%.</div>
         <div class="field">
           <span class="field__label" id="rush-label">Rush job</span>
           <div class="seg seg--yn" id="rush-seg" aria-labelledby="rush-label" data-value="no"><button type="button" data-v="no" aria-pressed="true">No</button><button type="button" data-v="yes" aria-pressed="false">Yes</button></div>
@@ -119,11 +162,6 @@
             </div>
           </div>
         </div>
-        <div class="field">
-          <label class="field__label" for="target">Profit target</label>
-          <div class="input"><input type="text" inputmode="decimal" id="target" autocomplete="off"><span class="input__suf">% of the price</span></div>
-          <div class="field__hint">The share of the price, before any rush fee, that you keep after your costs.</div>
-        </div>
       </section>
     </div>
 
@@ -138,7 +176,7 @@
           <div class="stats">
             <div class="stat"><div class="stat__k">Cost per piece</div><div class="stat__v" id="s-cost"></div></div>
             <div class="stat"><div class="stat__k">Profit per piece</div><div class="stat__v is-good" id="s-profit"></div></div>
-            <div class="stat"><div class="stat__k">Job total</div><div class="stat__v" id="s-total"></div></div>
+            <div class="stat"><div class="stat__k">Your time on the job</div><div class="stat__v" id="s-time"></div><div class="stat__s" id="s-time-s"></div></div>
             <div class="stat"><div class="stat__k">Profit on the job</div><div class="stat__v" id="s-margin"></div><div class="stat__s" id="s-margin-s"></div></div>
           </div>
           <div id="r-notes"></div>
@@ -159,10 +197,13 @@
 <script>
 (function () {
   'use strict';
-  // Calculates only from the numbers the member enters. No suggested rates,
-  // no saved jobs: nothing is stored and nothing is filled in for them.
-  var $ = TT.$, $$ = TT.$$, num = TT.num, money = TT.money, esc = TT.esc;
-  var IDS = ['pieces', 'stitches', 'stitch-cost', 'garment', 'digitizing', 'other', 'rush-fee', 'target'];
+  // Cost-plus pricing, the same method as the pricing guide:
+  //   true cost = garment + thread + supplies + labor (run + handling) + digitizing + other, plus overhead
+  //   price     = true cost / (1 - profit target), plus any rush fee, then grossed up for selling fees
+  // Stitch count only drives thread used and machine run time. Nothing is stored or prefilled.
+  var $ = TT.$, num = TT.num, money = TT.money, esc = TT.esc;
+  var IDS = ['pieces', 'stitches', 'speed', 'handling', 'labor', 'thread', 'stabilizer', 'overhead',
+             'garment', 'digitizing', 'other', 'target', 'fees', 'rush-fee'];
   var peek = TT.peek('Price per piece', '#result', 'Breakdown');
 
   function val(id) { var n = num(id); return n === null ? 0 : n; }
@@ -170,10 +211,17 @@
     return '<div class="lines__row' + (cls ? ' ' + cls : '') + '"><span>' + label + '</span><span>' + money(amount) + '</span></div>';
   }
   function fmtInt(n) { return Math.round(n).toLocaleString('en-US'); }
+  function fmtMin(m) {
+    if (m < 60) return (Math.round(m * 10) / 10) + ' min';
+    var h = Math.floor(m / 60), r = Math.round(m - h * 60);
+    return h + ' hr' + (r ? ' ' + r + ' min' : '');
+  }
+  function pctText(n) { return esc(String(Math.round(n * 100) / 100)) + '%'; }
 
   function calculate() {
     var pieces = num('pieces');
     var target = num('target');
+    var fees = val('fees');
     var rushOn = TT.segValue($('#rush-seg')) === 'yes';
     var rushUnit = TT.segValue($('#rush-unit')) || 'pct';
 
@@ -181,47 +229,64 @@
     $('#rush-pre').hidden = rushUnit !== 'flat';
     $('#rush-suf').hidden = rushUnit === 'flat';
 
-    var ready = pieces !== null && pieces >= 1 && target !== null && target >= 0 && target < 100;
+    var targetOk = target !== null && target >= 0 && target < 100;
+    var feesOk = fees >= 0 && fees < 100;
+    var ready = pieces !== null && pieces >= 1 && targetOk && feesOk;
     $('#r-empty').hidden = ready;
     $('#r-body').hidden = !ready;
+
     // Say exactly which field is holding the price back.
     var missing = [];
     if (pieces === null) missing.push('the number of pieces');
     if (target === null) missing.push('your profit target');
-    var msg;
+    var msg = '';
     if (pieces !== null && pieces < 1) msg = 'Pieces has to be at least 1.';
-    else if (target !== null && (target < 0 || target >= 100)) msg = 'The profit target has to be between 0% and 99% of the price.';
+    else if (target !== null && !targetOk) msg = 'The profit target has to be between 0% and 99% of the price.';
+    else if (!feesOk) msg = 'Selling fees have to be under 100%.';
     else if (missing.length) msg = 'Add ' + missing.join(' and ') + ' to see the price.';
-    else msg = '';
     $('#r-empty').textContent = msg;
-    $('#pieces').closest('.input').classList.toggle('is-needed', pieces === null && missing.length < 2 && target !== null);
+    $('#pieces').closest('.input').classList.toggle('is-needed', pieces === null && target !== null);
     $('#target').closest('.input').classList.toggle('is-needed', target === null && pieces !== null);
-    if (!ready) { $('#r-big').textContent = '\u2014'; $('#r-sub').textContent = ''; peek(missing.length === 2 ? 'Add pieces and target' : pieces === null ? 'Add pieces' : target === null ? 'Add profit target' : 'Check the target'); return; }
+    if (!ready) {
+      $('#r-big').textContent = '—'; $('#r-sub').textContent = '';
+      peek(missing.length === 2 ? 'Add pieces and target' : pieces === null ? 'Add pieces' : target === null ? 'Add profit target' : 'Check your numbers');
+      return;
+    }
 
     pieces = Math.floor(pieces);
-    var stitches = val('stitches'), stitchCost = val('stitch-cost');
-    var garmentEach = val('garment'), digitizing = val('digitizing'), other = val('other');
+    var stitches = val('stitches'), speed = val('speed'), handling = val('handling');
+    var laborRate = val('labor'), threadRate = val('thread'), supplies = val('stabilizer');
+    var overheadPct = val('overhead'), garmentEach = val('garment');
+    var digitizing = val('digitizing'), other = val('other');
 
-    // Job-level costs, line by line.
+    // Per piece
+    var runMin = speed > 0 ? stitches / speed : 0;
+    var minEach = runMin + handling;
+    var threadEach = (stitches / 1000) * threadRate;
+    var laborEach = (minEach / 60) * laborRate;
+
+    // Whole job
     var garments = garmentEach * pieces;
-    var stitchEach = (stitches / 1000) * stitchCost;
-    var stitching = stitchEach * pieces;
-    var cost = garments + stitching + digitizing + other;
+    var threadJob = threadEach * pieces;
+    var suppliesJob = supplies * pieces;
+    var laborJob = laborEach * pieces;
+    var subtotal = garments + threadJob + suppliesJob + laborJob + digitizing + other;
+    var overhead = subtotal * (overheadPct / 100);
+    var cost = subtotal + overhead;
 
-    // Price that keeps the target share of the price after costs.
-    var t = target / 100;
-    var beforeRush = cost / (1 - t);
+    // Margin on the price, then rush on top, then gross up so fees come out of the sale, not your margin.
+    var beforeRush = cost / (1 - target / 100);
     var profit = beforeRush - cost;
-
-    // Rush is added on top of that price.
     var rushFee = 0;
     if (rushOn) {
       var r = val('rush-fee');
       rushFee = rushUnit === 'flat' ? r : beforeRush * (r / 100);
     }
-    var total = beforeRush + rushFee;
+    var beforeFees = beforeRush + rushFee;
+    var total = beforeFees / (1 - fees / 100);
+    var feeAmt = total - beforeFees;
     var each = total / pieces;
-    var kept = total - cost;
+    var kept = beforeFees - cost;
 
     TT.countTo($('#r-big'), each, function (n) { return money(n); });
     $('#r-sub').textContent = 'Job total ' + money(total) + ' for ' + fmtInt(pieces) + (pieces === 1 ? ' piece' : ' pieces');
@@ -229,26 +294,32 @@
 
     $('#s-cost').textContent = money(cost / pieces);
     $('#s-profit').textContent = money(kept / pieces);
-    $('#s-total').textContent = money(total);
+    $('#s-time').textContent = fmtMin(minEach * pieces);
+    $('#s-time-s').textContent = minEach > 0 ? fmtMin(minEach) + ' per piece' : '';
     $('#s-margin').textContent = money(kept);
-    $('#s-margin-s').textContent = total > 0 ? Math.round((kept / total) * 1000) / 10 + '% of the job total' : '';
+    $('#s-margin-s').textContent = total > 0 ? Math.round((kept / total) * 1000) / 10 + '% of the job total, after fees' : '';
 
-    var notes = '';
-    if (stitches > 0 && num('stitch-cost') === null) notes += '<div class="notice notice--warn">Add your stitching cost per 1,000 stitches to count the stitches in the price.</div>';
-    if (cost === 0) notes += '<div class="notice notice--info">No costs entered yet, so the price is $0.00.</div>';
-    $('#r-notes').innerHTML = notes;
+    var notes = [];
+    if (stitches > 0 && speed <= 0) notes.push(['warn', 'Add your machine speed so the run time is counted in your labor.']);
+    if (stitches > 0 && num('thread') === null) notes.push(['warn', 'Add your thread cost per 1,000 stitches so the thread is counted.']);
+    if (minEach > 0 && num('labor') === null) notes.push(['warn', 'Add your labor rate. Right now your time on this job is counted at $0.']);
+    if (cost === 0) notes.push(['info', 'No costs entered yet, so the price is $0.00.']);
+    $('#r-notes').innerHTML = notes.map(function (n) { return '<div class="notice notice--' + n[0] + '">' + n[1] + '</div>'; }).join('');
 
     var html = '';
     html += row('Garments (' + fmtInt(pieces) + ' &times; ' + money(garmentEach) + ')', garments);
-    html += row('Stitching (' + fmtInt(pieces) + ' &times; ' + fmtInt(stitches) + ' stitches at ' + money(stitchCost) + ' per 1,000)', stitching);
-    html += row('Digitizing fee', digitizing);
+    html += row('Thread (' + fmtInt(stitches) + ' stitches at ' + money(threadRate) + ' per 1,000, &times; ' + fmtInt(pieces) + ')', threadJob);
+    html += row('Stabilizer and supplies (' + fmtInt(pieces) + ' &times; ' + money(supplies) + ')', suppliesJob);
+    html += row('Labor (' + fmtMin(runMin) + ' run + ' + fmtMin(handling) + ' handling, &times; ' + fmtInt(pieces) + ', at ' + money(laborRate) + '/hr)', laborJob);
+    html += row('Digitizing', digitizing);
     html += row('Other job costs', other);
-    html += row('Total cost', cost, 'is-total');
-    html += row('Profit at ' + esc(String(target)) + '% of the price', profit);
-    html += row('Price before rush', beforeRush, 'is-total');
-    if (rushOn) html += row(rushUnit === 'flat' ? 'Rush fee (for the job)' : 'Rush fee (' + esc(String(val('rush-fee'))) + '% of the price)', rushFee);
+    html += row('Overhead (' + pctText(overheadPct) + ')', overhead);
+    html += row('True cost', cost, 'is-total');
+    html += row('Profit at ' + pctText(target) + ' of the price', profit);
+    if (rushOn) html += row(rushUnit === 'flat' ? 'Rush fee (for the job)' : 'Rush fee (' + pctText(val('rush-fee')) + ' of the price)', rushFee);
+    html += row('Selling fees (' + pctText(fees) + ' of the sale)', feeAmt);
     html += row('Job total', total, 'is-total');
-    html += row('Price per piece (job total &divide; ' + fmtInt(pieces) + ')', each);
+    html += row('Price per piece (job total &divide; ' + fmtInt(pieces) + ')', each, 'is-total');
     $('#r-lines').innerHTML = html;
   }
 
