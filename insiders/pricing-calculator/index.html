@@ -18,6 +18,7 @@
   #form .grid-2{margin-bottom:16px}
   #form .grid-2 .field{margin-bottom:0}
   @media (max-width:560px){#form .grid-2{gap:16px 14px}}
+  .input.is-needed{border-color:var(--amber); box-shadow:0 0 0 3px rgba(224,180,92,.18)}
 </style>
 <link rel="stylesheet" href="/insiders/assets/site-header.css">
 </head>
@@ -129,9 +130,9 @@
     <aside class="aside-sticky">
       <section class="result" id="result" aria-live="polite">
         <div class="result__label">Price per piece</div>
-        <div class="result__big" id="r-big">$0.00</div>
+        <div class="result__big" id="r-big">&mdash;</div>
         <div class="result__sub" id="r-sub"></div>
-        <div class="result__empty" id="r-empty">Enter the pieces, your costs, and a profit target to see the price.</div>
+        <div class="result__empty" id="r-empty">Add the number of pieces and your profit target to see the price.</div>
 
         <div id="r-body" hidden>
           <div class="stats">
@@ -183,10 +184,19 @@
     var ready = pieces !== null && pieces >= 1 && target !== null && target >= 0 && target < 100;
     $('#r-empty').hidden = ready;
     $('#r-body').hidden = !ready;
-    $('#r-empty').textContent = (target !== null && target >= 100)
-      ? 'The profit target has to be under 100% of the price.'
-      : 'Enter the pieces, your costs, and a profit target to see the price.';
-    if (!ready) { $('#r-big').textContent = '$0.00'; $('#r-sub').textContent = ''; peek('$0.00'); return; }
+    // Say exactly which field is holding the price back.
+    var missing = [];
+    if (pieces === null) missing.push('the number of pieces');
+    if (target === null) missing.push('your profit target');
+    var msg;
+    if (pieces !== null && pieces < 1) msg = 'Pieces has to be at least 1.';
+    else if (target !== null && (target < 0 || target >= 100)) msg = 'The profit target has to be between 0% and 99% of the price.';
+    else if (missing.length) msg = 'Add ' + missing.join(' and ') + ' to see the price.';
+    else msg = '';
+    $('#r-empty').textContent = msg;
+    $('#pieces').closest('.input').classList.toggle('is-needed', pieces === null && missing.length < 2 && target !== null);
+    $('#target').closest('.input').classList.toggle('is-needed', target === null && pieces !== null);
+    if (!ready) { $('#r-big').textContent = '\u2014'; $('#r-sub').textContent = ''; peek(missing.length === 2 ? 'Add pieces and target' : pieces === null ? 'Add pieces' : target === null ? 'Add profit target' : 'Check the target'); return; }
 
     pieces = Math.floor(pieces);
     var stitches = val('stitches'), stitchCost = val('stitch-cost');
