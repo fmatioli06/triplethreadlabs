@@ -18,7 +18,8 @@ const JOBS = [
   'Running Your Shop',
   'Other',
 ];
-const NOTIFY_TO = 'fmatioli06@gmail.com';
+// Also the owner's own test account; spots.js leaves it out of the founding count.
+export const NOTIFY_TO ='fmatioli06@gmail.com';
 
 function json(body, status = 200) {
   return Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
