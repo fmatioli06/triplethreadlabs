@@ -399,6 +399,57 @@
     font-weight:700;
   }
 
+  /* Value stack */
+  .stack{
+    margin-top:30px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:20px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .stack-head{padding:22px 24px 6px}
+  .stack-head h2{font-size:clamp(21px, 4vw, 26px); font-weight:600; margin:0}
+  .stack-head p{color:var(--ink-3); font-size:14px; margin:6px 0 0}
+  .stack-list{list-style:none; margin:0; padding:8px 24px 4px}
+  .stack-list li{
+    display:grid; grid-template-columns:26px minmax(0,1fr) auto; gap:12px; align-items:start;
+    padding:13px 0; border-bottom:1px solid var(--line);
+  }
+  .stack-list li:last-child{border-bottom:0}
+  .stack-list .ck{
+    width:22px; height:22px; border-radius:50%; margin-top:1px;
+    background:rgba(58,153,98,.18); border:1px solid rgba(58,153,98,.55);
+    display:flex; align-items:center; justify-content:center; color:var(--green-bright);
+  }
+  .stack-list .ck svg{width:12px; height:12px}
+  .stack-list strong{display:block; color:#fff; font-size:15.5px; font-weight:600}
+  .stack-list span.what{display:block; color:var(--ink-3); font-size:13.5px; margin-top:2px}
+  .stack-list .val{font-size:13px; font-weight:700; color:var(--ink-2); white-space:nowrap; text-align:right}
+  .stack-list .val.hot{color:#B9F0CE}
+  .stack-list .dtf-tag{display:inline-block; margin-left:8px; font-size:10.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#5CC8D6; border:1px solid rgba(92,200,214,.5); border-radius:999px; padding:1px 8px; vertical-align:2px}
+  .stack-total{
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;
+    padding:18px 24px; background:linear-gradient(120deg, rgba(45,122,79,.28), rgba(45,122,79,.08));
+    border-top:1px solid var(--line);
+  }
+  .stack-total p{margin:0; color:var(--ink-2); font-size:15px; max-width:52ch}
+  .stack-total p b{color:#fff}
+  @media (max-width:520px){
+    .stack-list li{grid-template-columns:26px minmax(0,1fr)}
+    .stack-list .val{grid-column:2; text-align:left}
+  }
+
+  /* Guarantee */
+  .guarantee{
+    margin-top:18px; padding:16px 18px; border-radius:12px;
+    border:1px dashed rgba(87,199,133,.55); background:rgba(45,122,79,.10);
+    display:flex; gap:12px; align-items:flex-start;
+  }
+  .guarantee svg{width:24px; height:24px; color:var(--green-bright); flex:none; margin-top:1px}
+  .founding-body .guarantee p{font-size:14.5px; margin:0}
+  .guarantee p strong{color:#fff}
+
   /* Access strip */
   .access-strip{
     margin-top:30px;
@@ -457,6 +508,7 @@
   .founding-side .f-sub{font-size:13.5px; color:rgba(255,255,255,.75); margin:0 0 18px}
   .spots{display:flex; flex-wrap:wrap; gap:6px; max-width:220px}
   .spots span{width:14px; height:14px; border-radius:50%; background:rgba(255,255,255,.9); box-shadow:0 0 8px rgba(143,211,172,.7)}
+  .spots[hidden]{display:none}
   .spots span.dim{background:rgba(255,255,255,.22); box-shadow:none}
   .spots-label{font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#CFF5DC; margin-top:12px}
   .founding-body{padding:26px 28px; display:flex; flex-direction:column}
@@ -582,18 +634,18 @@
     <span class="hero-num" aria-hidden="true">$12</span>
     <span class="hero-kicker">Founding membership open</span>
     <h1>Triple Thread Insiders</h1>
-    <p class="tagline">The shelf for working embroidery and DTF shops: templates, tools, and walkthroughs in one place.</p>
-    <p class="body-copy">One shelf with the templates, checklists, and worked examples a working shop reaches for. Plus free tool drops: paid tools open to members at no cost, a few hours at a time. New resources land as drops, shaped by what members request. Not a course, not a community.</p>
+    <p class="tagline">Stop losing money on jobs you thought were good.</p>
+    <p class="body-copy">Tools, templates, and scripts for embroidery and DTF shops, ready to use on your next order. Check a job's real profit, handle rush and problem customers without giving money away, and lay out gang sheets with no wasted film. It all runs in your browser, nothing to install. Not a course, not a community.</p>
     <div class="hero-join">
       <a class="btn btn-light btn-big" href="https://payhip.com/order?link=58Ek4&pricing_plan=lKzy2aa5BX">Join Insiders, $12/month</a>
-      <p class="under">Practical resources for your shop. A growing shelf, shaped by member requests.</p>
+      <p class="under">Includes the full DTF gang sheet builder, a $34.99 tool on its own.</p>
       <p class="checkout-note" data-checkout-note role="status">Joining takes you to checkout. Your shelf link is waiting inside as soon as you are in.</p>
     </div>
   </section>
 
   <!-- ============ ON THE SHELF ============ -->
   <div class="section-head">
-    <h2>On the shelf at launch</h2>
+    <h2>What it fixes this week</h2>
   </div>
 
   <div class="tile-grid">
@@ -605,7 +657,7 @@
         <div class="pv-bubble">Perfect, starting today</div>
       </div>
       <span class="tag">Template</span>
-      <h3>Customer approval message templates</h3>
+      <h3>Never redo a job because &ldquo;that&rsquo;s not what I approved&rdquo;</h3>
     </article>
     <article class="tile tile-2">
       <span class="tile-num" aria-hidden="true">02</span>
@@ -617,7 +669,7 @@
         <div class="pv-sign">Signed before drop off</div>
       </div>
       <span class="tag">Template</span>
-      <h3>Customer-supplied garment policy template</h3>
+      <h3>Stop eating the cost of a customer&rsquo;s ruined jacket</h3>
     </article>
     <article class="tile tile-3">
       <span class="tile-num" aria-hidden="true">03</span>
@@ -627,22 +679,44 @@
         <div class="pv-step"><span>3</span> Paid before it stitches</div>
       </div>
       <span class="tag">Playbook</span>
-      <h3>The rush request playbook</h3>
+      <h3>Get paid extra for rush work, not just stressed</h3>
     </article>
     <article class="tile tile-4">
       <span class="tile-num" aria-hidden="true">04</span>
       <div class="preview" aria-hidden="true">
-        <div class="pv-row"><span>12 garments</span><b>$96</b></div>
-        <div class="pv-row"><span>Stitching</span><b>$180</b></div>
-        <div class="pv-row"><span>Digitizing</span><b>$25</b></div>
-        <div class="pv-row total"><span>Job total</span><b>$301</b></div>
+        <div class="pv-row"><span>Per jersey</span><b>$37.50</b></div>
+        <div class="pv-row"><span>Setup</span><b>$35</b></div>
+        <div class="pv-row"><span>Shop keeps</span><b>$110.54</b></div>
+        <div class="pv-row total"><span>Job total</span><b>$485</b></div>
       </div>
       <span class="tag">Walkthrough</span>
-      <h3>A worked 12-piece job breakdown, every number shown</h3>
+      <h3>See where every dollar goes on a real 12-piece job</h3>
     </article>
   </div>
 
-  <p class="plus-line">Press transfers too? There is a DTF section on the shelf, starting with the gang sheet builder. Plus the site guides, gathered here for reference, and small business basics added as members ask for them.</p>
+  <p class="plus-line">Press transfers too? The shelf has a DTF section with the full gang sheet builder. Plus the site guides, gathered here for reference, and small business basics added as members ask for them.</p>
+
+  <!-- ============ VALUE STACK ============ -->
+  <section class="stack" aria-label="Everything included">
+    <div class="stack-head">
+      <h2>Everything you get</h2>
+      <p>One membership, every tool on the shelf, plus whatever gets added while you are in.</p>
+    </div>
+    <ul class="stack-list">
+      <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><strong>DTF gang sheet builder <span class="dtf-tag">DTF</span></strong><span class="what">Auto-arrange, fill sheet, tiled export, print-ready PNG for any supplier. No wasted film.</span></div><span class="val hot">$34.99 regular price</span></li>
+      <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><strong>Profit check</strong><span class="what">Know if a job actually made money in about 60 seconds. Comes with the Excel version.</span></div><span class="val">Included</span></li>
+      <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><strong>Customer approval messages</strong><span class="what">The approval message and five follow-ups, ready to copy and send.</span></div><span class="val">Included</span></li>
+      <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><strong>Garment policy builder</strong><span class="what">A fill-in policy for customer-supplied garments that prints ready to sign.</span></div><span class="val">Included</span></li>
+      <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><strong>Rush request playbook</strong><span class="what">Decide, price the rush, and send the reply in about two minutes.</span></div><span class="val">Included</span></li>
+      <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><strong>12-piece job breakdown</strong><span class="what">A real job priced line by line, with a PDF to keep.</span></div><span class="val">Included</span></li>
+      <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><strong>Free paid-tool drops</strong><span class="what">Paid Triple Thread tools open to members at $0, a few hours at a time.</span></div><span class="val hot">Members only</span></li>
+      <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><strong>Your requests, built</strong><span class="what">Tell me what your shop keeps running into. Requests become new tools.</span></div><span class="val">Ongoing</span></li>
+    </ul>
+    <div class="stack-total">
+      <p>The gang sheet builder alone is a <b>$34.99</b> tool. Insiders is <b>$12 a month</b>, and everything else on this list comes with it.</p>
+      <a class="btn btn-green" href="https://payhip.com/order?link=58Ek4&pricing_plan=lKzy2aa5BX">Join Insiders, $12/month</a>
+    </div>
+  </section>
 
   <!-- ============ HOW IT KEEPS GROWING ============ -->
   <div class="section-head">
@@ -689,20 +763,19 @@
       <div class="f-label">Founding price</div>
       <div class="founding-price">$12<small> /month</small></div>
       <p class="f-sub">Locked for as long as you stay.</p>
-      <div class="spots" aria-hidden="true">
-        <span></span><span></span><span></span><span></span><span></span>
-        <span></span><span></span><span></span><span></span><span></span>
-        <span class="dim"></span><span class="dim"></span><span class="dim"></span><span class="dim"></span><span class="dim"></span>
-        <span class="dim"></span><span class="dim"></span><span class="dim"></span><span class="dim"></span><span class="dim"></span>
-      </div>
-      <div class="spots-label">First 20 members only</div>
+      <div class="spots" data-spots aria-hidden="true" hidden></div>
+      <div class="spots-label" data-spots-label>First 20 members only</div>
     </div>
     <div class="founding-body">
       <h2>Founding terms</h2>
-      <p>The first 20 members join at $12 a month and keep that price for as long as they stay. Then the price goes up for everyone after. This is a pilot. If it does not earn its keep, I will close it and refund the final month.</p>
+      <p>The first 20 members join at $12 a month and keep that price for as long as they stay. After that, the price goes up for everyone new.</p>
+      <div class="guarantee">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+        <p><strong>The $12 guarantee.</strong> Run your next 3 jobs through the profit check. If it doesn&rsquo;t find at least $12 you weren&rsquo;t charging for, email me and I&rsquo;ll refund your month.</p>
+      </div>
       <div class="founding-join">
         <a class="btn btn-green btn-big" href="https://payhip.com/order?link=58Ek4&pricing_plan=lKzy2aa5BX">Join Insiders, $12/month</a>
-        <p class="under">Practical resources for your shop. A growing shelf, shaped by member requests.</p>
+        <p class="under">Cancel anytime from your account. No contract.</p>
         <p class="checkout-note" data-checkout-note role="status">Joining takes you to checkout. Your shelf link is waiting inside as soon as you are in.</p>
       </div>
     </div>
@@ -736,5 +809,22 @@
 })();
 </script>
 <script src="/insiders/assets/site-header.js"></script>
+
+<script>
+// Founding dots come from real member rows (/insiders/api/spots).
+// If the count can't load, the dots stay hidden rather than show a made-up number.
+(function(){
+  var box=document.querySelector("[data-spots]"), label=document.querySelector("[data-spots-label]");
+  if(!box) return;
+  fetch("/insiders/api/spots",{cache:"no-store"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+    if(!d || typeof d.taken!=="number") return;
+    var html="";
+    for(var i=0;i<d.total;i++) html+= i<d.taken ? "<span></span>" : '<span class="dim"></span>';
+    box.innerHTML=html; box.hidden=false;
+    var left=d.total-d.taken;
+    if(label) label.textContent = left>0 ? (left+" of "+d.total+" founding spots left") : "Founding spots are full";
+  }).catch(function(){});
+})();
+</script>
 </body>
 </html>

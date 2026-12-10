@@ -71,11 +71,11 @@ export const ITEMS = [
     status: 'live',
   },
   {
-    // PLACEHOLDER, decided as an idea on 2026-12-08, not yet approved to load.
-    // The DTF Gang Sheet Builder is a paid standalone product ($34.99). Putting
-    // it inside Insiders is a deliberate exception that needs Felipe's explicit
-    // go, and the deliverable file/key is not chosen yet. Keep status 'hidden'
-    // until both are true; a hidden entry 404s in the download endpoints.
+    // Approved 2026-12-10: members use the full builder ONLINE at
+    // /insiders/gang-sheet-builder/ (gated page, locks itself when saved).
+    // There is deliberately no download for members, so this entry stays
+    // 'hidden' and 404s in the download endpoints. The keep-forever file is
+    // still the paid product.
     slug: 'gang-sheet-builder',
     title: 'DTF Gang Sheet Builder',
     category: 'DTF',
