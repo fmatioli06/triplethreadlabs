@@ -5,7 +5,7 @@
 
 import { NOTIFY_TO } from './requests.js';
 
-const TOTAL = 20;
+const TOTAL = 10;
 const OWNER_TEST_EMAILS = [NOTIFY_TO, 'fmatioli@me.com'].map((e) => e.toLowerCase());
 
 export async function onRequestGet({ env }) {
