@@ -450,6 +450,35 @@
   .founding-body .guarantee p{font-size:14.5px; margin:0}
   .guarantee p strong{color:#fff}
 
+  /* Hero actions: join stays dominant, preview link is secondary */
+  .hero-actions{display:flex; flex-wrap:wrap; align-items:center; gap:12px 22px}
+  .see-how{
+    display:inline-flex; align-items:center; gap:8px; min-height:44px;
+    color:#fff; font-weight:600; font-size:15.5px; text-decoration:underline;
+    text-decoration-color:rgba(255,255,255,.45); text-underline-offset:4px;
+  }
+  .see-how:hover{text-decoration-color:#fff}
+  .see-how svg{width:16px; height:16px}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+
+  /* Product preview */
+  .how{scroll-margin-top:24px}
+  .how-grid{display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:16px; align-items:start}
+  @media (max-width:820px){ .how-grid{grid-template-columns:minmax(0,1fr)} }
+  .shot{margin:0; background:var(--surface); border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:var(--shadow)}
+  .shot img{display:block; width:100%; height:auto; background:#1D1F22}
+  .shot figcaption{padding:12px 16px 14px; border-top:1px solid var(--line)}
+  .shot figcaption strong{display:block; color:#fff; font-size:15px}
+  .shot figcaption span{display:block; color:var(--ink-3); font-size:13.5px; margin-top:2px}
+  .shot figcaption span.ex-tag{
+    display:inline-block; margin-left:8px; padding:1px 8px; border-radius:999px; vertical-align:2px;
+    font-size:10.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--amber); border:1px solid rgba(224,180,92,.5); margin-top:0;
+  }
+  .shot figcaption span.ex-note{color:var(--ink-2); margin-top:6px; font-size:13px}
+  @media (max-width:560px){ .tile{aspect-ratio:auto; min-height:200px} }
+
   /* Proof line */
   .proof-line{
     margin:16px 0 0; display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px;
@@ -478,6 +507,7 @@
   }
   .faq-item h3{margin:0; font-family:"DM Sans", system-ui, sans-serif; font-size:16px; font-weight:700; color:#fff; letter-spacing:0; text-transform:none}
   .faq-item p{margin:6px 0 0; color:var(--ink-2); font-size:15px; line-height:1.55}
+  .faq-item p strong{color:#fff; font-weight:600}
 
   /* Access strip */
   .access-strip{
@@ -664,19 +694,49 @@
     <span class="hero-kicker">Founding membership open</span>
     <h1>Triple Thread Insiders</h1>
     <p class="tagline">Stop losing money on jobs you thought were good.</p>
-    <p class="body-copy">Tools, templates, and scripts for embroidery and DTF shops, ready to use on your next order. Check a job's real profit, handle rush and problem customers without giving money away, and lay out gang sheets with no wasted film. It all runs in your browser, nothing to install. Not a course, not a community.</p>
+    <p class="body-copy">Practical tools for pricing jobs, checking profit, and handling customer requests, with templates and messages ready to use on your next order. For embroidery and DTF shops. Open them in your browser and get to work.</p>
     <div class="hero-join">
-      <a class="btn btn-light btn-big" href="https://payhip.com/order?link=58Ek4&pricing_plan=lKzy2aa5BX">Join Insiders, $12/month</a>
+      <div class="hero-actions">
+        <a class="btn btn-light btn-big" href="https://payhip.com/order?link=58Ek4&pricing_plan=lKzy2aa5BX">Join Insiders, $12/month</a>
+        <a class="see-how" href="#how-it-works">See how it works<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      </div>
       <p class="under">Includes the full DTF gang sheet builder, a $34.99 tool on its own.</p>
       <p class="checkout-note" data-checkout-note role="status">Joining takes you to checkout. Your shelf link is waiting inside as soon as you are in.</p>
     </div>
   </section>
 
-  <p class="proof-line"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>465 tools sold &middot; 5.0 stars &middot; 39 reviews on Etsy</span></p>
+  <p class="proof-line"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>Triple Thread Labs tools on Etsy: 465 sold &middot; 5.0 stars from 39 reviews</span></p>
+
+
+  <!-- ============ HOW IT WORKS: real screenshots, sample data ============ -->
+  <section class="how" id="how-it-works" aria-label="How it works">
+    <div class="section-head">
+      <h2>See how it works</h2>
+      <p>Real screens from the member shelf, filled with the sample orders that load when you first open each tool.</p>
+    </div>
+    <div class="how-grid">
+      <figure class="shot">
+        <picture>
+          <source media="(max-width:600px)" srcset="/insiders/assets/preview/profit-check-sample-mobile.webp" width="700" height="1185">
+          <img src="/insiders/assets/preview/profit-check-sample.webp" width="1200" height="680" loading="lazy" decoding="async"
+             alt="The profit check with a sample order of 6 hoodies: customer paid $180, garments $42, supplies $6.50. Result: $16.05 left after costs and pay, 8.9% margin, flagged under a 20% target.">
+        </picture>
+        <figcaption><strong>Profit check, finished<span class="ex-tag">Example data</span></strong><span>Enter what an order paid and cost. See what was left, your real hourly pay, and whether it hit your target.</span><span class="ex-note">Sample order: 6 hoodies, customer paid $180. Garments $42, supplies $6.50, digitizing $25, other costs $5.20, 95 minutes hands-on at $45 an hour, $14 overhead, 20% target.</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <picture>
+          <source media="(max-width:600px)" srcset="/insiders/assets/preview/approval-message-sample-mobile.webp" width="700" height="1371">
+          <img src="/insiders/assets/preview/approval-message-sample.webp" width="800" height="772" loading="lazy" decoding="async"
+             alt="A complete order approval message for a sample order of 12 jerseys, with spelling, size, placement, thread color, quantity and total filled in, and a Copy message button.">
+        </picture>
+        <figcaption><strong>Approval message, ready to send<span class="ex-tag">Example data</span></strong><span>Fill in the order once. The message writes itself for text or email.</span></figcaption>
+      </figure>
+    </div>
+  </section>
 
   <!-- ============ ON THE SHELF ============ -->
   <div class="section-head">
-    <h2>What it fixes this week</h2>
+    <h2>Use it on your next order</h2>
   </div>
 
   <div class="tile-grid">
@@ -688,7 +748,7 @@
         <div class="pv-bubble">Perfect, starting today</div>
       </div>
       <span class="tag">Template</span>
-      <h3>Never redo a job because &ldquo;that&rsquo;s not what I approved&rdquo;</h3>
+      <h3>Get clear approval before you stitch.</h3>
     </article>
     <article class="tile tile-2">
       <span class="tile-num" aria-hidden="true">02</span>
@@ -700,7 +760,7 @@
         <div class="pv-sign">Signed before drop off</div>
       </div>
       <span class="tag">Template</span>
-      <h3>Stop eating the cost of a customer&rsquo;s ruined jacket</h3>
+      <h3>Set clear terms for customer-supplied garments.</h3>
     </article>
     <article class="tile tile-3">
       <span class="tile-num" aria-hidden="true">03</span>
@@ -710,7 +770,7 @@
         <div class="pv-step"><span>3</span> Paid before it stitches</div>
       </div>
       <span class="tag">Playbook</span>
-      <h3>Get paid extra for rush work, not just stressed</h3>
+      <h3>Price rush jobs so the rush pays you.</h3>
     </article>
     <article class="tile tile-4">
       <span class="tile-num" aria-hidden="true">04</span>
@@ -721,7 +781,7 @@
         <div class="pv-row total"><span>Job total</span><b>$485</b></div>
       </div>
       <span class="tag">Walkthrough</span>
-      <h3>See where every dollar goes on a real 12-piece job</h3>
+      <h3>See where every dollar goes in a worked 12-piece example.</h3>
     </article>
   </div>
 
@@ -734,39 +794,38 @@
       <p>One membership, every tool on the shelf, plus whatever gets added while you are in.</p>
     </div>
     <ul class="stack-list">
-      <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><strong>DTF gang sheet builder <span class="dtf-tag">DTF</span></strong><span class="what">Auto-arrange, fill sheet, tiled export, print-ready PNG for any supplier. No wasted film.</span></div><span class="val hot">$34.99 regular price</span></li>
-      <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><strong>Profit check</strong><span class="what">Know if a job actually made money in about 60 seconds. Comes with the Excel version.</span></div><span class="val">Included</span></li>
-      <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><strong>Member pricing calculator</strong><span class="what">A fuller calculator than the free one, built for members.</span></div><span class="val">Included</span></li>
+      <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><strong>DTF gang sheet builder <span class="dtf-tag">DTF</span></strong><span class="what">Auto-arrange, fill sheet, tiled export, print-ready PNG for any supplier. Fit more designs on each gang sheet. Runs on your shelf while you are a member.</span></div><span class="val hot">$34.99 regular price</span></li>
+      <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><strong>Profit check</strong><span class="what">See whether a finished job made money, what you really earned per hour, and where the money went. A few minutes with the order&rsquo;s numbers in front of you. Comes with the Excel version.</span></div><span class="val">Included</span></li>
+      <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><strong>Member pricing calculator</strong><span class="what">Price a whole job, not one item. Set your own profit target and stitching cost, spread digitizing and other job costs across the pieces, add a rush fee, and see every line.</span></div><span class="val">Included</span></li>
       <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><strong>Customer approval messages</strong><span class="what">The approval message and five follow-ups, ready to copy and send.</span></div><span class="val">Included</span></li>
       <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><strong>Garment policy builder</strong><span class="what">A fill-in policy for customer-supplied garments that prints ready to sign.</span></div><span class="val">Included</span></li>
-      <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><strong>Rush request playbook</strong><span class="what">Decide, price the rush, and send the reply in about two minutes.</span></div><span class="val">Included</span></li>
-      <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><strong>12-piece job breakdown</strong><span class="what">A real job priced line by line, with a PDF to keep.</span></div><span class="val">Included</span></li>
-      <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><strong>Free paid-tool drops</strong><span class="what">Paid Triple Thread tools open to members at $0, a few hours at a time.</span></div><span class="val hot">Members only</span></li>
-      <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><strong>Your requests, built</strong><span class="what">Tell me what your shop keeps running into. Requests become new tools.</span></div><span class="val">Ongoing</span></li>
+      <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><strong>Rush request playbook</strong><span class="what">Decide yes or no, price the rush, and copy the reply. Quick once you know the due date and the job.</span></div><span class="val">Included</span></li>
+      <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><strong>12-piece job breakdown</strong><span class="what">A worked 12-piece example priced line by line, with a PDF to download.</span></div><span class="val">Included</span></li>
+      <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><strong>Help shape what gets built next.</strong><span class="what">Tell me what your shop keeps running into. Member requests help guide new tools and resources.</span></div><span class="val">Ongoing</span></li>
+      <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><strong>Bonus: occasional tool drops</strong><span class="what">Now and then, a paid Triple Thread tool opens free to members for a limited time. Announced on your shelf. No set schedule.</span></div><span class="val">Bonus</span></li>
     </ul>
     <div class="stack-total">
       <p>The gang sheet builder alone is a <b>$34.99</b> tool. Insiders is <b>$12 a month</b>, and everything else on this list comes with it.</p>
       <a class="btn btn-green" href="https://payhip.com/order?link=58Ek4&pricing_plan=lKzy2aa5BX">Join Insiders, $12/month</a>
     </div>
   </section>
-  <p class="stack-drops">Paid tools that sell for <b>$24.99 to $79.99</b> also drop free for members, a few hours at a time.</p>
 
   <!-- ============ HOW IT KEEPS GROWING ============ -->
   <div class="section-head">
     <h2>And it keeps moving</h2>
-    <p>The shelf is not a one-time bundle. Paid tools drop free for members in short windows, new resources land as drops, and some tools live right on the shelf. No fixed schedule; members hear first.</p>
+    <p>The shelf is not a one-time bundle. Tools run right on the shelf, and new resources land as they are built. Now and then, members also get a paid tool free for a limited time. No fixed schedule.</p>
   </div>
 
   <div class="tile-grid">
-    <article class="tile tile-1">
+    <article class="tile tile-2">
       <span class="tile-num" aria-hidden="true">11</span>
       <div class="preview" aria-hidden="true">
-        <div class="pv-row"><span>Paid tool</span><b>Members $0</b></div>
-        <div class="pv-row"><span>Window</span><b>A few hours</b></div>
-        <div class="pv-sign">Gone when the window closes</div>
+        <div class="pv-step"><span>1</span> Open the shelf</div>
+        <div class="pv-step"><span>2</span> Use it in your browser</div>
+        <div class="pv-step"><span>3</span> Nothing to download</div>
       </div>
-      <span class="tag">Free tool drops</span>
-      <h3>Paid tools go free for members, a few hours at a time</h3>
+      <span class="tag">Member tools</span>
+      <h3>Tools that run on the shelf while you are a member</h3>
     </article>
     <article class="tile tile-3">
       <span class="tile-num" aria-hidden="true">12</span>
@@ -778,15 +837,15 @@
       <span class="tag">Drops</span>
       <h3>New resources land on the shelf as they are built</h3>
     </article>
-    <article class="tile tile-2">
+    <article class="tile tile-1">
       <span class="tile-num" aria-hidden="true">13</span>
       <div class="preview" aria-hidden="true">
-        <div class="pv-step"><span>1</span> Open the shelf</div>
-        <div class="pv-step"><span>2</span> Use it in your browser</div>
-        <div class="pv-step"><span>3</span> Nothing to download</div>
+        <div class="pv-row"><span>Paid tool</span><b>Members $0</b></div>
+        <div class="pv-row"><span>Window</span><b>Limited time</b></div>
+        <div class="pv-sign">Announced on your shelf</div>
       </div>
-      <span class="tag">Member tools</span>
-      <h3>Tools that run on the shelf while you are a member</h3>
+      <span class="tag">Bonus</span>
+      <h3>Occasional paid-tool drops, free for members</h3>
     </article>
   </div>
 
@@ -795,13 +854,13 @@
     <div class="founding-side">
       <div class="f-label">Founding price</div>
       <div class="founding-price">$12<small> /month</small></div>
-      <p class="f-sub">Locked for as long as you stay.</p>
+      <p class="f-sub">Locked while your membership stays active.</p>
       <div class="spots" data-spots aria-hidden="true" hidden></div>
       <div class="spots-label" data-spots-label>First 10 members only</div>
     </div>
     <div class="founding-body">
       <h2>Founding terms</h2>
-      <p>The first 10 members join at $12 a month and keep that price for as long as they stay. After that, membership is $19 a month.</p>
+      <p>The first 10 members join at $12 a month and keep that price while their membership stays active. After that, membership is $19 a month.</p>
       <div class="guarantee">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
         <p><strong>The $12 guarantee.</strong> Run your next 3 jobs through the profit check. If it doesn&rsquo;t find at least $12 you weren&rsquo;t charging for, email me and I&rsquo;ll refund your month.</p>
@@ -827,19 +886,21 @@
     <div class="faq">
       <div class="faq-item">
         <h3>Is this for embroidery shops or DTF shops?</h3>
-        <p>Both. The shelf has sections for each, and members request and vote on what gets added next.</p>
+        <p>Both. Embroidery shops get the profit check, pricing calculator, approval messages, garment policy, and rush playbook. DTF shops get the gang sheet builder. Members request and vote on what gets added next.</p>
       </div>
       <div class="faq-item">
         <h3>I am just starting to take paid orders. Is this for me?</h3>
-        <p>If you are taking paid orders, yes. Everything runs in your browser, nothing to install, and the tools are built to be used on real jobs, not studied.</p>
+        <p>If you are taking paid orders, yes. Everything runs in your browser with nothing to install, and the tools are built to use on real jobs, not to study.</p>
       </div>
       <div class="faq-item">
         <h3>Can I cancel?</h3>
-        <p>Yes, anytime from your account. No contract. The founding price stays locked only while your membership stays active, so if you leave and come back later, you rejoin at the price that is current then.</p>
+        <p>Yes, anytime from your account. No contract. Your shelf stays open until the end of the period you already paid for. The founding price stays locked only while your membership stays active, so if you leave and come back later, you rejoin at the price that is current then.</p>
       </div>
       <div class="faq-item">
-        <h3>What happens if I leave?</h3>
-        <p>The shelf and the member tools are yours while you are a member. When a membership ends, access to them ends.</p>
+        <h3>What do I keep if I leave?</h3>
+        <p><strong>Shelf and browser tools:</strong> the shelf, the gang sheet builder, and the calculators work while your membership is active. Access ends when it does.</p>
+        <p><strong>Downloads:</strong> PDFs and spreadsheets you downloaded stay on your computer.</p>
+        <p><strong>Tools you bought separately:</strong> still yours. Leaving Insiders does not touch anything you bought on its own.</p>
       </div>
     </div>
   </section>
