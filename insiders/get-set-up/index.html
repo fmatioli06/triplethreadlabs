@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<title>Get Set Up Right | Triple Thread Insiders</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/insiders/assets/member.css">
+<style>
+  .sec-count{margin-left:auto;font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+  .sec-count.is-done{color:var(--green-bright);font-weight:700}
+  .checklist small a{color:var(--green-bright)}
+  .ws-bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;margin:8px 0 18px;padding:12px 18px;
+    background:rgba(24,25,27,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+  .ws-bar strong{font-family:var(--font-head);font-size:1.5rem;font-weight:600;font-variant-numeric:tabular-nums;line-height:1;min-width:3.2ch}
+  .ws-bar .progress{flex:1}
+  .ws-bar span#p-text{color:var(--ink-3);font-size:14px;white-space:nowrap}
+  @media (max-width:520px){.ws-bar{gap:10px;padding:10px 14px}.ws-bar span#p-text{font-size:13px}}
+  .learn__body p{max-width:80ch}
+  @media (min-width:1000px){.builders{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  @media (min-width:900px){.checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}.checklist li:last-child{border-bottom:1px solid var(--line)}}
+  .learn{margin:0 0 6px;border:1px solid var(--line-2);border-radius:12px;background:var(--bg-2)}
+  .learn summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font-family:var(--font-head);text-transform:uppercase;letter-spacing:.08em;font-size:13px;font-weight:600;color:var(--green-bright)}
+  .learn summary::-webkit-details-marker{display:none}
+  .learn summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .15s}
+  .learn[open] summary::after{transform:rotate(-135deg)}
+  .learn__body{padding:0 14px 14px;color:var(--ink-2);font-size:15px;line-height:1.6}
+  .learn__body p{margin:0 0 10px}
+  .learn__body p:last-child{margin-bottom:0}
+  .learn__body strong{color:var(--ink)}
+  .learn__body a, .glossary a, .checked-note a{color:var(--green-bright)}
+  .learn__body h4{font-family:var(--font-head);text-transform:uppercase;letter-spacing:.06em;font-size:13px;color:var(--ink-3);margin:14px 0 8px}
+  .builders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+  @media (max-width:640px){.builders{grid-template-columns:minmax(0,1fr)}}
+  .builder{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .builder strong{display:block;font-size:15.5px}
+  .builder .b-price{display:block;color:var(--green-bright);font-weight:700;font-size:13.5px;margin:2px 0 6px}
+  .builder p{margin:0;font-size:14px;color:var(--ink-3);line-height:1.5}
+  .costs{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:10px;padding:12px 14px;margin:4px 0 12px}
+  .costs>strong{display:block;font-family:var(--font-head);text-transform:uppercase;letter-spacing:.06em;font-size:13px;color:var(--amber);margin-bottom:6px}
+  .cost-row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+  .cost-row span:last-child{font-weight:700;color:var(--ink);text-align:right;white-space:nowrap}
+  .costs p{margin:8px 0 0;font-size:14px;color:var(--ink-3)}
+  .steps-h{font-family:var(--font-head);text-transform:uppercase;letter-spacing:.08em;font-size:13px;color:var(--ink-3);margin:16px 0 2px}
+  .glossary{margin:0}
+  .glossary dt{font-weight:700;color:var(--ink);margin-top:12px}
+  .glossary dt:first-child{margin-top:0}
+  .glossary dd{margin:2px 0 0;color:var(--ink-2);font-size:14.5px}
+  .disclaimer{margin:8px 0 0;font-size:13px;color:var(--ink-3)}
+  .checked-note{margin:16px 0 0;font-size:13px;color:var(--ink-3)}
+</style>
+<link rel="stylesheet" href="/insiders/assets/site-header.css">
+</head>
+<body data-tone="blue">
+<header class="ttl-header">
+  <a href="/" class="ttl-logo" aria-label="Triple Thread Labs home"><span class="ttl-logo__mark" aria-hidden="true"><span></span><span></span><span></span></span><span class="ttl-logo__text"><span class="ttl-logo__triple">Triple</span><span class="ttl-logo__word"><span class="ttl-logo__thread">thread</span><span class="ttl-logo__labs">labs</span><span class="ttl-logo__dot">.</span></span></span></a>
+  <a class="ttl-tag" href="/insiders/shelf/">Insiders</a>
+  <nav class="ttl-nav" aria-label="Primary">
+    <a class="ttl-nav__item" href="/tools/">Tools</a>
+    <a class="ttl-nav__item" href="/guides/">Guides</a>
+    <a class="ttl-nav__item" href="/embroidery-pricing-calculator/">Embroidery calc</a>
+    <a class="ttl-nav__item" href="/dtf-pricing-calculator/">DTF calc</a>
+    <a class="ttl-nav__item" href="/about/">About</a>
+    <a class="ttl-nav__item is-current" href="/insiders/shelf/" aria-current="page">Insiders</a>
+    <a class="ttl-cta" href="/insiders/shelf/">My shelf</a>
+  </nav>
+  <button class="ttl-toggle" id="ttlToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="ttlOverlay"><span></span><span></span><span></span></button>
+</header>
+<div class="ttl-overlay" id="ttlOverlay">
+  <button class="ttl-overlay__close" id="ttlClose" type="button" aria-label="Close menu">&times;</button>
+  <a href="/tools/">Tools</a>
+  <a href="/guides/">Guides</a>
+  <a href="/embroidery-pricing-calculator/">Free embroidery calculator</a>
+  <a href="/dtf-pricing-calculator/">Free DTF calculator</a>
+  <a href="/about/">About</a>
+  <a href="/insiders/shelf/">Insiders</a>
+  <a class="ttl-overlay__member" href="/insiders/shelf/">My shelf</a>
+</div>
+
+<main class="page">
+  <a class="crumb no-print" href="/insiders/shelf/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back to the shelf</a>
+  <section class="hero">
+    <div class="hero__text">
+      <div class="eyebrow">Running Your Shop &middot; Member tool</div>
+      <h1>Get Set Up Right</h1>
+      <p class="hero__lede">The business side of starting a shop, in the right order and in plain terms: your structure, tax ID, sales tax, licenses, bank, taxes and insurance. Each part covers what it is, what it costs and what to do, with steps to check off as you go.</p>
+      <div class="saved-note">Your progress saves on this device</div>
+      <p class="disclaimer">General information for US shops, not legal or tax advice. Rules differ by state and city.</p>
+    </div>
+    <div class="hero__actions no-print">
+      <button class="btn btn--ghost" type="button" id="btn-reset">Start over</button>
+    </div>
+  </section>
+
+  <div class="ws-bar" id="progress-panel" role="status">
+    <strong id="p-num">0%</strong>
+    <div class="progress"><span id="p-bar" style="width:0"></span></div>
+    <span id="p-text"></span>
+  </div>
+
+  <div class="stack" id="form">
+    <div id="sections"></div>
+  </div>
+</main>
+
+<footer class="tt-foot">
+  <span>Get Set Up Right &middot; Triple Thread Insiders</span>
+  <a href="/insiders/shelf/">Back to the shelf</a>
+</footer>
+
+<script src="/insiders/assets/member.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = TT.$, $$ = TT.$$;
+  var saved = TT.store('get-set-up:v1');
+
+  // The guide. Each section: a plain-language explainer (learn), then steps [id, text, detail].
+  // General US information, checked December 2026. Rules differ by state and city; the page says so.
+  var SECTIONS = [
+    { title: 'Pick how your business is set up', learn:
+      '<p>The first choice is your business <strong>structure</strong>. It decides how you pay taxes, what paperwork you file, and whether your personal money is on the line if the business gets sued or owes money.</p>' +
+      '<p><strong>Sole proprietorship.</strong> If you start selling and do nothing else, you already are one. No filing needed, and business income goes on your personal tax return. The catch: you and the business are the same in the eyes of the law, so a business debt or lawsuit can reach your personal savings.</p>' +
+      '<p><strong>LLC (limited liability company).</strong> You file with your state to create it. Run properly, it keeps business debts and claims separate from your personal things. A one-person LLC is taxed like a sole proprietorship by default, so your taxes stay simple. It costs a state filing fee, from about $35 to $500 depending on the state, and many states charge a yearly fee too.</p>' +
+      '<p>Many shops start as a sole proprietor and form an LLC once orders are steady. A tax pro can tell you which fits you. One thing you can skip: since March 2025, US-owned small businesses no longer file the federal beneficial ownership (BOI) report. Ignore anyone who says you have to pay them to file it.</p>' +
+      '<div class="costs"><strong>What it costs</strong>' +
+        '<div class="cost-row"><span>Sole proprietorship</span><span>$0 to set up</span></div>' +
+        '<div class="cost-row"><span>LLC state filing fee</span><span>About $35 to $500</span></div>' +
+        '<div class="cost-row"><span>LLC yearly state fee</span><span>$0 to about $500</span></div>' +
+        '<p>You can file an LLC yourself on your state’s Secretary of State website. Filing services charge extra for the same form.</p></div>',
+      items: [
+      ['s1', 'Decide: sole proprietor or LLC', 'If you are unsure, a one-hour call with a local tax pro is money well spent.'],
+      ['s2', 'If LLC, file with your state', 'On your state’s Secretary of State website. Save the approval document.'],
+      ['s3', 'Using a shop name that is not your own name? Register it', 'As a sole proprietor that is usually a DBA, short for doing business as. Your state or county handles it.']
+    ]},
+    { title: 'Your name and tax ID', learn:
+      '<p>Before you print a single business card, make sure your shop name is actually free to use. Check your state’s business name search, the domain name, and the social handles you want. Finding out after you have a logo and a sign is expensive.</p>' +
+      '<p>An <strong>EIN</strong> (employer identification number) is like a Social Security number for your business. It is <strong>free from the IRS</strong> and takes a few minutes online at irs.gov. Sites that charge for it are just filling in the same free form for you.</p>' +
+      '<p>A sole proprietor with no employees can usually use their Social Security number instead, but an EIN is still worth getting: you put it on forms instead of your SSN, and many banks ask for one to open a business account. You need one if you hire anyone or form an LLC with partners.</p>',
+      items: [
+      ['n1', 'Check the name is free: state, domain, social', 'All three, before you design anything.'],
+      ['n2', 'Get your EIN free at irs.gov', 'Use the IRS site only. It takes a few minutes and you get the number right away.'],
+      ['n3', 'Save your EIN letter somewhere safe', 'Banks and suppliers sometimes ask to see it.']
+    ]},
+    { title: 'Sales tax and buying blanks', learn:
+      '<p>Most states with a sales tax treat custom apparel as taxable. In many states that means the whole price your customer pays is taxable: the garment, the stitching or print, and setup fees. Your state decides the details, so check your state’s tax department website.</p>' +
+      '<p>To collect that tax you register for a <strong>seller’s permit</strong> (some states call it a sales tax permit or license). Then you charge tax on taxable sales and send it to the state on the schedule they give you.</p>' +
+      '<p>The upside: with that permit you can usually give your blank suppliers a <strong>resale certificate</strong>. That lets you buy shirts and hats you will sell to customers without paying sales tax on them, because your customer pays the tax at the end. Only use it for items you resell. Buying your own tools or personal items tax-free with it is against the law. Some states do not accept certificates from other states, so ask your supplier what they need.</p>',
+      items: [
+      ['t1', 'Look up how your state taxes custom apparel', 'Search your state’s department of revenue for sales tax and custom printing or embroidery.'],
+      ['t2', 'Register for a seller’s permit', 'Usually free or low cost, on your state’s tax website.'],
+      ['t3', 'Send a resale certificate to your blank suppliers', 'Each supplier keeps it on file. Then blanks for customer orders are bought without tax.'],
+      ['t4', 'Set up sales tax on your invoices', 'Square, Stripe and PayPal invoices can add it for you once you set the rate.'],
+      ['t5', 'Put your filing dates on the calendar', 'Your state tells you how often to file: monthly, quarterly or yearly.']
+    ]},
+    { title: 'Local licenses and home rules', learn:
+      '<p>Most cities or counties want a general <strong>business license</strong>, even for a one-person shop. If you work from home, many also have <strong>home occupation</strong> rules: limits on signs, customer traffic, deliveries, or how much of the house you use. Running machines and having customers pick up orders can matter here.</p>' +
+      '<p>Renting or in an HOA? Check your lease or HOA rules too. A five-minute call to your city or county business office usually answers all of it.</p>',
+      items: [
+      ['c1', 'Ask your city or county what license you need', 'Search your city name plus business license, or call the clerk’s office.'],
+      ['c2', 'Check home business rules if you work from home', 'Especially customer pickups, signs and deliveries.'],
+      ['c3', 'Check your lease or HOA rules', 'Better to know now than after a neighbor complains.']
+    ]},
+    { title: 'Money: bank, records and taxes', learn:
+      '<p>Open a <strong>separate bank account</strong> for the shop, even as a sole proprietor. Every sale goes in, every business cost comes out. Tax time becomes simple, you can see at a glance whether the shop is making money, and if you have an LLC, mixing personal and business money can weaken the protection it gives you.</p>' +
+      '<p><strong>Keep records as you go.</strong> Save every receipt for blanks, thread, film, ink, backing and equipment. A spreadsheet works, or an app like QuickBooks or Wave. Ten minutes a week beats a shoebox in April.</p>' +
+      '<p><strong>Self-employment tax</strong> catches new owners off guard. On top of income tax, you pay 15.3% for Social Security and Medicare, because no employer is paying half for you. If you expect to owe $1,000 or more for the year, the IRS wants you to pay in four chunks during the year, called <strong>estimated taxes</strong>.</p>' +
+      '<div class="costs"><strong>2026 estimated tax due dates</strong>' +
+        '<div class="cost-row"><span>First quarter</span><span>April 15, 2026</span></div>' +
+        '<div class="cost-row"><span>Second quarter</span><span>June 15, 2026</span></div>' +
+        '<div class="cost-row"><span>Third quarter</span><span>September 15, 2026</span></div>' +
+        '<div class="cost-row"><span>Fourth quarter</span><span>January 15, 2027</span></div>' +
+        '<p>Many states have their own estimated payments too. Move a set share of every payment into a separate savings account so the money is there when the date comes; a tax pro can tell you what share fits your numbers.</p></div>',
+      items: [
+      ['m1', 'Open a separate business bank account', 'Bring your EIN, and your LLC or DBA paperwork if you have it.'],
+      ['m2', 'Pick one way to track income and costs', 'A spreadsheet or an app. Whatever you will actually keep up with.'],
+      ['m3', 'Save every receipt', 'Snap a photo the day you buy. Blanks, thread, film, ink, backing, equipment.'],
+      ['m4', 'Set aside money for taxes from every job', 'Into a separate savings account, so it is never spent by accident.'],
+      ['m5', 'Put the estimated tax dates on your calendar', 'Federal and state, if your state has them.'],
+      ['m6', 'Know what each job really pays', 'Run jobs through the <a href="/insiders/profit-check/">Profit Check</a> and price new ones with the <a href="/insiders/pricing-calculator/">member pricing calculator</a>.']
+    ]},
+    { title: 'Insurance', learn:
+      '<p>If you work from home, do not assume your homeowners or renters policy covers the shop. Most cap business equipment at around <strong>$2,500</strong> at home, and less away from home. One embroidery machine can cost more than that. Most also <strong>exclude business liability</strong> entirely, so if a customer trips at pickup, or a garment you stitched leads to a claim, you may be on your own.</p>' +
+      '<p>The usual fixes, from smallest to biggest: an add-on to your home policy for business equipment, a home business policy, or a <strong>business owner’s policy (BOP)</strong>, which bundles equipment cover with general liability. An independent agent can quote all three in one call.</p>',
+      items: [
+      ['i1', 'Ask your insurer what your home policy covers for the business', 'Ask about equipment limits and business liability, by name.'],
+      ['i2', 'Write down what your equipment would cost to replace', 'Machines, heat press, computer, software. That is the number to insure.'],
+      ['i3', 'Get a quote for business coverage', 'A home business policy or a BOP with general liability.']
+    ]},
+    { title: 'Protect yourself on every job', learn:
+      '<p><strong>Logos you do not own.</strong> Sports teams, colleges, brands and characters are trademarked or copyrighted. If a customer asks you to stitch or print one, the shop can be on the hook too, not just the customer. Changing the colors or a few letters does not make it safe. Only take those jobs when the customer can show they have permission, like a company putting its own logo on staff shirts.</p>' +
+      '<p><strong>Put it in writing.</strong> Most shop disputes come down to something that was only said out loud: the spelling, the placement, who pays if a customer’s own jacket gets damaged. Approved proofs, a garment policy and a deposit before you buy blanks prevent most of them.</p>',
+      items: [
+      ['j1', 'Decide your rule on logos the customer does not own', 'Write it on your order form or policies page so it is never personal.'],
+      ['j2', 'Set your customer-supplied garment policy', 'Build it with the <a href="/insiders/garment-policy/">garment policy tool</a>.'],
+      ['j3', 'Get every proof approved in writing', 'Use the <a href="/insiders/approval-templates/">approval messages</a>.'],
+      ['j4', 'Take a deposit before you order blanks', 'Write the amount on your quotes and your website.'],
+      ['j5', 'Decide how you handle rush jobs', 'Use the <a href="/insiders/rush/">rush playbook</a> to set the fee and the reply.']
+    ]}
+  ];
+
+  var GLOSSARY = [
+    ['Sole proprietorship', 'A business owned by one person with no separate legal entity. The default if you never file anything.'],
+    ['LLC', 'Limited liability company. A business you register with your state that keeps business debts and claims separate from your personal things.'],
+    ['DBA', 'Doing business as. A registered shop name that is different from your legal name.'],
+    ['EIN', 'Employer identification number. A free federal tax ID for your business from the IRS.'],
+    ['Seller’s permit', 'State registration that lets you collect sales tax. Some states call it a sales tax permit or license.'],
+    ['Resale certificate', 'A form you give suppliers so you can buy items you will resell, like blanks, without paying sales tax on them.'],
+    ['Self-employment tax', 'The 15.3% Social Security and Medicare tax self-employed people pay on top of income tax.'],
+    ['Estimated taxes', 'Tax paid four times a year during the year, instead of all at once in April.'],
+    ['General liability', 'Insurance for claims that your business hurt someone or damaged their property.'],
+    ['BOP', 'Business owner’s policy. One policy that bundles business property and general liability cover.']
+  ];
+
+  // Build the guide panels: plain-language explainer first, then the steps.
+  var html = '';
+  SECTIONS.forEach(function (sec, i) {
+    html += '<section class="panel"><div class="panel__head"><span class="step">' + (i + 1) + '</span><h2>' + sec.title + '</h2><span class="sec-count" data-sec="' + i + '"></span></div>';
+    html += '<details class="learn" open><summary>In plain terms</summary><div class="learn__body">' + sec.learn + '</div></details>';
+    html += '<h3 class="steps-h">Steps</h3><ul class="checklist">';
+    sec.items.forEach(function (it) {
+      html += '<li><label><input type="checkbox" data-save id="' + it[0] + '" data-sec="' + i + '"><span>' + it[1] + '<small>' + it[2] + '</small></span></label></li>';
+    });
+    html += '</ul></section>';
+  });
+  html += '<section class="panel"><div class="panel__head"><h2>Words you will see</h2></div><dl class="glossary">' +
+    GLOSSARY.map(function (g) { return '<dt>' + g[0] + '</dt><dd>' + g[1] + '</dd>'; }).join('') + '</dl>' +
+    '<p class="checked-note">General information for US shops, checked in December 2026. It is not legal or tax advice. Rules and fees differ by state and city, so confirm with your state\u2019s website or a tax pro before you file anything.</p></section>';
+  $('#sections').innerHTML = html;
+  // Links inside a label should open the link, not tick the box.
+  $$('#sections small a').forEach(function (a) { a.addEventListener('click', function (e) { e.stopPropagation(); }); });
+
+  function progress() {
+    var boxes = $$('#sections input[type="checkbox"]');
+    var done = boxes.filter(function (b) { return b.checked; }).length;
+    var pct = Math.round(done / boxes.length * 100);
+    $('#p-num').textContent = pct + '%';
+    $('#p-bar').style.width = pct + '%';
+    $('#p-text').textContent = done + ' of ' + boxes.length + ' steps done' + (done === boxes.length ? '. You are set up.' : '');
+    SECTIONS.forEach(function (sec, i) {
+      var b = $$('#sections input[data-sec="' + i + '"]');
+      var d = b.filter(function (x) { return x.checked; }).length;
+      var el = $('.sec-count[data-sec="' + i + '"]');
+      el.textContent = d === b.length ? 'Done' : d + ' of ' + b.length;
+      el.classList.toggle('is-done', d === b.length);
+    });
+  }
+
+  function save() { saved.save(TT.collect($('#form'))); }
+
+  TT.apply($('#form'), saved.load(null));
+  $('#form').addEventListener('change', function () { progress(); save(); });
+  $('#btn-reset').addEventListener('click', function () {
+    if (!window.confirm('Clear your checked steps on this device?')) return;
+    saved.clear();
+    $$('#form input[type="checkbox"]').forEach(function (el) { el.checked = false; });
+    progress();
+  });
+  progress();
+})();
+</script>
+<script src="/insiders/assets/site-header.js"></script>
+</body>
+</html>
