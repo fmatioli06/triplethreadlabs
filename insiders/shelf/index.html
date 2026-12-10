@@ -247,6 +247,34 @@
     .featured .card-foot .btn{width:100%}
   }
 
+
+  /* Featured tools row: the big tools, up top */
+  .top-tools{margin:26px 0 30px}
+  .top-tools h2{font-size:19px; font-weight:600; color:#fff; display:flex; align-items:center; gap:12px; margin:0 0 14px}
+  .top-tools h2::after{content:""; flex:1; height:1px; background:var(--line)}
+  .top-grid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+  .top-card{--tone:#57C785; --tone-rgb:87,199,133; --cv1:#12160F; --cv2:#1B2A20; --cv3:#25402F;
+    display:flex; flex-direction:column; text-decoration:none; color:inherit;
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;
+    box-shadow:var(--shadow); transition:border-color .18s, transform .18s}
+  .top-card[data-tone="cyan"]{--tone:#5CC8D6; --tone-rgb:92,200,214; --cv1:#0C1517; --cv2:#12272B; --cv3:#1A4047}
+  .top-card[data-tone="amber"]{--tone:#E8B05C; --tone-rgb:232,176,92; --cv1:#17120B; --cv2:#2A1F12; --cv3:#47331A}
+  .top-card:hover{border-color:rgba(var(--tone-rgb),.7); transform:translateY(-2px)}
+  .top-card:focus-visible{outline:2px solid var(--tone); outline-offset:3px}
+  .top-card .cover-art{aspect-ratio:auto; min-height:236px; flex-direction:column; align-items:flex-start; justify-content:flex-end; padding:22px}
+  .top-card .cover-head{font-size:clamp(25px, 2.6vw, 31px); flex:none}
+  .top-card .cover-art svg{position:absolute; right:16px; top:30px; width:92px; height:74px; opacity:.9}
+  .top-badge{position:relative; z-index:1; margin-bottom:auto; font-size:11px; font-weight:700; letter-spacing:.09em; text-transform:uppercase;
+    color:var(--tone); background:rgba(var(--tone-rgb),.12); border:1px solid rgba(var(--tone-rgb),.5); border-radius:999px; padding:3px 10px}
+  .top-body{padding:16px 18px 18px; display:flex; flex-direction:column; gap:6px; flex:1}
+  .top-body h3{font-size:19px; font-weight:600; color:#fff; line-height:1.25; margin:0}
+  .top-body p{color:var(--ink-2); font-size:14.5px; margin:0}
+  .top-go{margin-top:auto; padding-top:10px; display:inline-flex; align-items:center; gap:8px; font-weight:700; color:var(--tone); font-size:15px; min-height:44px}
+  .top-go svg{width:17px; height:17px; transition:transform .18s}
+  .top-card:hover .top-go svg{transform:translateX(3px)}
+  @media (max-width:900px){ .top-grid{grid-template-columns:minmax(0,1fr)} .top-card .cover-art{min-height:200px} }
+  @media (prefers-reduced-motion: reduce){ .top-card, .top-go svg{transition:none} .top-card:hover{transform:none} }
+
   /* Start strip */
   .start-strip{
     display:flex; flex-wrap:wrap; gap:12px; align-items:center;
@@ -755,25 +783,64 @@
       <p><strong>Start here:</strong> run your last job through the <a href="/insiders/profit-check/">Profit Check</a>. Have the order total and your costs handy and it takes a few minutes.</p>
     </div>
 
-    <article class="item-card featured" id="card-breakdown" data-type="Walkthrough" data-search="worked 12 piece job breakdown pricing numbers jerseys name number personalized">
-      <div class="cover-art">
-        <div class="cover-head">Price it with every <span class="circled">number</span></div>
-        <svg viewBox="0 0 120 96" fill="none" stroke="#EAF6EF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M40 8h40v62l-5 6-5-6-5 6-5-6-5 6-5-6-5 6V8z"/>
-          <path d="M49 22h22M49 34h22M49 46h13"/>
-          <path d="M49 60h9" stroke="#57C785"/>
-          <circle cx="70" cy="60" r="2.5" stroke="#57C785"/>
-        </svg>
+    <section class="top-tools" id="top-tools" aria-labelledby="top-tools-h">
+      <h2 id="top-tools-h">Featured tools</h2>
+      <div class="top-grid">
+        <a class="top-card" data-tone="cyan" href="/insiders/gang-sheet-builder/">
+          <div class="cover-art">
+            <span class="top-badge">DTF &middot; $34.99 tool</span>
+            <div class="cover-head">More designs per <span class="circled">sheet</span></div>
+            <svg viewBox="0 0 120 96" fill="none" stroke="#EAF6EF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="30" y="6" width="60" height="84" rx="4"/>
+              <rect x="38" y="14" width="20" height="18" rx="2" stroke="#57C785"/>
+              <rect x="62" y="14" width="20" height="18" rx="2"/>
+              <rect x="38" y="36" width="44" height="20" rx="2" stroke="#57C785"/>
+              <rect x="38" y="60" width="13" height="22" rx="2"/>
+              <rect x="55" y="60" width="27" height="22" rx="2" stroke="#57C785"/>
+            </svg>
+          </div>
+          <div class="top-body">
+            <h3>Gang sheet builder</h3>
+            <p>Drop in your designs, auto-arrange, and export a print-ready PNG for any supplier.</p>
+            <span class="top-go">Open the builder<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+        <a class="top-card" data-tone="green" href="/insiders/pricing-calculator/">
+          <div class="cover-art">
+            <span class="top-badge">Embroidery pricing</span>
+            <div class="cover-head">Price from your <span class="circled">real</span> costs</div>
+            <svg viewBox="0 0 120 96" fill="none" stroke="#EAF6EF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="30" y="8" width="60" height="80" rx="7"/>
+              <rect x="39" y="17" width="42" height="16" rx="3" stroke="#57C785"/>
+              <path d="M41 46h6M57 46h6M73 46h6M41 59h6M57 59h6M73 59h6M41 72h6M57 72h6"/>
+              <path d="M73 72h6" stroke="#57C785"/>
+            </svg>
+          </div>
+          <div class="top-body">
+            <h3>Member pricing calculator</h3>
+            <p>Price a whole job from your time, thread, supplies, overhead and fees. Every line shown.</p>
+            <span class="top-go">Price a job<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+        <a class="top-card" data-tone="amber" href="/insiders/profit-check/">
+          <div class="cover-art">
+            <span class="top-badge">After the job</span>
+            <div class="cover-head">Did that job <span class="circled">pay?</span></div>
+            <svg viewBox="0 0 120 96" fill="none" stroke="#EAF6EF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="50" cy="42" r="27"/>
+              <path d="M69 61 L90 84"/>
+              <path d="M37 43l9 9 17-19" stroke="#57C785"/>
+            </svg>
+          </div>
+          <div class="top-body">
+            <h3>Profit check</h3>
+            <p>See what a finished job really paid you per hour, and where the money went.</p>
+            <span class="top-go">Check a job<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
       </div>
-      <div class="card-body">
-        <div class="card-cat">Recently added &middot; Pricing &amp; Profit</div>
-        <h3>12-piece job, all numbers</h3>
-        <p class="feat-line">See exactly where $485 goes in a worked 12-piece jersey example, name and number on every piece, from blanks to final price.</p>
-        <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes one illustrative 12-piece order priced line by line, with the method explained</p>
-        <div class="card-foot"><a class="btn btn-green" href="/insiders/job-breakdown/">Open walkthrough</a></div>
-        <div class="feat-meta">December 2026 &middot; Walkthrough &middot; From a member request</div>
-      </div>
-    </article>
+    </section>
+
 
     <!-- DROP ANNOUNCEMENT. Edit the two lines below when a paid tool drops.
          To add a button, uncomment the <a> and point it at the tool. -->
@@ -837,6 +904,24 @@
               <p class="line">Your costs and your profit target in, the price per piece out.</p>
               <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the full cost breakdown, line by line</p>
               <div class="card-foot"><a class="btn btn-outline" href="/insiders/pricing-calculator/">Open the calculator</a></div>
+            </div>
+          </article>
+          <article class="item-card" id="card-breakdown" data-type="Walkthrough" data-search="worked 12 piece job breakdown pricing numbers jerseys name number personalized">
+            <div class="cover-art">
+              <div class="cover-head">Price it with every <span class="circled">number</span></div>
+              <svg viewBox="0 0 120 96" fill="none" stroke="#EAF6EF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M40 8h40v62l-5 6-5-6-5 6-5-6-5 6-5-6-5 6V8z"/>
+                <path d="M49 22h22M49 34h22M49 46h13"/>
+                <path d="M49 60h9" stroke="#57C785"/>
+                <circle cx="70" cy="60" r="2.5" stroke="#57C785"/>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-cat">Pricing &amp; Profit</div>
+              <h3>12-piece job, all numbers</h3>
+              <p class="line">See where $485 goes in a worked 12-piece jersey example, from blanks to final price.</p>
+              <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the walkthrough and a PDF to download</p>
+              <div class="card-foot"><a class="btn btn-outline" href="/insiders/job-breakdown/">Open walkthrough</a></div>
             </div>
           </article>
           <article class="item-card soon" data-type="Guide" data-search="pricing basics price formula cost time margin small business owner">
@@ -1331,6 +1416,8 @@
       });
       g.style.display = anyVisible ? "" : "none";
     });
+    var top = document.getElementById("top-tools");
+    if(top){ top.style.display = (q === "" && activeFilter === "all") ? "" : "none"; }
     noResults.classList.toggle("show", visibleCount === 0);
     var countEl = document.getElementById("shelf-count");
     if(countEl){
