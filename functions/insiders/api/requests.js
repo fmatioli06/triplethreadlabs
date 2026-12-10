@@ -12,7 +12,9 @@ import { nowSeconds } from '../_lib/crypto.js';
 const JOBS = [
   'Pricing & Profit',
   'Customers & Payments',
-  'Production & Troubleshooting',
+  'Embroidery production',
+  'DTF',
+  'Production & Troubleshooting', // older requests
   'Running Your Shop',
   'Other',
 ];

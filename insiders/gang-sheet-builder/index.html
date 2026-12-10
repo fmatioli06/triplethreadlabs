@@ -1,0 +1,2655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gang sheet builder | Triple Thread Insiders</title>
+<meta name="robots" content="noindex">
+<!-- Fonts load when online; offline, the system fallbacks in --f-display / --f-body take over. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Triple Thread Labs palette (dark working surface) */
+  --c-bg:#181817;
+  --c-panel:#212120;
+  --c-card:#2a2927;
+  --c-input:#33322f;
+  --c-border:#3b3a37;
+  --c-border-strong:#55534e;
+  --c-text:#F0EFEC;
+  --c-muted:#ABA7A1;
+  --c-faint:#87837E;
+  --c-green:#2D7A4F;
+  --c-green-mid:#3A9962;
+  --c-green-light:#E8F5EE;
+  --c-green-tint:rgba(58,153,98,0.14);
+  --c-amber:#E0A93B;
+  --c-amber-tint:rgba(224,169,59,0.12);
+  --c-red:#E5484D;
+  --c-red-tint:rgba(229,72,77,0.12);
+  --c-stage:#111111;
+  --c-ruler:#161615;
+  --c-ruler-tick:#4A4844;
+  --c-ruler-text:#9b978f;
+  --c-sheet-light:#FFFFFF;
+  --c-sheet-dark:#272727;
+  --c-check-a:#DDDBD7;
+  --c-check-b:#C8C5C0;
+  --c-guide:rgba(58,153,98,0.55);
+  --c-select:#3A9962;
+  --c-overlap:#E5484D;
+  --c-overlay:rgba(0,0,0,0.72);
+  --c-white:#FFFFFF;
+
+  --f-display:'Oswald','Bahnschrift','Arial Narrow',sans-serif;
+  --f-body:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+
+  --fs-xs:0.75rem;   /* 12 */
+  --fs-sm:0.8125rem; /* 13 */
+  --fs-md:0.875rem;  /* 14 */
+  --fs-lg:1rem;      /* 16 */
+  --fs-xl:1.5rem;    /* 24 */
+  --fs-hero:2.25rem; /* 36 */
+
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px;
+  --r-sm:4px; --r-md:6px; --r-lg:10px;
+  --panel-w:360px;
+  --header-h:52px;
+  --savebar-h:48px;
+  --ruler:22px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;overflow:hidden;}
+body{
+  font-family:var(--f-body);font-size:var(--fs-md);line-height:1.5;
+  background:var(--c-bg);color:var(--c-text);
+  display:flex;flex-direction:column;-webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;}
+input,select{font-family:inherit;}
+
+/* ── HEADER ─────────────────────────────────────── */
+.hdr{
+  height:var(--header-h);flex-shrink:0;display:flex;align-items:center;gap:var(--sp-3);
+  padding:0 var(--sp-4);background:var(--c-sheet-dark);
+  border-top:3px solid var(--c-green);border-bottom:1px solid var(--c-border);
+}
+.wm{display:flex;align-items:center;gap:10px;}
+a.wm{color:inherit;text-decoration:none;}
+a.btn{text-decoration:none;}
+.wm__bars{display:flex;flex-direction:column;gap:3px;}
+.wm__bar{display:block;height:2px;border-radius:100px;background:var(--c-check-a);}
+.wm__bar--green{background:var(--c-green-mid);}
+.wm__eyebrow{display:block;font-family:var(--f-display);font-weight:600;font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--c-faint);line-height:1.1;}
+.wm__name{display:block;font-family:var(--f-display);font-weight:700;font-size:15px;letter-spacing:1px;text-transform:uppercase;line-height:1.1;white-space:nowrap;}
+.wm__dot{color:var(--c-green-mid);}
+.hdr__spacer{flex:1;}
+.hdr__tag{font-size:var(--fs-xs);color:var(--c-muted);border-left:1px solid var(--c-border-strong);padding-left:var(--sp-3);line-height:1.35;max-width:430px;}
+@media(max-width:1180px){.hdr__tag{display:none;}}
+/* Yield strip (v3.1) */
+.yield{background:var(--c-card);border-radius:var(--r-sm);padding:var(--sp-3);margin-top:var(--sp-3);}
+.yield__top{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--sp-3);}
+.yield__v{font-family:var(--f-display);font-weight:700;font-size:var(--fs-xl);line-height:1.1;font-variant-numeric:tabular-nums;color:var(--c-text);}
+.yield__v--green{color:var(--c-green-mid);}
+.yield__right{text-align:right;}
+.yield__bar{height:8px;border-radius:4px;background:var(--c-input);overflow:hidden;margin:var(--sp-2) 0;}
+.yield__bar span{display:block;height:100%;width:0;background:var(--c-green-mid);transition:width .25s ease;}
+.yield__bar.is-low span{background:var(--c-amber);}
+
+/* ── BUTTONS ────────────────────────────────────── */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:36px;padding:0 var(--sp-3);border-radius:var(--r-md);
+  border:1px solid var(--c-border-strong);background:transparent;color:var(--c-text);
+  font-size:var(--fs-sm);font-weight:500;cursor:pointer;white-space:nowrap;
+  transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+.btn:hover{background:var(--c-card);border-color:var(--c-muted);}
+.btn:focus-visible{outline:2px solid var(--c-green-mid);outline-offset:2px;}
+.btn--primary{background:var(--c-green);border-color:var(--c-green);color:var(--c-white);font-weight:700;}
+.btn--primary:hover{background:var(--c-green-mid);border-color:var(--c-green-mid);}
+.btn--big{min-height:44px;font-size:var(--fs-md);width:100%;}
+.btn--danger{color:var(--c-red);border-color:rgba(229,72,77,.5);}
+.btn--danger:hover{background:var(--c-red-tint);border-color:var(--c-red);}
+.btn--ghost{border-color:transparent;color:var(--c-muted);}
+.btn--ghost:hover{color:var(--c-text);background:var(--c-card);border-color:transparent;}
+.btn--sm{min-height:30px;padding:0 10px;font-size:var(--fs-xs);}
+.btn[disabled]{cursor:not-allowed;color:var(--c-faint);border-color:var(--c-border);background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(255,255,255,.03) 6px 12px);}
+.btn--primary[disabled]{background:var(--c-card);border-color:var(--c-border);color:var(--c-faint);}
+.icon-btn{width:30px;height:30px;padding:0;min-height:30px;}
+
+/* ── LAYOUT ─────────────────────────────────────── */
+.app{flex:1;display:flex;min-height:0;}
+.panel{
+  width:var(--panel-w);flex-shrink:0;background:var(--c-panel);border-right:1px solid var(--c-border);
+  overflow-y:auto;overflow-x:hidden;padding:var(--sp-4) var(--sp-4) var(--sp-5);
+  display:flex;flex-direction:column;gap:var(--sp-3);
+}
+.panel::-webkit-scrollbar{width:6px;}
+.panel::-webkit-scrollbar-thumb{background:var(--c-border-strong);border-radius:3px;}
+
+.welcome{
+  display:none;align-items:flex-start;gap:var(--sp-2);
+  background:var(--c-green-tint);border:1px solid rgba(58,153,98,.45);border-radius:var(--r-md);
+  padding:var(--sp-3);font-size:var(--fs-sm);
+}
+.welcome.show{display:flex;}
+.welcome__text{flex:1;}
+.welcome .btn{margin-top:var(--sp-2);}
+
+.step{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--r-lg);padding:var(--sp-4);}
+.step__head{display:flex;align-items:center;gap:var(--sp-2);margin-bottom:var(--sp-3);}
+.step__num{
+  width:24px;height:24px;border-radius:50%;border:1.5px solid var(--c-green-mid);color:var(--c-green-mid);
+  display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-weight:600;font-size:12px;flex-shrink:0;
+}
+.step__title{font-family:var(--f-display);font-weight:600;font-size:var(--fs-lg);letter-spacing:1px;text-transform:uppercase;}
+.step__aside{margin-left:auto;font-size:var(--fs-xs);color:var(--c-muted);}
+.hint{font-size:var(--fs-xs);color:var(--c-muted);line-height:1.5;}
+.hint strong{color:var(--c-text);font-weight:500;}
+.mt-2{margin-top:var(--sp-2);} .mt-3{margin-top:var(--sp-3);}
+
+/* Fields */
+.fields{display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--sp-2);}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0;}
+.field label{font-size:var(--fs-xs);color:var(--c-muted);font-weight:500;}
+.field input,.field select,.input{
+  width:100%;min-height:36px;padding:0 10px;border-radius:var(--r-md);
+  background:var(--c-input);border:1px solid var(--c-border-strong);color:var(--c-text);
+  font-size:var(--fs-md);outline:none;font-variant-numeric:tabular-nums;transition:border-color .15s ease;
+}
+.field input:focus,.field select:focus,.input:focus{border-color:var(--c-green-mid);}
+.field select{appearance:none;cursor:pointer;padding-right:28px;
+  background-image:linear-gradient(45deg,transparent 50%,var(--c-muted) 50%),linear-gradient(135deg,var(--c-muted) 50%,transparent 50%);
+  background-position:calc(100% - 14px) 50%,calc(100% - 9px) 50%;background-size:5px 5px;background-repeat:no-repeat;}
+.field--error input,.input.input--error{border-color:var(--c-red);animation:shake .3s ease;}
+.field__err{font-size:var(--fs-xs);color:var(--c-red);display:none;}
+.field--error .field__err{display:block;}
+@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:var(--sp-3);}
+.pill{
+  min-height:32px;padding:0 12px;border-radius:100px;border:1px solid var(--c-border-strong);
+  background:transparent;color:var(--c-muted);font-size:var(--fs-xs);font-weight:500;cursor:pointer;transition:all .15s ease;
+}
+.pill:hover{color:var(--c-text);border-color:var(--c-muted);}
+.pill.active{border-color:var(--c-green-mid);color:var(--c-green-mid);background:var(--c-green-tint);}
+
+.check{display:flex;align-items:flex-start;gap:var(--sp-2);font-size:var(--fs-sm);cursor:pointer;margin-top:var(--sp-3);}
+.check input{accent-color:var(--c-green-mid);width:16px;height:16px;margin-top:2px;flex-shrink:0;}
+
+/* Dropzone */
+.drop{
+  border:1.5px dashed var(--c-border-strong);border-radius:var(--r-md);padding:var(--sp-4);
+  text-align:center;cursor:pointer;background:var(--c-panel);transition:all .15s ease;
+}
+.drop:hover,.drop.over{border-color:var(--c-green-mid);background:var(--c-green-tint);}
+.drop__title{font-weight:500;}
+.drop__title span{color:var(--c-green-mid);}
+
+/* Design rows */
+.dlist{display:flex;flex-direction:column;gap:var(--sp-2);margin-top:var(--sp-3);}
+.drow{background:var(--c-panel);border:1px solid var(--c-border);border-radius:var(--r-md);padding:var(--sp-2);}
+.drow__top{display:flex;align-items:center;gap:var(--sp-2);}
+.thumb{
+  width:40px;height:40px;border-radius:var(--r-sm);object-fit:contain;flex-shrink:0;
+  background:repeating-conic-gradient(var(--c-check-a) 0% 25%,var(--c-check-b) 0% 50%) 0 0/10px 10px;
+}
+.drow__main{flex:1;min-width:0;}
+.drow__name{font-weight:500;font-size:var(--fs-sm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.drow__meta{font-size:var(--fs-xs);color:var(--c-muted);font-variant-numeric:tabular-nums;}
+.drow__meta .warn{color:var(--c-red);}
+.szhead,.szrow{display:grid;grid-template-columns:1fr 64px 72px 30px;gap:var(--sp-2);align-items:center;}
+.szhead{font-size:11px;color:var(--c-muted);margin-top:var(--sp-2);margin-bottom:4px;}
+.szrow{margin-bottom:6px;}
+.szrow__h{font-size:var(--fs-sm);color:var(--c-muted);font-variant-numeric:tabular-nums;white-space:nowrap;}
+.drow__actions{display:flex;align-items:center;justify-content:space-between;margin-top:2px;}
+.badge{display:inline-block;font-size:10px;font-weight:500;color:var(--c-green-mid);background:var(--c-green-tint);border-radius:100px;padding:0 6px;margin-left:4px;vertical-align:middle;}
+.check--sm{font-size:var(--fs-xs);color:var(--c-muted);margin-top:var(--sp-2);}
+.pinnote{display:none;font-size:var(--fs-xs);color:var(--c-muted);margin-top:var(--sp-3);background:var(--c-panel);border:1px solid var(--c-border);border-radius:var(--r-md);padding:var(--sp-2) var(--sp-3);}
+.pinnote.show{display:block;}
+
+/* Overflow + results */
+.notice{border-radius:var(--r-md);padding:var(--sp-3);font-size:var(--fs-sm);margin-top:var(--sp-3);display:none;}
+.notice.show{display:block;}
+.notice--warn{background:var(--c-red-tint);border:1px solid rgba(229,72,77,.45);}
+.notice--warn strong{color:var(--c-red);}
+.notice .btn{margin-top:var(--sp-2);}
+
+.result{background:var(--c-panel);border:1px solid rgba(58,153,98,.5);border-radius:var(--r-md);padding:var(--sp-4);margin-top:var(--sp-3);}
+.result__label{font-size:var(--fs-xs);color:var(--c-muted);text-transform:uppercase;letter-spacing:1.5px;font-weight:500;}
+.result__hero{font-family:var(--f-display);font-weight:700;font-size:var(--fs-hero);line-height:1.1;color:var(--c-green-mid);font-variant-numeric:tabular-nums;animation:fadeUp .3s ease;}
+.result__sub{font-size:var(--fs-sm);color:var(--c-muted);}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-2);margin-top:var(--sp-3);}
+.kpi{background:var(--c-card);border-radius:var(--r-sm);padding:var(--sp-2);}
+.kpi__v{font-weight:700;font-size:var(--fs-lg);font-variant-numeric:tabular-nums;}
+.kpi__l{font-size:11px;color:var(--c-muted);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+
+.breakdown{width:100%;border-collapse:collapse;margin-top:var(--sp-3);font-size:var(--fs-xs);font-variant-numeric:tabular-nums;}
+.breakdown th{text-align:left;color:var(--c-muted);font-weight:500;padding:4px 0;border-bottom:1px solid var(--c-border);}
+.breakdown td{padding:5px 0;border-bottom:1px solid var(--c-border);}
+.breakdown td:not(:first-child),.breakdown th:not(:first-child){text-align:right;}
+.breakdown td:first-child{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.linkbtn{background:none;border:none;color:var(--c-green-mid);font-size:var(--fs-xs);cursor:pointer;padding:4px 0;font-weight:500;}
+.linkbtn:hover{text-decoration:underline;}
+.next-step{font-size:var(--fs-xs);color:var(--c-muted);border-top:1px solid var(--c-border);padding-top:var(--sp-3);margin-top:var(--sp-3);}
+.next-step strong{color:var(--c-text);font-weight:500;}
+.panel__foot{font-size:11px;color:var(--c-faint);text-align:center;letter-spacing:.5px;margin-top:auto;padding-top:var(--sp-2);}
+
+/* ── STAGE ──────────────────────────────────────── */
+.stage{flex:1;min-width:0;position:relative;display:grid;grid-template-columns:var(--ruler) 1fr;grid-template-rows:var(--ruler) 1fr;background:var(--c-stage);}
+.ruler-corner{background:var(--c-ruler);border-right:1px solid var(--c-border);border-bottom:1px solid var(--c-border);}
+#ruler-h{width:100%;height:var(--ruler);display:block;border-bottom:1px solid var(--c-border);}
+#ruler-v{width:var(--ruler);height:100%;display:block;border-right:1px solid var(--c-border);}
+.scroll{overflow:auto;position:relative;}
+.scroll::-webkit-scrollbar{width:10px;height:10px;}
+.scroll::-webkit-scrollbar-track{background:var(--c-stage);}
+.scroll::-webkit-scrollbar-thumb{background:var(--c-border-strong);border-radius:5px;}
+.sheet-wrap{padding:32px;width:max-content;min-width:100%;display:flex;justify-content:center;}
+#sheet{display:block;box-shadow:0 2px 24px rgba(0,0,0,.5);touch-action:none;}
+
+.empty{
+  position:absolute;inset:var(--ruler) 0 0 var(--ruler);display:none;align-items:center;justify-content:center;
+  background:rgba(17,17,17,.88);z-index:5;padding:var(--sp-5);
+}
+.empty.show{display:flex;}
+.empty__card{max-width:520px;text-align:center;}
+.empty__title{font-family:var(--f-display);font-size:var(--fs-xl);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:var(--sp-2);}
+.empty__drop{margin-top:var(--sp-4);padding:var(--sp-6) var(--sp-4);}
+.empty__steps{display:flex;justify-content:center;gap:var(--sp-4);margin-top:var(--sp-4);font-size:var(--fs-xs);color:var(--c-muted);flex-wrap:wrap;}
+.empty__steps b{color:var(--c-green-mid);font-family:var(--f-display);margin-right:4px;}
+
+.selcard{
+  position:absolute;top:calc(var(--ruler) + 12px);left:calc(100% - 272px);width:256px;z-index:6;
+  background:var(--c-panel);border:1px solid var(--c-border-strong);border-radius:var(--r-lg);
+  padding:var(--sp-3);box-shadow:0 12px 32px rgba(0,0,0,.5);display:none;animation:fadeUp .2s ease;
+}
+.selcard.show{display:block;}
+.selcard__name{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.selcard__meta{font-size:var(--fs-xs);color:var(--c-muted);margin-bottom:var(--sp-3);font-variant-numeric:tabular-nums;}
+.selcard__grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:var(--sp-2);}
+.kbd{font-size:10px;color:var(--c-faint);border:1px solid var(--c-border);border-radius:3px;padding:0 4px;}
+
+.zoombar{
+  position:absolute;bottom:16px;right:16px;z-index:6;display:flex;align-items:center;
+  background:var(--c-panel);border:1px solid var(--c-border-strong);border-radius:var(--r-md);overflow:hidden;
+}
+.zoombar button{background:none;border:none;color:var(--c-muted);min-height:34px;padding:0 12px;cursor:pointer;font-size:var(--fs-sm);}
+.zoombar button:hover{color:var(--c-text);background:var(--c-card);}
+.zoombar__val{min-width:52px;text-align:center;font-size:var(--fs-xs);font-variant-numeric:tabular-nums;border-left:1px solid var(--c-border);border-right:1px solid var(--c-border);padding:0 6px;line-height:34px;}
+.zoombar__sep{width:1px;align-self:stretch;background:var(--c-border);}
+
+/* ── SAVE BAR ───────────────────────────────────── */
+.savebar{
+  height:var(--savebar-h);flex-shrink:0;display:flex;align-items:center;gap:var(--sp-3);
+  padding:0 var(--sp-4);background:var(--c-panel);border-top:1px solid var(--c-border);z-index:20;
+}
+.savebar__msg{flex:1;font-size:var(--fs-sm);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.savebar__msg.is-warn{color:var(--c-amber);}
+.savebar__msg.is-calm{color:var(--c-text);}
+.savebar__status{font-size:var(--fs-xs);color:var(--c-muted);white-space:nowrap;}
+.savebar__status.is-off{color:var(--c-amber);}
+
+/* ── MODALS ─────────────────────────────────────── */
+.overlay{position:fixed;inset:0;background:var(--c-overlay);z-index:100;display:none;align-items:center;justify-content:center;padding:var(--sp-4);}
+.overlay.open{display:flex;animation:fade .2s ease;}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal{background:var(--c-panel);border:1px solid var(--c-border-strong);border-radius:var(--r-lg);width:520px;max-width:100%;max-height:calc(100vh - 32px);display:flex;flex-direction:column;box-shadow:0 24px 80px rgba(0,0,0,.6);}
+.modal--sm{width:380px;}
+.modal__head{padding:var(--sp-4) var(--sp-4) 0;}
+.modal__title{font-family:var(--f-display);font-weight:600;font-size:var(--fs-lg);letter-spacing:1px;text-transform:uppercase;}
+.modal__sub{font-size:var(--fs-sm);color:var(--c-muted);margin-top:4px;}
+.modal__body{padding:var(--sp-4);overflow-y:auto;}
+.modal__foot{padding:0 var(--sp-4) var(--sp-4);display:flex;gap:var(--sp-2);justify-content:flex-end;}
+
+.irow{display:grid;grid-template-columns:44px 1fr 76px 60px 64px;gap:var(--sp-2);align-items:center;padding:var(--sp-2) 0;border-bottom:1px solid var(--c-border);}
+.irow:last-child{border-bottom:none;}
+.irow__name{font-size:var(--fs-sm);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.irow__note{font-size:11px;color:var(--c-muted);line-height:1.4;}
+.irow__note .warn{color:var(--c-red);}
+.irow__h{font-size:var(--fs-sm);color:var(--c-muted);font-variant-numeric:tabular-nums;}
+.irow-head{display:grid;grid-template-columns:44px 1fr 76px 60px 64px;gap:var(--sp-2);font-size:11px;color:var(--c-muted);padding-bottom:4px;border-bottom:1px solid var(--c-border);}
+.setall{display:flex;align-items:center;gap:var(--sp-2);background:var(--c-card);border-radius:var(--r-md);padding:var(--sp-2) var(--sp-3);margin-bottom:var(--sp-3);font-size:var(--fs-sm);}
+.setall .input{width:84px;}
+
+.info{background:var(--c-card);border-radius:var(--r-md);padding:var(--sp-3);font-size:var(--fs-sm);margin-top:var(--sp-3);font-variant-numeric:tabular-nums;}
+.warnbox{background:var(--c-amber-tint);border:1px solid rgba(224,169,59,.45);color:var(--c-amber);border-radius:var(--r-md);padding:var(--sp-2) var(--sp-3);font-size:var(--fs-sm);margin-top:var(--sp-3);display:none;}
+.warnbox.show{display:block;}
+.errbox{background:var(--c-red-tint);border:1px solid rgba(229,72,77,.45);color:var(--c-red);border-radius:var(--r-md);padding:var(--sp-2) var(--sp-3);font-size:var(--fs-sm);margin-top:var(--sp-3);display:none;}
+.errbox.show{display:block;}
+.tiles{border:1px solid var(--c-border);border-radius:var(--r-md);padding:var(--sp-3);margin-top:var(--sp-3);display:none;}
+.tiles.show{display:block;}
+.tiles__row{display:flex;gap:var(--sp-2);align-items:flex-end;margin-top:var(--sp-2);}
+
+/* Crop */
+.crop{width:920px;}
+.crop__stage{height:min(520px,60vh);background:repeating-conic-gradient(#1d1d1c 0% 25%,#141413 0% 50%) 0 0/20px 20px;position:relative;}
+#crop-canvas{display:block;width:100%;height:100%;}
+.crop__foot{display:flex;align-items:center;gap:var(--sp-2);padding:var(--sp-3) var(--sp-4);border-top:1px solid var(--c-border);font-size:var(--fs-xs);color:var(--c-muted);}
+.crop__foot .grow{flex:1;}
+
+/* Progress + toast */
+.prog{position:fixed;inset:0;background:var(--c-overlay);z-index:200;display:none;flex-direction:column;align-items:center;justify-content:center;gap:var(--sp-3);}
+.prog.open{display:flex;}
+.prog__title{font-weight:500;}
+.prog__bar{width:320px;height:4px;background:var(--c-border);border-radius:2px;overflow:hidden;}
+.prog__fill{height:100%;width:0;background:var(--c-green-mid);transition:width .25s ease;}
+.prog__sub{font-size:var(--fs-xs);color:var(--c-muted);}
+
+.toast{
+  position:fixed;left:50%;bottom:calc(var(--savebar-h) + 16px);transform:translate(-50%,8px);
+  background:var(--c-card);border:1px solid var(--c-border-strong);border-radius:var(--r-md);
+  padding:var(--sp-2) var(--sp-3);font-size:var(--fs-sm);z-index:300;display:flex;align-items:center;gap:var(--sp-3);
+  opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;box-shadow:0 8px 24px rgba(0,0,0,.5);max-width:90vw;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto;}
+.toast--ok{border-color:var(--c-green-mid);}
+.toast--err{border-color:var(--c-red);}
+.toast__action{background:none;border:none;color:var(--c-green-mid);font-weight:700;cursor:pointer;font-size:var(--fs-sm);}
+
+.smallscreen{position:fixed;inset:0;background:var(--c-bg);z-index:400;display:none;align-items:center;justify-content:center;padding:var(--sp-5);text-align:center;}
+.smallscreen.show{display:flex;}
+.smallscreen p{color:var(--c-muted);margin:var(--sp-2) 0 var(--sp-4);}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <a class="wm" href="/insiders/shelf/" title="Back to your shelf" aria-label="Triple Thread Insiders DTF Gang Sheet Builder, back to your shelf">
+    <div class="wm__bars">
+      <span class="wm__bar" style="width:30px"></span>
+      <span class="wm__bar wm__bar--green" style="width:22px"></span>
+      <span class="wm__bar" style="width:14px"></span>
+    </div>
+    <div>
+      <span class="wm__eyebrow">Triple Thread Insiders</span>
+      <span class="wm__name">DTF Gang Sheet Builder<span class="wm__dot">.</span></span>
+    </div>
+  </a>
+  <span class="hdr__tag">Plan your sheet before you order. Works with any supplier, including your local print shop.</span>
+  <div class="hdr__spacer"></div>
+  <a class="btn btn--ghost" href="/insiders/shelf/">&larr; My shelf</a>
+  <button class="btn btn--ghost" id="btn-undo" onclick="undo()" disabled>↶ Undo <span class="kbd">Ctrl Z</span></button>
+  <button class="btn btn--ghost" onclick="askStartOver()">Start over</button>
+  <button class="btn btn--primary" id="btn-export" onclick="openExport()" disabled>↓ Export Sheet</button>
+</header>
+
+<div class="app">
+  <aside class="panel">
+    <div class="welcome" id="welcome">
+      <span>👋</span>
+      <div class="welcome__text">
+        Sample designs loaded. Drop in your own PNGs to replace them.
+        <div><button class="btn btn--sm" onclick="clearSample()">Clear sample</button></div>
+      </div>
+    </div>
+
+    <!-- STEP 1 -->
+    <section class="step">
+      <div class="step__head"><span class="step__num">1</span><span class="step__title">Add designs</span><span class="step__aside" id="design-count"></span></div>
+      <div class="drop" id="drop" onclick="pickFiles()">
+        <div class="drop__title"><span>Click to add PNGs</span> or drop them here</div>
+        <div class="hint">Transparent PNGs. Empty edges are trimmed for you.</div>
+      </div>
+      <div class="dlist" id="dlist"></div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="step">
+      <div class="step__head"><span class="step__num">2</span><span class="step__title">Sheet</span></div>
+      <div class="pills" id="pills">
+        <button class="pill" data-w="22" onclick="applyPreset(22)">22" Standard</button>
+        <button class="pill" data-w="24" onclick="applyPreset(24)">24" Wide</button>
+        <button class="pill" data-w="13" onclick="applyPreset(13)">13" Small</button>
+        <button class="pill" data-w="11" onclick="applyPreset(11)">11" UV DTF</button>
+      </div>
+      <div class="fields">
+        <div class="field" id="f-sheet-w"><label for="sheet-w">Width (in)</label><input type="number" id="sheet-w" min="4" max="60" step="0.5"><span class="field__err">4–60 inches</span></div>
+        <div class="field" id="f-sheet-h"><label for="sheet-h">Length (in)</label><input type="number" id="sheet-h" min="6" max="999" step="1"><span class="field__err">6–999 inches</span></div>
+        <div class="field" id="f-spacing"><label for="spacing">Spacing (in)</label><input type="number" id="spacing" min="0" max="2" step="0.125"><span class="field__err">0–2 inches</span></div>
+      </div>
+      <p class="hint mt-2">Spacing is the gap between designs and around the edge. Set the width to what your supplier prints. Comparing suppliers? Change the width and price and watch the cost per design.</p>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="step">
+      <div class="step__head"><span class="step__num">3</span><span class="step__title">Arrange</span></div>
+      <button class="btn btn--primary btn--big" onclick="repackNow()">⚡ Re-pack Sheet</button>
+      <label class="check"><input type="checkbox" id="allow-rot"> Rotate designs when it fits more (recommended)</label>
+      <label class="check"><input type="checkbox" id="fill-on"> Fill leftover space with extra copies of</label>
+      <div class="field mt-2"><select id="fill-design" aria-label="Design to fill with"></select></div>
+      <div class="notice notice--warn" id="overflow"></div>
+      <div class="notice notice--warn" id="overlapnote"></div>
+      <div class="pinnote" id="pinnote"></div>
+      <p class="hint mt-3">Changing sizes or quantities re-packs the sheet. Designs you drag or rotate get <strong>pinned</strong> and stay put.</p>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="step">
+      <div class="step__head"><span class="step__num">4</span><span class="step__title">Cost &amp; export</span></div>
+      <div class="field" id="f-price"><label for="price">Supplier price per inch of length</label><input type="number" id="price" min="0" max="100" step="0.01" placeholder="e.g. 0.30"><span class="field__err">Check the price</span></div>
+      <p class="hint mt-2">A 22×60" sheet for $18 is $0.30 an inch. If your supplier sells fixed sheets, divide the sheet price by its length.</p>
+
+      <div class="result" id="result">
+        <div class="result__label">Sheet length to order</div>
+        <div class="result__hero" id="r-order">--</div>
+        <div class="result__sub" id="r-sub">Add designs to see your length.</div>
+        <div class="yield" id="yield">
+          <div class="yield__top">
+            <div><div class="result__label">Sheet yield</div><div class="yield__v yield__v--green" id="r-yield">--</div></div>
+            <div class="yield__right"><div class="result__label">Avg cost per design</div><div class="yield__v" id="r-each">--</div></div>
+          </div>
+          <div class="yield__bar" id="r-yield-bar"><span></span></div>
+          <div class="hint" id="r-yield-sub">Yield is how much of the sheet is covered by designs.</div>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><div class="kpi__v" id="r-cost">--</div><div class="kpi__l">Sheet cost</div></div>
+          <div class="kpi"><div class="kpi__v" id="r-waste">--</div><div class="kpi__l">Empty film</div></div>
+          <div class="kpi"><div class="kpi__v" id="r-util">--</div><div class="kpi__l">Film used, trimmed</div></div>
+        </div>
+        <button class="btn btn--sm mt-3" id="btn-trim" onclick="trimSheet()" style="display:none"></button>
+        <table class="breakdown" id="breakdown"></table>
+        <button class="linkbtn" id="btn-csv" onclick="exportCostCsv()" style="display:none">↓ Download cost breakdown (CSV)</button>
+      </div>
+      <button class="btn btn--primary btn--big mt-3" id="btn-export2" onclick="openExport()" disabled>↓ Export Sheet</button>
+      <p class="next-step">Next step: take the cost per design into the <strong>Triple Thread Labs DTF Pricing Calculator</strong> to price the finished shirt.</p>
+    </section>
+
+    <div class="panel__foot">v3.1 · Triple Thread Insiders · Member tool · Included while you are a member</div>
+  </aside>
+
+  <main class="stage" id="stage">
+    <div class="ruler-corner"></div>
+    <canvas id="ruler-h"></canvas>
+    <canvas id="ruler-v"></canvas>
+    <div class="scroll" id="scroll">
+      <div class="sheet-wrap" id="sheet-wrap"><canvas id="sheet"></canvas></div>
+    </div>
+
+    <div class="empty" id="empty">
+      <div class="empty__card">
+        <div class="empty__title">Plan a gang sheet before you order</div>
+        <p class="hint">Drop your PNGs in and the builder packs them for you. Use it with any supplier, including a local print shop. Try different sheet sizes and prices, see what each design really costs you, then send the PNG to whoever prints it. Everything runs on your computer, no internet needed.</p>
+        <div class="drop empty__drop" onclick="pickFiles()">
+          <div class="drop__title"><span>Click to add PNGs</span> or drop them anywhere</div>
+        </div>
+        <div class="empty__steps"><span><b>1</b>Add designs</span><span><b>2</b>Set size &amp; qty</span><span><b>3</b>Pack</span><span><b>4</b>Export</span></div>
+        <button class="btn btn--ghost mt-3" onclick="loadSample()">Show me an example first</button>
+      </div>
+    </div>
+
+    <div class="selcard" id="selcard"></div>
+
+    <div class="zoombar">
+      <button onclick="zoomBy(-1)" aria-label="Zoom out">−</button>
+      <span class="zoombar__val" id="zoom-val">100%</span>
+      <button onclick="zoomBy(1)" aria-label="Zoom in">+</button>
+      <button onclick="fitZoom()">Fit</button>
+      <span class="zoombar__sep"></span>
+      <button onclick="cyclePreview()" id="btn-preview" title="Preview background only. The export is always transparent.">Background: Light</button>
+    </div>
+  </main>
+</div>
+
+<div class="savebar">
+  <span class="savebar__msg" id="save-msg"></span>
+  <span class="savebar__status" id="save-status"></span>
+  <button class="btn btn--sm" onclick="pickProject()">↑ Open Project</button>
+  <button class="btn btn--sm btn--primary" onclick="saveProject()">↓ Save Project</button>
+</div>
+
+<input type="file" id="file-png" accept=".png,image/png" multiple hidden>
+<input type="file" id="file-project" accept=".dtfsheet,.json" hidden>
+
+<!-- IMPORT DIALOG -->
+<div class="overlay" id="ov-import">
+  <div class="modal">
+    <div class="modal__head">
+      <div class="modal__title">Set print sizes</div>
+      <div class="modal__sub">Set the width. Height follows the art.</div>
+    </div>
+    <div class="modal__body">
+      <div class="setall">Set every width to <input class="input" type="number" id="imp-all-w" min="0.5" max="60" step="0.25" placeholder="e.g. 4"> inches</div>
+      <div class="irow-head"><span></span><span>Design</span><span>Width (in)</span><span>Height</span><span>Qty</span></div>
+      <div id="imp-list"></div>
+    </div>
+    <div class="modal__foot">
+      <button class="btn" onclick="closeOverlay('ov-import')">Cancel</button>
+      <button class="btn btn--primary" id="imp-go" onclick="applyImport()">Add to Sheet</button>
+    </div>
+  </div>
+</div>
+
+<!-- EXPORT DIALOG -->
+<div class="overlay" id="ov-export">
+  <div class="modal">
+    <div class="modal__head">
+      <div class="modal__title">Export gang sheet</div>
+      <div class="modal__sub">Transparent PNG with the print size built in, ready for your supplier.</div>
+    </div>
+    <div class="modal__body">
+      <div class="field">
+        <label for="exp-dpi">Resolution</label>
+        <select id="exp-dpi">
+          <option value="100">100 DPI: very long sheets</option>
+          <option value="150">150 DPI: recommended for DTF</option>
+          <option value="200">200 DPI: sharper, bigger file</option>
+          <option value="300">300 DPI: max quality, short sheets</option>
+        </select>
+      </div>
+      <p class="hint mt-2">DTF film prints at about 120 lines per inch, so <strong>150 DPI looks the same as 300 on a shirt</strong> at half the file size.</p>
+      <label class="check" id="exp-trim-wrap"><input type="checkbox" id="exp-trim" checked> <span id="exp-trim-label">Trim to the length you're using</span></label>
+      <div class="info" id="exp-info"></div>
+      <div class="warnbox" id="exp-warn"></div>
+      <div class="errbox" id="exp-err"></div>
+      <div class="tiles" id="exp-tiles">
+        <div style="font-weight:500">Export in tiles</div>
+        <p class="hint">Splits the sheet into numbered files. Cuts look for a gap between designs first, so most land clean. Your browser may ask to allow several downloads.</p>
+        <div class="tiles__row">
+          <div class="field" style="flex:1"><label for="tile-h">Tile length (in)</label><input type="number" id="tile-h" value="48" min="12" max="200" step="1"></div>
+          <button class="btn" onclick="runTiledExport()">↓ Download Tiles</button>
+        </div>
+        <div class="hint mt-2" id="tile-info"></div>
+      </div>
+    </div>
+    <div class="modal__foot">
+      <button class="btn" onclick="closeOverlay('ov-export')">Cancel</button>
+      <button class="btn btn--primary" id="exp-go" onclick="runExport()">↓ Download PNG</button>
+    </div>
+  </div>
+</div>
+
+<!-- CROP DIALOG -->
+<div class="overlay" id="ov-crop">
+  <div class="modal crop">
+    <div class="modal__head" style="padding-bottom:var(--sp-3)">
+      <div class="modal__title">Crop design</div>
+      <div class="modal__sub">Drag to draw a crop box, or drag its edges. Applies to every copy.</div>
+    </div>
+    <div class="crop__stage" id="crop-stage"><canvas id="crop-canvas"></canvas></div>
+    <div class="crop__foot">
+      <span class="grow" id="crop-dims"></span>
+      <button class="btn btn--sm" onclick="cropTrimEdges()">Trim empty edges</button>
+      <button class="btn btn--sm" onclick="cropReset()">Reset</button>
+      <button class="btn btn--sm" onclick="closeOverlay('ov-crop')">Cancel</button>
+      <button class="btn btn--sm btn--primary" onclick="cropApply()">Apply Crop</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM -->
+<div class="overlay" id="ov-confirm">
+  <div class="modal modal--sm">
+    <div class="modal__head"><div class="modal__title" id="cf-title"></div></div>
+    <div class="modal__body"><p id="cf-msg" style="color:var(--c-muted)"></p></div>
+    <div class="modal__foot">
+      <button class="btn" onclick="confirmClose(false)">Cancel</button>
+      <button class="btn btn--danger" id="cf-ok" onclick="confirmClose(true)">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<div class="prog" id="prog"><div class="prog__title" id="prog-title"></div><div class="prog__bar"><div class="prog__fill" id="prog-fill"></div></div><div class="prog__sub" id="prog-sub"></div></div>
+<div class="toast" id="toast"><span id="toast-msg"></span><button class="toast__action" id="toast-action"></button></div>
+
+<div class="smallscreen" id="smallscreen">
+  <div>
+    <div class="empty__title">Best on a computer</div>
+    <p>The gang sheet builder needs a bigger screen to drag designs around.</p>
+    <button class="btn" onclick="dismissSmallScreen()">Continue anyway</button>
+  </div>
+</div>
+
+<script>
+'use strict';
+/* ════════════════════════════════════════════════════════════════
+   DTF Gang Sheet Builder v3: Triple Thread Labs
+   All layout math is in INCHES. Pixels only appear when drawing.
+
+   Data model
+   designs: {id, name, img, src, ar, note, sample, sizes:[{sid, pw, ph, qty}]}
+            One design can print at several sizes; each size has its own qty.
+   items:   {id, did, sid, x, y, rot, fill, pinned}
+            x,y = top-left of the footprint. rot is 0/90/180/270.
+            pinned items stay put when the sheet re-packs.
+   ════════════════════════════════════════════════════════════════ */
+const APP_KEY  = 'ttc_dtfgangsheet_v1';
+const VERSION  = '3';
+const SNAP     = 0.125;          // drag snap, inches
+const BASE_PPI = 96;             // CSS px per inch at 100% zoom
+const EPS      = 1e-6;
+const MAX_FILE_MB = 50;
+const DEFAULTS = { sheetW:22, sheetH:48, spacing:0.25, allowRotate:true, fillOn:false, fillKey:'', price:0.30, preview:'light' };
+
+let designs  = [];
+let items    = [];
+let settings = {...DEFAULTS};
+let meta     = { isSample:false, lastBackup:null };
+let sel      = new Set();
+let overlaps = new Set();
+let zoom     = 1;
+let V        = BASE_PPI;  // CSS px per inch (BASE_PPI * zoom)
+let K        = BASE_PPI;  // canvas backing px per inch
+let COLORS   = {};
+
+const $   = id => document.getElementById(id);
+const D   = id => designs.find(d => d.id === id);
+const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36);
+const fmt = (n, d = 2) => String(+(+n).toFixed(d));
+const money = n => '$' + n.toFixed(2);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const keyOf = (did, sid) => did + '|' + sid;
+const plural = (n, one, many) => n === 1 ? one : many;
+
+/** The size an item prints at. */
+function SZ(it){ const d = D(it.did); return d ? d.sizes.find(s => s.sid === it.sid) || null : null; }
+/** Footprint of an item on the sheet (rotation is always a multiple of 90°). */
+function dims(it){
+  const s = SZ(it);
+  if(!s) return {w:0, h:0};
+  return (it.rot % 180) ? {w:s.ph, h:s.pw} : {w:s.pw, h:s.ph};
+}
+function makeSize(d, pw, qty){ return {sid:uid(), pw:+(+pw).toFixed(3), ph:+(pw / d.ar).toFixed(3), qty}; }
+function totalQty(d){ return d.sizes.reduce((a, s) => a + s.qty, 0); }
+function fillTarget(){
+  const [did, sid] = (settings.fillKey || '').split('|');
+  const d = D(did), s = d && d.sizes.find(x => x.sid === sid);
+  return s ? {d, s} : null;
+}
+function ensureFillKey(){
+  if(!fillTarget()) settings.fillKey = designs.length ? keyOf(designs[0].id, designs[0].sizes[0].sid) : '';
+}
+
+function readColors(){
+  const cs = getComputedStyle(document.documentElement);
+  const g = n => cs.getPropertyValue(n).trim();
+  COLORS = {
+    ruler:g('--c-ruler'), rulerTick:g('--c-ruler-tick'), rulerText:g('--c-ruler-text'),
+    sheetLight:g('--c-sheet-light'), sheetDark:g('--c-sheet-dark'), checkA:g('--c-check-a'), checkB:g('--c-check-b'),
+    guide:g('--c-guide'), select:g('--c-select'), overlap:g('--c-overlap'), green:g('--c-green'), greenMid:g('--c-green-mid'),
+    charcoal:g('--c-sheet-dark'), white:g('--c-white'), amber:g('--c-amber'), fontBody:g('--f-body'), fontDisplay:g('--f-display'),
+    cropShade:'rgba(0,0,0,0.55)'
+  };
+}
+
+/* ════════════════════════════════════════════════════════════════
+   PACKER: skyline with pinned obstacles.
+   Tries several orderings × orientation rules × scoring rules and
+   keeps the run that places the most design area on the shortest sheet.
+   ════════════════════════════════════════════════════════════════ */
+function makeSkyline(W, margin, gap, obstacles, fit){
+  const right = W - margin;
+  const obs = obstacles || [];
+  let sky = [{x:margin, y:margin, w:W - 2*margin}];
+
+  // Is candidate a better than b? 'classic' = lowest bottom, then leftmost;
+  // 'bl' = lowest bottom, then least trapped space; 'waste' = least trapped space first.
+  function better(a, b){
+    if(!b) return true;
+    if(fit === 'classic'){
+      if(a.score < b.score - EPS) return true;
+      if(a.score > b.score + EPS) return false;
+      return a.x < b.x - EPS;
+    }
+    if(fit === 'waste'){
+      if(a.waste < b.waste - EPS) return true;
+      if(a.waste > b.waste + EPS) return false;
+      if(a.score < b.score - EPS) return true;
+      if(a.score > b.score + EPS) return false;
+    } else {
+      if(a.score < b.score - EPS) return true;
+      if(a.score > b.score + EPS) return false;
+      if(a.waste < b.waste - EPS) return true;
+      if(a.waste > b.waste + EPS) return false;
+    }
+    return a.x < b.x - EPS;
+  }
+  function yAt(x, w){
+    let y = margin;
+    for(const s of sky){
+      if(s.x >= x + w - EPS) break;
+      if(s.x + s.w > x + EPS) y = Math.max(y, s.y);
+    }
+    return y;
+  }
+  // Push a box down until it clears every pinned design (with spacing on all sides).
+  function clearObstacles(x, y, w, h){
+    for(let guard = 0; guard < 500; guard++){
+      let moved = false;
+      for(const o of obs){
+        if(x < o.x2 + gap - EPS && x + w + gap > o.x + EPS && y < o.y2 + gap - EPS && y + h + gap > o.y + EPS){
+          y = o.y2 + gap; moved = true;
+        }
+      }
+      if(!moved) break;
+    }
+    return y;
+  }
+  function query(w, h){
+    let best = null;
+    const xs = sky.map(s => s.x);
+    for(const o of obs){ xs.push(o.x2 + gap); xs.push(o.x - gap - w); }
+    for(const x of xs){
+      if(x < margin - EPS || x + w > right + EPS) continue;
+      let y = yAt(x, Math.min(w + gap, right - x));   // include the spacing strip to the right
+      if(obs.length) y = clearObstacles(x, y, w, h);
+      let waste = 0;
+      for(const s of sky){
+        if(s.x >= x + w - EPS) break;
+        const a = Math.max(s.x, x), b = Math.min(s.x + s.w, x + w);
+        if(b > a) waste += Math.max(0, y - s.y) * (b - a);
+      }
+      const c = {x, y, score:y + h, waste};
+      if(better(c, best)) best = c;
+    }
+    return best;
+  }
+  // Raise the skyline under a placed box (spacing reserved to the right and below).
+  function place(x, y, w, h){
+    const x2 = Math.min(x + w + gap, right), ny = y + h + gap, out = [];
+    for(const s of sky){
+      const s2 = s.x + s.w;
+      if(s2 <= x + EPS || s.x >= x2 - EPS){ out.push(s); continue; }
+      if(s.x < x - EPS) out.push({x:s.x, y:s.y, w:x - s.x});
+      if(s2 > x2 + EPS) out.push({x:x2, y:s.y, w:s2 - x2});
+    }
+    out.push({x, y:ny, w:x2 - x});
+    out.sort((a, b) => a.x - b.x);
+    const merged = [];
+    for(const s of out){
+      if(s.w <= EPS) continue;
+      const l = merged[merged.length - 1];
+      if(l && Math.abs(l.y - s.y) < EPS && Math.abs(l.x + l.w - s.x) < EPS) l.w += s.w;
+      else merged.push({...s});
+    }
+    sky = merged;
+  }
+  /**
+   * rotMode: 'none'   = never turn
+   *          'best'   = try both ways, keep the better spot
+   *          'prefer' = keep the given way unless only the turned way fits
+   */
+  function placeBest(w, h, rotMode, maxBottom){
+    const a = query(w, h);
+    const okA = a && a.score <= maxBottom + EPS;
+    let pick = null, rot = false;
+    if(rotMode === 'prefer' && okA) pick = a;
+    else {
+      const b = (rotMode !== 'none' && Math.abs(w - h) > EPS) ? query(h, w) : null;
+      const okB = b && b.score <= maxBottom + EPS;
+      if(okA && okB){ if(better(b, a)){ pick = b; rot = true; } else pick = a; }
+      else if(okA) pick = a;
+      else if(okB){ pick = b; rot = true; }
+    }
+    if(!pick) return null;
+    place(pick.x, pick.y, rot ? h : w, rot ? w : h);
+    return {x:pick.x, y:pick.y, rot};
+  }
+  return {placeBest};
+}
+
+const ORDERS = [
+  (a, b) => b.w*b.h - a.w*a.h,                       // biggest area first
+  (a, b) => Math.max(b.w,b.h) - Math.max(a.w,a.h),   // longest side first
+  (a, b) => b.h - a.h,                               // tallest first
+  (a, b) => b.w - a.w,                               // widest first
+  (a, b) => (b.w+b.h) - (a.w+a.h),                   // biggest perimeter first
+  (a, b) => Math.min(b.w,b.h) - Math.min(a.w,a.h),   // thickest first
+];
+
+/**
+ * Orientation rules tried when rotation is allowed:
+ *  best = decide each copy on the spot
+ *  wide = lay every copy landscape, turn only if it won't fit
+ *  tall = stand every copy portrait, turn only if it won't fit
+ */
+function packCopies(copies, W, H, spacing, allowRot, obstacles){
+  const orients = allowRot ? ['best', 'wide', 'tall'] : ['none'];
+  const fits = copies.length > 600 ? ['classic', 'bl'] : ['classic', 'bl', 'waste'];
+  const orders = copies.length > 1500 ? ORDERS.slice(0, 2) : ORDERS;
+  const floor = (obstacles || []).reduce((m, o) => Math.max(m, o.y2), 0);
+  let best = null;
+  for(const orient of orients) for(const fit of fits) for(const cmp of orders){
+    const oriented = copies.map(c => {
+      const swap = (orient === 'wide' && c.h > c.w + EPS) || (orient === 'tall' && c.w > c.h + EPS);
+      return swap ? {c, w:c.h, h:c.w, swap:true, gi:c.gi} : {c, w:c.w, h:c.h, swap:false, gi:c.gi};
+    });
+    oriented.sort((a, b) => cmp(a, b) || a.gi - b.gi);
+    const sk = makeSkyline(W, spacing, spacing, obstacles, fit);
+    const rotMode = orient === 'none' ? 'none' : orient === 'best' ? 'best' : 'prefer';
+    const placed = [];
+    let area = 0, maxY = floor;
+    for(const o of oriented){
+      const p = sk.placeBest(o.w, o.h, rotMode, H - spacing);
+      if(!p) continue;
+      placed.push({c:o.c, x:p.x, y:p.y, rot:o.swap !== p.rot});
+      area += o.w * o.h;
+      maxY = Math.max(maxY, p.y + (p.rot ? o.w : o.h));
+    }
+    if(!best || area > best.area + EPS || (Math.abs(area - best.area) < EPS && maxY < best.maxY - EPS)){
+      best = {placed, area, maxY, sk};
+    }
+  }
+  return best;
+}
+
+/** Pinned items that survive a re-pack, how many copies of each size they cover, and their boxes. */
+function pinnedState(){
+  const fk = settings.fillOn ? settings.fillKey : '';
+  const cnt = {};
+  const keep = items.filter(it => {
+    if(!it.pinned) return false;
+    const s = SZ(it); if(!s) return false;
+    const k = keyOf(it.did, it.sid);
+    if(it.fill) return k === fk;
+    cnt[k] = (cnt[k] || 0) + 1;
+    return cnt[k] <= s.qty;
+  });
+  keep.forEach(clampItem);
+  const obstacles = keep.map(it => { const b = dims(it); return {x:it.x, y:it.y, x2:it.x + b.w, y2:it.y + b.h}; });
+  return {keep, cnt, obstacles};
+}
+
+function buildCopies(pinnedCnt = {}){
+  const copies = [];
+  let gi = 0;
+  designs.forEach(d => d.sizes.forEach(s => {
+    const n = s.qty - (pinnedCnt[keyOf(d.id, s.sid)] || 0);
+    for(let i = 0; i < n; i++) copies.push({did:d.id, sid:s.sid, w:s.pw, h:s.ph, gi});
+    gi++;
+  }));
+  return copies;
+}
+
+/** Rebuild the layout from quantities. Pinned designs stay; everything else flows around them. */
+function repack(){
+  const {sheetW:W, sheetH:H, spacing:g, allowRotate} = settings;
+  const {keep, cnt, obstacles} = pinnedState();
+  const copies = buildCopies(cnt);
+  let sk = makeSkyline(W, g, g, obstacles, 'bl');
+  const fresh = [];
+  if(copies.length){
+    const r = packCopies(copies, W, H, g, allowRotate, obstacles);
+    sk = r.sk;
+    r.placed.forEach(p => fresh.push({id:uid(), did:p.c.did, sid:p.c.sid, x:p.x, y:p.y, rot:p.rot ? 90 : 0, fill:false, pinned:false}));
+  }
+  const ft = settings.fillOn && fillTarget();
+  if(ft){
+    for(let n = 0; n < 3000; n++){
+      const p = sk.placeBest(ft.s.pw, ft.s.ph, allowRotate ? 'best' : 'none', H - g);
+      if(!p) break;
+      fresh.push({id:uid(), did:ft.d.id, sid:ft.s.sid, x:p.x, y:p.y, rot:p.rot ? 90 : 0, fill:true, pinned:false});
+    }
+  }
+  items = keep.concat(fresh);
+  const live = new Set(items.map(i => i.id));
+  sel = new Set([...sel].filter(id => live.has(id)));
+  computeOverlaps();
+}
+
+/** How long the sheet must be to fit every copy (pinned designs included). */
+function lengthNeededForAll(){
+  const {cnt, obstacles} = pinnedState();
+  const copies = buildCopies(cnt);
+  const floor = obstacles.reduce((m, o) => Math.max(m, o.y2), 0);
+  if(!copies.length) return Math.ceil(floor + settings.spacing - EPS);
+  const r = packCopies(copies, settings.sheetW, 100000, settings.spacing, settings.allowRotate, obstacles);
+  if(r.placed.length < copies.length) return null; // something is wider than the sheet
+  return Math.ceil(r.maxY + settings.spacing - EPS);
+}
+
+/** Copies the user asked for that aren't on the sheet. */
+function unplacedBySize(){
+  const out = [];
+  designs.forEach(d => d.sizes.forEach(s => {
+    const placed = items.filter(i => i.did === d.id && i.sid === s.sid && !i.fill).length;
+    if(s.qty > placed) out.push({d, s, n:s.qty - placed});
+  }));
+  return out;
+}
+
+function tooWide(s){
+  const usable = settings.sheetW - 2*settings.spacing;
+  return settings.allowRotate ? Math.min(s.pw, s.ph) > usable + EPS : s.pw > usable + EPS;
+}
+
+/** Find a free spot for a w×h box without moving anything (used by Copy). */
+function findFreeSpot(w, h){
+  const {sheetW:W, sheetH:H, spacing:g} = settings;
+  const boxes = items.map(it => { const b = dims(it); return {x:it.x, y:it.y, w:b.w, h:b.h}; });
+  const xs = [g, ...boxes.map(b => b.x + b.w + g)].filter(x => x + w <= W - g + EPS);
+  const ys = [g, ...boxes.map(b => b.y + b.h + g)].filter(y => y + h <= H - g + EPS);
+  ys.sort((a, b) => a - b); xs.sort((a, b) => a - b);
+  for(const y of ys) for(const x of xs){
+    const hit = boxes.some(b => x < b.x + b.w + g - EPS && x + w + g > b.x + EPS && y < b.y + b.h + g - EPS && y + h + g > b.y + EPS);
+    if(!hit) return {x, y};
+  }
+  return null;
+}
+
+function computeOverlaps(){
+  overlaps.clear();
+  if(items.length > 1500) return;
+  const bx = items.map(it => { const b = dims(it); return [it.x, it.y, it.x + b.w, it.y + b.h]; });
+  for(let i = 0; i < items.length; i++) for(let j = i + 1; j < items.length; j++){
+    const a = bx[i], b = bx[j];
+    if(a[0] < b[2] - 0.01 && a[2] > b[0] + 0.01 && a[1] < b[3] - 0.01 && a[3] > b[1] + 0.01){
+      overlaps.add(items[i].id); overlaps.add(items[j].id);
+    }
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   STATS
+   ════════════════════════════════════════════════════════════════ */
+function usedLength(){
+  if(!items.length) return 0;
+  let m = 0;
+  items.forEach(it => { m = Math.max(m, it.y + dims(it).h); });
+  return m + settings.spacing;
+}
+function orderLength(){ const u = usedLength(); return u ? Math.min(settings.sheetH, Math.ceil(u - EPS)) : 0; }
+
+function computeStats(){
+  const used = usedLength(), order = orderLength();
+  const price = settings.price > 0 ? settings.price : 0;
+  const sheetCost = order * price;
+  let area = 0;
+  const per = {};
+  items.forEach(it => {
+    const s = SZ(it); if(!s) return;
+    area += s.pw * s.ph;
+    const k = keyOf(it.did, it.sid);
+    per[k] = (per[k] || 0) + 1;
+  });
+  const rows = [];
+  designs.forEach(d => d.sizes.forEach(s => {
+    const count = per[keyOf(d.id, s.sid)];
+    if(!count) return;
+    const each = area ? sheetCost * (s.pw * s.ph) / area : 0;   // cost shared by film area used
+    rows.push({d, s, count, each, total:each * count, multi:d.sizes.length > 1});
+  }));
+  const util = order ? area / (settings.sheetW * order) * 100 : 0;
+  const sheetArea = settings.sheetW * settings.sheetH;
+  const yieldPct = sheetArea > 0 ? area / sheetArea * 100 : 0;   // v3.1: yield vs the full sheet
+  return {used, order, price, sheetCost, count:items.length, each:items.length ? sheetCost / items.length : 0, util, yieldPct, area, sheetArea, rows};
+}
+
+/* ════════════════════════════════════════════════════════════════
+   PNG HELPERS: DPI tag read/write, transparent-edge trim
+   ════════════════════════════════════════════════════════════════ */
+function readPngDpi(bytes){
+  if(bytes[0] !== 0x89 || bytes[1] !== 0x50) return null;
+  const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  let o = 8;
+  while(o + 8 <= bytes.length){
+    const len = dv.getUint32(o);
+    const type = String.fromCharCode(bytes[o+4], bytes[o+5], bytes[o+6], bytes[o+7]);
+    if(type === 'pHYs' && o + 17 <= bytes.length){
+      const ppm = dv.getUint32(o + 8), unit = bytes[o + 16];
+      if(unit !== 1) return null;
+      const dpi = Math.round(ppm * 0.0254);
+      return (dpi >= 30 && dpi <= 2400) ? dpi : null;
+    }
+    if(type === 'IDAT' || type === 'IEND') break;
+    o += 12 + len;
+  }
+  return null;
+}
+
+const _crcTable = (() => {
+  const t = new Uint32Array(256);
+  for(let n = 0; n < 256; n++){ let c = n; for(let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1); t[n] = c >>> 0; }
+  return t;
+})();
+function _crc32(bytes){ let c = 0xFFFFFFFF; for(let i = 0; i < bytes.length; i++) c = _crcTable[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+
+/** Stamp the real DPI into the PNG so supplier software reads the right physical size. */
+async function stampDpi(blob, dpi){
+  try{
+    const buf = new Uint8Array(await blob.arrayBuffer());
+    if(buf[0] !== 0x89 || buf[1] !== 0x50) return blob;
+    const ppm = Math.round(dpi / 0.0254);
+    const chunk = new Uint8Array(21), dv = new DataView(chunk.buffer);
+    dv.setUint32(0, 9); chunk.set([0x70, 0x48, 0x59, 0x73], 4);
+    dv.setUint32(8, ppm); dv.setUint32(12, ppm); chunk[16] = 1;
+    dv.setUint32(17, _crc32(chunk.subarray(4, 17)));
+    const out = new Uint8Array(buf.length + 21);
+    out.set(buf.subarray(0, 33), 0); out.set(chunk, 33); out.set(buf.subarray(33), 54);
+    return new Blob([out], {type:'image/png'});
+  }catch(e){ return blob; }
+}
+
+const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+const fileToDataURL = f => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(f); });
+
+/** Bounding box of non-transparent pixels, plus whether the art is mostly white. null = fully transparent. */
+function contentBox(img){
+  const W = img.naturalWidth, H = img.naturalHeight;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d', {willReadFrequently:true}); x.drawImage(img, 0, 0);
+  const a = x.getImageData(0, 0, W, H).data;
+  const on = (px, py) => a[(py * W + px) * 4 + 3] > 10;
+  let top = 0, bot = H - 1, left = 0, right = W - 1;
+  rowScan: for(; top < H; top++) for(let px = 0; px < W; px++) if(on(px, top)) break rowScan;
+  if(top >= H) return null;
+  rowScan2: for(; bot > top; bot--) for(let px = 0; px < W; px++) if(on(px, bot)) break rowScan2;
+  colScan: for(; left < W; left++) for(let py = top; py <= bot; py++) if(on(left, py)) break colScan;
+  colScan2: for(; right > left; right--) for(let py = top; py <= bot; py++) if(on(right, py)) break colScan2;
+  let lum = 0, n = 0;
+  const stride = Math.max(1, Math.floor(Math.sqrt(W * H / 40000)));
+  for(let py = top; py <= bot; py += stride) for(let px = left; px <= right; px += stride){
+    const i = (py * W + px) * 4;
+    if(a[i + 3] > 128){ lum += 0.299*a[i] + 0.587*a[i+1] + 0.114*a[i+2]; n++; }
+  }
+  return {x:left, y:top, w:right - left + 1, h:bot - top + 1, light:n > 0 && lum / n > 225};
+}
+
+async function cropImage(img, box){
+  const c = document.createElement('canvas'); c.width = box.w; c.height = box.h;
+  c.getContext('2d').drawImage(img, box.x, box.y, box.w, box.h, 0, 0, box.w, box.h);
+  const src = c.toDataURL('image/png');
+  return {img:await loadImg(src), src};
+}
+
+/* ════════════════════════════════════════════════════════════════
+   IMPORT
+   ════════════════════════════════════════════════════════════════ */
+let importRows = [];
+
+function pickFiles(){ $('file-png').click(); }
+
+async function handleFiles(fileList){
+  const all = [...fileList];
+  const projects = all.filter(f => /\.(dtfsheet|json)$/i.test(f.name));
+  if(projects.length){ openProjectFile(projects[0]); return; }
+  let pngs = all.filter(f => f.type === 'image/png' || /\.png$/i.test(f.name));
+  if(all.length && !pngs.length){ toast('Only PNG files work here. Export your art as PNG and try again.', 'err'); return; }
+  const big = pngs.filter(f => f.size > MAX_FILE_MB * 1024 * 1024);
+  pngs = pngs.filter(f => f.size <= MAX_FILE_MB * 1024 * 1024);
+  if(!pngs.length){ toast(`Files over ${MAX_FILE_MB} MB are skipped. Shrink them and try again.`, 'err'); return; }
+
+  showProg('Reading designs…', 0);
+  const rows = [], skipped = [];
+  for(let i = 0; i < pngs.length; i++){
+    const f = pngs[i];
+    setProg(Math.round(i / pngs.length * 90), f.name);
+    try{
+      const bytes = new Uint8Array(await f.arrayBuffer());
+      const dpiTag = readPngDpi(bytes);
+      const dpi = dpiTag || 300;
+      let src = await fileToDataURL(f);
+      let img = await loadImg(src);
+      const W0 = img.naturalWidth, H0 = img.naturalHeight;
+      let note = dpiTag ? `${dpiTag} DPI file` : 'No DPI in file, assumed 300';
+      let light = false;
+      if(W0 * H0 <= 40e6){
+        const box = contentBox(img);
+        if(!box){ skipped.push(f.name); continue; }
+        light = box.light;
+        if(box.w < W0 || box.h < H0){
+          const c = await cropImage(img, box); img = c.img; src = c.src;
+          const cutW = (W0 - box.w) / dpi, cutH = (H0 - box.h) / dpi;
+          if(cutW >= 0.05 || cutH >= 0.05) note += ` · trimmed ${fmt(cutW)}" × ${fmt(cutH)}" of empty space`;
+        }
+      }
+      const pw = +(img.naturalWidth / dpi).toFixed(2);
+      rows.push({name:f.name.replace(/\.png$/i, ''), img, src, ar:img.naturalWidth / img.naturalHeight, pw, qty:1, note, light});
+    }catch(e){ skipped.push(f.name); }
+    await sleep(0);
+  }
+  hideProg();
+  if(big.length) toast(`${big.length} file${big.length > 1 ? 's' : ''} over ${MAX_FILE_MB} MB skipped.`, 'err');
+  if(skipped.length) toast(`${skipped.length} file${skipped.length > 1 ? 's' : ''} looked empty or couldn't be read.`, 'err');
+  if(rows.length) openImport(rows);
+}
+
+function openImport(rows){
+  importRows = rows;
+  $('imp-all-w').value = '';
+  renderImportRows();
+  openOverlay('ov-import');
+  setTimeout(() => { const f = document.querySelector('#imp-list input'); if(f) f.select(); }, 50);
+}
+
+function renderImportRows(){
+  const usable = settings.sheetW - 2*settings.spacing;
+  $('imp-list').innerHTML = importRows.map((r, i) => {
+    const ph = r.pw / r.ar;
+    const wide = Math.min(r.pw, ph) > usable;
+    const warn = wide ? `<span class="warn"> · Too big for a ${fmt(settings.sheetW)}" sheet</span>` : '';
+    return `<div class="irow">
+      <img class="thumb" src="${r.src}" alt="">
+      <div style="min-width:0"><div class="irow__name" title="${esc(r.name)}">${esc(r.name)}</div><div class="irow__note">${esc(r.note)}${warn}</div></div>
+      <input class="input" type="number" min="0.5" max="60" step="0.25" value="${fmt(r.pw)}" data-i="${i}" data-k="w" aria-label="Width in inches">
+      <span class="irow__h" id="imp-h-${i}">${fmt(ph)}"</span>
+      <input class="input" type="number" min="1" max="500" step="1" value="${r.qty}" data-i="${i}" data-k="q" aria-label="Quantity">
+    </div>`;
+  }).join('');
+  $('imp-go').textContent = `Add ${importRows.length} Design${importRows.length > 1 ? 's' : ''} to Sheet`;
+}
+
+$('imp-list').addEventListener('input', e => {
+  const el = e.target, i = +el.dataset.i, r = importRows[i];
+  if(!r) return;
+  const v = +el.value;
+  if(el.dataset.k === 'w'){
+    const ok = el.value !== '' && v >= 0.5 && v <= 60;
+    el.classList.toggle('input--error', !ok);
+    if(ok){ r.pw = v; $('imp-h-' + i).textContent = fmt(v / r.ar) + '"'; }
+  } else {
+    const ok = el.value !== '' && v >= 1 && v <= 500 && Number.isInteger(v);
+    el.classList.toggle('input--error', !ok);
+    if(ok) r.qty = v;
+  }
+});
+$('imp-all-w').addEventListener('input', e => {
+  const v = +e.target.value;
+  if(!(v >= 0.5 && v <= 60)) return;
+  importRows.forEach(r => r.pw = v);
+  renderImportRows();
+});
+
+function applyImport(){
+  if(document.querySelector('#imp-list .input--error')){ toast('Check the highlighted sizes and quantities.', 'err'); return; }
+  pushUndo();
+  if(meta.isSample) removeSampleDesigns();
+  importRows.forEach(r => {
+    const d = {id:uid(), name:r.name, img:r.img, src:r.src, ar:r.ar, note:r.note, sizes:[]};
+    d.sizes.push(makeSize(d, r.pw, r.qty));
+    designs.push(d);
+  });
+  const n = importRows.length;
+  const hasLight = importRows.some(r => r.light);
+  importRows = [];
+  if(hasLight && settings.preview === 'light'){
+    settings.preview = 'checker';
+    setTimeout(() => toast('White art detected. Switched to a checker background so it shows up.'), 3100);
+  }
+  closeOverlay('ov-import');
+  ensureFillKey();
+  afterLayoutChange(true);
+  fitZoom();
+  toast(`Added ${n} design${n > 1 ? 's' : ''}`, 'ok');
+}
+
+/* ════════════════════════════════════════════════════════════════
+   LIBRARY (Step 1): each design can have several sizes
+   ════════════════════════════════════════════════════════════════ */
+function designMeta(d, unplaced){
+  const total = totalQty(d);
+  const parts = [`${total} ${plural(total, 'copy', 'copies')}`];
+  if(d.sizes.length > 1) parts.push(`${d.sizes.length} sizes`);
+  const fills = items.filter(i => i.did === d.id && i.fill).length;
+  if(fills) parts.push(`+${fills} filler`);
+  d.sizes.forEach(s => {
+    if(tooWide(s)) parts.push(`<span class="warn">${fmt(s.pw)}" too big for this sheet</span>`);
+    else {
+      const u = unplaced.find(x => x.s === s);
+      if(u) parts.push(`<span class="warn">${u.n} at ${fmt(s.pw)}" didn't fit</span>`);
+    }
+  });
+  return parts.join(' · ');
+}
+
+function renderList(){
+  const unplaced = unplacedBySize();
+  $('design-count').textContent = designs.length ? `${designs.length} design${designs.length > 1 ? 's' : ''}` : '';
+  $('dlist').innerHTML = designs.map(d => {
+    const many = d.sizes.length > 1;
+    const sizeRows = d.sizes.map(s => `<div class="szrow" data-sid="${s.sid}">
+        <input class="input" type="number" min="0.5" max="60" step="0.25" value="${fmt(s.pw)}" data-id="${d.id}" data-sid="${s.sid}" data-k="w" aria-label="Width in inches">
+        <span class="szrow__h" data-h="${s.sid}">× ${fmt(s.ph)}"</span>
+        <input class="input" type="number" min="0" max="500" step="1" value="${s.qty}" data-id="${d.id}" data-sid="${s.sid}" data-k="q" aria-label="Quantity">
+        ${many ? `<button class="btn btn--ghost icon-btn" title="Remove this size" onclick="removeSize('${d.id}','${s.sid}')">✕</button>` : '<span></span>'}
+      </div>`).join('');
+    return `<div class="drow" data-id="${d.id}">
+      <div class="drow__top">
+        <img class="thumb" src="${d.src}" alt="">
+        <div class="drow__main"><div class="drow__name" title="${esc(d.name)}">${esc(d.name)}</div>
+          <div class="drow__meta">${designMeta(d, unplaced)}</div></div>
+        <button class="btn btn--ghost icon-btn" title="Remove design" onclick="removeDesign('${d.id}')">✕</button>
+      </div>
+      <div class="szhead"><span>Width (in)</span><span>Height</span><span>Qty</span><span></span></div>
+      ${sizeRows}
+      <div class="drow__actions">
+        <button class="linkbtn" onclick="addSize('${d.id}')">+ Add another size</button>
+        <button class="btn btn--sm" onclick="openCrop('${d.id}')">✂ Crop</button>
+      </div>
+    </div>`;
+  }).join('');
+  renderFillPicker();
+}
+
+function renderFillPicker(){
+  const fs = $('fill-design');
+  ensureFillKey();
+  const opts = [];
+  designs.forEach(d => d.sizes.forEach(s => opts.push(`<option value="${keyOf(d.id, s.sid)}">${esc(d.name)}, ${fmt(s.pw)}"</option>`)));
+  fs.innerHTML = opts.length ? opts.join('') : '<option value="">Add a design first</option>';
+  if(settings.fillKey) fs.value = settings.fillKey;
+  fs.disabled = !settings.fillOn || !designs.length;
+}
+
+/** Update meta lines and heights without rebuilding inputs (keeps typing focus). */
+function refreshListMeta(){
+  const unplaced = unplacedBySize();
+  document.querySelectorAll('.drow').forEach(row => {
+    const d = D(row.dataset.id); if(!d) return;
+    row.querySelector('.drow__meta').innerHTML = designMeta(d, unplaced);
+    d.sizes.forEach(s => { const h = row.querySelector(`[data-h="${s.sid}"]`); if(h) h.textContent = `× ${fmt(s.ph)}"`; });
+  });
+  renderFillPicker();
+}
+
+let listTimer = null;
+$('dlist').addEventListener('input', e => {
+  const el = e.target; if(!el.dataset.id) return;
+  const d = D(el.dataset.id); if(!d) return;
+  const s = d.sizes.find(x => x.sid === el.dataset.sid); if(!s) return;
+  const v = +el.value;
+  const ok = el.dataset.k === 'w' ? (el.value !== '' && v >= 0.5 && v <= 60) : (el.value !== '' && Number.isInteger(v) && v >= 0 && v <= 500);
+  el.classList.toggle('input--error', !ok);
+  if(!ok) return;
+  clearTimeout(listTimer);
+  listTimer = setTimeout(() => {
+    pushUndo();
+    if(el.dataset.k === 'w'){ s.pw = v; s.ph = +(v / d.ar).toFixed(3); }
+    else s.qty = v;
+    afterLayoutChange(true, {keepListFocus:true});
+  }, 450);
+});
+
+function addSize(did){
+  const d = D(did); if(!d) return;
+  pushUndo();
+  const last = d.sizes[d.sizes.length - 1];
+  const s = makeSize(d, Math.max(0.5, +(last.pw / 2).toFixed(2)), 1);
+  d.sizes.push(s);
+  afterLayoutChange(true);
+  const inp = document.querySelector(`#dlist input[data-sid="${s.sid}"][data-k="w"]`);
+  if(inp){ inp.focus(); inp.select(); }
+}
+
+function removeSize(did, sid){
+  const d = D(did); if(!d || d.sizes.length < 2) return;
+  pushUndo();
+  d.sizes = d.sizes.filter(s => s.sid !== sid);
+  items = items.filter(i => !(i.did === did && i.sid === sid));
+  afterLayoutChange(true);
+}
+
+function removeDesign(id){
+  const d = D(id); if(!d) return;
+  pushUndo();
+  designs = designs.filter(x => x.id !== id);
+  items = items.filter(i => i.did !== id);
+  sel.clear();
+  afterLayoutChange(true);
+  toast(`Removed ${d.name}`, '', 'Undo', undo);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   SAMPLE DATA (first open)
+   ════════════════════════════════════════════════════════════════ */
+async function makeSampleArt(kind){
+  const c = document.createElement('canvas');
+  const x = c.getContext('2d');
+  const body = COLORS.fontBody, disp = COLORS.fontDisplay;
+  if(kind === 'back'){
+    c.width = c.height = 1000;
+    x.fillStyle = COLORS.charcoal; x.beginPath(); x.arc(500, 500, 490, 0, Math.PI*2); x.fill();
+    x.strokeStyle = COLORS.greenMid; x.lineWidth = 28; x.beginPath(); x.arc(500, 500, 430, 0, Math.PI*2); x.stroke();
+    x.fillStyle = COLORS.white; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.font = `700 150px ${disp}`; x.fillText('SAMPLE', 500, 450);
+    x.font = `500 70px ${body}`; x.fillText('BACK PRINT', 500, 590);
+  } else if(kind === 'chest'){
+    c.width = 900; c.height = 360;
+    x.fillStyle = COLORS.green; x.beginPath(); x.roundRect(10, 10, 880, 340, 60); x.fill();
+    x.fillStyle = COLORS.white; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.font = `700 130px ${disp}`; x.fillText('LEFT CHEST', 450, 185);
+  } else {
+    c.width = 500; c.height = 700;
+    x.fillStyle = COLORS.amber; x.beginPath(); x.roundRect(10, 10, 480, 680, 40); x.fill();
+    x.fillStyle = COLORS.charcoal; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.font = `700 110px ${disp}`; x.fillText('SLEEVE', 250, 350);
+  }
+  const src = c.toDataURL('image/png');
+  return {src, img:await loadImg(src)};
+}
+
+async function loadSample(){
+  try{ await document.fonts.ready; }catch(e){}
+  const specs = [
+    {kind:'back',  name:'Sample back print', sizes:[[10, 2], [6, 2]]},   // adult + youth size
+    {kind:'chest', name:'Sample left chest', sizes:[[3.5, 8]]},
+    {kind:'sleeve',name:'Sample sleeve',      sizes:[[2.5, 6]]},
+  ];
+  designs = [];
+  for(const sp of specs){
+    const a = await makeSampleArt(sp.kind);
+    const d = {id:uid(), name:sp.name, img:a.img, src:a.src, ar:a.img.naturalWidth / a.img.naturalHeight, note:'', sample:true, sizes:[]};
+    sp.sizes.forEach(([w, q]) => d.sizes.push(makeSize(d, w, q)));
+    designs.push(d);
+  }
+  items = [];
+  settings = {...DEFAULTS, price:settings.price || DEFAULTS.price, preview:settings.preview};
+  settings.fillKey = keyOf(designs[1].id, designs[1].sizes[0].sid);
+  meta.isSample = true;
+  syncInputs();
+  afterLayoutChange(true);
+  fitZoom();
+}
+
+function removeSampleDesigns(){
+  const ids = new Set(designs.filter(d => d.sample).map(d => d.id));
+  designs = designs.filter(d => !d.sample);
+  items = items.filter(i => !ids.has(i.did));
+  if(!fillTarget()){ settings.fillKey = ''; settings.fillOn = false; }
+  meta.isSample = false;
+}
+function clearSample(){
+  pushUndo();
+  removeSampleDesigns();
+  syncInputs();
+  afterLayoutChange(true);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   CENTRAL UPDATE
+   ════════════════════════════════════════════════════════════════ */
+/** Call after anything that changes layout. repackFirst rebuilds the layout from quantities. */
+function afterLayoutChange(repackFirst, opts = {}){
+  if(repackFirst) repack();
+  else computeOverlaps();
+  layoutCanvas();
+  if(!opts.keepListFocus || !document.activeElement || !$('dlist').contains(document.activeElement)) renderList();
+  else refreshListMeta();
+  updateStats();
+  updateSelCard();
+  updateChrome();
+  render();
+  scheduleSave();
+}
+
+function updateStats(){
+  const s = computeStats();
+  // Overflow notice (Step 3)
+  const un = unplacedBySize();
+  const missTotal = un.reduce((a, u) => a + u.n, 0);
+  const ov = $('overflow');
+  if(missTotal){
+    const names = un.map(u => `${esc(u.d.name)}${u.d.sizes.length > 1 ? ' ' + fmt(u.s.pw) + '"' : ''} ×${u.n}`).join(', ');
+    const need = lengthNeededForAll();
+    let btn = '';
+    if(need && need <= 999 && need > settings.sheetH) btn = `<button class="btn btn--sm" onclick="extendSheet(${need})">Make sheet ${need}" long</button>`;
+    else if(!need) btn = '<div class="hint mt-2">At least one design is wider than the sheet. Make it smaller or pick a wider sheet.</div>';
+    ov.innerHTML = `<strong>${missTotal} ${plural(missTotal, 'copy', 'copies')} didn't fit</strong><div class="hint">${names}</div>${btn}`;
+    ov.classList.add('show');
+  } else ov.classList.remove('show');
+
+  // Overlap notice
+  const on = $('overlapnote');
+  if(overlaps.size){
+    const stuck = items.filter(i => overlaps.has(i.id)).every(i => i.pinned);
+    on.innerHTML = `<strong>${overlaps.size} designs overlap</strong><div class="hint">They would print on top of each other. ${stuck ? 'They\'re all pinned, so drag one away or unpin it.' : 'Re-pack moves the unpinned ones out of the way.'}</div>${stuck ? '' : '<button class="btn btn--sm" onclick="repackNow()">Re-pack Sheet</button>'}`;
+    on.classList.add('show');
+  } else on.classList.remove('show');
+
+  // Pinned note
+  const pinned = items.filter(i => i.pinned).length;
+  const pn = $('pinnote');
+  if(pinned){
+    pn.innerHTML = `📌 ${pinned} pinned ${plural(pinned, 'design stays', 'designs stay')} put when re-packing. <button class="linkbtn" onclick="unpinAll()">Unpin all &amp; re-pack</button>`;
+    pn.classList.add('show');
+  } else pn.classList.remove('show');
+
+  // Results (Step 4)
+  if(!s.count){
+    $('r-order').textContent = '--';
+    $('r-sub').textContent = 'Add designs to see your length.';
+    ['r-cost', 'r-each', 'r-util', 'r-yield', 'r-waste'].forEach(id => $(id).textContent = '--');
+    $('r-yield-bar').querySelector('span').style.width = '0';
+    $('r-yield-sub').textContent = 'Yield is how much of the sheet is covered by designs.';
+    $('btn-trim').style.display = 'none';
+    $('breakdown').innerHTML = '';
+    $('btn-csv').style.display = 'none';
+    return;
+  }
+  const hero = $('r-order');
+  const heroText = s.order + '"';
+  if(hero.textContent !== heroText){ hero.textContent = heroText; hero.style.animation = 'none'; void hero.offsetWidth; hero.style.animation = ''; }
+  $('r-sub').textContent = `Designs use ${fmt(s.used, 1)}" of your ${fmt(settings.sheetH)}" sheet · ${s.count} ${plural(s.count, 'transfer', 'transfers')}`;
+  $('r-cost').textContent = s.price ? money(s.sheetCost) : '--';
+  $('r-each').textContent = s.price ? money(s.each) : 'Add price';
+  $('r-util').textContent = Math.round(s.util) + '%';
+  // Yield: placed design area / sheet area (the sheet set in step 2)
+  const yv = Math.round(s.yieldPct);
+  $('r-yield').textContent = yv + '%';
+  $('r-waste').textContent = Math.max(0, 100 - yv) + '%';
+  const yb = $('r-yield-bar');
+  yb.querySelector('span').style.width = Math.min(100, Math.max(0, s.yieldPct)) + '%';
+  yb.classList.toggle('is-low', s.yieldPct < 50);
+  let ysub = `Designs cover ${yv}% of your ${fmt(settings.sheetW)} x ${fmt(settings.sheetH)}" sheet. The other ${Math.max(0, 100 - yv)}% is empty film.`;
+  if(s.order < settings.sheetH) ysub += ` Order the trimmed ${s.order}" length and your designs use ${Math.round(s.util)}% of the film you pay for.`;
+  $('r-yield-sub').textContent = ysub;
+  const tb = $('btn-trim');
+  if(s.order < settings.sheetH){
+    tb.style.display = '';
+    tb.textContent = s.price ? `Trim sheet to ${s.order}" · saves ${money((settings.sheetH - s.order) * s.price)}` : `Trim sheet to ${s.order}"`;
+  } else tb.style.display = 'none';
+  $('breakdown').innerHTML = s.price
+    ? `<tr><th>Design</th><th>Copies</th><th>Each</th><th>Total</th></tr>` +
+      s.rows.map(r => { const n = r.d.name + (r.multi ? ` (${fmt(r.s.pw)}")` : ''); return `<tr><td title="${esc(n)}">${esc(n)}</td><td>${r.count}</td><td>${money(r.each)}</td><td>${money(r.total)}</td></tr>`; }).join('')
+    : '';
+  $('btn-csv').style.display = s.price ? '' : 'none';
+}
+
+function updateChrome(){
+  const has = items.length > 0;
+  $('btn-export').disabled = !has;
+  $('btn-export2').disabled = !has;
+  $('empty').classList.toggle('show', !designs.length);
+  $('welcome').classList.toggle('show', meta.isSample);
+  $('btn-undo').disabled = !undoStack.length;
+  document.querySelectorAll('.pill').forEach(p => p.classList.toggle('active', +p.dataset.w === settings.sheetW));
+  $('btn-preview').textContent = 'Background: ' + {light:'Light', dark:'Dark', checker:'Checker'}[settings.preview];
+  updateSaveBar();
+}
+
+/* ════════════════════════════════════════════════════════════════
+   SETTINGS INPUTS (Steps 2–4)
+   ════════════════════════════════════════════════════════════════ */
+function syncInputs(){
+  $('sheet-w').value = settings.sheetW;
+  $('sheet-h').value = settings.sheetH;
+  $('spacing').value = settings.spacing;
+  $('allow-rot').checked = settings.allowRotate;
+  $('fill-on').checked = settings.fillOn;
+  $('price').value = settings.price || '';
+  ['f-sheet-w', 'f-sheet-h', 'f-spacing', 'f-price'].forEach(id => $(id).classList.remove('field--error'));
+}
+
+function bindNumber(id, fieldId, key, min, max, repackFirst){
+  let t = null;
+  $(id).addEventListener('input', e => {
+    const raw = e.target.value, v = +raw;
+    const ok = raw !== '' && v >= min && v <= max;
+    $(fieldId).classList.toggle('field--error', !ok);
+    if(!ok) return;
+    clearTimeout(t);
+    t = setTimeout(() => {
+      if(settings[key] === v) return;
+      if(repackFirst) pushUndo();
+      settings[key] = v;
+      if(repackFirst) afterLayoutChange(true);
+      else { updateStats(); scheduleSave(); }
+      if(key === 'sheetW') fitZoom();
+    }, 350);
+  });
+}
+
+function applyPreset(w){
+  pushUndo();
+  settings.sheetW = w;
+  syncInputs();
+  afterLayoutChange(true);
+  fitZoom();
+}
+
+function repackNow(){
+  if(!designs.length){ toast('Add a design first.', 'err'); return; }
+  pushUndo();
+  afterLayoutChange(true);
+  const turned = items.filter(i => !i.pinned && i.rot % 180).length;
+  toast(`Packed ${items.length} ${plural(items.length, 'transfer', 'transfers')} into ${orderLength()}"${turned ? ` · ${turned} turned sideways` : ''}`, 'ok');
+}
+
+function extendSheet(len){
+  pushUndo();
+  settings.sheetH = len;
+  syncInputs();
+  afterLayoutChange(true);
+  toast(`Sheet is now ${len}" long`, 'ok');
+}
+
+function trimSheet(){
+  const len = orderLength();
+  if(!len || len >= settings.sheetH) return;
+  pushUndo();
+  settings.sheetH = len;
+  syncInputs();
+  afterLayoutChange(false);   // no re-pack: keeps the layout exactly as it is
+  toast(`Sheet trimmed to ${len}"`, 'ok');
+}
+
+function unpinAll(){
+  pushUndo();
+  items.forEach(i => i.pinned = false);
+  afterLayoutChange(true);
+  toast('Unpinned everything and re-packed', 'ok');
+}
+
+/* ════════════════════════════════════════════════════════════════
+   UNDO (designs + sizes + layout + settings)
+   ════════════════════════════════════════════════════════════════ */
+let undoStack = [];
+function snapshot(){
+  return {
+    designs:designs.map(d => ({...d, sizes:d.sizes.map(s => ({...s}))})),
+    items:items.map(i => ({...i})), settings:{...settings}, meta:{...meta}
+  };
+}
+function pushUndo(){
+  undoStack.push(snapshot());
+  if(undoStack.length > 40) undoStack.shift();
+  $('btn-undo').disabled = false;
+}
+function undo(){
+  const s = undoStack.pop();
+  if(!s){ toast('Nothing to undo'); return; }
+  designs = s.designs; items = s.items; settings = s.settings; meta = s.meta;
+  const live = new Set(items.map(i => i.id));
+  sel = new Set([...sel].filter(id => live.has(id)));
+  syncInputs();
+  afterLayoutChange(false);
+  toast('Undone');
+}
+
+/* ════════════════════════════════════════════════════════════════
+   CANVAS: sizing, drawing, rulers
+   ════════════════════════════════════════════════════════════════ */
+const canvas = $('sheet'), ctx = canvas.getContext('2d');
+let raf = 0;
+
+/** Size the canvas to the zoomed sheet, capping the backing store so long sheets never break. */
+function layoutCanvas(){
+  V = BASE_PPI * zoom;
+  const cssW = settings.sheetW * V, cssH = settings.sheetH * V;
+  const dpr = window.devicePixelRatio || 1;
+  const r = Math.min(dpr, 16000 / cssW, 16000 / cssH, Math.sqrt(60e6 / (cssW * cssH)));
+  canvas.width = Math.max(1, Math.round(cssW * r));
+  canvas.height = Math.max(1, Math.round(cssH * r));
+  canvas.style.width = cssW + 'px';
+  canvas.style.height = cssH + 'px';
+  K = canvas.width / settings.sheetW;
+  $('zoom-val').textContent = Math.round(zoom * 100) + '%';
+}
+
+function render(){ if(raf) return; raf = requestAnimationFrame(draw); }
+
+function draw(){
+  raf = 0;
+  const W = settings.sheetW, H = settings.sheetH, px = n => n / V;   // css px → inches
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.setTransform(K, 0, 0, K, 0, 0);
+
+  // Preview background (never exported)
+  if(settings.preview === 'checker'){
+    ctx.fillStyle = COLORS.checkA; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = COLORS.checkB;
+    const s = 0.25;
+    for(let y = 0; y < H; y += s) for(let x = ((y / s) % 2) * s; x < W; x += 2*s) ctx.fillRect(x, y, s, s);
+  } else {
+    ctx.fillStyle = settings.preview === 'dark' ? COLORS.sheetDark : COLORS.sheetLight;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  // Edge spacing guide
+  const g = settings.spacing;
+  if(g > 0){
+    ctx.strokeStyle = COLORS.guide; ctx.lineWidth = px(1); ctx.setLineDash([px(6), px(4)]);
+    ctx.strokeRect(g, g, W - 2*g, H - 2*g); ctx.setLineDash([]);
+  }
+
+  // Designs (the one being corner-resized draws at its preview size)
+  const rz = drag && drag.mode === 'resize' && drag.prev ? drag : null;
+  for(const it of items){
+    const d = D(it.did), s = SZ(it); if(!d || !s) continue;
+    const live = rz && rz.it === it;
+    const b = live ? rz.prev : dims(it);
+    const x = live ? rz.prev.x : it.x, y = live ? rz.prev.y : it.y;
+    const pw = live ? rz.prev.pw : s.pw, ph = live ? rz.prev.pw / d.ar : s.ph;
+    ctx.save();
+    ctx.translate(x + b.w/2, y + b.h/2);
+    ctx.rotate(it.rot * Math.PI / 180);
+    ctx.drawImage(d.img, -pw/2, -ph/2, pw, ph);
+    ctx.restore();
+  }
+
+  // Overlap + selection outlines, pin markers
+  for(const it of items){
+    if(rz && rz.it === it) continue;
+    const isSel = sel.has(it.id), isOv = overlaps.has(it.id);
+    const b = dims(it);
+    if(isOv){ ctx.lineWidth = px(2); ctx.strokeStyle = COLORS.overlap; ctx.setLineDash([]); ctx.strokeRect(it.x, it.y, b.w, b.h); }
+    if(isSel){ ctx.lineWidth = px(2); ctx.strokeStyle = COLORS.select; ctx.setLineDash([px(5), px(3)]); ctx.strokeRect(it.x - px(2), it.y - px(2), b.w + px(4), b.h + px(4)); ctx.setLineDash([]); }
+    if(it.pinned && b.w * V > 22 && b.h * V > 22){
+      const cx = it.x + b.w - px(10), cy = it.y + px(10);
+      ctx.fillStyle = COLORS.select; ctx.beginPath(); ctx.arc(cx, cy, px(7), 0, Math.PI*2); ctx.fill();
+      ctx.strokeStyle = COLORS.white; ctx.lineWidth = px(1.5); ctx.stroke();
+      ctx.fillStyle = COLORS.white; ctx.beginPath(); ctx.arc(cx, cy, px(2.5), 0, Math.PI*2); ctx.fill();
+    }
+  }
+
+  // Corner handles on a single selected design
+  const hb = handleBox();
+  if(hb){
+    ctx.lineWidth = px(1.5); ctx.strokeStyle = COLORS.select; ctx.fillStyle = COLORS.white;
+    if(rz){ ctx.setLineDash([px(5), px(3)]); ctx.strokeRect(hb.x, hb.y, hb.w, hb.h); ctx.setLineDash([]); }
+    const hs = px(10);
+    [[hb.x, hb.y], [hb.x + hb.w, hb.y], [hb.x, hb.y + hb.h], [hb.x + hb.w, hb.y + hb.h]].forEach(([cx, cy]) => {
+      ctx.fillRect(cx - hs/2, cy - hs/2, hs, hs); ctx.strokeRect(cx - hs/2, cy - hs/2, hs, hs);
+    });
+    if(rz){
+      const d = D(rz.it.did);
+      const label = `${fmt(rz.prev.pw)}" × ${fmt(rz.prev.pw / d.ar)}"${rz.all ? ' · all copies' : ''}`;
+      ctx.font = `700 ${px(12)}px ${COLORS.fontBody}`;
+      const tw = ctx.measureText(label).width, pad = px(6);
+      const lx = Math.max(0, Math.min(W - tw - 2*pad, hb.x + hb.w/2 - tw/2 - pad));
+      const ly = Math.min(H - px(24), hb.y + hb.h + px(8));
+      ctx.fillStyle = COLORS.select; ctx.fillRect(lx, ly, tw + 2*pad, px(20));
+      ctx.fillStyle = COLORS.white; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+      ctx.fillText(label, lx + pad, ly + px(10));
+    }
+  }
+  positionSelCard();
+
+  // Box select
+  if(drag && drag.mode === 'box'){
+    const x = Math.min(drag.x0, drag.x1), y = Math.min(drag.y0, drag.y1);
+    ctx.fillStyle = 'rgba(58,153,98,0.10)'; ctx.fillRect(x, y, Math.abs(drag.x1 - drag.x0), Math.abs(drag.y1 - drag.y0));
+    ctx.strokeStyle = COLORS.select; ctx.lineWidth = px(1); ctx.setLineDash([px(4), px(3)]);
+    ctx.strokeRect(x, y, Math.abs(drag.x1 - drag.x0), Math.abs(drag.y1 - drag.y0)); ctx.setLineDash([]);
+  }
+  drawRulers();
+}
+
+function pickStep(v){ for(const s of [1, 2, 3, 6, 12, 24, 48, 96]) if(s * v >= 44) return s; return 96; }
+
+function drawRulers(){
+  const dpr = window.devicePixelRatio || 1;
+  const cr = canvas.getBoundingClientRect();
+  const step = pickStep(V), minor = step * V / 2 >= 8 ? step / 2 : step;
+  [['ruler-h', true], ['ruler-v', false]].forEach(([id, horiz]) => {
+    const el = $(id), r = el.getBoundingClientRect();
+    const w = r.width, h = r.height;
+    if(!w || !h) return;
+    el.width = Math.round(w * dpr); el.height = Math.round(h * dpr);
+    const c = el.getContext('2d');
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.fillStyle = COLORS.ruler; c.fillRect(0, 0, w, h);
+    const origin = horiz ? cr.left - r.left : cr.top - r.top;
+    const total = horiz ? settings.sheetW : settings.sheetH;
+    const len = horiz ? w : h;
+    c.strokeStyle = COLORS.rulerTick; c.fillStyle = COLORS.rulerText; c.lineWidth = 1;
+    c.font = `500 10px ${COLORS.fontBody}`;
+    const first = Math.max(0, Math.floor(-origin / V / minor) * minor);
+    for(let i = first; i <= total + EPS; i += minor){
+      const p = Math.round(origin + i * V) + 0.5;
+      if(p < -2) continue;
+      if(p > len + 2) break;
+      const major = Math.abs(i / step - Math.round(i / step)) < EPS;
+      const t = major ? 0 : 12;
+      c.beginPath();
+      if(horiz){ c.moveTo(p, t); c.lineTo(p, h); } else { c.moveTo(t, p); c.lineTo(w, p); }
+      c.stroke();
+      if(major && i > 0){
+        const label = Math.round(i) + '"';
+        if(horiz){ c.textBaseline = 'top'; c.textAlign = 'left'; c.fillText(label, p + 3, 3); }
+        else { c.save(); c.translate(11, p + 3); c.rotate(-Math.PI / 2); c.textAlign = 'right'; c.textBaseline = 'middle'; c.fillText(label, 0, 0); c.restore(); }
+      }
+    }
+  });
+}
+$('scroll').addEventListener('scroll', () => { drawRulers(); positionSelCard(); }, {passive:true});
+
+/* ZOOM */
+function setZoom(z){
+  zoom = Math.max(0.08, Math.min(4, z));
+  layoutCanvas(); render();
+}
+function zoomBy(dir){
+  const steps = [0.08, 0.1, 0.15, 0.2, 0.25, 0.33, 0.5, 0.67, 0.75, 1, 1.25, 1.5, 2, 3, 4];
+  const next = dir > 0 ? steps.find(s => s > zoom + 0.001) : [...steps].reverse().find(s => s < zoom - 0.001);
+  setZoom(next ?? zoom);
+}
+function fitZoom(){
+  const sc = $('scroll');
+  const aw = sc.clientWidth - 64;
+  if(aw < 100){ setTimeout(fitZoom, 60); return; }
+  // Fit width: gang sheets are tall, so fitting height would make them tiny.
+  setZoom(Math.min(1.5, aw / (settings.sheetW * BASE_PPI)));
+}
+$('scroll').addEventListener('wheel', e => {
+  if(e.ctrlKey || e.metaKey){ e.preventDefault(); zoomBy(e.deltaY > 0 ? -1 : 1); }
+}, {passive:false});
+
+function cyclePreview(){
+  const order = ['light', 'dark', 'checker'];
+  settings.preview = order[(order.indexOf(settings.preview) + 1) % order.length];
+  updateChrome(); render(); scheduleSave();
+}
+
+/* ════════════════════════════════════════════════════════════════
+   POINTER INTERACTION: select, move (pins), box select
+   ════════════════════════════════════════════════════════════════ */
+let drag = null;
+function toInches(e){ const r = canvas.getBoundingClientRect(); return {x:(e.clientX - r.left) / V, y:(e.clientY - r.top) / V}; }
+function hitTest(p){
+  for(let i = items.length - 1; i >= 0; i--){
+    const it = items[i], b = dims(it);
+    if(p.x >= it.x && p.x <= it.x + b.w && p.y >= it.y && p.y <= it.y + b.h) return it;
+  }
+  return null;
+}
+function clampItem(it){
+  const b = dims(it);
+  it.x = Math.max(0, Math.min(settings.sheetW - b.w, it.x));
+  it.y = Math.max(0, Math.min(settings.sheetH - b.h, it.y));
+}
+
+/* CORNER RESIZE: single selected design, proportions locked */
+function resizable(){
+  if(sel.size !== 1) return null;
+  const it = items.find(i => sel.has(i.id));
+  return it && !it.fill && SZ(it) ? it : null;
+}
+/** Box the handles sit on: the live preview while resizing, otherwise the item. */
+function handleBox(){
+  if(drag && drag.mode === 'resize') return drag.prev ? drag.prev : {...dims(drag.it), x:drag.it.x, y:drag.it.y};
+  if(drag && drag.mode === 'move' && drag.moved) return null;
+  const it = resizable(); if(!it) return null;
+  return {...dims(it), x:it.x, y:it.y};
+}
+function handleAt(p){
+  const it = resizable(); if(!it) return null;
+  const b = dims(it), r = 9 / V;
+  const c = {tl:[it.x, it.y], tr:[it.x + b.w, it.y], bl:[it.x, it.y + b.h], br:[it.x + b.w, it.y + b.h]};
+  for(const k in c) if(Math.abs(p.x - c[k][0]) <= r && Math.abs(p.y - c[k][1]) <= r) return {it, corner:k};
+  return null;
+}
+const HANDLE_CURSOR = {tl:'nwse-resize', br:'nwse-resize', tr:'nesw-resize', bl:'nesw-resize'};
+
+function resizeMove(p, shift){
+  const g = drag, it = g.it, d = D(it.did), turned = it.rot % 180 !== 0;
+  g.all = shift && SZ(it).qty > 1;
+  // Footprint width from whichever direction the pointer moved further.
+  let fw = Math.max(Math.abs(p.x - g.ax), Math.abs(p.y - g.ay) * g.ratio);
+  let pw = turned ? (fw / g.ratio) : fw;                 // footprint → print width
+  pw = Math.round(pw / SNAP) * SNAP;
+  // Biggest print width that still fits the sheet (footprint must fit both ways).
+  const maxPw = turned ? Math.min(settings.sheetH, settings.sheetW * d.ar) : Math.min(settings.sheetW, settings.sheetH * d.ar);
+  pw = Math.max(0.5, Math.min(60, pw, Math.floor(maxPw / SNAP) * SNAP));
+  const w = turned ? pw / d.ar : pw, h = turned ? pw : pw / d.ar;   // footprint for that print width
+  let x = g.corner.includes('l') ? g.ax - w : g.ax;
+  let y = g.corner.includes('t') ? g.ay - h : g.ay;
+  x = Math.max(0, Math.min(settings.sheetW - w, x));
+  y = Math.max(0, Math.min(settings.sheetH - h, y));
+  g.prev = {x, y, w, h, pw};
+  render();
+}
+
+canvas.addEventListener('pointerdown', e => {
+  if(e.button !== 0) return;
+  const p = toInches(e);
+  canvas.setPointerCapture(e.pointerId);
+  const hnd = handleAt(p);
+  if(hnd){
+    const it = hnd.it, b = dims(it);
+    const ax = hnd.corner.includes('l') ? it.x + b.w : it.x;   // opposite corner stays fixed
+    const ay = hnd.corner.includes('t') ? it.y + b.h : it.y;
+    drag = {mode:'resize', it, corner:hnd.corner, ax, ay, ratio:b.w / b.h, prev:null, all:false};
+    canvas.style.cursor = HANDLE_CURSOR[hnd.corner];
+    render();
+    return;
+  }
+  const hit = hitTest(p);
+  if(hit){
+    if(e.shiftKey){ sel.has(hit.id) ? sel.delete(hit.id) : sel.add(hit.id); }
+    else if(!sel.has(hit.id)) sel = new Set([hit.id]);
+    const moving = items.filter(i => sel.has(i.id));
+    drag = {mode:'move', p0:p, moved:false, start:moving.map(i => ({it:i, x:i.x, y:i.y}))};
+  } else {
+    if(!e.shiftKey) sel.clear();
+    drag = {mode:'box', x0:p.x, y0:p.y, x1:p.x, y1:p.y};
+  }
+  updateSelCard(); render();
+});
+
+canvas.addEventListener('pointermove', e => {
+  const p = toInches(e);
+  if(!drag){
+    const hnd = handleAt(p);
+    canvas.style.cursor = hnd ? HANDLE_CURSOR[hnd.corner] : hitTest(p) ? 'move' : 'default';
+    return;
+  }
+  if(drag.mode === 'resize'){ resizeMove(p, e.shiftKey); return; }
+  if(drag.mode === 'move'){
+    const dx = p.x - drag.p0.x, dy = p.y - drag.p0.y;
+    if(!drag.moved && Math.hypot(dx, dy) * V < 3) return;   // ignore click jitter
+    if(!drag.moved){ pushUndo(); drag.moved = true; }
+    drag.start.forEach(s => {
+      s.it.x = Math.round((s.x + dx) / SNAP) * SNAP;
+      s.it.y = Math.round((s.y + dy) / SNAP) * SNAP;
+      s.it.pinned = true;                       // hand-placed designs stay put
+      clampItem(s.it);
+    });
+    if(items.length <= 400) computeOverlaps();
+    render();
+  } else {
+    drag.x1 = p.x; drag.y1 = p.y; render();
+  }
+});
+
+function endDrag(){
+  if(!drag) return;
+  if(drag.mode === 'resize'){
+    const g = drag; drag = null;
+    const s = SZ(g.it);
+    if(g.prev && s && Math.abs(g.prev.pw - s.pw) > 0.001) resizeCopy(g.it, g.prev.pw, g.all, {x:g.prev.x, y:g.prev.y});
+    else render();
+    return;
+  }
+  if(drag.mode === 'box'){
+    const x0 = Math.min(drag.x0, drag.x1), x1 = Math.max(drag.x0, drag.x1);
+    const y0 = Math.min(drag.y0, drag.y1), y1 = Math.max(drag.y0, drag.y1);
+    if((x1 - x0) * V > 4 || (y1 - y0) * V > 4){
+      items.forEach(it => { const b = dims(it); if(it.x < x1 && it.x + b.w > x0 && it.y < y1 && it.y + b.h > y0) sel.add(it.id); });
+    }
+  }
+  const moved = drag.mode === 'move' && drag.moved;
+  drag = null;
+  if(moved) afterLayoutChange(false);
+  else { updateSelCard(); render(); }
+}
+canvas.addEventListener('pointerup', endDrag);
+canvas.addEventListener('pointercancel', endDrag);
+
+/* SELECTION CARD: floats beside the selected design so it never covers it */
+function positionSelCard(){
+  const card = $('selcard');
+  if(!card.classList.contains('show')) return;
+  const list = items.filter(i => sel.has(i.id));
+  if(!list.length) return;
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  list.forEach(it => {
+    const b = drag && drag.mode === 'resize' && drag.it === it && drag.prev ? drag.prev : {...dims(it), x:it.x, y:it.y};
+    x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.w); y1 = Math.max(y1, b.y + b.h);
+  });
+  const st = $('stage').getBoundingClientRect(), sc = $('scroll').getBoundingClientRect(), cr = canvas.getBoundingClientRect();
+  const cw = card.offsetWidth, ch = card.offsetHeight, gapPx = 16;
+  const L = cr.left - st.left + x0 * V, R = cr.left - st.left + x1 * V;
+  const T = cr.top - st.top + y0 * V, B = cr.top - st.top + y1 * V;
+  const minX = sc.left - st.left + 8, maxX = sc.right - st.left - cw - 8;
+  const minY = sc.top - st.top + 8, maxY = sc.bottom - st.top - ch - 8;
+  let left, top;
+  if(R + gapPx <= maxX) left = R + gapPx;                 // right of the design
+  else if(L - gapPx - cw >= minX) left = L - gapPx - cw;  // left of the design
+  else { left = maxX; }                                   // design fills the width: hug the right edge
+  top = Math.max(minY, Math.min(maxY, T));
+  if(left === maxX && !(R + gapPx <= maxX) && !(L - gapPx - cw >= minX)){
+    // No room either side: go below or above the design.
+    if(B + gapPx <= maxY) top = B + gapPx;
+    else if(T - gapPx - ch >= minY) top = T - gapPx - ch;
+  }
+  card.style.left = Math.round(left) + 'px';
+  card.style.top = Math.round(top) + 'px';
+}
+
+function updateSelCard(){
+  const card = $('selcard');
+  const list = items.filter(i => sel.has(i.id));
+  if(!list.length){ card.classList.remove('show'); return; }
+  card.classList.add('show');
+  const allPinned = list.every(i => i.pinned);
+  const pinBtn = `<button class="btn btn--sm" onclick="togglePin()" style="grid-column:span 2">${allPinned ? 'Unpin' : '📌 Pin in place'} <span class="kbd">P</span></button>`;
+  if(list.length > 1){
+    card.innerHTML = `<div class="selcard__name">${list.length} transfers selected</div>
+      <div class="selcard__meta">Drag to move them together</div>
+      <div class="selcard__grid">
+        <button class="btn btn--sm" onclick="rotateSel()">↻ Rotate <span class="kbd">R</span></button>
+        <button class="btn btn--sm" onclick="duplicateSel()">⧉ Copy <span class="kbd">Ctrl D</span></button>
+        ${pinBtn}
+        <button class="btn btn--sm btn--danger" onclick="deleteSel()" style="grid-column:span 2">Remove <span class="kbd">Del</span></button>
+      </div>`;
+    positionSelCard();
+    return;
+  }
+  const it = list[0], d = D(it.did), s = SZ(it);
+  if(!d || !s){ card.classList.remove('show'); return; }
+  const n = s.qty;
+  const badges = (it.pinned ? ' <span class="badge">📌 Pinned</span>' : '') + (it.fill ? ' <span class="badge">filler</span>' : '');
+  const sizeField = it.fill
+    ? '<p class="hint" style="margin-bottom:var(--sp-2)">Filler copy. Pick the filler size in step 3.</p>'
+    : `<div class="field"><label for="sel-w">Width of this copy (in)</label><input type="number" id="sel-w" min="0.5" max="60" step="0.25" value="${fmt(s.pw)}"><span class="field__err">0.5–60 inches</span></div>
+       ${n > 1 ? `<label class="check check--sm"><input type="checkbox" id="sel-all"> Change all ${n} copies at ${fmt(s.pw)}"</label>` : ''}
+       <p class="hint" style="margin:var(--sp-2) 0">Or drag a corner on the sheet.${n > 1 ? ' Hold <strong>Shift</strong> to resize all copies.' : ''}</p>`;
+  card.innerHTML = `<div class="selcard__name" title="${esc(d.name)}">${esc(d.name)}${badges}</div>
+    <div class="selcard__meta">${fmt(s.pw)}" × ${fmt(s.ph)}" print · at ${fmt(it.x)}", ${fmt(it.y)}"${overlaps.has(it.id) ? ' · <span style="color:var(--c-red)">overlapping</span>' : ''}</div>
+    ${sizeField}
+    <div class="selcard__grid">
+      <button class="btn btn--sm" onclick="rotateSel()">↻ Rotate <span class="kbd">R</span></button>
+      <button class="btn btn--sm" onclick="duplicateSel()">⧉ Copy <span class="kbd">Ctrl D</span></button>
+      <button class="btn btn--sm" onclick="openCrop('${d.id}')">✂ Crop</button>
+      <button class="btn btn--sm btn--danger" onclick="deleteSel()">Remove <span class="kbd">Del</span></button>
+      ${pinBtn}
+    </div>`;
+  positionSelCard();
+  const wIn = $('sel-w');
+  if(wIn) wIn.addEventListener('change', () => {
+    const v = +wIn.value;
+    const ok = wIn.value !== '' && v >= 0.5 && v <= 60;
+    wIn.parentElement.classList.toggle('field--error', !ok);
+    if(!ok) return;
+    resizeCopy(it, v, !!($('sel-all') && $('sel-all').checked));
+  });
+}
+
+/**
+ * Change the print width of one copy, or of every copy at its size.
+ * One copy: it moves to a matching size row (or a new one) and gets pinned in place.
+ */
+function resizeCopy(it, v, all, pos){
+  const d = D(it.did), s = SZ(it);
+  if(!d || !s || Math.abs(v - s.pw) < 0.001) return;
+  pushUndo();
+  if(pos){ it.x = pos.x; it.y = pos.y; }
+  const twin = d.sizes.find(x => x !== s && Math.abs(x.pw - v) < 0.001);
+  if(all || s.qty <= 1){
+    if(twin){                                   // merge into the existing size row
+      twin.qty += s.qty;
+      items.forEach(i => { if(i.did === d.id && i.sid === s.sid) i.sid = twin.sid; });
+      d.sizes = d.sizes.filter(x => x !== s);
+    } else { s.pw = +v.toFixed(3); s.ph = +(v / d.ar).toFixed(3); }
+    if(!all || pos) it.pinned = true;   // a corner-dragged copy stays where you left it
+  } else {
+    const target = twin || (() => { const ns = makeSize(d, v, 0); d.sizes.push(ns); return ns; })();
+    target.qty += 1;
+    s.qty -= 1;
+    it.sid = target.sid;
+    it.pinned = true;
+  }
+  if(all && pos) it.pinned = true;
+  if(it.pinned) clampItem(it);
+  sel = new Set([it.id]);
+  afterLayoutChange(true);
+  toast(all ? `All copies now ${fmt(v)}" wide` : `This copy is now ${fmt(v)}" wide and pinned`, 'ok');
+}
+
+/* ITEM ACTIONS */
+function rotateSel(){
+  const list = items.filter(i => sel.has(i.id)); if(!list.length) return;
+  pushUndo();
+  list.forEach(it => { it.rot = (it.rot + 90) % 360; it.pinned = true; clampItem(it); });
+  afterLayoutChange(false);
+}
+function togglePin(){
+  const list = items.filter(i => sel.has(i.id)); if(!list.length) return;
+  pushUndo();
+  const pin = !list.every(i => i.pinned);
+  list.forEach(i => i.pinned = pin);
+  afterLayoutChange(false);
+  toast(pin ? `Pinned. Re-pack won't move ${plural(list.length, 'it', 'them')}.` : 'Unpinned. Re-pack can move it now.');
+}
+function duplicateSel(){
+  const list = items.filter(i => sel.has(i.id)); if(!list.length) return;
+  pushUndo();
+  const fresh = new Set(); let missed = 0;
+  list.forEach(src => {
+    const s = SZ(src); if(!s) return;
+    if(!src.fill) s.qty += 1;
+    const b = dims(src), spot = findFreeSpot(b.w, b.h);
+    if(spot){ const n = {id:uid(), did:src.did, sid:src.sid, x:spot.x, y:spot.y, rot:src.rot, fill:src.fill, pinned:false}; items.push(n); fresh.add(n.id); }
+    else missed++;
+  });
+  if(fresh.size) sel = fresh;
+  afterLayoutChange(false);
+  if(missed) toast(`No room for ${missed} ${plural(missed, 'copy', 'copies')}. Re-pack or make the sheet longer.`, 'err');
+}
+function deleteSel(){
+  const list = items.filter(i => sel.has(i.id)); if(!list.length) return;
+  pushUndo();
+  list.forEach(it => {
+    if(it.fill) return;
+    const d = D(it.did), s = SZ(it); if(!s) return;
+    s.qty = Math.max(0, s.qty - 1);
+    if(s.qty === 0 && d.sizes.length > 1) d.sizes = d.sizes.filter(x => x !== s);
+  });
+  items = items.filter(i => !sel.has(i.id));
+  sel.clear();
+  afterLayoutChange(false);
+  toast(`Removed ${list.length} ${plural(list.length, 'transfer', 'transfers')}`, '', 'Undo', undo);
+}
+function nudge(dx, dy){
+  const list = items.filter(i => sel.has(i.id)); if(!list.length) return;
+  pushUndo();
+  list.forEach(it => { it.x += dx; it.y += dy; it.pinned = true; clampItem(it); });
+  afterLayoutChange(false);
+}
+
+/* KEYBOARD */
+document.addEventListener('keydown', e => {
+  const tag = e.target.tagName;
+  if(tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+  if(document.querySelector('.overlay.open, .prog.open')){ if(e.key === 'Escape') document.querySelectorAll('.overlay.open').forEach(o => closeOverlay(o.id)); return; }
+  const mod = e.ctrlKey || e.metaKey;
+  if(mod && e.key.toLowerCase() === 'z'){ e.preventDefault(); undo(); return; }
+  if(mod && e.key.toLowerCase() === 'd'){ e.preventDefault(); duplicateSel(); return; }
+  if(mod && e.key.toLowerCase() === 's'){ e.preventDefault(); saveProject(); return; }
+  if(mod) return;
+  const step = e.shiftKey ? 1 : SNAP;
+  switch(e.key){
+    case 'Delete': case 'Backspace': if(sel.size){ e.preventDefault(); deleteSel(); } break;
+    case 'r': case 'R': rotateSel(); break;
+    case 'p': case 'P': togglePin(); break;
+    case 'Escape': sel.clear(); updateSelCard(); render(); break;
+    case 'ArrowLeft':  if(sel.size){ e.preventDefault(); nudge(-step, 0); } break;
+    case 'ArrowRight': if(sel.size){ e.preventDefault(); nudge(step, 0); } break;
+    case 'ArrowUp':    if(sel.size){ e.preventDefault(); nudge(0, -step); } break;
+    case 'ArrowDown':  if(sel.size){ e.preventDefault(); nudge(0, step); } break;
+  }
+});
+
+/* ════════════════════════════════════════════════════════════════
+   CROP: applies to every size of the design
+   ════════════════════════════════════════════════════════════════ */
+const cropCanvas = $('crop-canvas'), cropCtx = cropCanvas.getContext('2d');
+let crop = null;   // {did, img, box:{x,y,w,h}, scale, ox, oy, drag}
+
+function openCrop(id){
+  const d = D(id); if(!d) return;
+  openOverlay('ov-crop');
+  const stage = $('crop-stage');
+  const sw = stage.clientWidth, sh = stage.clientHeight;
+  cropCanvas.width = sw; cropCanvas.height = sh;
+  const iw = d.img.naturalWidth, ih = d.img.naturalHeight;
+  const scale = Math.min((sw - 40) / iw, (sh - 40) / ih, 4);
+  crop = {did:id, img:d.img, box:{x:0, y:0, w:iw, h:ih}, scale, ox:(sw - iw*scale)/2, oy:(sh - ih*scale)/2, drag:null};
+  drawCrop();
+}
+function drawCrop(){
+  if(!crop) return;
+  const {img, box, scale, ox, oy} = crop, W = cropCanvas.width, H = cropCanvas.height;
+  cropCtx.clearRect(0, 0, W, H);
+  cropCtx.drawImage(img, ox, oy, img.naturalWidth * scale, img.naturalHeight * scale);
+  const bx = ox + box.x*scale, by = oy + box.y*scale, bw = box.w*scale, bh = box.h*scale;
+  cropCtx.fillStyle = COLORS.cropShade;
+  cropCtx.fillRect(0, 0, W, by); cropCtx.fillRect(0, by + bh, W, H - by - bh);
+  cropCtx.fillRect(0, by, bx, bh); cropCtx.fillRect(bx + bw, by, W - bx - bw, bh);
+  cropCtx.strokeStyle = COLORS.select; cropCtx.lineWidth = 1.5; cropCtx.strokeRect(bx, by, bw, bh);
+  cropCtx.fillStyle = COLORS.select;
+  [[bx,by],[bx+bw,by],[bx,by+bh],[bx+bw,by+bh],[bx+bw/2,by],[bx+bw/2,by+bh],[bx,by+bh/2],[bx+bw,by+bh/2]].forEach(([x,y]) => cropCtx.fillRect(x-5, y-5, 10, 10));
+  const d = D(crop.did), s = d && d.sizes[0];
+  const inW = s ? s.pw * box.w / img.naturalWidth : 0, inH = s ? s.ph * box.h / img.naturalHeight : 0;
+  $('crop-dims').textContent = `${Math.round(box.w)} × ${Math.round(box.h)} px · prints at ${fmt(inW)}" × ${fmt(inH)}"${d && d.sizes.length > 1 ? ' (first size)' : ''}`;
+}
+function cropHandle(mx, my){
+  const {box, scale, ox, oy} = crop;
+  const bx = ox + box.x*scale, by = oy + box.y*scale, bw = box.w*scale, bh = box.h*scale, hs = 10;
+  const nearX = v => Math.abs(mx - v) < hs, nearY = v => Math.abs(my - v) < hs;
+  if(nearX(bx) && nearY(by)) return 'tl'; if(nearX(bx+bw) && nearY(by)) return 'tr';
+  if(nearX(bx) && nearY(by+bh)) return 'bl'; if(nearX(bx+bw) && nearY(by+bh)) return 'br';
+  if(nearX(bx+bw/2) && nearY(by)) return 't'; if(nearX(bx+bw/2) && nearY(by+bh)) return 'b';
+  if(nearX(bx) && nearY(by+bh/2)) return 'l'; if(nearX(bx+bw) && nearY(by+bh/2)) return 'r';
+  if(mx > bx && mx < bx+bw && my > by && my < by+bh) return 'move';
+  return 'new';
+}
+function clampCrop(){
+  const W = crop.img.naturalWidth, H = crop.img.naturalHeight, b = crop.box;
+  if(b.w < 0){ b.x += b.w; b.w = -b.w; } if(b.h < 0){ b.y += b.h; b.h = -b.h; }
+  b.x = Math.max(0, Math.min(W - 4, b.x)); b.y = Math.max(0, Math.min(H - 4, b.y));
+  b.w = Math.max(4, Math.min(W - b.x, b.w)); b.h = Math.max(4, Math.min(H - b.y, b.h));
+}
+cropCanvas.addEventListener('pointerdown', e => {
+  if(!crop) return;
+  const r = cropCanvas.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+  const h = cropHandle(mx, my);
+  cropCanvas.setPointerCapture(e.pointerId);
+  crop.drag = {h, mx, my, b:{...crop.box}};
+  if(h === 'new'){ crop.drag.ix = (mx - crop.ox)/crop.scale; crop.drag.iy = (my - crop.oy)/crop.scale; }
+});
+cropCanvas.addEventListener('pointermove', e => {
+  if(!crop) return;
+  const r = cropCanvas.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+  if(!crop.drag){
+    const cur = {tl:'nwse-resize', br:'nwse-resize', tr:'nesw-resize', bl:'nesw-resize', t:'ns-resize', b:'ns-resize', l:'ew-resize', r:'ew-resize', move:'move', new:'crosshair'};
+    cropCanvas.style.cursor = cur[cropHandle(mx, my)]; return;
+  }
+  const g = crop.drag, s = g.b, dx = (mx - g.mx)/crop.scale, dy = (my - g.my)/crop.scale, b = crop.box;
+  if(g.h === 'new'){ const ix = (mx - crop.ox)/crop.scale, iy = (my - crop.oy)/crop.scale; b.x = Math.min(g.ix, ix); b.y = Math.min(g.iy, iy); b.w = Math.abs(ix - g.ix); b.h = Math.abs(iy - g.iy); }
+  else if(g.h === 'move'){ b.x = Math.max(0, Math.min(crop.img.naturalWidth - s.w, s.x + dx)); b.y = Math.max(0, Math.min(crop.img.naturalHeight - s.h, s.y + dy)); }
+  else {
+    if(g.h.includes('l')){ b.x = s.x + dx; b.w = s.w - dx; }
+    if(g.h.includes('r')){ b.w = s.w + dx; }
+    if(g.h.includes('t')){ b.y = s.y + dy; b.h = s.h - dy; }
+    if(g.h === 'b' || g.h === 'bl' || g.h === 'br'){ b.h = s.h + dy; }
+  }
+  clampCrop(); drawCrop();
+});
+cropCanvas.addEventListener('pointerup', () => { if(crop) crop.drag = null; });
+function cropReset(){ if(!crop) return; crop.box = {x:0, y:0, w:crop.img.naturalWidth, h:crop.img.naturalHeight}; drawCrop(); }
+function cropTrimEdges(){
+  if(!crop) return;
+  const box = contentBox(crop.img);
+  if(!box){ toast('This design is empty.', 'err'); return; }
+  crop.box = {x:box.x, y:box.y, w:box.w, h:box.h}; drawCrop();
+}
+async function cropApply(){
+  if(!crop) return;
+  const d = D(crop.did); if(!d){ closeOverlay('ov-crop'); return; }
+  const b = {x:Math.round(crop.box.x), y:Math.round(crop.box.y), w:Math.round(crop.box.w), h:Math.round(crop.box.h)};
+  if(b.w < 4 || b.h < 4){ toast('That crop is too small.', 'err'); return; }
+  const iw = d.img.naturalWidth, ih = d.img.naturalHeight;
+  if(b.x === 0 && b.y === 0 && b.w === iw && b.h === ih){ closeOverlay('ov-crop'); return; }
+  pushUndo();
+  const c = await cropImage(d.img, b);
+  // Keep the print scale: every size shrinks by the share of pixels kept.
+  const nd = {...d, img:c.img, src:c.src, ar:c.img.naturalWidth / c.img.naturalHeight,
+    sizes:d.sizes.map(s => ({...s, pw:+(s.pw * b.w / iw).toFixed(3), ph:+(s.ph * b.h / ih).toFixed(3)}))};
+  designs = designs.map(x => x.id === d.id ? nd : x);
+  crop = null;
+  closeOverlay('ov-crop');
+  afterLayoutChange(true);
+  toast(`Cropped to ${fmt(nd.sizes[0].pw)}" × ${fmt(nd.sizes[0].ph)}"`, 'ok');
+}
+
+/* ════════════════════════════════════════════════════════════════
+   EXPORT
+   ════════════════════════════════════════════════════════════════ */
+const MAX_DIM = 32000, MAX_AREA = 200e6;   // safe browser canvas limits
+
+function exportLength(){ return $('exp-trim').checked ? Math.max(orderLength(), 1) : settings.sheetH; }
+
+function openExport(){
+  if(!items.length){ toast('Add designs before exporting.', 'err'); return; }
+  const len = orderLength();
+  $('exp-dpi').value = settings.sheetH > 150 ? '100' : '150';
+  const canTrim = len < settings.sheetH;
+  $('exp-trim-wrap').style.display = canTrim ? '' : 'none';
+  $('exp-trim').checked = canTrim;
+  $('exp-trim-label').textContent = `Trim to the length you're using (${len}" instead of ${fmt(settings.sheetH)}")`;
+  updateExportInfo();
+  openOverlay('ov-export');
+}
+
+function updateExportInfo(){
+  const dpi = +$('exp-dpi').value, len = exportLength(), W = settings.sheetW;
+  const pw = Math.round(W * dpi), ph = Math.round(len * dpi);
+  const mb = pw * ph * 1.2 / 1048576;   // rough PNG estimate for sparse transparent art
+  $('exp-info').textContent = `${fmt(W)}" × ${fmt(len)}" at ${dpi} DPI · ${pw.toLocaleString()} × ${ph.toLocaleString()} px · about ${Math.max(1, Math.round(mb))} MB`;
+  const tooBig = pw > MAX_DIM || ph > MAX_DIM || pw * ph > MAX_AREA;
+  const warns = [];
+  const miss = unplacedBySize().reduce((a, u) => a + u.n, 0);
+  if(miss) warns.push(`${miss} ${plural(miss, 'copy', 'copies')} didn't fit and won't be in the file.`);
+  if(overlaps.size) warns.push(`${overlaps.size} transfers overlap and will print on top of each other.`);
+  if(!tooBig && mb > 120) warns.push('Big file. Export can take up to a minute. Keep this tab open.');
+  $('exp-warn').innerHTML = warns.join('<br>');
+  $('exp-warn').classList.toggle('show', warns.length > 0);
+  $('exp-err').textContent = tooBig ? 'Too big for one file at this resolution. Download in tiles below, or pick a lower DPI.' : '';
+  $('exp-err').classList.toggle('show', tooBig);
+  $('exp-go').disabled = tooBig;
+  $('exp-tiles').classList.toggle('show', tooBig || len > 100);
+  const th = +$('tile-h').value || 48;
+  $('tile-info').textContent = `About ${Math.ceil(len / th)} tile${Math.ceil(len / th) > 1 ? 's' : ''} at ${fmt(W)}" × up to ${th}"`;
+}
+$('exp-dpi').addEventListener('change', updateExportInfo);
+$('exp-trim').addEventListener('change', updateExportInfo);
+$('tile-h').addEventListener('input', updateExportInfo);
+
+async function drawExport(ex, dpi, top, bottom, onProgress){
+  ex.imageSmoothingQuality = 'high';
+  const list = items.filter(it => { const b = dims(it); return it.y < bottom && it.y + b.h > top; });
+  for(let i = 0; i < list.length; i++){
+    const it = list[i], d = D(it.did), s = SZ(it), b = dims(it);
+    if(!d || !s) continue;
+    ex.save();
+    ex.translate((it.x + b.w/2) * dpi, (it.y + b.h/2 - top) * dpi);
+    ex.rotate(it.rot * Math.PI / 180);
+    ex.drawImage(d.img, -s.pw/2 * dpi, -s.ph/2 * dpi, s.pw * dpi, s.ph * dpi);
+    ex.restore();
+    if(i % 10 === 9){ onProgress && onProgress(i / list.length); await sleep(0); }
+  }
+}
+const canvasToBlob = c => new Promise(res => c.toBlob(res, 'image/png'));
+function download(blob, name){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 15000);
+}
+
+async function runExport(){
+  const dpi = +$('exp-dpi').value, len = exportLength(), W = settings.sheetW;
+  closeOverlay('ov-export');
+  showProg('Building your sheet…', 2);
+  await sleep(30);
+  try{
+    const ec = document.createElement('canvas');
+    ec.width = Math.round(W * dpi); ec.height = Math.round(len * dpi);
+    const ex = ec.getContext('2d');
+    await drawExport(ex, dpi, 0, len, f => setProg(5 + f * 70, 'Placing designs…'));
+    setProg(80, 'Compressing PNG…');
+    const raw = await canvasToBlob(ec);
+    if(!raw) throw new Error('encode');
+    const blob = await stampDpi(raw, dpi);
+    setProg(100, 'Downloading…');
+    download(blob, `gangsheet_${fmt(W)}x${fmt(len)}in_${dpi}dpi.png`);
+    hideProg();
+    toast(`Exported ${fmt(W)}" × ${fmt(len)}" · ${(blob.size / 1048576).toFixed(1)} MB`, 'ok');
+  }catch(e){
+    hideProg();
+    toast('That file is too big for this browser. Use tiles or a lower DPI.', 'err');
+  }
+}
+
+async function runTiledExport(){
+  const dpi = +$('exp-dpi').value, len = exportLength(), W = settings.sheetW;
+  const tileH = Math.max(12, Math.min(+$('tile-h').value || 48, MAX_DIM / dpi, MAX_AREA / (W * dpi * dpi)));
+  closeOverlay('ov-export');
+  // Cut lines: a cut is CLEAN when no design straddles it. Candidate lines
+  // come from the design edges themselves (bottom + a hair, top - a hair).
+  // For each tile, take the clean line closest to the ideal spot
+  // (prev + tileH), looking both ways, but never let a tile run more than a
+  // few inches past tileH to reach one. A tightly packed sheet may have no
+  // clean line anywhere near the ideal spot (the packer staggers designs,
+  // so some line crosses a design almost everywhere); then the cut falls
+  // exactly on the ideal spot. The slices are pixel exact, so a supplier
+  // stitching the segments back together loses nothing. Two hard rules
+  // always hold: no tile is blank, and no tile is a thin sliver.
+  const boxes = items.map(it => { const b = dims(it); return {top:it.y, bot:it.y + b.h}; });
+  const straddled = y => boxes.some(b => b.top < y - EPS && b.bot > y + EPS);
+  const lines = new Set();
+  boxes.forEach(b => { lines.add(+(b.bot + 0.05).toFixed(3)); lines.add(+(b.top - 0.05).toFixed(3)); });
+  const cuts = [0];
+  let prev = 0;
+  while(len - prev > tileH + EPS){
+    const target = prev + tileH;
+    const lo = prev + Math.min(6, tileH * 0.5);        // shortest tile worth shipping
+    const hi = Math.min(len - 0.05, target + Math.min(6, tileH * 0.125));
+    const near = [...lines].filter(y => y > lo && y <= hi && !straddled(y));
+    const cut = near.length
+      ? near.reduce((a, b) => Math.abs(b - target) < Math.abs(a - target) ? b : a)
+      : target;
+    if(!boxes.some(b => b.bot > cut + EPS)) break;    // nothing below the cut: no blank tile
+    if(len - cut < 6) break;                          // tail is a sliver: fold it into this tile
+    cuts.push(cut);
+    prev = cut;
+  }
+  cuts.push(len);
+  const n = cuts.length - 1;
+  showProg(`Exporting ${n} tiles…`, 0);
+  try{
+    for(let t = 0; t < n; t++){
+      const top = cuts[t], bottom = cuts[t + 1];
+      setProg(t / n * 95, `Tile ${t + 1} of ${n} (${fmt(top, 1)}"–${fmt(bottom, 1)}")`);
+      const ec = document.createElement('canvas');
+      ec.width = Math.round(W * dpi); ec.height = Math.round((bottom - top) * dpi);
+      await drawExport(ec.getContext('2d'), dpi, top, bottom);
+      const raw = await canvasToBlob(ec);
+      if(!raw) throw new Error('encode');
+      const blob = await stampDpi(raw, dpi);
+      download(blob, `gangsheet_${fmt(W)}x${fmt(len)}in_tile${String(t + 1).padStart(2, '0')}of${n}_${dpi}dpi.png`);
+      await sleep(900);
+    }
+    hideProg();
+    toast(`${n} tiles downloaded. Note the tile numbers in your order.`, 'ok');
+  }catch(e){
+    hideProg();
+    toast('A tile was too big for this browser. Try a shorter tile length.', 'err');
+  }
+}
+
+function exportCostCsv(){
+  const s = computeStats();
+  const q = v => `"${String(v).replace(/"/g, '""')}"`;
+  const lines = [['Design', 'Print width (in)', 'Print height (in)', 'Copies', 'Cost each', 'Total'].map(q).join(',')];
+  s.rows.forEach(r => lines.push([r.d.name, fmt(r.s.pw), fmt(r.s.ph), r.count, r.each.toFixed(2), r.total.toFixed(2)].map(q).join(',')));
+  lines.push('');
+  lines.push([q('Sheet'), q(`${fmt(settings.sheetW)} x ${s.order} in`), '', q(s.count), q(s.each.toFixed(2)), q(s.sheetCost.toFixed(2))].join(','));
+  lines.push([q('Price per inch'), q(s.price.toFixed(2))].join(','));
+  lines.push([q('Sheet yield'), q(Math.round(s.yieldPct) + '%'), q(`${fmt(settings.sheetW)} x ${fmt(settings.sheetH)} in sheet`)].join(','));
+  lines.push([q('Empty film'), q(Math.max(0, 100 - Math.round(s.yieldPct)) + '%')].join(','));
+  download(new Blob([lines.join('\n')], {type:'text/csv'}), `gangsheet_costs_${new Date().toISOString().slice(0, 10)}.csv`);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   PROJECT FILES (.dtfsheet): v3.x and v2.7
+   ════════════════════════════════════════════════════════════════ */
+function designMetaForSave(d){
+  return {id:d.id, name:d.name, ar:d.ar, note:d.note || '', sample:!!d.sample, sizes:d.sizes.map(s => ({...s}))};
+}
+
+function saveProject(){
+  if(!designs.length){ toast('Nothing to save yet. Add a design first.', 'err'); return; }
+  const data = {
+    app:'ttl-dtf-gang-sheet', version:3, minor:0, saved:new Date().toISOString(),
+    settings,
+    designs:designs.map(d => ({...designMetaForSave(d), src:d.src})),
+    items:items.map(i => ({...i}))
+  };
+  const blob = new Blob([JSON.stringify(data)], {type:'application/json'});
+  download(blob, `dtf-sheet_${fmt(settings.sheetW)}x${fmt(settings.sheetH)}_${new Date().toISOString().slice(0, 10)}.dtfsheet`);
+  meta.lastBackup = Date.now();
+  updateSaveBar(); scheduleSave();
+  toast(`Project saved · ${(blob.size / 1048576).toFixed(1)} MB`, 'ok');
+}
+
+function pickProject(){ $('file-project').click(); }
+
+function openProjectFile(file){
+  const go = async () => {
+    showProg('Opening project…', 10);
+    try{
+      const data = JSON.parse(await file.text());
+      const ok = await loadProjectData(data);
+      hideProg();
+      if(!ok){ toast("That file isn't a gang sheet project.", 'err'); return; }
+      meta.lastBackup = Date.now();
+      afterLayoutChange(false);
+      fitZoom();
+      toast(`Opened ${designs.length} ${plural(designs.length, 'design', 'designs')}, ${items.length} ${plural(items.length, 'transfer', 'transfers')}`, 'ok');
+    }catch(e){ hideProg(); toast("That file couldn't be opened. It may be damaged.", 'err'); }
+  };
+  if(designs.length && !meta.isSample) askConfirm('Open this project?', 'Your current sheet will be replaced. Undo can bring it back.', 'Open Project', go);
+  else go();
+}
+
+/** Turn saved design data (any version) into a live design with sizes. */
+function normalizeDesign(raw, img, src){
+  const ar = img.naturalWidth / img.naturalHeight;
+  let sizes;
+  if(Array.isArray(raw.sizes) && raw.sizes.length){
+    sizes = raw.sizes.map(s => ({sid:s.sid || uid(), pw:+s.pw, ph:+s.ph || +s.pw / ar, qty:Math.max(0, s.qty | 0)}));
+  } else {
+    const pw = +raw.pw || img.naturalWidth / 300;
+    sizes = [{sid:'s0', pw, ph:+raw.ph || pw / ar, qty:Math.max(0, raw.qty | 0)}];
+  }
+  return {id:raw.id || uid(), name:raw.name || 'Design', img, src, ar, note:raw.note || '', sample:!!raw.sample, sizes};
+}
+/** Items from older files have no size id: point them at the design's first size. */
+function normalizeItems(list){
+  return (list || []).filter(i => D(i.did)).map(i => {
+    const d = D(i.did);
+    const sid = d.sizes.some(s => s.sid === i.sid) ? i.sid : d.sizes[0].sid;
+    return {id:i.id || uid(), did:i.did, sid, x:+i.x || 0, y:+i.y || 0, rot:((+i.rot || 0) % 360 + 360) % 360, fill:!!i.fill, pinned:!!i.pinned};
+  });
+}
+function migrateSettings(st){
+  const out = {...DEFAULTS, ...st};
+  if(!out.fillKey && st && st.fillDid){ const d = D(st.fillDid); if(d) out.fillKey = keyOf(d.id, d.sizes[0].sid); }
+  delete out.fillDid;
+  return out;
+}
+
+/** Accepts v3.x files and v2.7 files (positions in screen pixels at the old preview DPI). */
+async function loadProjectData(data){
+  let ds, its, st;
+  if(data && data.version === 3 && Array.isArray(data.designs)){
+    ds = data.designs; its = data.items || []; st = data.settings || {};
+  } else if(data && data.sheet && Array.isArray(data.designs) && Array.isArray(data.items)){
+    // v2.7: each item kept its own size in px. Group them into size rows per design.
+    const pxIn = +data.sheet.dpi || 96;
+    st = {sheetW:+data.sheet.w || 22, sheetH:+data.sheet.h || 48, spacing:+data.sheet.gap || 0.25};
+    const groups = {};
+    its = data.items.map(it => {
+      const pw = +(it.w / pxIn).toFixed(2), ph = +(it.h / pxIn).toFixed(2);
+      const gk = it.did + '@' + pw;
+      if(!groups[gk]) groups[gk] = {did:it.did, sid:'s' + Object.keys(groups).length, pw, ph, qty:0};
+      groups[gk].qty++;
+      return {id:it.id || uid(), did:it.did, sid:groups[gk].sid, x:it.x / pxIn, y:it.y / pxIn,
+        rot:(Math.round(((it.rot || 0) % 360 + 360) % 360 / 90) * 90) % 360, fill:false, pinned:false};
+    });
+    ds = data.designs.map(d => {
+      const sizes = Object.values(groups).filter(g => g.did === d.id).map(g => ({sid:g.sid, pw:g.pw, ph:g.ph, qty:g.qty}));
+      return sizes.length ? {...d, sizes} : {...d, qty:d.qty || 1};
+    });
+  } else return false;
+
+  pushUndo();
+  const loaded = [];
+  for(let i = 0; i < ds.length; i++){
+    const d = ds[i];
+    setProg(10 + i / ds.length * 80, `Design ${i + 1} of ${ds.length}`);
+    if(!d.src) continue;
+    try{ loaded.push(normalizeDesign(d, await loadImg(d.src), d.src)); }catch(e){}
+  }
+  designs = loaded;
+  items = normalizeItems(its);
+  settings = {...migrateSettings({...settings, ...st}), preview:settings.preview};
+  ensureFillKey();
+  meta.isSample = designs.some(d => d.sample);
+  items.forEach(clampItem);
+  sel.clear();
+  syncInputs();
+  return true;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   AUTOSAVE: IndexedDB (images are too big for localStorage)
+   Keys: 'state' = layout + settings; 'd:<id>' = one design image each.
+   ════════════════════════════════════════════════════════════════ */
+const DB = {
+  db:null, ok:false, failed:false,
+  open(){
+    return new Promise(res => {
+      try{
+        const rq = indexedDB.open(APP_KEY, 1);
+        rq.onupgradeneeded = () => rq.result.createObjectStore('kv');
+        rq.onsuccess = () => { this.db = rq.result; this.ok = true; res(true); };
+        rq.onerror = () => res(false);
+        rq.onblocked = () => res(false);
+      }catch(e){ res(false); }
+    });
+  },
+  get(k){
+    return new Promise(res => {
+      if(!this.ok) return res(null);
+      try{ const r = this.db.transaction('kv').objectStore('kv').get(k); r.onsuccess = () => res(r.result ?? null); r.onerror = () => res(null); }
+      catch(e){ res(null); }
+    });
+  },
+  write(puts, dels){
+    return new Promise(res => {
+      if(!this.ok) return res(false);
+      try{
+        const tx = this.db.transaction('kv', 'readwrite'), st = tx.objectStore('kv');
+        puts.forEach(([k, v]) => st.put(v, k));
+        dels.forEach(k => st.delete(k));
+        tx.oncomplete = () => res(true);
+        tx.onerror = tx.onabort = () => res(false);
+      }catch(e){ res(false); }
+    });
+  }
+};
+let storedSrc = new Map(), saveTimer = null, saving = false;   // id → src last written
+
+function scheduleSave(){
+  if(!DB.ok) return;
+  setSaveStatus('Saving…');
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(persist, 500);
+}
+async function persist(){
+  if(saving){ scheduleSave(); return; }
+  saving = true;
+  const state = {v:3, minor:0, settings, meta, zoom, designs:designs.map(designMetaForSave), items};
+  const puts = [['state', state]];
+  designs.forEach(d => { if(storedSrc.get(d.id) !== d.src) puts.push(['d:' + d.id, d.src]); });
+  const live = new Set(designs.map(d => d.id));
+  const dels = [...storedSrc.keys()].filter(id => !live.has(id)).map(id => 'd:' + id);
+  const ok = await DB.write(puts, dels);
+  saving = false;
+  if(ok){
+    designs.forEach(d => storedSrc.set(d.id, d.src));
+    dels.forEach(k => storedSrc.delete(k.slice(2)));
+    DB.failed = false;
+    setSaveStatus('Autosaved in this browser');
+  } else {
+    DB.failed = true;
+    setSaveStatus('Autosave failed. Browser storage may be full', true);
+  }
+}
+async function restoreAutosave(){
+  const st = await DB.get('state');
+  if(!st || !Array.isArray(st.designs)) return false;
+  const loaded = [];
+  for(const d of st.designs){
+    const src = await DB.get('d:' + d.id);
+    if(!src) continue;
+    try{ loaded.push(normalizeDesign(d, await loadImg(src), src)); storedSrc.set(d.id, src); }catch(e){}
+  }
+  designs = loaded;
+  items = normalizeItems(st.items);
+  settings = migrateSettings(st.settings || {});
+  ensureFillKey();
+  meta = {...meta, ...(st.meta || {})};
+  if(st.zoom) zoom = st.zoom;
+  return designs.length > 0 || items.length > 0;
+}
+
+function setSaveStatus(text, off){
+  const el = $('save-status');
+  el.textContent = text;
+  el.classList.toggle('is-off', !!off);
+}
+function updateSaveBar(){
+  const m = $('save-msg');
+  if(meta.isSample){
+    m.textContent = 'This is sample data. Add your own designs, then save a project file.';
+    m.className = 'savebar__msg is-calm';
+  } else if(!meta.lastBackup){
+    m.textContent = '⚠ Not backed up yet. Save a project file. Your work lives in this browser only.';
+    m.className = 'savebar__msg is-warn';
+  } else {
+    const d = new Date(meta.lastBackup);
+    const when = d.toLocaleDateString(undefined, {month:'short', day:'numeric'}) + ' at ' + d.toLocaleTimeString(undefined, {hour:'numeric', minute:'2-digit'});
+    m.textContent = `Last backup: ${when}. Save again any time to stay current.`;
+    m.className = 'savebar__msg is-calm';
+  }
+  if(!DB.ok) setSaveStatus('Autosave is off in this browser', true);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   START OVER / CONFIRM / OVERLAYS / TOAST / PROGRESS
+   ════════════════════════════════════════════════════════════════ */
+function askStartOver(){
+  if(!designs.length){ toast('Already empty.'); return; }
+  askConfirm('Start a new sheet?', 'This clears every design and the layout. Undo can bring it back while this tab is open.', 'Start Over', () => {
+    pushUndo();
+    designs = []; items = []; sel.clear();
+    settings = {...DEFAULTS, price:settings.price, preview:settings.preview};
+    meta = {isSample:false, lastBackup:null};
+    syncInputs();
+    afterLayoutChange(false);
+    fitZoom();
+  });
+}
+
+let confirmCb = null;
+function askConfirm(title, msg, okLabel, cb){
+  $('cf-title').textContent = title; $('cf-msg').textContent = msg; $('cf-ok').textContent = okLabel;
+  confirmCb = cb; openOverlay('ov-confirm');
+}
+function confirmClose(ok){ closeOverlay('ov-confirm'); const cb = confirmCb; confirmCb = null; if(ok && cb) cb(); }
+function openOverlay(id){ $(id).classList.add('open'); }
+function closeOverlay(id){ $(id).classList.remove('open'); if(id === 'ov-crop') crop = null; }
+document.querySelectorAll('.overlay').forEach(o => o.addEventListener('pointerdown', e => { if(e.target === o && o.id !== 'ov-import') closeOverlay(o.id); }));
+
+let toastTimer = null;
+function toast(msg, type = '', actionLabel, action){
+  const t = $('toast');
+  $('toast-msg').textContent = msg;
+  const a = $('toast-action');
+  a.style.display = actionLabel ? '' : 'none';
+  a.textContent = actionLabel || '';
+  a.onclick = () => { t.classList.remove('show'); action && action(); };
+  t.className = `toast show ${type ? 'toast--' + type : ''}`;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), actionLabel ? 6000 : 3000);
+}
+function showProg(title, p){ $('prog-title').textContent = title; $('prog-sub').textContent = ''; $('prog-fill').style.width = p + '%'; $('prog').classList.add('open'); }
+function setProg(p, sub){ $('prog-fill').style.width = p + '%'; if(sub !== undefined) $('prog-sub').textContent = sub; }
+function hideProg(){ setTimeout(() => $('prog').classList.remove('open'), 250); }
+
+function dismissSmallScreen(){ $('smallscreen').classList.remove('show'); try{ sessionStorage.setItem(APP_KEY + '_small_ok', '1'); }catch(e){} }
+
+/* ════════════════════════════════════════════════════════════════
+   DRAG & DROP ANYWHERE
+   ════════════════════════════════════════════════════════════════ */
+let dragDepth = 0;
+document.addEventListener('dragenter', e => { e.preventDefault(); dragDepth++; document.querySelectorAll('.drop').forEach(d => d.classList.add('over')); });
+document.addEventListener('dragleave', () => { if(--dragDepth <= 0){ dragDepth = 0; document.querySelectorAll('.drop').forEach(d => d.classList.remove('over')); } });
+document.addEventListener('dragover', e => e.preventDefault());
+document.addEventListener('drop', e => {
+  e.preventDefault(); dragDepth = 0;
+  document.querySelectorAll('.drop').forEach(d => d.classList.remove('over'));
+  if(document.querySelector('.overlay.open')) return;
+  if(e.dataTransfer?.files?.length) handleFiles(e.dataTransfer.files);
+});
+$('file-png').addEventListener('change', e => { handleFiles(e.target.files); e.target.value = ''; });
+$('file-project').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if(f) openProjectFile(f); });
+
+/* ════════════════════════════════════════════════════════════════
+   INIT
+   ════════════════════════════════════════════════════════════════ */
+async function init(){
+  readColors();
+  bindNumber('sheet-w', 'f-sheet-w', 'sheetW', 4, 60, true);
+  bindNumber('sheet-h', 'f-sheet-h', 'sheetH', 6, 999, true);
+  bindNumber('spacing', 'f-spacing', 'spacing', 0, 2, true);
+  bindNumber('price', 'f-price', 'price', 0, 100, false);
+  $('allow-rot').addEventListener('change', e => { pushUndo(); settings.allowRotate = e.target.checked; afterLayoutChange(true); });
+  $('fill-on').addEventListener('change', e => { pushUndo(); settings.fillOn = e.target.checked; ensureFillKey(); afterLayoutChange(true); });
+  $('fill-design').addEventListener('change', e => { pushUndo(); settings.fillKey = e.target.value; if(settings.fillOn) afterLayoutChange(true); else scheduleSave(); });
+  window.addEventListener('resize', () => drawRulers());
+
+  try{ if(innerWidth < 900 && !sessionStorage.getItem(APP_KEY + '_small_ok')) $('smallscreen').classList.add('show'); }catch(e){}
+
+  await DB.open();
+  let restored = false;
+  if(DB.ok) restored = await restoreAutosave();
+  syncInputs();
+  if(restored){
+    afterLayoutChange(false);
+    requestAnimationFrame(() => { layoutCanvas(); render(); });
+    toast('Picked up where you left off', 'ok');
+  } else if(!(() => { try{ return localStorage.getItem(APP_KEY + '_seen'); }catch(e){ return null; } })()){
+    try{ localStorage.setItem(APP_KEY + '_seen', '1'); }catch(e){}
+    await loadSample();
+  } else {
+    afterLayoutChange(false);
+    fitZoom();
+  }
+  if(DB.ok && !DB.failed) setSaveStatus(restored ? 'Autosaved in this browser' : 'Autosave on');
+  updateSaveBar();
+}
+window.addEventListener('DOMContentLoaded', init);
+</script>
+<!-- MEMBER CHECK: the builder runs online, for active members only.
+     A saved copy of this page (or a lapsed membership) shows the lock screen. -->
+<div id="member-lock" style="display:none;position:fixed;inset:0;z-index:10000;background:rgba(18,20,22,.97);align-items:center;justify-content:center;padding:24px;">
+  <div style="max-width:440px;text-align:center;font-family:'DM Sans',Arial,sans-serif;color:#EDEBE6;">
+    <div style="font-family:'Oswald',Arial,sans-serif;font-weight:700;font-size:28px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:12px;">Open it from your shelf</div>
+    <p style="font-size:15px;line-height:1.6;color:#B9B6B0;margin:0 0 22px;">The gang sheet builder runs online for Insiders members. Sign in and open it from your shelf. Your layouts are still saved in this browser.</p>
+    <a href="https://www.triplethreadlabs.com/insiders/shelf/" style="display:inline-block;background:#2D7A4F;color:#fff;font-family:'Oswald',Arial,sans-serif;font-weight:600;letter-spacing:2px;text-transform:uppercase;font-size:13px;padding:13px 22px;border-radius:8px;text-decoration:none;">Go to my shelf</a>
+    <p style="font-size:13px;color:#8D8A85;margin:18px 0 0;">Not a member? <a href="https://www.triplethreadlabs.com/dtf-gang-sheet-builder/" style="color:#57C785;">Buy the builder to keep</a> or <a href="https://www.triplethreadlabs.com/insiders/" style="color:#57C785;">join Insiders</a>.</p>
+  </div>
+</div>
+<script>
+(function(){
+  var lock=document.getElementById('member-lock');
+  function show(){ lock.style.display='flex'; }
+  if(location.protocol==='file:'){ show(); return; }
+  fetch('/insiders/api/me',{credentials:'same-origin',cache:'no-store'})
+    .then(function(r){ if(r.status===401||r.status===403) show(); })
+    .catch(function(){ /* network blip: the page itself is gated server-side */ });
+})();
+</script>
+</body>
+</html>

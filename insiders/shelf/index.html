@@ -344,6 +344,7 @@
   .shelf-group,.item-card.featured{--tone:#57C785; --tone-rgb:87,199,133; --cv1:#12160F; --cv2:#1B2A20; --cv3:#25402F}
   .shelf-group[data-tone="blue"]{--tone:#6FB0F0; --tone-rgb:111,176,240; --cv1:#0E131D; --cv2:#152238; --cv3:#1E3A5E}
   .shelf-group[data-tone="amber"]{--tone:#E8B05C; --tone-rgb:232,176,92; --cv1:#17120B; --cv2:#2A1F12; --cv3:#47331A}
+  .shelf-group[data-tone="cyan"]{--tone:#5CC8D6; --tone-rgb:92,200,214; --cv1:#0C1517; --cv2:#12272B; --cv3:#1A4047}
   .shelf-group[data-tone="violet"]{--tone:#B096EA; --tone-rgb:176,150,234; --cv1:#13101B; --cv2:#211A33; --cv3:#352951}
   .shelf-group h2{color:#fff}
   .shelf-group h2::before{content:""; width:10px; height:10px; border-radius:3px; background:var(--tone); box-shadow:0 0 10px rgba(var(--tone-rgb),.6); flex:none}
@@ -454,6 +455,7 @@
     border:1px solid rgba(224,180,92,.45);
   }
   .pub-note{font-size:12.5px; color:var(--ink-3); margin:0}
+  .tag-new{background:rgba(var(--tone-rgb),.14); color:var(--tone); border:1px solid rgba(var(--tone-rgb),.5)}
 
   /* In the works */
   .works{
@@ -733,7 +735,7 @@
   <section class="view active" id="view-shelf" role="tabpanel" aria-labelledby="tab-shelf">
     <div class="welcome">
       <h1>Welcome back</h1>
-      <p class="welcome-sub">Your shop's resource shelf. Practical templates, tools, and walkthroughs, with new additions shaped by member requests.</p>
+      <p class="welcome-sub">Tools and templates that keep more money in your shop, for embroidery and DTF. New ones land as members ask for them.</p>
     </div>
 
     <article class="item-card featured" id="card-breakdown" data-type="Walkthrough" data-search="worked 12 piece job breakdown pricing numbers jerseys name number personalized">
@@ -749,7 +751,7 @@
       <div class="card-body">
         <div class="card-cat">Recently added &middot; Pricing &amp; Profit</div>
         <h3>12-piece job, all numbers</h3>
-        <p class="feat-line">See exactly how a 12-piece personalized jersey order makes its money, name and number on every piece, from blanks to final price.</p>
+        <p class="feat-line">See exactly where $485 goes on a real 12-piece jersey order, name and number on every piece, from blanks to final price.</p>
         <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes one illustrative 12-piece order priced line by line, with the method explained</p>
         <div class="card-foot"><a class="btn btn-green" href="/insiders/job-breakdown/">Open walkthrough</a></div>
         <div class="feat-meta">December 2026 &middot; Walkthrough &middot; From a member request</div>
@@ -775,6 +777,7 @@
         <button class="chip" type="button" data-filter="Guide" aria-pressed="false">Guides</button>
         <button class="chip" type="button" data-filter="Walkthrough" aria-pressed="false">Walkthroughs</button>
         <button class="chip" type="button" data-filter="Worksheet" aria-pressed="false">Worksheets</button>
+        <button class="chip" type="button" data-filter="Tool" aria-pressed="false">Tools</button>
       </div>
     </div>
 
@@ -796,7 +799,7 @@
             <div class="card-body">
               <div class="card-cat">Pricing &amp; Profit</div>
               <h3>Small order profit check</h3>
-              <p class="line">Check a finished order against what it actually cost, and see what is left.</p>
+              <p class="line">Know if a job actually made money, in about 60 seconds.</p>
               <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the profit check calculator and a downloadable spreadsheet</p>
               <div class="card-foot"><a class="btn btn-outline" href="/insiders/profit-check/">Open the calculator</a></div>
             </div>
@@ -858,7 +861,7 @@
             <div class="card-body">
               <div class="card-cat">Customers &amp; Payments</div>
               <h3>Customer approval messages</h3>
-              <p class="line">Get the customer's yes in writing before the job starts.</p>
+              <p class="line">Never redo a job because "that's not what I approved."</p>
               <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the complete order approval message and five follow-ups, ready to copy</p>
               <div class="card-foot"><a class="btn btn-outline" href="/insiders/approval-templates/">Open the messages</a></div>
             </div>
@@ -875,7 +878,7 @@
             <div class="card-body">
               <div class="card-cat">Customers &amp; Payments</div>
               <h3>Customer-supplied garment policy</h3>
-              <p class="line">Set the rules in writing before a customer's own garment goes under the needle.</p>
+              <p class="line">Stop eating the cost when a customer's own jacket gets ruined.</p>
               <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes a fill-in policy page that prints clean, ready to sign</p>
               <div class="card-foot"><a class="btn btn-outline" href="/insiders/garment-policy/">Open the policy builder</a></div>
             </div>
@@ -893,7 +896,7 @@
             <div class="card-body">
               <div class="card-cat">Customers &amp; Payments</div>
               <h3>Rush request playbook</h3>
-              <p class="line">Say yes to rush jobs without giving the rush fee away.</p>
+              <p class="line">Get paid extra for rush work instead of losing sleep over it.</p>
               <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the quick decision, the rush fee calculator, the acceptance checklist, and copyable replies</p>
               <div class="card-foot"><a class="btn btn-outline" href="/insiders/rush/">Open the playbook</a></div>
             </div>
@@ -921,7 +924,7 @@
       </div>
 
       <div class="shelf-group" data-group data-tone="amber">
-        <h2>Production &amp; Troubleshooting</h2>
+        <h2>Embroidery Production &amp; Troubleshooting</h2>
         <div class="card-grid">
           <article class="item-card" data-type="Guide" data-search="needle guide needles fabric reference">
             <div class="cover-art">
@@ -934,7 +937,7 @@
               </svg>
             </div>
             <div class="card-body">
-              <div class="card-top"><span class="card-cat">Production &amp; Troubleshooting</span><span class="tag tag-public">Free public guide</span></div>
+              <div class="card-top"><span class="card-cat">Embroidery Production</span><span class="tag tag-public">Free public guide</span></div>
               <h3>The needle guide</h3>
               <p class="line">Match the needle to the fabric on the first try.</p>
               <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the fabric to needle chart</p>
@@ -952,7 +955,7 @@
               </svg>
             </div>
             <div class="card-body">
-              <div class="card-top"><span class="card-cat">Production &amp; Troubleshooting</span><span class="tag tag-public">Free public guide</span></div>
+              <div class="card-top"><span class="card-cat">Embroidery Production</span><span class="tag tag-public">Free public guide</span></div>
               <h3>The stabilizer guide</h3>
               <p class="line">Pick the right backing in seconds instead of guessing.</p>
               <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the 5 second stabilizer picker</p>
@@ -971,11 +974,55 @@
               </svg>
             </div>
             <div class="card-body">
-              <div class="card-cat">Production &amp; Troubleshooting</div>
+              <div class="card-cat">Embroidery Production</div>
               <h3>Thread break check order</h3>
               <p class="line">Work through breaks in the order that fixes them fastest.</p>
               <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the check in order fix list</p>
               <div class="card-foot"><button class="btn btn-outline" type="button" disabled>Coming soon</button></div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="shelf-group" data-group data-tone="cyan">
+        <h2>DTF</h2>
+        <div class="card-grid">
+          <article class="item-card" data-type="Tool" data-search="dtf gang sheet builder layout arrange transfers png export film supplier">
+            <div class="cover-art">
+              <div class="cover-head">No wasted <span class="circled">film</span></div>
+              <svg viewBox="0 0 120 96" fill="none" stroke="#EAF6EF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="30" y="6" width="60" height="84" rx="4"/>
+                <rect x="38" y="14" width="20" height="18" rx="2" stroke="#57C785"/>
+                <rect x="62" y="14" width="20" height="18" rx="2"/>
+                <rect x="38" y="36" width="44" height="20" rx="2" stroke="#57C785"/>
+                <rect x="38" y="60" width="13" height="22" rx="2"/>
+                <rect x="55" y="60" width="27" height="22" rx="2" stroke="#57C785"/>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span class="card-cat">DTF</span><span class="tag tag-new">New</span></div>
+              <h3>Gang sheet builder</h3>
+              <p class="line">No wasted film. Drop in your designs, auto-arrange, and export a print-ready PNG for any supplier.</p>
+              <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>The full $34.99 builder, included while you are a member. Best on a laptop or desktop.</p>
+              <div class="card-foot"><a class="btn btn-outline" href="/insiders/gang-sheet-builder/">Open the builder</a></div>
+            </div>
+          </article>
+          <article class="item-card" data-type="Tool" data-search="dtf pricing calculator transfer cost price per shirt quote">
+            <div class="cover-art">
+              <div class="cover-head">Price a <span class="circled">transfer</span> job right</div>
+              <svg viewBox="0 0 120 96" fill="none" stroke="#EAF6EF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M40 14 L28 22 L18 40 L30 46 L34 38 L34 84 L86 84 L86 38 L90 46 L102 40 L92 22 L80 14 C76 22 44 22 40 14 Z"/>
+                <rect x="46" y="40" width="28" height="26" rx="3" stroke="#57C785"/>
+                <path d="M54 53h12" stroke="#57C785"/>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span class="card-cat">DTF</span><span class="tag tag-public">Free public tool</span></div>
+              <h3>DTF pricing calculator</h3>
+              <p class="line">What a DTF job costs you and what to charge for it.</p>
+              <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes per-piece cost and price</p>
+              <p class="pub-note">Also available free on triplethreadlabs.com.</p>
+              <div class="card-foot"><a class="btn btn-ghost" href="/dtf-pricing-calculator/">Open calculator</a></div>
             </div>
           </article>
         </div>
@@ -1099,7 +1146,8 @@
               <select id="req-job" name="job">
                 <option>Pricing &amp; Profit</option>
                 <option>Customers &amp; Payments</option>
-                <option>Production &amp; Troubleshooting</option>
+                <option>Embroidery production</option>
+                <option>DTF</option>
                 <option>Running Your Shop</option>
                 <option>Other</option>
               </select>
