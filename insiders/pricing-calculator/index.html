@@ -19,6 +19,7 @@
   #form .grid-2 .field{margin-bottom:0}
   @media (max-width:560px){#form .grid-2{gap:16px 14px}}
   .input.is-needed{border-color:var(--amber); box-shadow:0 0 0 3px rgba(224,180,92,.18)}
+  .field__needed{margin-top:6px;font-size:13.5px;font-weight:700;color:var(--amber)}
 </style>
 <link rel="stylesheet" href="/insiders/assets/site-header.css">
 </head>
@@ -139,6 +140,7 @@
           <div class="field">
             <label class="field__label" for="target">Profit target</label>
             <div class="input"><input type="text" inputmode="decimal" id="target" autocomplete="off"><span class="input__suf">% of price</span></div>
+            <div class="field__needed" id="target-needed" hidden>Needed to see your price</div>
           </div>
           <div class="field">
             <label class="field__label" for="fees">Selling fees</label>
@@ -231,9 +233,11 @@
 
     var targetOk = target !== null && target >= 0 && target < 100;
     var feesOk = fees >= 0 && fees < 100;
-    var ready = pieces !== null && pieces >= 1 && targetOk && feesOk;
+    var piecesOk = pieces !== null && pieces >= 1;
+    var ready = piecesOk && targetOk && feesOk;
+    var preview = piecesOk && target === null && feesOk;
     $('#r-empty').hidden = ready;
-    $('#r-body').hidden = !ready;
+    $('#r-body').hidden = !(ready || preview);
 
     // Say exactly which field is holding the price back.
     var missing = [];
@@ -243,11 +247,14 @@
     if (pieces !== null && pieces < 1) msg = 'Pieces has to be at least 1.';
     else if (target !== null && !targetOk) msg = 'The profit target has to be between 0% and 99% of the price.';
     else if (!feesOk) msg = 'Selling fees have to be under 100%.';
+    else if (preview) msg = 'Your costs are in. Add your profit target to see the price.';
     else if (missing.length) msg = 'Add ' + missing.join(' and ') + ' to see the price.';
     $('#r-empty').textContent = msg;
     $('#pieces').closest('.input').classList.toggle('is-needed', pieces === null && target !== null);
     $('#target').closest('.input').classList.toggle('is-needed', target === null && pieces !== null);
-    if (!ready) {
+    $('#target-needed').hidden = !(target === null && piecesOk);
+
+    if (!ready && !preview) {
       $('#r-big').textContent = '—'; $('#r-sub').textContent = '';
       peek(missing.length === 2 ? 'Add pieces and target' : pieces === null ? 'Add pieces' : target === null ? 'Add profit target' : 'Check your numbers');
       return;
@@ -274,6 +281,38 @@
     var overhead = subtotal * (overheadPct / 100);
     var cost = subtotal + overhead;
 
+    var notes = [];
+    if (stitches > 0 && speed <= 0) notes.push(['warn', 'Add your machine speed so the run time is counted in your labor.']);
+    if (stitches > 0 && num('thread') === null) notes.push(['warn', 'Add your thread cost per 1,000 stitches so the thread is counted.']);
+    if (minEach > 0 && num('labor') === null) notes.push(['warn', 'Add your labor rate. Right now your time on this job is counted at $0.']);
+    if (cost === 0) notes.push(['info', 'No costs entered yet, so the price is $0.00.']);
+    $('#r-notes').innerHTML = notes.map(function (n) { return '<div class="notice notice--' + n[0] + '">' + n[1] + '</div>'; }).join('');
+
+    var costLines = '';
+    costLines += row('Garments (' + fmtInt(pieces) + ' &times; ' + money(garmentEach) + ')', garments);
+    costLines += row('Thread (' + fmtInt(stitches) + ' stitches at ' + money(threadRate) + ' per 1,000, &times; ' + fmtInt(pieces) + ')', threadJob);
+    costLines += row('Stabilizer and supplies (' + fmtInt(pieces) + ' &times; ' + money(supplies) + ')', suppliesJob);
+    costLines += row('Labor (' + fmtMin(runMin) + ' run + ' + fmtMin(handling) + ' handling, &times; ' + fmtInt(pieces) + ', at ' + money(laborRate) + '/hr)', laborJob);
+    costLines += row('Digitizing', digitizing);
+    costLines += row('Other job costs', other);
+    costLines += row('Overhead (' + pctText(overheadPct) + ')', overhead);
+    costLines += row('True cost', cost, 'is-total');
+
+    $('#s-cost').textContent = money(cost / pieces);
+    $('#s-time').textContent = fmtMin(minEach * pieces);
+    $('#s-time-s').textContent = minEach > 0 ? fmtMin(minEach) + ' per piece' : '';
+
+    // Only the profit target is missing: show the costs live, hold the price.
+    if (!ready) {
+      $('#r-big').textContent = '—'; $('#r-sub').textContent = '';
+      $('#s-profit').textContent = '—';
+      $('#s-margin').textContent = '—';
+      $('#s-margin-s').textContent = '';
+      $('#r-lines').innerHTML = costLines;
+      peek('Add profit target');
+      return;
+    }
+
     // Margin on the price, then rush on top, then gross up so fees come out of the sale, not your margin.
     var beforeRush = cost / (1 - target / 100);
     var profit = beforeRush - cost;
@@ -292,29 +331,11 @@
     $('#r-sub').textContent = 'Job total ' + money(total) + ' for ' + fmtInt(pieces) + (pieces === 1 ? ' piece' : ' pieces');
     peek(money(each));
 
-    $('#s-cost').textContent = money(cost / pieces);
     $('#s-profit').textContent = money(kept / pieces);
-    $('#s-time').textContent = fmtMin(minEach * pieces);
-    $('#s-time-s').textContent = minEach > 0 ? fmtMin(minEach) + ' per piece' : '';
     $('#s-margin').textContent = money(kept);
     $('#s-margin-s').textContent = total > 0 ? Math.round((kept / total) * 1000) / 10 + '% of the job total, after fees' : '';
 
-    var notes = [];
-    if (stitches > 0 && speed <= 0) notes.push(['warn', 'Add your machine speed so the run time is counted in your labor.']);
-    if (stitches > 0 && num('thread') === null) notes.push(['warn', 'Add your thread cost per 1,000 stitches so the thread is counted.']);
-    if (minEach > 0 && num('labor') === null) notes.push(['warn', 'Add your labor rate. Right now your time on this job is counted at $0.']);
-    if (cost === 0) notes.push(['info', 'No costs entered yet, so the price is $0.00.']);
-    $('#r-notes').innerHTML = notes.map(function (n) { return '<div class="notice notice--' + n[0] + '">' + n[1] + '</div>'; }).join('');
-
-    var html = '';
-    html += row('Garments (' + fmtInt(pieces) + ' &times; ' + money(garmentEach) + ')', garments);
-    html += row('Thread (' + fmtInt(stitches) + ' stitches at ' + money(threadRate) + ' per 1,000, &times; ' + fmtInt(pieces) + ')', threadJob);
-    html += row('Stabilizer and supplies (' + fmtInt(pieces) + ' &times; ' + money(supplies) + ')', suppliesJob);
-    html += row('Labor (' + fmtMin(runMin) + ' run + ' + fmtMin(handling) + ' handling, &times; ' + fmtInt(pieces) + ', at ' + money(laborRate) + '/hr)', laborJob);
-    html += row('Digitizing', digitizing);
-    html += row('Other job costs', other);
-    html += row('Overhead (' + pctText(overheadPct) + ')', overhead);
-    html += row('True cost', cost, 'is-total');
+    var html = costLines;
     html += row('Profit at ' + pctText(target) + ' of the price', profit);
     if (rushOn) html += row(rushUnit === 'flat' ? 'Rush fee (for the job)' : 'Rush fee (' + pctText(val('rush-fee')) + ' of the price)', rushFee);
     html += row('Selling fees (' + pctText(fees) + ' of the sale)', feeAmt);
