@@ -21,6 +21,10 @@
   --amber-soft:rgba(224,180,92,.12);
   --red:#E57367;
   --red-soft:rgba(229,115,103,.12);
+  /* paper: near-white reading surface for long text and key results */
+  --paper:#FAFAF8; --paper-line:#E6E6E2; --paper-2:#FFFFFF;
+  --paper-ink:#1E2023; --paper-ink-2:#3E4246; --paper-ink-3:#6A6D70;
+  --paper-green:#2D7A4F; --paper-amber:#93610F;
   /* cost category colors for stacked bars, distinct from status colors */
   --c1:#6C8EBF; --c2:#9B7FC4; --c3:#C98A5B; --c4:#5FA8A8; --c5:#B9B36A; --c6:#8C9096;
   --radius:16px;
@@ -299,3 +303,75 @@ table.data tr:hover td{background:var(--surface-2)}
 .crumb{display:inline-flex;align-items:center;gap:6px;min-height:40px;margin:-8px 0 12px;color:var(--ink-2);font-size:14px;font-weight:700;text-decoration:none}
 .crumb:hover{color:var(--ink)}
 .crumb svg{width:16px;height:16px}
+
+/* Result card on paper: the answer is the brightest thing on the screen */
+body .result{background:var(--paper);border:1px solid var(--paper-line);border-top:4px solid var(--green-mid);color:var(--paper-ink);box-shadow:var(--shadow)}
+body .result.is-warn{background:var(--paper);border-color:var(--paper-line);border-top-color:var(--amber)}
+body .result.is-bad{background:var(--paper);border-color:var(--paper-line);border-top-color:var(--red)}
+body .result__label{color:var(--paper-ink-3)}
+body .result__big{color:var(--paper-ink)}
+body .result__big small,body .result__empty{color:var(--paper-ink-3)}
+body .result__sub{color:var(--paper-ink-2)}
+body .result .stats{background:var(--paper-line);border-color:var(--paper-line)}
+body .result .stat{background:var(--paper-2)}
+body .result .stat__k,body .result .stat__s{color:var(--paper-ink-3)}
+body .result .stat__v{color:var(--paper-ink)}
+body .result .stat__v.is-good{color:var(--paper-green)} body .result .stat__v.is-warn{color:var(--paper-amber)} body .result .stat__v.is-bad{color:#B3392D}
+body .result .lines__row{border-bottom-color:var(--paper-line)}
+body .result .lines__row span:first-child{color:var(--paper-ink-2)}
+body .result .lines__row.is-total{border-top-color:#D3D3CE}
+body .result .lines__row.is-total span:first-child{color:var(--paper-ink)}
+
+body .result .notice--warn{background:#FBF3E2;border-color:#EBD3A0;color:#6B4A0E}
+body .result .notice--good{background:#EAF5EE;border-color:#BFE0CB;color:#1F5C3A}
+body .result .notice--info{background:var(--paper-2);border-color:var(--paper-line);color:var(--paper-ink-2)}
+body .result .notice--bad{background:#FBEAE8;border-color:#EDC0BA;color:#8A2C22}
+body .result .badge--good{background:#EAF5EE;color:var(--paper-green);border-color:#BFE0CB}
+body .result .badge--warn{background:#FBF3E2;color:var(--paper-amber);border-color:#EBD3A0}
+body .result .badge--bad{background:#FBEAE8;color:#B3392D;border-color:#EDC0BA}
+body .result .badge--muted{background:var(--paper-2);color:var(--paper-ink-3);border-color:var(--paper-line)}
+body .result .stackbar{background:#ECECE8}
+body .result .legend{color:var(--paper-ink-2)}
+
+/* Guides on paper: the "In plain terms" explainers and the glossary */
+body .learn{background:var(--paper);border-color:var(--paper-line);color:var(--paper-ink)}
+body .learn summary{color:var(--paper-green)}
+body .learn__body{color:var(--paper-ink-2)}
+body .learn__body strong{color:var(--paper-ink)}
+body .learn__body h4{color:var(--paper-ink-3)}
+body .learn__body a{color:var(--paper-green)}
+body .learn .costs{background:var(--paper-2);border-color:var(--paper-line);border-left-color:var(--paper-amber)}
+body .learn .costs>strong{color:var(--paper-amber)}
+body .learn .cost-row{border-bottom-color:var(--paper-line)}
+body .learn .cost-row span:last-child{color:var(--paper-ink)}
+body .learn .costs p{color:var(--paper-ink-3)}
+body .learn .builder{background:var(--paper-2);border-color:var(--paper-line)}
+body .learn .builder strong{color:var(--paper-ink)}
+body .learn .builder .b-price{color:var(--paper-green)}
+body .learn .builder p{color:var(--paper-ink-3)}
+body .glossary{background:var(--paper);border:1px solid var(--paper-line);border-radius:12px;padding:16px 18px}
+body .glossary dt{color:var(--paper-ink)}
+body .glossary dd{color:var(--paper-ink-2)}
+body .glossary a{color:var(--paper-green)}
+
+/* Messages to copy and send, on paper */
+body .msg{background:var(--paper);border-color:var(--paper-line);color:var(--paper-ink)}
+body .msg mark{color:var(--paper-green);font-weight:600}
+body .msg .blank{background:#FBF3E2;color:var(--paper-amber)}
+
+/* Pieces some tools put inside their result card */
+body .result details.helper{background:var(--paper-2);border-color:var(--paper-line)}
+body .result details.helper>summary{color:var(--paper-green)}
+body .result .lines__row span:last-child{color:var(--paper-ink)}
+body .result .summary-row{border-bottom-color:var(--paper-line)}
+body .result .summary-row span:first-child{color:var(--paper-ink-2)}
+body .result .status-dot{color:var(--paper-ink)}
+body .result .status-dot.is-good{color:var(--paper-green)} body .result .status-dot.is-good::before{background:var(--paper-green)}
+body .result .status-dot.is-warn{color:var(--paper-amber)} body .result .status-dot.is-warn::before{background:var(--paper-amber)}
+body .result .yield__v--green{color:var(--paper-green)}
+body .result .lines__row.is-missing span:last-child{color:var(--paper-amber)}
+body .result .divider{border-color:var(--paper-line);background:var(--paper-line)}
+body .result .field__label{color:var(--paper-ink)}
+body .result .input{background:var(--paper-2);border-color:#D3D3CE}
+body .result .input input{color:var(--paper-ink)}
+body .result .input input::placeholder{color:#8F9295}
