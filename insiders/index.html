@@ -451,33 +451,7 @@
   .guarantee p strong{color:#fff}
   .guarantee p a{color:#8FE0B0}
 
-  /* Hero actions: join stays dominant, preview link is secondary */
-  .hero-actions{display:flex; flex-wrap:wrap; align-items:center; gap:12px 22px}
-  .see-how{
-    display:inline-flex; align-items:center; gap:8px; min-height:44px;
-    color:#fff; font-weight:600; font-size:15.5px; text-decoration:underline;
-    text-decoration-color:rgba(255,255,255,.45); text-underline-offset:4px;
-  }
-  .see-how:hover{text-decoration-color:#fff}
-  .see-how svg{width:16px; height:16px}
-  html{scroll-behavior:smooth}
-  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
-
-  /* Product preview */
-  .how{scroll-margin-top:24px}
-  .how-grid{display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:16px; align-items:start}
-  @media (max-width:820px){ .how-grid{grid-template-columns:minmax(0,1fr)} }
-  .shot{margin:0; background:var(--surface); border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:var(--shadow)}
-  .shot img{display:block; width:100%; height:auto; background:#1D1F22}
-  .shot figcaption{padding:12px 16px 14px; border-top:1px solid var(--line)}
-  .shot figcaption strong{display:block; color:#fff; font-size:15px}
-  .shot figcaption span{display:block; color:var(--ink-3); font-size:13.5px; margin-top:2px}
-  .shot figcaption span.ex-tag{
-    display:inline-block; margin-left:8px; padding:1px 8px; border-radius:999px; vertical-align:2px;
-    font-size:10.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
-    color:var(--amber); border:1px solid rgba(224,180,92,.5); margin-top:0;
-  }
-  .shot figcaption span.ex-note{color:var(--ink-2); margin-top:6px; font-size:13px}
+  /* Phones: let tiles grow so their previews are not clipped */
   @media (max-width:560px){ .tile{aspect-ratio:auto; min-height:200px} }
 
   /* Proof line */
@@ -697,10 +671,7 @@
     <p class="tagline">Stop losing money on jobs you thought were good.</p>
     <p class="body-copy">Practical tools for pricing jobs, checking profit, and handling customer requests, with templates and messages ready to use on your next order. For embroidery and DTF shops. Open them in your browser and get to work.</p>
     <div class="hero-join">
-      <div class="hero-actions">
-        <a class="btn btn-light btn-big" href="https://payhip.com/order?link=58Ek4&pricing_plan=lKzy2aa5BX">Join Insiders, $12/month</a>
-        <a class="see-how" href="#how-it-works">See how it works<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-      </div>
+      <a class="btn btn-light btn-big" href="https://payhip.com/order?link=58Ek4&pricing_plan=lKzy2aa5BX">Join Insiders, $12/month</a>
       <p class="under">Includes the full DTF gang sheet builder, a $34.99 tool on its own.</p>
       <p class="checkout-note" data-checkout-note role="status">Joining takes you to checkout. Your shelf link is waiting inside as soon as you are in.</p>
     </div>
@@ -708,32 +679,6 @@
 
   <p class="proof-line"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>Triple Thread Labs tools on Etsy: 465 sold &middot; 5.0 stars from 39 reviews</span></p>
 
-
-  <!-- ============ HOW IT WORKS: real screenshots, sample data ============ -->
-  <section class="how" id="how-it-works" aria-label="How it works">
-    <div class="section-head">
-      <h2>See how it works</h2>
-      <p>Real screens from the member shelf, filled with the sample orders that load when you first open each tool.</p>
-    </div>
-    <div class="how-grid">
-      <figure class="shot">
-        <picture>
-          <source media="(max-width:600px)" srcset="/insiders/assets/preview/profit-check-sample-mobile.webp" width="700" height="1185">
-          <img src="/insiders/assets/preview/profit-check-sample.webp" width="1200" height="680" loading="lazy" decoding="async"
-             alt="The profit check with a sample order of 6 hoodies: customer paid $180, garments $42, supplies $6.50. Result: $16.05 left after costs and pay, 8.9% margin, flagged under a 20% target.">
-        </picture>
-        <figcaption><strong>Profit check, finished<span class="ex-tag">Example data</span></strong><span>Enter what an order paid and cost. See what was left, your real hourly pay, and whether it hit your target.</span><span class="ex-note">Sample order: 6 hoodies, customer paid $180. Garments $42, supplies $6.50, digitizing $25, other costs $5.20, 95 minutes hands-on at $45 an hour, $14 overhead, 20% target.</span></figcaption>
-      </figure>
-      <figure class="shot">
-        <picture>
-          <source media="(max-width:600px)" srcset="/insiders/assets/preview/approval-message-sample-mobile.webp" width="700" height="1371">
-          <img src="/insiders/assets/preview/approval-message-sample.webp" width="800" height="772" loading="lazy" decoding="async"
-             alt="A complete order approval message for a sample order of 12 jerseys, with spelling, size, placement, thread color, quantity and total filled in, and a Copy message button.">
-        </picture>
-        <figcaption><strong>Approval message, ready to send<span class="ex-tag">Example data</span></strong><span>Fill in the order once. The message writes itself for text or email.</span></figcaption>
-      </figure>
-    </div>
-  </section>
 
   <!-- ============ ON THE SHELF ============ -->
   <div class="section-head">
