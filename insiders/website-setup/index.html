@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<title>Website Setup | Triple Thread Insiders</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/insiders/assets/member.css">
+<style>
+  .ws-progress{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+  .ws-progress .progress{flex:1}
+  .ws-progress strong{font-family:var(--font-head);font-size:1.6rem;font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
+  .ws-progress span{color:var(--ink-3);font-size:13.5px}
+  .sec-count{margin-left:auto;font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+  .sec-count.is-done{color:var(--green-bright);font-weight:700}
+  .panel__intro{color:var(--ink-3);font-size:14px;margin:-4px 0 6px}
+  .checklist small a{color:var(--green-bright)}
+  .copy-tabs{margin-bottom:12px}
+  .gbp-count.is-warn{color:var(--amber)}
+  #form .grid-2{margin-bottom:16px}
+  #form .grid-2 .field{margin-bottom:0}
+  @media (max-width:560px){#form .grid-2{gap:16px 14px}}
+</style>
+<link rel="stylesheet" href="/insiders/assets/site-header.css">
+</head>
+<body data-tone="blue">
+<header class="ttl-header">
+  <a href="/" class="ttl-logo" aria-label="Triple Thread Labs home"><span class="ttl-logo__mark" aria-hidden="true"><span></span><span></span><span></span></span><span class="ttl-logo__text"><span class="ttl-logo__triple">Triple</span><span class="ttl-logo__word"><span class="ttl-logo__thread">thread</span><span class="ttl-logo__labs">labs</span><span class="ttl-logo__dot">.</span></span></span></a>
+  <a class="ttl-tag" href="/insiders/shelf/">Insiders</a>
+  <nav class="ttl-nav" aria-label="Primary">
+    <a class="ttl-nav__item" href="/tools/">Tools</a>
+    <a class="ttl-nav__item" href="/guides/">Guides</a>
+    <a class="ttl-nav__item" href="/embroidery-pricing-calculator/">Embroidery calc</a>
+    <a class="ttl-nav__item" href="/dtf-pricing-calculator/">DTF calc</a>
+    <a class="ttl-nav__item" href="/about/">About</a>
+    <a class="ttl-nav__item is-current" href="/insiders/shelf/" aria-current="page">Insiders</a>
+    <a class="ttl-cta" href="/insiders/shelf/">My shelf</a>
+  </nav>
+  <button class="ttl-toggle" id="ttlToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="ttlOverlay"><span></span><span></span><span></span></button>
+</header>
+<div class="ttl-overlay" id="ttlOverlay">
+  <button class="ttl-overlay__close" id="ttlClose" type="button" aria-label="Close menu">&times;</button>
+  <a href="/tools/">Tools</a>
+  <a href="/guides/">Guides</a>
+  <a href="/embroidery-pricing-calculator/">Free embroidery calculator</a>
+  <a href="/dtf-pricing-calculator/">Free DTF calculator</a>
+  <a href="/about/">About</a>
+  <a href="/insiders/shelf/">Insiders</a>
+  <a class="ttl-overlay__member" href="/insiders/shelf/">My shelf</a>
+</div>
+
+<main class="page">
+  <a class="crumb no-print" href="/insiders/shelf/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back to the shelf</a>
+  <section class="hero">
+    <div class="hero__text">
+      <div class="eyebrow">Running Your Shop &middot; Member tool</div>
+      <h1>Website Setup</h1>
+      <p class="hero__lede">The pages and details a shop site needs to bring in orders. Work down the checklist, and fill in your shop details once to get ready-to-paste text for your homepage, about page, how-to-order page and Google profile.</p>
+      <div class="saved-note">Your progress and shop details save on this device</div>
+    </div>
+    <div class="hero__actions no-print">
+      <button class="btn btn--ghost" type="button" id="btn-reset">Start over</button>
+    </div>
+  </section>
+
+  <div class="layout layout--wide-aside">
+    <div class="stack" id="form">
+      <section class="panel">
+        <div class="panel__head"><span class="step">1</span><h2>Your shop</h2></div>
+        <p class="panel__intro">Used to write your page text. Leave anything blank and it shows as a gap to fill in.</p>
+        <div class="grid-2">
+          <div class="field">
+            <label class="field__label" for="shop">Shop name</label>
+            <div class="input"><input type="text" id="shop" data-save placeholder="Northside Stitch Co." autocomplete="organization"></div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="owner">Your first name</label>
+            <div class="input"><input type="text" id="owner" data-save placeholder="Dana" autocomplete="given-name"></div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label class="field__label" for="area">City or area you serve</label>
+            <div class="input"><input type="text" id="area" data-save placeholder="Raleigh and the Triangle"></div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="contact">Best way to reach you</label>
+            <div class="input"><input type="text" id="contact" data-save placeholder="hello@northsidestitch.com"></div>
+          </div>
+        </div>
+        <div class="field">
+          <span class="field__label" id="svc-label">What you offer</span>
+          <div class="seg" id="services" aria-labelledby="svc-label" data-value="emb"><button type="button" data-v="emb">Embroidery</button><button type="button" data-v="dtf">DTF printing</button><button type="button" data-v="both">Both</button></div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label class="field__label" for="minimum">Order minimum <span class="opt">optional</span></label>
+            <div class="input"><input type="text" inputmode="numeric" id="minimum" data-save placeholder="6"><span class="input__suf">pieces</span></div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="deposit">Deposit <span class="opt">optional</span></label>
+            <div class="input"><input type="text" inputmode="numeric" id="deposit" data-save placeholder="50"><span class="input__suf">%</span></div>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field__label" for="turnaround">Usual turnaround after proof approval</label>
+          <div class="input"><input type="text" id="turnaround" data-save placeholder="7 to 10 business days"></div>
+        </div>
+      </section>
+
+      <div id="sections"></div>
+    </div>
+
+    <aside class="aside-sticky">
+      <section class="panel" id="progress-panel">
+        <div class="ws-progress"><strong id="p-num">0%</strong><div class="progress"><span id="p-bar" style="width:0"></span></div></div>
+        <span class="field__hint" id="p-text" style="display:block;margin:0 0 16px"></span>
+        <div class="tabs copy-tabs" role="tablist" id="copy-tabs">
+          <button role="tab" type="button" aria-selected="true" data-t="home">Homepage</button>
+          <button role="tab" type="button" aria-selected="false" data-t="about">About</button>
+          <button role="tab" type="button" aria-selected="false" data-t="order">How to order</button>
+          <button role="tab" type="button" aria-selected="false" data-t="gbp">Google profile</button>
+        </div>
+        <div class="msg" id="copy-text" aria-live="polite"></div>
+        <div class="msg__meta">
+          <button class="btn btn--primary" type="button" id="copy-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Copy text</button>
+          <span class="count" id="copy-count"></span>
+        </div>
+        <div class="notice notice--info" id="copy-note"></div>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<footer class="tt-foot">
+  <span>Website Setup &middot; Triple Thread Insiders</span>
+  <a href="/insiders/shelf/">Back to the shelf</a>
+</footer>
+
+<script src="/insiders/assets/member.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = TT.$, $$ = TT.$$, esc = TT.esc;
+  var saved = TT.store('website-setup:v1');
+  var peek = TT.peek('Setup progress', '#progress-panel', 'Page text');
+
+  // The checklist. Each item: [id, text, detail]. Detail may hold a link to another member tool.
+  var SECTIONS = [
+    { title: 'The basics', items: [
+      ['b1', 'Pick a website builder you can update yourself', 'Shopify, Square Online, Wix and Squarespace all work for a shop site. Choose the one you will actually log into, so prices and photos stay current.'],
+      ['b2', 'Use your own domain name', 'yourshop.com looks more established than a free builder address, and it stays yours if you ever switch builders.'],
+      ['b3', 'Get an email address on that domain', 'hello@yourshop.com on quotes and invoices reads as a real business.'],
+      ['b4', 'Put your contact details and service area at the top', 'A customer should know where you are and how to reach you without scrolling.'],
+      ['b5', 'Check every page on your phone', 'A lot of customers find a local shop from their phone. If a page is hard to read there, fix it before anything else.']
+    ]},
+    { title: 'The pages', items: [
+      ['p1', 'Homepage that says what, who and where in one look', 'What you make, who it is for, the area you serve, and one button: Get a quote. The Homepage text in this tool gives you a start.'],
+      ['p2', 'Services page', 'List what you do and what you put it on: polos, caps, jackets, bags, team jerseys. Note the items you will not take.'],
+      ['p3', 'Gallery of your own work', 'Real photos of finished pieces. Group them by type so a team coach or a business owner sees their kind of job fast.'],
+      ['p4', 'How to order page', 'The steps from quote to pickup, your minimum, turnaround, deposit and proof approval. The How to order text in this tool covers it.'],
+      ['p5', 'About page', 'Who runs the shop and why a customer should pick you. Short and personal beats long and polished.'],
+      ['p6', 'Policies page', 'Garment policy, rush jobs, reprints and refunds. Build yours with the <a href="/insiders/garment-policy/">garment policy tool</a> and the <a href="/insiders/rush/">rush playbook</a>.'],
+      ['p7', 'Contact page with a map or service area', 'Phone or email, hours if you keep them, and pickup details.']
+    ]},
+    { title: 'The quote request form', items: [
+      ['q1', 'Ask for quantity and sizes', 'The number that changes the price most. Ask for it first.'],
+      ['q2', 'Ask for the garment, color and placement', 'Left chest, full back, cap front. Saves a round of back-and-forth.'],
+      ['q3', 'Let them upload a logo', 'Ask for the best file they have. You can sort out digitizing or artwork after.'],
+      ['q4', 'Ask for the date they need it', 'So you can spot a rush job before you quote. Price it with the <a href="/insiders/rush/">rush playbook</a>.'],
+      ['q5', 'Ask how they found you', 'One dropdown tells you which marketing actually brings in orders.']
+    ]},
+    { title: 'Photos', items: [
+      ['ph1', 'Shoot finished pieces in daylight', 'Near a window, no flash. Flat lay or on a person, plain background.'],
+      ['ph2', 'Add close-ups of the stitching or print', 'Clean edges and dense fill sell quality better than any sentence.'],
+      ['ph3', 'Ask before posting a customer logo', 'A quick yes in writing keeps you clear with business and team clients.']
+    ]},
+    { title: 'Get found locally', items: [
+      ['g1', 'Claim your Google Business Profile', 'It is free and it is what shows up when someone searches for custom shirts near them. The Google profile text in this tool is ready to paste.'],
+      ['g2', 'Use the same name, phone and area everywhere', 'Your site, your Google profile and any directory listing should match exactly.'],
+      ['g3', 'Add photos and services to the profile', 'The same work you show in your gallery.'],
+      ['g4', 'Ask happy customers for a Google review', 'Send the review link right after pickup, while they are still happy with the order.'],
+      ['g5', 'Put your city in your page titles and homepage heading', 'People search for things like custom embroidery plus their town.']
+    ]},
+    { title: 'Taking orders and payments', items: [
+      ['o1', 'Decide your order minimum and post it', 'A clear minimum stops small orders from eating your setup time.'],
+      ['o2', 'Take a deposit before you buy blanks', 'You are not out the cost of garments if a customer disappears.'],
+      ['o3', 'Accept card payments and send invoices', 'Square, Stripe and PayPal all send invoices a customer can pay from their phone.'],
+      ['o4', 'Get written proof approval before production', 'Use the <a href="/insiders/approval-templates/">approval messages</a> so every yes is in writing.'],
+      ['o5', 'Know what every job pays before you quote it', 'Price from your real costs with the <a href="/insiders/pricing-calculator/">member pricing calculator</a>.']
+    ]},
+    { title: 'Before you launch', items: [
+      ['l1', 'Send yourself a test quote request', 'Make sure it arrives, and that the customer gets a reply that it went through.'],
+      ['l2', 'Click every link and button on your phone', 'Especially Get a quote and your contact details.'],
+      ['l3', 'Read every page out loud once', 'Typos on a shop that sells lettering cost trust.'],
+      ['l4', 'Tell your past customers the site is live', 'One short message with the link. They are your best first visitors.']
+    ]}
+  ];
+
+  // Build the checklist panels.
+  var html = '';
+  SECTIONS.forEach(function (sec, i) {
+    html += '<section class="panel"><div class="panel__head"><span class="step">' + (i + 2) + '</span><h2>' + sec.title + '</h2><span class="sec-count" data-sec="' + i + '"></span></div><ul class="checklist">';
+    sec.items.forEach(function (it) {
+      html += '<li><label><input type="checkbox" data-save id="' + it[0] + '" data-sec="' + i + '"><span>' + it[1] + '<small>' + it[2] + '</small></span></label></li>';
+    });
+    html += '</ul></section>';
+  });
+  $('#sections').innerHTML = html;
+  // Links inside a label should open the link, not tick the box.
+  $$('#sections small a').forEach(function (a) { a.addEventListener('click', function (e) { e.stopPropagation(); }); });
+
+  function v(id) { return ($('#' + id).value || '').trim(); }
+  function fill(val, label) { return val ? '<mark>' + esc(val) + '</mark>' : '<span class="blank">[' + label + ']</span>'; }
+
+  var tab = 'home';
+  function services() {
+    var s = TT.segValue($('#services')) || 'emb';
+    return { what: s === 'emb' ? 'custom embroidery' : s === 'dtf' ? 'custom DTF printing' : 'custom embroidery and DTF printing',
+             kind: s === 'emb' ? 'embroidery' : s === 'dtf' ? 'DTF printing' : 'embroidery and DTF',
+             make: s === 'emb' ? 'stitched' : s === 'dtf' ? 'printed' : 'stitched or printed' };
+  }
+
+  function texts() {
+    var S = services();
+    var shop = fill(v('shop'), 'shop name'), owner = fill(v('owner'), 'your name'), area = fill(v('area'), 'your city');
+    var contact = fill(v('contact'), 'email or phone'), turn = fill(v('turnaround'), 'turnaround');
+    var min = v('minimum'), dep = v('deposit');
+    var minLine = min ? 'Orders start at ' + fill(min, '') + ' pieces. ' : '';
+    var t = {};
+    t.home = shop + ' | ' + S.what.charAt(0).toUpperCase() + S.what.slice(1) + ' in ' + area + '\n\n'
+      + S.what.charAt(0).toUpperCase() + S.what.slice(1) + ' for teams, businesses and events in ' + area + '. '
+      + 'You see a proof before anything is ' + S.make + ', and nothing starts until you approve it. '
+      + minLine + 'Most orders are ready ' + turn + ' after approval.\n\n'
+      + 'Get a quote: ' + contact;
+    t.about = 'About ' + shop + '\n\n'
+      + shop + (S.kind.charAt(0) === 'e' ? ' is an ' : ' is a ') + S.kind + ' shop in ' + area + ', run by ' + owner + '. '
+      + 'Every order gets a proof first, and production starts only after you approve it, so what you picture is what you get.\n\n'
+      + owner + ' handles your order from the first quote to pickup. Questions go straight to the person doing the work: ' + contact + '.';
+    var steps = [
+      'Send a quote request with your logo, the garments, quantity and sizes, and the date you need it.',
+      'We send your price and a proof of the design.',
+      'You approve the proof' + (dep ? ' and pay a ' + fill(dep, '') + '% deposit.' : '.'),
+      'We order your garments and start production. Most orders are ready ' + turn + ' after approval.',
+      dep ? 'Pay the balance at pickup or delivery.' : 'Pay at pickup or delivery.'
+    ];
+    t.order = 'How to order\n\n' + steps.map(function (s, i) { return (i + 1) + '. ' + s; }).join('\n')
+      + '\n\n' + (min ? 'Minimum order: ' + fill(min, '') + ' pieces.\n' : '')
+      + 'Need it sooner? Ask about rush orders.\n'
+      + 'Questions: ' + contact;
+    t.gbp = shop + ' makes ' + S.what + ' for teams, businesses, schools and events in ' + area + '. '
+      + 'Send your logo and we send a price and a proof. Nothing is ' + S.make + ' until you approve it. '
+      + minLine + 'Most orders are ready ' + turn + ' after approval. '
+      + 'Request a quote at ' + contact + '.';
+    return t;
+  }
+
+  var NOTES = {
+    home: 'Use the first line as your page title and the paragraph as the opening text under your heading.',
+    about: 'Add a line in your own words about why you started. That part should sound like you.',
+    order: 'Paste this as its own page and link it from your homepage and your quote form.',
+    gbp: 'Paste into the description field of your Google Business Profile. Google allows up to 750 characters.'
+  };
+
+  function render() {
+    var t = texts();
+    var box = $('#copy-text');
+    box.innerHTML = t[tab];
+    var plain = box.textContent;
+    var blanks = $$('.blank', box).length;
+    var cnt = $('#copy-count');
+    if (tab === 'gbp') {
+      cnt.textContent = plain.length + ' of 750 characters' + (blanks ? ' \u00b7 ' + blanks + ' to fill in' : '');
+      cnt.className = 'count' + (plain.length > 750 || blanks ? ' is-warn' : '');
+    } else {
+      cnt.textContent = blanks ? blanks + (blanks === 1 ? ' gap' : ' gaps') + ' to fill in' : 'Ready to paste';
+      cnt.className = 'count' + (blanks ? ' is-warn' : '');
+    }
+    $('#copy-note').textContent = NOTES[tab];
+    progress();
+  }
+
+  function progress() {
+    var boxes = $$('#sections input[type="checkbox"]');
+    var done = boxes.filter(function (b) { return b.checked; }).length;
+    var pct = Math.round(done / boxes.length * 100);
+    $('#p-num').textContent = pct + '%';
+    $('#p-bar').style.width = pct + '%';
+    $('#p-text').textContent = done + ' of ' + boxes.length + ' steps done' + (done === boxes.length ? '. Your site is ready.' : '');
+    peek(done + ' of ' + boxes.length + ' done');
+    SECTIONS.forEach(function (sec, i) {
+      var b = $$('#sections input[data-sec="' + i + '"]');
+      var d = b.filter(function (x) { return x.checked; }).length;
+      var el = $('.sec-count[data-sec="' + i + '"]');
+      el.textContent = d === b.length ? 'Done' : d + ' of ' + b.length;
+      el.classList.toggle('is-done', d === b.length);
+    });
+  }
+
+  function save() {
+    var data = TT.collect($('#form'));
+    data.services = TT.segValue($('#services'));
+    data.tab = tab;
+    saved.save(data);
+  }
+
+  // Restore
+  var data = saved.load(null);
+  if (data) {
+    TT.apply($('#form'), data);
+    if (data.services) TT.setSeg($('#services'), data.services);
+    if (data.tab) tab = data.tab;
+  }
+  TT.setSeg($('#services'), TT.segValue($('#services')) || 'emb');
+  $$('#copy-tabs button').forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-t') === tab)); });
+
+  var later = TT.debounce(function () { render(); save(); }, 120);
+  $('#form').addEventListener('input', later);
+  $('#form').addEventListener('change', function () { render(); save(); });
+  TT.seg($('#services'), function () { render(); save(); });
+  $$('#copy-tabs button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      tab = b.getAttribute('data-t');
+      $$('#copy-tabs button').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
+      render(); save();
+    });
+  });
+  $('#copy-btn').addEventListener('click', function () {
+    TT.copy($('#copy-text').textContent, $('#copy-btn'), 'Copied. Paste it into your site.');
+  });
+  $('#btn-reset').addEventListener('click', function () {
+    if (!window.confirm('Clear your checklist and shop details on this device?')) return;
+    saved.clear();
+    $$('#form [data-save]').forEach(function (el) { if (el.type === 'checkbox') el.checked = false; else el.value = ''; });
+    TT.setSeg($('#services'), 'emb');
+    render();
+  });
+  render();
+})();
+</script>
+<script src="/insiders/assets/site-header.js"></script>
+</body>
+</html>

@@ -43,6 +43,8 @@ function isGatedPath(pathname) {
     pathname.startsWith('/insiders/job-breakdown/') ||
     pathname === '/insiders/pricing-calculator' ||
     pathname.startsWith('/insiders/pricing-calculator/') ||
+    pathname === '/insiders/website-setup' ||
+    pathname.startsWith('/insiders/website-setup/') ||
     pathname === '/insiders/gang-sheet-builder' ||
     pathname.startsWith('/insiders/gang-sheet-builder/') ||
     pathname.startsWith('/insiders/files/')
