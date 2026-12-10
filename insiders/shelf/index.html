@@ -449,6 +449,18 @@
   }
   .no-results.show{display:block}
   .no-results strong{color:#fff; display:block; font-size:17px; margin-bottom:12px}
+  .start-step{
+    margin-top:18px; display:flex; gap:14px; align-items:flex-start;
+    background:linear-gradient(120deg, rgba(45,122,79,.30), rgba(45,122,79,.08));
+    border:1px solid rgba(87,199,133,.45); border-radius:14px; padding:16px 18px;
+  }
+  .start-step__num{
+    flex:none; width:30px; height:30px; border-radius:50%; background:var(--green, #2D7A4F); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-family:"Oswald", sans-serif; font-weight:700; font-size:15px;
+  }
+  .start-step p{margin:3px 0 0; color:var(--ink-2); font-size:15.5px; line-height:1.55}
+  .start-step strong{color:#fff}
+  .start-step a{color:#8FE0B0; font-weight:700}
   .welcome-sub{color:var(--ink-2); margin:8px 0 0; max-width:62ch; font-size:15.5px}
   .tag-public{
     background:rgba(224,180,92,.13); color:var(--amber);
@@ -738,6 +750,11 @@
       <p class="welcome-sub">Tools and templates that keep more money in your shop, for embroidery and DTF. New ones land as members ask for them.</p>
     </div>
 
+    <div class="start-step" role="note">
+      <span class="start-step__num" aria-hidden="true">1</span>
+      <p><strong>Start here:</strong> run your last job through the <a href="/insiders/profit-check/">Profit Check</a>. Then run two more. If the three together do not find at least $12 you were not charging for, the $12 guarantee has you covered.</p>
+    </div>
+
     <article class="item-card featured" id="card-breakdown" data-type="Walkthrough" data-search="worked 12 piece job breakdown pricing numbers jerseys name number personalized">
       <div class="cover-art">
         <div class="cover-head">Price it with every <span class="circled">number</span></div>
@@ -802,6 +819,24 @@
               <p class="line">Know if a job actually made money, in about 60 seconds.</p>
               <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the profit check calculator and a downloadable spreadsheet</p>
               <div class="card-foot"><a class="btn btn-outline" href="/insiders/profit-check/">Open the calculator</a></div>
+            </div>
+          </article>
+          <article class="item-card" id="card-pricing-calc" data-type="Tool" data-search="member pricing calculator price per piece stitch count garment blank digitizing rush profit target">
+            <div class="cover-art">
+              <div class="cover-head">Price per <span class="circled">piece</span>, line by line</div>
+              <svg viewBox="0 0 120 96" fill="none" stroke="#EAF6EF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="30" y="8" width="60" height="80" rx="7"/>
+                <rect x="39" y="17" width="42" height="16" rx="3" stroke="#57C785"/>
+                <path d="M41 46h6M57 46h6M73 46h6M41 59h6M57 59h6M73 59h6M41 72h6M57 72h6"/>
+                <path d="M73 72h6" stroke="#57C785"/>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-cat">Pricing &amp; Profit</div>
+              <h3>Member pricing calculator</h3>
+              <p class="line">Your costs and your profit target in, the price per piece out.</p>
+              <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the full cost breakdown, line by line</p>
+              <div class="card-foot"><a class="btn btn-outline" href="/insiders/pricing-calculator/">Open the calculator</a></div>
             </div>
           </article>
           <article class="item-card soon" data-type="Guide" data-search="pricing basics price formula cost time margin small business owner">

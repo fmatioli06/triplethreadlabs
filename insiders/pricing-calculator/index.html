@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<title>Member Pricing Calculator | Triple Thread Insiders</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/insiders/assets/member.css">
+<style>
+  .member-edition{margin:14px 2px 0;font-size:14px;color:var(--ink-3);line-height:1.5}
+  .member-edition a{color:var(--green-bright)}
+  .lines__row span:first-child{min-width:0}
+  #form .grid-2{margin-bottom:16px}
+  #form .grid-2 .field{margin-bottom:0}
+  @media (max-width:560px){#form .grid-2{gap:16px 14px}}
+</style>
+<link rel="stylesheet" href="/insiders/assets/site-header.css">
+</head>
+<body>
+<header class="ttl-header">
+  <a href="/" class="ttl-logo" aria-label="Triple Thread Labs home"><span class="ttl-logo__mark" aria-hidden="true"><span></span><span></span><span></span></span><span class="ttl-logo__text"><span class="ttl-logo__triple">Triple</span><span class="ttl-logo__word"><span class="ttl-logo__thread">thread</span><span class="ttl-logo__labs">labs</span><span class="ttl-logo__dot">.</span></span></span></a>
+  <a class="ttl-tag" href="/insiders/shelf/">Insiders</a>
+  <nav class="ttl-nav" aria-label="Primary">
+    <a class="ttl-nav__item" href="/tools/">Tools</a>
+    <a class="ttl-nav__item" href="/guides/">Guides</a>
+    <a class="ttl-nav__item" href="/embroidery-pricing-calculator/">Embroidery calc</a>
+    <a class="ttl-nav__item" href="/dtf-pricing-calculator/">DTF calc</a>
+    <a class="ttl-nav__item" href="/about/">About</a>
+    <a class="ttl-nav__item is-current" href="/insiders/shelf/" aria-current="page">Insiders</a>
+    <a class="ttl-cta" href="/insiders/shelf/">My shelf</a>
+  </nav>
+  <button class="ttl-toggle" id="ttlToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="ttlOverlay"><span></span><span></span><span></span></button>
+</header>
+<div class="ttl-overlay" id="ttlOverlay">
+  <button class="ttl-overlay__close" id="ttlClose" type="button" aria-label="Close menu">&times;</button>
+  <a href="/tools/">Tools</a>
+  <a href="/guides/">Guides</a>
+  <a href="/embroidery-pricing-calculator/">Free embroidery calculator</a>
+  <a href="/dtf-pricing-calculator/">Free DTF calculator</a>
+  <a href="/about/">About</a>
+  <a href="/insiders/shelf/">Insiders</a>
+  <a class="ttl-overlay__member" href="/insiders/shelf/">My shelf</a>
+</div>
+
+<main class="page">
+  <a class="crumb no-print" href="/insiders/shelf/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back to the shelf</a>
+  <section class="hero">
+    <div class="hero__text">
+      <div class="eyebrow">Pricing &amp; Profit &middot; Member tool</div>
+      <h1>Member Pricing Calculator</h1>
+      <p class="hero__lede">Put in your own costs and your profit target. You get the price per piece and every line that goes into it.</p>
+    </div>
+    <div class="hero__actions no-print">
+      <button class="btn btn--ghost" type="button" id="btn-clear">Clear</button>
+    </div>
+  </section>
+
+  <div class="layout">
+    <div class="stack" id="form">
+      <section class="panel">
+        <div class="panel__head"><span class="step">1</span><h2>The job</h2></div>
+        <div class="grid-2">
+          <div class="field">
+            <label class="field__label" for="pieces">Pieces</label>
+            <div class="input"><input type="text" inputmode="numeric" id="pieces" autocomplete="off"></div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="stitches">Stitch count, per piece</label>
+            <div class="input"><input type="text" inputmode="numeric" id="stitches" autocomplete="off"></div>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field__label" for="stitch-cost">Your stitching cost, per 1,000 stitches</label>
+          <div class="input"><span class="input__pre">$</span><input type="text" inputmode="decimal" id="stitch-cost" autocomplete="off"></div>
+          <div class="field__hint">What 1,000 stitches costs your shop: machine time, thread, your time. Use your own number.</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel__head"><span class="step">2</span><h2>Costs</h2></div>
+        <div class="field">
+          <label class="field__label" for="garment">Garment or blank cost, per piece</label>
+          <div class="input"><span class="input__pre">$</span><input type="text" inputmode="decimal" id="garment" autocomplete="off"></div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label class="field__label" for="digitizing">Digitizing fee, for the job</label>
+            <div class="input"><span class="input__pre">$</span><input type="text" inputmode="decimal" id="digitizing" autocomplete="off"></div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="other">Other job costs</label>
+            <div class="input"><span class="input__pre">$</span><input type="text" inputmode="decimal" id="other" autocomplete="off"></div>
+          </div>
+        </div>
+        <div class="field__hint" style="margin-top:-8px">Other job costs are anything else this one job causes, like shipping you pay or a card fee. Leave a field blank if the job has none.</div>
+      </section>
+
+      <section class="panel">
+        <div class="panel__head"><span class="step">3</span><h2>Rush and profit</h2></div>
+        <div class="field">
+          <span class="field__label" id="rush-label">Rush job</span>
+          <div class="seg seg--yn" id="rush-seg" aria-labelledby="rush-label" data-value="no"><button type="button" data-v="no" aria-pressed="true">No</button><button type="button" data-v="yes" aria-pressed="false">Yes</button></div>
+        </div>
+        <div id="rush-fields" hidden>
+          <div class="grid-2">
+            <div class="field">
+              <label class="field__label" for="rush-fee">Rush fee</label>
+              <div class="input"><span class="input__pre" id="rush-pre" hidden>$</span><input type="text" inputmode="decimal" id="rush-fee" autocomplete="off"><span class="input__suf" id="rush-suf">%</span></div>
+            </div>
+            <div class="field">
+              <span class="field__label" id="rush-unit-label">Rush fee is</span>
+              <div class="seg" id="rush-unit" aria-labelledby="rush-unit-label" data-value="pct"><button type="button" data-v="pct" aria-pressed="true">% of the price</button><button type="button" data-v="flat" aria-pressed="false">$ for the job</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field__label" for="target">Profit target</label>
+          <div class="input"><input type="text" inputmode="decimal" id="target" autocomplete="off"><span class="input__suf">% of the price</span></div>
+          <div class="field__hint">The share of the price, before any rush fee, that you keep after your costs.</div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="aside-sticky">
+      <section class="result" id="result" aria-live="polite">
+        <div class="result__label">Price per piece</div>
+        <div class="result__big" id="r-big">$0.00</div>
+        <div class="result__sub" id="r-sub"></div>
+        <div class="result__empty" id="r-empty">Enter the pieces, your costs, and a profit target to see the price.</div>
+
+        <div id="r-body" hidden>
+          <div class="stats">
+            <div class="stat"><div class="stat__k">Cost per piece</div><div class="stat__v" id="s-cost"></div></div>
+            <div class="stat"><div class="stat__k">Profit per piece</div><div class="stat__v is-good" id="s-profit"></div></div>
+            <div class="stat"><div class="stat__k">Job total</div><div class="stat__v" id="s-total"></div></div>
+            <div class="stat"><div class="stat__k">Profit on the job</div><div class="stat__v" id="s-margin"></div><div class="stat__s" id="s-margin-s"></div></div>
+          </div>
+          <div id="r-notes"></div>
+          <div class="lines" id="r-lines"></div>
+        </div>
+      </section>
+      <p class="member-edition">This is the member edition. The full Pricing System, with the complete method, is here: <a href="/embroidery-pricing-system/">Embroidery Pricing System</a></p>
+    </aside>
+  </div>
+</main>
+
+<footer class="tt-foot">
+  <span>Member Pricing Calculator &middot; Triple Thread Insiders</span>
+  <a href="/insiders/shelf/">Back to the shelf</a>
+</footer>
+
+<script src="/insiders/assets/member.js"></script>
+<script>
+(function () {
+  'use strict';
+  // Calculates only from the numbers the member enters. No suggested rates,
+  // no saved jobs: nothing is stored and nothing is filled in for them.
+  var $ = TT.$, $$ = TT.$$, num = TT.num, money = TT.money, esc = TT.esc;
+  var IDS = ['pieces', 'stitches', 'stitch-cost', 'garment', 'digitizing', 'other', 'rush-fee', 'target'];
+  var peek = TT.peek('Price per piece', '#result', 'Breakdown');
+
+  function val(id) { var n = num(id); return n === null ? 0 : n; }
+  function row(label, amount, cls) {
+    return '<div class="lines__row' + (cls ? ' ' + cls : '') + '"><span>' + label + '</span><span>' + money(amount) + '</span></div>';
+  }
+  function fmtInt(n) { return Math.round(n).toLocaleString('en-US'); }
+
+  function calculate() {
+    var pieces = num('pieces');
+    var target = num('target');
+    var rushOn = TT.segValue($('#rush-seg')) === 'yes';
+    var rushUnit = TT.segValue($('#rush-unit')) || 'pct';
+
+    $('#rush-fields').hidden = !rushOn;
+    $('#rush-pre').hidden = rushUnit !== 'flat';
+    $('#rush-suf').hidden = rushUnit === 'flat';
+
+    var ready = pieces !== null && pieces >= 1 && target !== null && target >= 0 && target < 100;
+    $('#r-empty').hidden = ready;
+    $('#r-body').hidden = !ready;
+    $('#r-empty').textContent = (target !== null && target >= 100)
+      ? 'The profit target has to be under 100% of the price.'
+      : 'Enter the pieces, your costs, and a profit target to see the price.';
+    if (!ready) { $('#r-big').textContent = '$0.00'; $('#r-sub').textContent = ''; peek('$0.00'); return; }
+
+    pieces = Math.floor(pieces);
+    var stitches = val('stitches'), stitchCost = val('stitch-cost');
+    var garmentEach = val('garment'), digitizing = val('digitizing'), other = val('other');
+
+    // Job-level costs, line by line.
+    var garments = garmentEach * pieces;
+    var stitchEach = (stitches / 1000) * stitchCost;
+    var stitching = stitchEach * pieces;
+    var cost = garments + stitching + digitizing + other;
+
+    // Price that keeps the target share of the price after costs.
+    var t = target / 100;
+    var beforeRush = cost / (1 - t);
+    var profit = beforeRush - cost;
+
+    // Rush is added on top of that price.
+    var rushFee = 0;
+    if (rushOn) {
+      var r = val('rush-fee');
+      rushFee = rushUnit === 'flat' ? r : beforeRush * (r / 100);
+    }
+    var total = beforeRush + rushFee;
+    var each = total / pieces;
+    var kept = total - cost;
+
+    TT.countTo($('#r-big'), each, function (n) { return money(n); });
+    $('#r-sub').textContent = 'Job total ' + money(total) + ' for ' + fmtInt(pieces) + (pieces === 1 ? ' piece' : ' pieces');
+    peek(money(each));
+
+    $('#s-cost').textContent = money(cost / pieces);
+    $('#s-profit').textContent = money(kept / pieces);
+    $('#s-total').textContent = money(total);
+    $('#s-margin').textContent = money(kept);
+    $('#s-margin-s').textContent = total > 0 ? Math.round((kept / total) * 1000) / 10 + '% of the job total' : '';
+
+    var notes = '';
+    if (stitches > 0 && num('stitch-cost') === null) notes += '<div class="notice notice--warn">Add your stitching cost per 1,000 stitches to count the stitches in the price.</div>';
+    if (cost === 0) notes += '<div class="notice notice--info">No costs entered yet, so the price is $0.00.</div>';
+    $('#r-notes').innerHTML = notes;
+
+    var html = '';
+    html += row('Garments (' + fmtInt(pieces) + ' &times; ' + money(garmentEach) + ')', garments);
+    html += row('Stitching (' + fmtInt(pieces) + ' &times; ' + fmtInt(stitches) + ' stitches at ' + money(stitchCost) + ' per 1,000)', stitching);
+    html += row('Digitizing fee', digitizing);
+    html += row('Other job costs', other);
+    html += row('Total cost', cost, 'is-total');
+    html += row('Profit at ' + esc(String(target)) + '% of the price', profit);
+    html += row('Price before rush', beforeRush, 'is-total');
+    if (rushOn) html += row(rushUnit === 'flat' ? 'Rush fee (for the job)' : 'Rush fee (' + esc(String(val('rush-fee'))) + '% of the price)', rushFee);
+    html += row('Job total', total, 'is-total');
+    html += row('Price per piece (job total &divide; ' + fmtInt(pieces) + ')', each);
+    $('#r-lines').innerHTML = html;
+  }
+
+  var run = TT.debounce(calculate, 60);
+  IDS.forEach(function (id) { $('#' + id).addEventListener('input', run); });
+  TT.seg($('#rush-seg'), calculate);
+  TT.seg($('#rush-unit'), calculate);
+  $('#btn-clear').addEventListener('click', function () {
+    IDS.forEach(function (id) { $('#' + id).value = ''; });
+    TT.setSeg($('#rush-seg'), 'no');
+    TT.setSeg($('#rush-unit'), 'pct');
+    calculate();
+    $('#pieces').focus();
+  });
+  calculate();
+})();
+</script>
+<script src="/insiders/assets/site-header.js"></script>
+</body>
+</html>

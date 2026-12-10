@@ -450,6 +450,35 @@
   .founding-body .guarantee p{font-size:14.5px; margin:0}
   .guarantee p strong{color:#fff}
 
+  /* Proof line */
+  .proof-line{
+    margin:16px 0 0; display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px;
+    color:var(--ink-2); font-size:14.5px; font-weight:500;
+  }
+  .proof-line .stars{color:var(--amber); letter-spacing:2px; font-size:14px}
+  .proof-line .dot{color:var(--ink-3)}
+
+  /* Drops line under the stack */
+  .stack-drops{margin:14px 0 0; color:var(--ink-2); font-size:15px}
+  .stack-drops b{color:#fff}
+
+  /* Testimonial */
+  .quote{
+    margin:18px 0 0; padding:16px 18px; border-radius:12px;
+    background:var(--bg-2); border:1px solid var(--line); border-left:3px solid var(--green-bright);
+  }
+  .quote blockquote{margin:0; color:#fff; font-size:15.5px; line-height:1.55}
+  .quote figcaption{margin-top:8px; color:var(--ink-3); font-size:13.5px}
+  .quote figcaption strong{color:var(--ink-2); font-weight:700}
+
+  /* FAQ */
+  .faq{display:grid; gap:12px}
+  .faq-item{
+    background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px 18px;
+  }
+  .faq-item h3{margin:0; font-family:"DM Sans", system-ui, sans-serif; font-size:16px; font-weight:700; color:#fff; letter-spacing:0; text-transform:none}
+  .faq-item p{margin:6px 0 0; color:var(--ink-2); font-size:15px; line-height:1.55}
+
   /* Access strip */
   .access-strip{
     margin-top:30px;
@@ -643,6 +672,8 @@
     </div>
   </section>
 
+  <p class="proof-line"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>465 tools sold &middot; 5.0 stars &middot; 39 reviews on Etsy</span></p>
+
   <!-- ============ ON THE SHELF ============ -->
   <div class="section-head">
     <h2>What it fixes this week</h2>
@@ -705,6 +736,7 @@
     <ul class="stack-list">
       <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><strong>DTF gang sheet builder <span class="dtf-tag">DTF</span></strong><span class="what">Auto-arrange, fill sheet, tiled export, print-ready PNG for any supplier. No wasted film.</span></div><span class="val hot">$34.99 regular price</span></li>
       <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><strong>Profit check</strong><span class="what">Know if a job actually made money in about 60 seconds. Comes with the Excel version.</span></div><span class="val">Included</span></li>
+      <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><strong>Member pricing calculator</strong><span class="what">A fuller calculator than the free one, built for members.</span></div><span class="val">Included</span></li>
       <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><strong>Customer approval messages</strong><span class="what">The approval message and five follow-ups, ready to copy and send.</span></div><span class="val">Included</span></li>
       <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><strong>Garment policy builder</strong><span class="what">A fill-in policy for customer-supplied garments that prints ready to sign.</span></div><span class="val">Included</span></li>
       <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><strong>Rush request playbook</strong><span class="what">Decide, price the rush, and send the reply in about two minutes.</span></div><span class="val">Included</span></li>
@@ -717,6 +749,7 @@
       <a class="btn btn-green" href="https://payhip.com/order?link=58Ek4&pricing_plan=lKzy2aa5BX">Join Insiders, $12/month</a>
     </div>
   </section>
+  <p class="stack-drops">Paid tools that sell for <b>$24.99 to $79.99</b> also drop free for members, a few hours at a time.</p>
 
   <!-- ============ HOW IT KEEPS GROWING ============ -->
   <div class="section-head">
@@ -768,15 +801,45 @@
     </div>
     <div class="founding-body">
       <h2>Founding terms</h2>
-      <p>The first 10 members join at $12 a month and keep that price for as long as they stay. After that, the price goes up for everyone new.</p>
+      <p>The first 10 members join at $12 a month and keep that price for as long as they stay. After that, membership is $19 a month.</p>
       <div class="guarantee">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
         <p><strong>The $12 guarantee.</strong> Run your next 3 jobs through the profit check. If it doesn&rsquo;t find at least $12 you weren&rsquo;t charging for, email me and I&rsquo;ll refund your month.</p>
       </div>
+      <figure class="quote">
+        <blockquote>&ldquo;Before we ring anyone up I put all of the information in this, and we charge based off of what it gives in most cases.&rdquo;</blockquote>
+        <figcaption><strong>Julie Ann</strong>, Shop Suite Pro buyer</figcaption>
+      </figure>
       <div class="founding-join">
         <a class="btn btn-green btn-big" href="https://payhip.com/order?link=58Ek4&pricing_plan=lKzy2aa5BX">Join Insiders, $12/month</a>
         <p class="under">Cancel anytime from your account. No contract.</p>
         <p class="checkout-note" data-checkout-note role="status">Joining takes you to checkout. Your shelf link is waiting inside as soon as you are in.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ FAQ ============ -->
+  <section aria-label="Questions">
+    <div class="section-head">
+      <h2>Questions</h2>
+    </div>
+    <div class="faq">
+      <div class="faq-item">
+        <h3>Is this for embroidery shops or DTF shops?</h3>
+        <p>Both. The shelf has sections for each, and members request and vote on what gets added next.</p>
+      </div>
+      <div class="faq-item">
+        <h3>I am just starting to take paid orders. Is this for me?</h3>
+        <p>If you are taking paid orders, yes. Everything runs in your browser, nothing to install, and the tools are built to be used on real jobs, not studied.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I cancel?</h3>
+        <p>Yes, anytime from your account. No contract. The founding price stays locked only while your membership stays active, so if you leave and come back later, you rejoin at the price that is current then.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What happens if I leave?</h3>
+        <p>The shelf and the member tools are yours while you are a member. When a membership ends, access to them ends.</p>
       </div>
     </div>
   </section>
