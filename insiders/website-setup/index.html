@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="dark">
-<title>Website Setup | Triple Thread Insiders</title>
+<title>Website Setup Guide | Triple Thread Insiders</title>
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,6 +20,34 @@
   .sec-count.is-done{color:var(--green-bright);font-weight:700}
   .panel__intro{color:var(--ink-3);font-size:14px;margin:-4px 0 6px}
   .checklist small a{color:var(--green-bright)}
+  .learn{margin:0 0 6px;border:1px solid var(--line-2);border-radius:12px;background:var(--bg-2)}
+  .learn summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font-family:var(--font-head);text-transform:uppercase;letter-spacing:.08em;font-size:13px;font-weight:600;color:var(--green-bright)}
+  .learn summary::-webkit-details-marker{display:none}
+  .learn summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .15s}
+  .learn[open] summary::after{transform:rotate(-135deg)}
+  .learn__body{padding:0 14px 14px;color:var(--ink-2);font-size:15px;line-height:1.6}
+  .learn__body p{margin:0 0 10px}
+  .learn__body p:last-child{margin-bottom:0}
+  .learn__body strong{color:var(--ink)}
+  .learn__body a, .glossary a, .checked-note a{color:var(--green-bright)}
+  .learn__body h4{font-family:var(--font-head);text-transform:uppercase;letter-spacing:.06em;font-size:13px;color:var(--ink-3);margin:14px 0 8px}
+  .builders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+  @media (max-width:640px){.builders{grid-template-columns:minmax(0,1fr)}}
+  .builder{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .builder strong{display:block;font-size:15.5px}
+  .builder .b-price{display:block;color:var(--green-bright);font-weight:700;font-size:13.5px;margin:2px 0 6px}
+  .builder p{margin:0;font-size:14px;color:var(--ink-3);line-height:1.5}
+  .costs{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:10px;padding:12px 14px;margin:4px 0 12px}
+  .costs>strong{display:block;font-family:var(--font-head);text-transform:uppercase;letter-spacing:.06em;font-size:13px;color:var(--amber);margin-bottom:6px}
+  .cost-row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+  .cost-row span:last-child{font-weight:700;color:var(--ink);text-align:right;white-space:nowrap}
+  .costs p{margin:8px 0 0;font-size:14px;color:var(--ink-3)}
+  .steps-h{font-family:var(--font-head);text-transform:uppercase;letter-spacing:.08em;font-size:13px;color:var(--ink-3);margin:16px 0 2px}
+  .glossary{margin:0}
+  .glossary dt{font-weight:700;color:var(--ink);margin-top:12px}
+  .glossary dt:first-child{margin-top:0}
+  .glossary dd{margin:2px 0 0;color:var(--ink-2);font-size:14.5px}
+  .checked-note{margin:16px 0 0;font-size:13px;color:var(--ink-3)}
   .copy-tabs{margin-bottom:12px}
   .gbp-count.is-warn{color:var(--amber)}
   #form .grid-2{margin-bottom:16px}
@@ -59,8 +87,8 @@
   <section class="hero">
     <div class="hero__text">
       <div class="eyebrow">Running Your Shop &middot; Member tool</div>
-      <h1>Website Setup</h1>
-      <p class="hero__lede">The pages and details a shop site needs to bring in orders. Work down the checklist, and fill in your shop details once to get ready-to-paste text for your homepage, about page, how-to-order page and Google profile.</p>
+      <h1>Website Setup Guide</h1>
+      <p class="hero__lede">How to set up a website that brings your shop orders, explained in plain terms. Each part covers what it is, what it costs and what to do, with a checklist to track your progress. Fill in your shop details once and you also get ready-to-paste text for your homepage, about page, how-to-order page and Google profile.</p>
       <div class="saved-note">Your progress and shop details save on this device</div>
     </div>
     <div class="hero__actions no-print">
@@ -138,7 +166,7 @@
 </main>
 
 <footer class="tt-foot">
-  <span>Website Setup &middot; Triple Thread Insiders</span>
+  <span>Website Setup Guide &middot; Triple Thread Insiders</span>
   <a href="/insiders/shelf/">Back to the shelf</a>
 </footer>
 
@@ -150,67 +178,122 @@
   var saved = TT.store('website-setup:v1');
   var peek = TT.peek('Setup progress', '#progress-panel', 'Page text');
 
-  // The checklist. Each item: [id, text, detail]. Detail may hold a link to another member tool.
+  // The guide. Each section: a plain-language explainer (learn), then steps [id, text, detail].
+  // Prices were checked in December 2026 and are US list prices. They change, so the page says so.
   var SECTIONS = [
-    { title: 'The basics', items: [
-      ['b1', 'Pick a website builder you can update yourself', 'Shopify, Square Online, Wix and Squarespace all work for a shop site. Choose the one you will actually log into, so prices and photos stay current.'],
-      ['b2', 'Use your own domain name', 'yourshop.com looks more established than a free builder address, and it stays yours if you ever switch builders.'],
-      ['b3', 'Get an email address on that domain', 'hello@yourshop.com on quotes and invoices reads as a real business.'],
-      ['b4', 'Put your contact details and service area at the top', 'A customer should know where you are and how to reach you without scrolling.'],
-      ['b5', 'Check every page on your phone', 'A lot of customers find a local shop from their phone. If a page is hard to read there, fix it before anything else.']
+    { title: 'The basics', learn:
+      '<p>A shop website is three things: an <strong>address</strong> (your domain, like northsidestitch.com), a <strong>place it lives</strong>, and the <strong>pages</strong> people read. A website builder handles the middle part for you. You pick a template, swap in your words and photos, and the builder keeps the site online, secure and working on phones. No developer needed.</p>' +
+      '<p>Most custom shops sell by quote, not by shopping cart. A coach or a business owner sends a logo and asks for a price. If that is how you sell, you do not need the biggest store plan. You need your own domain, a good quote form and room for photos.</p>' +
+      '<h4>The four builders most shops use</h4>' +
+      '<div class="builders">' +
+        '<div class="builder"><strong>Square Online</strong><span class="b-price">Free plan, or $49/mo for Plus</span><p>Best if you already take card payments with Square. The free plan works, but using your own domain takes a paid plan. Online card fee: 3.3% + 30&cent; on Free, 2.9% + 30&cent; on Plus.</p></div>' +
+        '<div class="builder"><strong>Wix</strong><span class="b-price">From $17/mo paid yearly</span><p>Flexible design and easy forms. The cheapest plan has no payments; taking payments starts on Core, about $29/mo paid yearly or $36 month to month.</p></div>' +
+        '<div class="builder"><strong>Squarespace</strong><span class="b-price">From $19/mo paid yearly</span><p>Clean, photo-first templates, good for a gallery. Basic adds a 2% fee on sales; Core, about $29/mo yearly, drops that fee.</p></div>' +
+        '<div class="builder"><strong>Shopify</strong><span class="b-price">$29/mo yearly, $39 monthly</span><p>Built for selling set products from a cart, like stock designs or blank hats. More than most quote-based shops need on day one.</p></div>' +
+      '</div>' +
+      '<div class="costs"><strong>What the basics cost</strong>' +
+        '<div class="cost-row"><span>Domain name, per year</span><span>About $10 to $23</span></div>' +
+        '<div class="cost-row"><span>Email on your domain (Google Workspace)</span><span>$7 per person/mo, paid yearly</span></div>' +
+        '<div class="cost-row"><span>Website builder</span><span>$0 to about $49/mo</span></div>' +
+        '<p>Watch the renewal price on a domain, not the first-year deal. A .com renews at about $10 to $11 a year at Cloudflare or Porkbun and about $22 at GoDaddy. Some builders include the first year of a domain with a yearly plan.</p></div>',
+      items: [
+      ['b1', 'Pick a website builder you can update yourself', 'Choose the one you will actually log into. A site with last year’s prices and old photos costs you more than a plain one that is current.'],
+      ['b2', 'Buy your own domain name', 'yourshop.com, short and easy to say out loud. It stays yours even if you change builders later.'],
+      ['b3', 'Set up an email address on that domain', 'hello@yourshop.com on quotes and invoices reads as a real business. Your builder or domain company can usually set it up.'],
+      ['b4', 'Put your contact details and service area at the top', 'A customer should see where you are and how to reach you without scrolling.'],
+      ['b5', 'Check every page on your phone', 'A lot of customers find a local shop on their phone. If something is hard to read or tap there, fix it first.']
     ]},
-    { title: 'The pages', items: [
-      ['p1', 'Homepage that says what, who and where in one look', 'What you make, who it is for, the area you serve, and one button: Get a quote. The Homepage text in this tool gives you a start.'],
-      ['p2', 'Services page', 'List what you do and what you put it on: polos, caps, jackets, bags, team jerseys. Note the items you will not take.'],
-      ['p3', 'Gallery of your own work', 'Real photos of finished pieces. Group them by type so a team coach or a business owner sees their kind of job fast.'],
-      ['p4', 'How to order page', 'The steps from quote to pickup, your minimum, turnaround, deposit and proof approval. The How to order text in this tool covers it.'],
+    { title: 'The pages', learn:
+      '<p>A visitor decides in a few seconds whether to stay. They are asking three questions: <strong>do you make what I need, can I trust you, and how do I order?</strong> Each page below answers one of them. Keep each page short and plain. Write it the way you would explain it to a customer at the counter.</p>' +
+      '<p>You do not need many pages. Six or seven clear ones beat twenty thin ones.</p>',
+      items: [
+      ['p1', 'Homepage: what, who, where, and one button', 'What you make, who it is for, the area you serve, and one button that says Get a quote. The Homepage text in this tool gives you a start.'],
+      ['p2', 'Services page', 'What you do and what you put it on: polos, caps, jackets, bags, team jerseys. Say what you will not take too, so you get fewer wrong-fit requests.'],
+      ['p3', 'Gallery of your own work', 'Real photos only. Group them by type so a coach sees jerseys and a business owner sees polos.'],
+      ['p4', 'How to order page', 'The steps from quote to pickup: minimum, turnaround, deposit and proof approval. The How to order text in this tool covers it.'],
       ['p5', 'About page', 'Who runs the shop and why a customer should pick you. Short and personal beats long and polished.'],
       ['p6', 'Policies page', 'Garment policy, rush jobs, reprints and refunds. Build yours with the <a href="/insiders/garment-policy/">garment policy tool</a> and the <a href="/insiders/rush/">rush playbook</a>.'],
-      ['p7', 'Contact page with a map or service area', 'Phone or email, hours if you keep them, and pickup details.']
+      ['p7', 'Contact page', 'Phone or email, hours if you keep them, and how pickup works.']
     ]},
-    { title: 'The quote request form', items: [
-      ['q1', 'Ask for quantity and sizes', 'The number that changes the price most. Ask for it first.'],
-      ['q2', 'Ask for the garment, color and placement', 'Left chest, full back, cap front. Saves a round of back-and-forth.'],
-      ['q3', 'Let them upload a logo', 'Ask for the best file they have. You can sort out digitizing or artwork after.'],
-      ['q4', 'Ask for the date they need it', 'So you can spot a rush job before you quote. Price it with the <a href="/insiders/rush/">rush playbook</a>.'],
+    { title: 'The quote request form', learn:
+      '<p>Most custom orders start with a question, not a cart. Every builder above has a free form tool. A good form gets you everything you need to price the job the first time, so you are not texting back and forth for two days before you can quote.</p>' +
+      '<p>Keep it short. Ask only for what changes the price or the schedule. You can sort out the small details after they say yes.</p>',
+      items: [
+      ['q1', 'Ask for quantity and sizes', 'The number that changes the price the most. Ask for it first.'],
+      ['q2', 'Ask for the garment, color and placement', 'Left chest, full back, cap front. Saves a round of questions.'],
+      ['q3', 'Let them upload a logo', 'Ask for the best file they have. Artwork and digitizing can be sorted out after.'],
+      ['q4', 'Ask for the date they need it', 'So you spot a rush job before you quote. Price it with the <a href="/insiders/rush/">rush playbook</a>.'],
       ['q5', 'Ask how they found you', 'One dropdown tells you which marketing actually brings in orders.']
     ]},
-    { title: 'Photos', items: [
-      ['ph1', 'Shoot finished pieces in daylight', 'Near a window, no flash. Flat lay or on a person, plain background.'],
-      ['ph2', 'Add close-ups of the stitching or print', 'Clean edges and dense fill sell quality better than any sentence.'],
-      ['ph3', 'Ask before posting a customer logo', 'A quick yes in writing keeps you clear with business and team clients.']
+    { title: 'Photos', learn:
+      '<p>For a custom shop, photos do most of the selling. A customer cannot touch your work online, so the photo has to show the stitch quality or the print for them. You do not need a fancy camera. A recent phone and good daylight is enough.</p>',
+      items: [
+      ['ph1', 'Shoot finished pieces in daylight', 'Near a window, no flash. Flat on a plain surface, or on a person.'],
+      ['ph2', 'Add close-ups of the stitching or print', 'Clean edges and dense fill show quality better than any sentence.'],
+      ['ph3', 'Ask before posting a customer’s logo', 'A quick yes in writing keeps you clear with business and team clients.']
     ]},
-    { title: 'Get found locally', items: [
-      ['g1', 'Claim your Google Business Profile', 'It is free and it is what shows up when someone searches for custom shirts near them. The Google profile text in this tool is ready to paste.'],
+    { title: 'Get found locally', learn:
+      '<p><strong>Google Business Profile</strong> is the free listing that shows up in Google Maps and on the right side of Google search when someone looks for something like custom embroidery near them. For a local shop it often brings in more people than the website itself. Set it up at google.com/business.</p>' +
+      '<p><strong>Working from home?</strong> If customers do not come to your address, Google lets you hide it and show a service area instead, up to 20 towns or areas. If people do pick up at your place, list the address and the hours you are there.</p>' +
+      '<p><strong>Reviews</strong> matter a lot. Google gives you a review link and a QR code to share, under Read reviews, then Get more reviews. Send it in your thank-you message or print it on the pickup receipt. Do not offer a discount or freebie for a review. Google bans that and can remove the reviews.</p>' +
+      '<p><strong>Your description</strong> can be up to 750 characters, and the first part shows before a More link, so lead with what you do and where. Google does not allow links, prices or promotions in it. The Google profile text in this tool follows those rules.</p>' +
+      '<p><strong>Being found on Google search</strong> mostly comes down to plain words. Say what you do and where, the way a customer would type it: custom embroidery in Raleigh, team jerseys, DTF transfers.</p>',
+      items: [
+      ['g1', 'Claim your Google Business Profile', 'It is free. Pick the category closest to what you do, then add your hours, phone and website.'],
       ['g2', 'Use the same name, phone and area everywhere', 'Your site, your Google profile and any directory listing should match exactly.'],
       ['g3', 'Add photos and services to the profile', 'The same work you show in your gallery.'],
-      ['g4', 'Ask happy customers for a Google review', 'Send the review link right after pickup, while they are still happy with the order.'],
+      ['g4', 'Ask happy customers for a Google review', 'Send the review link right after pickup, while they are still happy. No discounts in exchange.'],
       ['g5', 'Put your city in your page titles and homepage heading', 'People search for things like custom embroidery plus their town.']
     ]},
-    { title: 'Taking orders and payments', items: [
+    { title: 'Taking orders and payments', learn:
+      '<p>Your site does not need to take payment for you to get paid. Most custom shops quote first, then send an <strong>invoice</strong> the customer pays from their phone. Square, Stripe and PayPal all do this.</p>' +
+      '<div class="costs"><strong>What card payments cost</strong>' +
+        '<div class="cost-row"><span>Most online card payments</span><span>About 2.9% + 30&cent;</span></div>' +
+        '<div class="cost-row"><span>On a $300 order</span><span>About $9</span></div>' +
+        '<div class="cost-row"><span>Square invoice paid by bank transfer</span><span>1%, capped at $10</span></div>' +
+        '<p>Rates depend on the company and your plan. Square’s free plan charges 3.3% + 30&cent; online. That fee comes out of your price, so build it in: the <a href="/insiders/pricing-calculator/">member pricing calculator</a> has a selling fees box for exactly this.</p></div>' +
+      '<p>Take a <strong>deposit</strong> before you buy blanks. If a customer disappears, you are not stuck with a box of shirts in their colors.</p>',
+      items: [
       ['o1', 'Decide your order minimum and post it', 'A clear minimum stops small orders from eating your setup time.'],
-      ['o2', 'Take a deposit before you buy blanks', 'You are not out the cost of garments if a customer disappears.'],
-      ['o3', 'Accept card payments and send invoices', 'Square, Stripe and PayPal all send invoices a customer can pay from their phone.'],
+      ['o2', 'Take a deposit before you buy blanks', 'Half up front is common. Put it on your How to order page so it is never a surprise.'],
+      ['o3', 'Set up invoices customers can pay by card', 'Square, Stripe or PayPal. Pick one and use it for every order.'],
       ['o4', 'Get written proof approval before production', 'Use the <a href="/insiders/approval-templates/">approval messages</a> so every yes is in writing.'],
-      ['o5', 'Know what every job pays before you quote it', 'Price from your real costs with the <a href="/insiders/pricing-calculator/">member pricing calculator</a>.']
+      ['o5', 'Price from your real costs, fees included', 'The <a href="/insiders/pricing-calculator/">member pricing calculator</a> works it out per job.']
     ]},
-    { title: 'Before you launch', items: [
-      ['l1', 'Send yourself a test quote request', 'Make sure it arrives, and that the customer gets a reply that it went through.'],
-      ['l2', 'Click every link and button on your phone', 'Especially Get a quote and your contact details.'],
+    { title: 'Before you launch', learn:
+      '<p>Spend half an hour acting like a customer before you share the link. Most launch problems are small: a form that sends to an old email, a button that goes nowhere, a typo in the shop name.</p>',
+      items: [
+      ['l1', 'Send yourself a test quote request', 'Make sure it arrives, and that the customer sees a message saying it went through.'],
+      ['l2', 'Tap every link and button on your phone', 'Especially Get a quote and your contact details.'],
       ['l3', 'Read every page out loud once', 'Typos on a shop that sells lettering cost trust.'],
       ['l4', 'Tell your past customers the site is live', 'One short message with the link. They are your best first visitors.']
     ]}
   ];
 
-  // Build the checklist panels.
+  var GLOSSARY = [
+    ['Domain', 'Your web address, like northsidestitch.com. You rent it by the year.'],
+    ['Website builder', 'A service like Wix or Square Online where you build pages without code. It also keeps the site online, which is called hosting.'],
+    ['Template', 'A ready-made design you start from and fill with your own words and photos.'],
+    ['SSL (the padlock)', 'The lock icon next to your address. It means the connection is secure. Builders include it for free.'],
+    ['SEO', 'Search engine optimization: making it easy for Google to understand what you do and where, mostly by using plain, specific words.'],
+    ['Google Business Profile', 'Your free listing in Google Maps and search, with hours, photos and reviews.'],
+    ['Invoice', 'A bill you send by email or text that the customer can pay online.']
+  ];
+
+  // Build the guide panels: plain-language explainer first, then the steps.
   var html = '';
   SECTIONS.forEach(function (sec, i) {
-    html += '<section class="panel"><div class="panel__head"><span class="step">' + (i + 2) + '</span><h2>' + sec.title + '</h2><span class="sec-count" data-sec="' + i + '"></span></div><ul class="checklist">';
+    html += '<section class="panel"><div class="panel__head"><span class="step">' + (i + 2) + '</span><h2>' + sec.title + '</h2><span class="sec-count" data-sec="' + i + '"></span></div>';
+    html += '<details class="learn" open><summary>In plain terms</summary><div class="learn__body">' + sec.learn + '</div></details>';
+    html += '<h3 class="steps-h">Steps</h3><ul class="checklist">';
     sec.items.forEach(function (it) {
       html += '<li><label><input type="checkbox" data-save id="' + it[0] + '" data-sec="' + i + '"><span>' + it[1] + '<small>' + it[2] + '</small></span></label></li>';
     });
     html += '</ul></section>';
   });
+  html += '<section class="panel"><div class="panel__head"><h2>Words you will see</h2></div><dl class="glossary">' +
+    GLOSSARY.map(function (g) { return '<dt>' + g[0] + '</dt><dd>' + g[1] + '</dd>'; }).join('') + '</dl>' +
+    '<p class="checked-note">Prices are US list prices checked in December 2026. They change, so check the builder\u2019s own pricing page before you sign up.</p></section>';
   $('#sections').innerHTML = html;
   // Links inside a label should open the link, not tick the box.
   $$('#sections small a').forEach(function (a) { a.addEventListener('click', function (e) { e.stopPropagation(); }); });
@@ -256,7 +339,7 @@
     t.gbp = shop + ' makes ' + S.what + ' for teams, businesses, schools and events in ' + area + '. '
       + 'Send your logo and we send a price and a proof. Nothing is ' + S.make + ' until you approve it. '
       + minLine + 'Most orders are ready ' + turn + ' after approval. '
-      + 'Request a quote at ' + contact + '.';
+      + 'Request a quote through our website.';
     return t;
   }
 
@@ -264,7 +347,7 @@
     home: 'Use the first line as your page title and the paragraph as the opening text under your heading.',
     about: 'Add a line in your own words about why you started. That part should sound like you.',
     order: 'Paste this as its own page and link it from your homepage and your quote form.',
-    gbp: 'Paste into the description field of your Google Business Profile. Google allows up to 750 characters.'
+    gbp: 'Paste into the description field of your Google Business Profile. Google allows up to 750 characters and no links, prices or promotions. Your phone and website go in their own fields.'
   };
 
   function render() {
