@@ -34,6 +34,10 @@
   .fix-row span:last-child{color:var(--ink-2)}
   @media (max-width:560px){.fix-row{grid-template-columns:minmax(0,1fr);gap:2px}}
   .fix__body p{margin:10px 0 0;font-size:14px;color:var(--ink-3)}
+  .tip-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:0 32px}
+  @media (min-width:900px){.tip-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .tip-list li{padding:12px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.5;color:var(--ink-2)}
+  .tip-list strong{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
   .more{margin:0;font-size:14.5px;color:var(--ink-3)}
   .more a{color:var(--green-bright)}
 </style>
@@ -71,7 +75,7 @@
     <div class="hero__text">
       <div class="eyebrow">Embroidery Production &middot; Member tool</div>
       <h1>Cap Job Checklist</h1>
-      <p class="hero__lede">Ten checks for every cap order, at the three moments that matter. Tick them on screen or print the one-page PDF for the machine.</p>
+      <p class="hero__lede">Ten checks for every cap order, plus tips at the machine. Tick them on screen or print the one-page PDF.</p>
     </div>
     <div class="hero__actions no-print">
       <a class="btn btn--primary" href="/insiders/cap-checklist/cap-job-checklist.pdf" download>Download the PDF</a>
@@ -82,6 +86,17 @@
   <div class="stack" id="form">
     <div class="stops" id="stops"></div>
     <p class="all-done" id="all-done" role="status">All ten checked. That job is done.</p>
+    <section class="panel tips">
+      <div class="panel__head"><h2>Tips at the machine</h2></div>
+      <ul class="tip-list">
+        <li><strong>Get the sweatband out of the way.</strong>Fold it back before you mount the cap so it does not get stitched to the front.</li>
+        <li><strong>Push it all the way on, then pull it tight.</strong>The brim sits flush against the frame and the cap is pulled snug from the back before you clamp.</li>
+        <li><strong>Pick the cap frame on the machine first.</strong>Many machines flip the design for caps once you do. If yours does not, rotate it 180 degrees.</li>
+        <li><strong>Trace before you stitch.</strong>Run the outline trace so you know the needle will not hit the frame or the brim.</li>
+        <li><strong>Want the sides? Check your cap settings.</strong>Many machines limit how far they travel on a cap by default. With a wide-angle cap frame, changing the hat or cap frame settings can let you stitch further around the sides. Your manual or the maker&rsquo;s support site shows where.</li>
+        <li><strong>Slow down for caps.</strong>Run them slower than flat garments, and slower still over the center seam.</li>
+      </ul>
+    </section>
     <details class="fix">
       <summary>If your test cap looks wrong</summary>
       <div class="fix__body">
