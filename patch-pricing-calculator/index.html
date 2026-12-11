@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://triplethreadlabs.com/patch-pricing-calculator/">
 
 <!-- Open Graph -->
-<meta property="og:title" content="Free Patch Pricing Calculator — Price by Size & Coverage">
+<meta property="og:title" content="Free Patch Pricing Calculator: Price by Size & Coverage">
 <meta property="og:description" content="Enter patch size and coverage. Get an accurate stitch count and a per-patch price that protects your margin, with bulk pricing built in. No signup.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://triplethreadlabs.com/patch-pricing-calculator/">
@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Free Patch Pricing Calculator — Price by Size & Coverage">
+<meta name="twitter:title" content="Free Patch Pricing Calculator: Price by Size & Coverage">
 <meta name="twitter:description" content="Enter patch size and coverage. Get an accurate stitch count and a per-patch price that protects your margin, with bulk pricing built in.">
 <meta name="twitter:image" content="https://triplethreadlabs.com/assets/social-preview.jpg">
 
@@ -40,7 +40,7 @@
       "name": "Triple Thread Labs",
       "url": "https://triplethreadlabs.com",
       "logo": "https://triplethreadlabs.com/assets/logo.png",
-      "description": "Browser-based tools for embroidery and DTF shops. Pricing, gang sheets, and business management — no installs, no subscriptions.",
+      "description": "Browser-based tools for embroidery and DTF shops. Pricing, gang sheets, and business management. No installs, no subscriptions.",
       "founder": { "@type": "Person", "name": "Felipe Matioli", "jobTitle": "Founder" },
       "address": { "@type": "PostalAddress", "addressLocality": "Raleigh", "addressRegion": "NC", "addressCountry": "US" },
       "sameAs": ["https://triplethreadlabs.etsy.com"]
@@ -351,7 +351,7 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
     <div class="intro__left">
       
       <h1>What should I charge for this patch?</h1>
-      <p class="intro__sub">Size, coverage, and how many you run at once. Nothing is saved, nothing is sent — the math runs in your browser.</p>
+      <p class="intro__sub">Size, coverage, and how many you run at once. Nothing is saved, nothing is sent. The math runs in your browser.</p>
     </div>
     <div class="intro__stats">
       <div>
@@ -390,9 +390,9 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
       <label for="demo-cover">Embroidery coverage</label>
       <div class="field-wrap">
         <select id="demo-cover">
-          <option value="full" selected>100% — full stitch, no twill showing</option>
-          <option value="three">75% — some twill showing</option>
-          <option value="half">50% — text or simple art</option>
+          <option value="full" selected>100% (full stitch, no twill showing)</option>
+          <option value="three">75% (some twill showing)</option>
+          <option value="half">50% (text or simple art)</option>
         </select>
       </div>
       <div class="field-helper">How much of the twill ends up buried under thread. This moves the price more than size does.</div>
@@ -420,7 +420,7 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
       <div class="result-panel__label">Suggested price / patch</div>
       <div class="result-panel__row">
         <span class="result-panel__price" id="demo-price">$9.26</span>
-        <span class="result-panel__verdict is-good" id="demo-verdict"><span id="demo-verdict-text">25 patches — 20% bulk price</span></span>
+        <span class="result-panel__verdict is-good" id="demo-verdict"><span id="demo-verdict-text">25 patches, 20% bulk price</span></span>
       </div>
       <div class="result-panel__footnote">&asymp; <span id="demo-stitches-out">18,000</span> stitches &middot; run time <span id="demo-runtime">4.6 min</span>/patch, shared across your run &middot; heat-seal backing assumed &middot; 40% target margin.</div>
     </div>
@@ -508,7 +508,7 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
           </div>
           <div class="ml-form-successBody row-success" style="display:none;">
             <div class="ml-form-successContent">
-              <p>✓ Check your email — the free tools are on their way.</p>
+              <p>✓ Check your email. The free tools are on their way.</p>
             </div>
           </div>
         </div>
@@ -573,7 +573,7 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
 
     /* Turn a pre-overhead base cost into a sell price at a target margin.
        Overhead is added first, then the price is grossed up so the margin
-       is measured against the sell price. No platform fee here — the Patch
+       is measured against the sell price. No platform fee here, the Patch
        Price Builder defaults to direct sales. */
     function grossUp(base, marginPct) {
       var withOh = base * (1 + OVERHEAD);
@@ -640,7 +640,7 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
       });
 
       els.verdictText.textContent = pct > 0
-        ? (qty + ' patches — ' + pct + '% bulk price')
+        ? (qty + ' patches, ' + pct + '% bulk price')
         : 'Priced to your 40% target margin';
     }
 

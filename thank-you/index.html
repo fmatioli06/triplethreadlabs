@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>You're in — Triple Thread Labs</title>
+<title>You're in | Triple Thread Labs</title>
 <meta name="description" content="Thanks for signing up. We'll email you when something new drops.">
 <meta name="robots" content="noindex, nofollow">
 
@@ -144,7 +144,7 @@ fbq('track', 'Lead');
     </div>
 
     <h1 id="tyHeadline">You're in.</h1>
-    <p class="ty-card__sub" id="tySub">Your free Embroidery Pricing Cheat Sheet is ready. Open it, save it as PDF, or bookmark it — it's yours.</p>
+    <p class="ty-card__sub" id="tySub">Your free Embroidery Pricing Cheat Sheet is ready. Open it, save it as PDF, or bookmark it. It's yours.</p>
 
     <div class="divider"></div>
 
@@ -167,7 +167,7 @@ fbq('track', 'Lead');
       <div class="nudge-content">
         
         <div class="nudge-title" id="tyNudge2Title">Embroidery Pricing System</div>
-        <div class="nudge-desc" id="tyNudge2Desc">The full tool behind the cheat sheet. Stitch count in, sell price out — with platform fees, margin health, and a one-click quote. $21.24, yours forever.</div>
+        <div class="nudge-desc" id="tyNudge2Desc">The full tool behind the cheat sheet. Stitch count in, sell price out, with platform fees, margin health, and a one-click quote. $21.24, yours forever.</div>
         <a href="/embroidery-pricing-system/" class="nudge-link" id="tyNudge2Link">See the tool &rarr;</a>
       </div>
     </div>
@@ -186,7 +186,7 @@ fbq('track', 'Lead');
 </main>
 
 <script>
-  // Purchases (Payhip redirect) land here with ?src=order — one shared
+  // Purchases (Payhip redirect) land here with ?src=order, one shared
   // redirect URL for every product, so swap the copy client-side instead
   // of needing a page per product.
   // Insiders joins get a dedicated version: the join page plants a fresh
@@ -199,7 +199,7 @@ fbq('track', 'Lead');
   } catch (e) {}
 
   if (new URLSearchParams(location.search).get('src') === 'order' && insidersJoined) {
-    document.title = "You're in — Triple Thread Insiders";
+    document.title = "You're in | Triple Thread Insiders";
     document.getElementById('tyHeadline').textContent = "You're in.";
     document.getElementById('tySub').textContent = "Welcome to Triple Thread Insiders. Taking you to sign in now: one email link opens your shelf, and that is where everything lives.";
 
@@ -217,13 +217,13 @@ fbq('track', 'Lead');
     // sign-in after a short pause, with the button as the manual path.
     setTimeout(function () { location.replace('/insiders/signin/'); }, 2500);
   } else if (new URLSearchParams(location.search).get('src') === 'order') {
-    document.title = "You're all set — Triple Thread Labs";
+    document.title = "You're all set | Triple Thread Labs";
     document.getElementById('tyHeadline').textContent = "You're all set.";
     document.getElementById('tySub').textContent = "Check your email for your download link and receipt. If it doesn't show up in a few minutes, check spam before reaching out.";
 
     document.getElementById('tyNudge1Icon').innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>';
     document.getElementById('tyNudge1Title').textContent = 'Explore the rest of the toolkit';
-    document.getElementById('tyNudge1Desc').textContent = 'Five tools, one job each — pricing, gang sheets, patches, and full shop management.';
+    document.getElementById('tyNudge1Desc').textContent = 'Five tools, one job each: pricing, gang sheets, patches, and full shop management.';
     document.getElementById('tyNudge1Link').textContent = 'Browse all tools →';
     document.getElementById('tyNudge1Link').href = '/tools/';
 
