@@ -5,24 +5,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="dark">
-<title>Cap Job Checklist | Triple Thread Insiders</title>
+<title>Cap Embroidery Checklist | Triple Thread Insiders</title>
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/insiders/assets/member.css">
 <style>
-  .hero__lede{max-width:60ch}
-  .stops{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-  @media (min-width:900px){.stops{grid-template-columns:repeat(3,minmax(0,1fr))}}
-  .stops .panel{padding:20px 22px}
-  .stops .panel__head{margin-bottom:8px}
-  .stops h2{font-size:1.0625rem}
-  .sec-count{margin-left:auto;font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums}
-  .sec-count.is-done{color:var(--green-bright);font-weight:700}
-  .checklist span{font-size:16px;line-height:1.45}
+  .hero__lede{max-width:62ch}
+  .group-h{display:flex;align-items:baseline;gap:12px;margin:8px 0 12px}
+  .group-h h2{font-size:1.125rem;letter-spacing:.06em}
+  .group-h span{font-size:14px;color:var(--ink-3)}
+  .cards{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+  @media (min-width:640px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (min-width:1000px){.cards[data-count="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}.cards[data-count="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  .tip-card{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:border-color .15s}
+  .tip-card:hover{border-color:var(--line-2)}
+  .tip-card input{position:absolute;top:14px;right:14px;appearance:none;width:26px;height:26px;margin:0;border:1.5px solid var(--line-2);border-radius:7px;background:var(--bg-2);display:grid;place-items:center;cursor:pointer;transition:all .15s;z-index:1}
+  .tip-card input::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px);opacity:0}
+  .tip-card input:checked{background:var(--green);border-color:var(--green-bright)}
+  .tip-card input:checked::after{opacity:1}
+  .tip-card input:focus-visible{outline:2px solid var(--green-bright);outline-offset:2px}
+  .tip-card:has(input:checked){border-color:rgba(87,199,133,.5)}
+  .ill{display:grid;place-items:center;height:150px;background:rgba(var(--tone-rgb),.07);border-bottom:1px solid var(--line);color:#EAF6EF}
+  .ill svg{width:170px;height:128px}
+  .ill .acc{stroke:var(--green-bright)}
+  .ill .accf{fill:var(--green-bright)}
+  .ill text{fill:currentColor}
+  .tip-card__body{padding:16px 18px 18px}
+  .tip-card h3{display:flex;gap:10px;align-items:baseline;margin:0 0 6px;font-size:1.0625rem;letter-spacing:.04em;line-height:1.25}
+  .tip-card h3 .n{flex:none;font-family:var(--font-head);color:var(--tone);font-size:15px}
+  .tip-card p{margin:0;color:var(--ink-2);font-size:15px;line-height:1.55}
+  .key{display:inline-block;margin-bottom:8px;padding:3px 8px;border-radius:999px;font-family:var(--font-head);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--tone);border:1px solid rgba(var(--tone-rgb),.45)}
   .all-done{display:none;margin:0;padding:14px 18px;border-radius:12px;background:rgba(87,199,133,.12);border:1px solid rgba(87,199,133,.35);color:var(--ink);font-weight:700}
   .all-done.is-on{display:block}
+  .sides{display:grid;grid-template-columns:minmax(0,1fr);gap:0;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--tone);border-radius:14px;overflow:hidden}
+  @media (min-width:700px){.sides{grid-template-columns:220px minmax(0,1fr)}.sides .ill{height:auto;border-bottom:0;border-right:1px solid var(--line)}}
+  .sides__body{padding:18px 20px}
+  .sides h2{font-size:1.0625rem;letter-spacing:.05em;margin:0 0 6px}
+  .sides p{margin:0;color:var(--ink-2);font-size:15px;line-height:1.55}
   .fix{border:1px solid var(--line);border-radius:14px;background:var(--surface)}
   .fix summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;min-height:56px;padding:0 20px;font-family:var(--font-head);text-transform:uppercase;letter-spacing:.06em;font-size:15px;font-weight:600;color:var(--ink)}
   .fix summary::-webkit-details-marker{display:none}
@@ -34,10 +55,6 @@
   .fix-row span:last-child{color:var(--ink-2)}
   @media (max-width:560px){.fix-row{grid-template-columns:minmax(0,1fr);gap:2px}}
   .fix__body p{margin:10px 0 0;font-size:14px;color:var(--ink-3)}
-  .tip-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:0 32px}
-  @media (min-width:900px){.tip-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  .tip-list li{padding:12px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.5;color:var(--ink-2)}
-  .tip-list strong{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
   .more{margin:0;font-size:14.5px;color:var(--ink-3)}
   .more a{color:var(--green-bright)}
 </style>
@@ -74,28 +91,24 @@
   <section class="hero">
     <div class="hero__text">
       <div class="eyebrow">Embroidery Production &middot; Member tool</div>
-      <h1>Cap Job Checklist</h1>
-      <p class="hero__lede">Ten checks for every cap order, plus tips at the machine. Tick them on screen or print the one-page PDF.</p>
+      <h1>Cap Embroidery Checklist</h1>
+      <p class="hero__lede">Nine things that make caps come out right, in the order you do them. Tick them off for each job, or print the one-page PDF and keep it by the machine.</p>
     </div>
     <div class="hero__actions no-print">
       <a class="btn btn--primary" href="/insiders/cap-checklist/cap-job-checklist.pdf" download>Download the PDF</a>
-      <button class="btn btn--ghost" type="button" id="btn-reset">Clear for the next job</button>
+      <button class="btn btn--ghost" type="button" id="btn-reset">Clear for the next cap</button>
     </div>
   </section>
 
   <div class="stack" id="form">
-    <div class="stops" id="stops"></div>
-    <p class="all-done" id="all-done" role="status">All ten checked. That job is done.</p>
-    <section class="panel tips">
-      <div class="panel__head"><h2>Tips at the machine</h2></div>
-      <ul class="tip-list">
-        <li><strong>Get the sweatband out of the way.</strong>Fold it back before you mount the cap so it does not get stitched to the front.</li>
-        <li><strong>Push it all the way on, then pull it tight.</strong>The brim sits flush against the frame and the cap is pulled snug from the back before you clamp.</li>
-        <li><strong>Pick the cap frame on the machine first.</strong>Many machines flip the design for caps once you do. If yours does not, rotate it 180 degrees.</li>
-        <li><strong>Trace before you stitch.</strong>Run the outline trace so you know the needle will not hit the frame or the brim.</li>
-        <li><strong>Want the sides? Check your cap settings.</strong>Many machines limit how far they travel on a cap by default. With a wide-angle cap frame, changing the hat or cap frame settings can let you stitch further around the sides. Your manual or the maker&rsquo;s support site shows where.</li>
-        <li><strong>Slow down for caps.</strong>Run them slower than flat garments, and slower still over the center seam.</li>
-      </ul>
+    <div id="groups"></div>
+    <p class="all-done" id="all-done" role="status">All nine checked. Run it.</p>
+    <section class="sides">
+      <div class="ill" data-ill="sides"></div>
+      <div class="sides__body">
+        <h2>Want to stitch the sides?</h2>
+        <p>Many machines limit how far they travel on a cap by default. With a wide-angle cap frame, changing the hat or cap frame settings can let you stitch further around the sides. Your manual or the maker&rsquo;s support site shows where. Keep side designs small and trace them first.</p>
+      </div>
     </section>
     <details class="fix">
       <summary>If your test cap looks wrong</summary>
@@ -103,17 +116,18 @@
         <div class="fix-row"><span>Top corners pucker or pull</span><span>The design is too tall, or the cap is not held firm. Shrink it or mount it tighter.</span></div>
         <div class="fix-row"><span>Needle breaks in the middle</span><span>The center seam. Fresh needle, slow down over the seam, keep small details off it.</span></div>
         <div class="fix-row"><span>Breaks all over the design</span><span>The hold or a tired needle. Remount and change the needle.</span></div>
-        <div class="fix-row"><span>Outline does not line up with the fill</span><span>The cap moved during the run. Mount it firmer and add backing.</span></div>
+        <div class="fix-row"><span>Outline does not line up with the fill</span><span>The cap moved during the run, or the file was not stitched center out. Mount it firmer and check the file.</span></div>
+        <div class="fix-row"><span>A bubble or wrinkle in the middle</span><span>The file stitched the outside first and trapped the fabric. Ask for a center-out version.</span></div>
         <div class="fix-row"><span>Logo leans or sits off center</span><span>Your marks or the mount. Line it up with the seam, not the brim.</span></div>
         <p>Change one thing, then run another test cap.</p>
       </div>
     </details>
-    <p class="more">Want the why behind each check? The free <a href="/how-to-embroider-caps/">cap embroidery guide</a> explains it.</p>
+    <p class="more">Want more detail on any of these? The free <a href="/how-to-embroider-caps/">cap embroidery guide</a> goes deeper.</p>
   </div>
 </main>
 
 <footer class="tt-foot">
-  <span>Cap Job Checklist &middot; Triple Thread Insiders</span>
+  <span>Cap Embroidery Checklist &middot; Triple Thread Insiders</span>
   <a href="/insiders/shelf/">Back to the shelf</a>
 </footer>
 
@@ -122,44 +136,88 @@
 (function () {
   'use strict';
   var $ = TT.$, $$ = TT.$$;
-  var saved = TT.store('cap-checklist:v2');
+  var saved = TT.store('cap-checklist:v3');
 
-  // Three stopping points, ten checks. Only the steps that get skipped; the free guide does the teaching.
-  var STOPS = [
-    { title: 'Before you quote', items: [
-      ['c1', 'Exact cap: brand, style number, color (and sizes if fitted)'],
-      ['c2', 'Where it goes, and flat or puff'],
-      ['c3', 'Deposit in hand before you buy caps']
+  // Simple line illustrations. Main lines use currentColor; class "acc" is the green accent.
+  var A = 'fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+  var CAP = '<g stroke="currentColor" ' + A + '>' +
+    '<path d="M28 84 C28 44 52 22 80 22 C108 22 132 44 132 84"/>' +
+    '<path d="M28 84 C50 90 110 90 132 84"/>' +
+    '<path d="M18 86 C40 98 120 98 142 86 C136 98 112 108 80 108 C48 108 24 98 18 86 Z"/>' +
+    '<circle cx="80" cy="22" r="3"/><path d="M80 25 V87" stroke-width="1.6"/></g>';
+  function arrow(x1, y1, x2, y2) {
+    var a = Math.atan2(y2 - y1, x2 - x1), h = 7;
+    var p1 = (x2 - h * Math.cos(a - 0.5)) + ' ' + (y2 - h * Math.sin(a - 0.5));
+    var p2 = (x2 - h * Math.cos(a + 0.5)) + ' ' + (y2 - h * Math.sin(a + 0.5));
+    return '<path class="acc" ' + A + ' d="M' + x1 + ' ' + y1 + ' L' + x2 + ' ' + y2 + ' M' + p1 + ' L' + x2 + ' ' + y2 + ' L' + p2 + '"/>';
+  }
+  function svg(inner) { return '<svg viewBox="0 0 160 120" aria-hidden="true">' + inner + '</svg>'; }
+  var ILL = {
+    file: svg('<g transform="translate(-6 14) scale(.78)">' + CAP + '</g>' +
+      '<g stroke="currentColor" ' + A + '><path d="M104 16 H132 L144 28 V78 H104 Z"/><path d="M132 16 V28 H144"/></g>' +
+      '<text x="124" y="50" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="700" font-size="14">CAP</text>' +
+      '<path class="acc" ' + A + ' d="M115 62 L121 68 L133 56"/>'),
+    order: svg(CAP + '<rect x="56" y="58" width="48" height="24" rx="3" stroke="currentColor" stroke-dasharray="4 4" ' + A.replace('3"', '2"') + '/>' +
+      arrow(80, 72, 50, 72) + arrow(80, 72, 110, 72) + arrow(80, 72, 80, 46) + '<circle class="accf" cx="80" cy="72" r="4"/>'),
+    low: svg(CAP + '<rect class="acc" x="58" y="62" width="40" height="20" rx="3" ' + A + '/>' +
+      '<path stroke="currentColor" ' + A.replace('3"', '2"') + ' d="M108 62 V82 M103 62 H113 M103 82 H113"/>' +
+      '<text x="108" y="56" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="13">2&quot;</text>'),
+    mount: svg(CAP + arrow(32, 92, 8, 82) + arrow(128, 92, 152, 82)),
+    backing: svg('<path stroke="currentColor" ' + A + ' d="M22 100 C34 46 126 46 138 100"/>' +
+      '<path class="acc" ' + A + ' stroke-width="6" d="M36 104 C48 62 112 62 124 104"/>' +
+      '<path stroke="currentColor" ' + A + ' d="M62 56 l4 -6 M74 51 l3 -6 M86 51 l3 -6 M98 54 l3 -6"/>' +
+      '<text class="accf" x="80" y="114" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="12">cap backing</text>'),
+    seam: svg(CAP.replace('<path d="M80 25 V87" stroke-width="1.6"/>', '') +
+      '<path class="acc" ' + A + ' stroke-dasharray="5 5" d="M80 25 V88"/>' +
+      '<rect x="60" y="60" width="40" height="20" rx="3" stroke="currentColor" ' + A + '/>' +
+      '<path class="acc" ' + A + ' d="M80 52 V56 M80 84 V88"/>'),
+    trace: svg(CAP + '<rect class="acc" x="54" y="56" width="52" height="30" rx="2" ' + A + ' stroke-dasharray="6 5"/>' +
+      '<circle class="accf" cx="106" cy="56" r="5"/>' + arrow(66, 48, 94, 48)),
+    slow: svg('<g stroke="currentColor" ' + A + '><path d="M26 98 A54 54 0 0 1 134 98"/>' +
+      '<path d="M34 72 l7 4 M52 52 l5 6 M80 44 v8 M108 52 l-5 6 M126 72 l-7 4"/></g>' +
+      '<path class="acc" ' + A + ' stroke-width="4" d="M80 98 L50 70"/><circle class="accf" cx="80" cy="98" r="6"/>' +
+      '<text x="80" y="118" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="700" font-size="13" letter-spacing="2">SLOW</text>'),
+    test: svg('<g transform="translate(-4 18) scale(.55)">' + CAP + '</g>' +
+      '<g transform="translate(72 18) scale(.55)" opacity=".45">' + CAP + '</g>' +
+      '<text class="accf" x="40" y="22" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="700" font-size="13" letter-spacing="1">TEST</text>' +
+      '<path class="acc" ' + A + ' d="M30 52 L37 59 L52 44"/>' + arrow(78, 62, 98, 62)),
+    sides: svg(CAP + '<path class="acc" ' + A + ' d="M84 50 C108 42 128 54 134 74"/>' +
+      arrow(130, 66, 134, 76) + '<rect class="acc" x="112" y="70" width="12" height="11" rx="2" ' + A + '/>')
+  };
+
+  var GROUPS = [
+    { title: 'The file', note: 'Before it ever touches a cap', items: [
+      ['f1', 'file', 'Digitized for caps', 'A shirt file shrunk down is the most common cause of bad caps. Ask whoever made it for a cap version.', 'Most important'],
+      ['f2', 'order', 'Stitches center out, bottom up', 'It pushes loose fabric out to the sides instead of trapping a bubble in the middle. Watch the stitch order in your software before you run it.', 'Most important'],
+      ['f3', 'low', 'Low, and about 2&quot; tall or less', 'Taller designs climb onto the curve, where the top corners pucker and needles break.']
     ]},
-    { title: 'Before you stitch', items: [
-      ['c4', 'The file is made for caps, about 2&quot; tall or less'],
-      ['c5', 'Proof approved in writing'],
-      ['c6', 'Fresh needle, cap backing, cap mounted snug'],
-      ['c7', 'Centered on the seam, and a test cap run first']
+    { title: 'At the machine', note: 'Mounting and setup', items: [
+      ['m1', 'mount', 'Sweatband back, cap pulled tight', 'Fold the sweatband out of the way, push the cap all the way on, and pull it snug from the back before you clamp.'],
+      ['m2', 'backing', 'Stiff cap backing', 'Tear-away made for caps, cut big enough to cover the whole design. Soft caps need more support.'],
+      ['m3', 'seam', 'Centered on the seam', 'Line the design up with the center seam, not the brim. It is the line everyone judges straight by.'],
+      ['m4', 'trace', 'Cap frame picked, design traced', 'Choose the cap frame on the machine so the design faces the right way, then trace it so the needle will not hit the frame.']
     ]},
-    { title: 'Before it leaves', items: [
-      ['c8', 'Every cap checked: centered, trimmed, backing off'],
-      ['c9', 'Packed so the fronts don&rsquo;t crush'],
-      ['c10', 'Saved for the reorder: file, thread colors, cap style']
+    { title: 'While it runs', note: 'Speed and the first cap', items: [
+      ['r1', 'slow', 'Slow down', 'Run caps slower than shirts. Common starting points run from about 600 to 850 stitches a minute, depending on the machine. Go slower still over the seam and small detail.', 'Most important'],
+      ['r2', 'test', 'Test cap first', 'Same file, same backing, same setup. If anything looks off, open the table below before you run the order.']
     ]}
   ];
 
-  $('#stops').innerHTML = STOPS.map(function (s, i) {
-    return '<section class="panel"><div class="panel__head"><span class="step">' + (i + 1) + '</span><h2>' + s.title + '</h2><span class="sec-count" data-sec="' + i + '"></span></div><ul class="checklist">' +
-      s.items.map(function (it) { return '<li><label><input type="checkbox" data-save id="' + it[0] + '" data-sec="' + i + '"><span>' + it[1] + '</span></label></li>'; }).join('') +
-      '</ul></section>';
+  var n = 0;
+  $('#groups').innerHTML = GROUPS.map(function (g) {
+    return '<section class="cap-group" style="margin-bottom:22px"><div class="group-h"><h2>' + g.title + '</h2><span>' + g.note + '</span></div><div class="cards" data-count="' + g.items.length + '">' +
+      g.items.map(function (it) {
+        n++;
+        return '<label class="tip-card"><input type="checkbox" data-save id="' + it[0] + '" aria-label="' + it[2].replace(/&quot;/g, ' inches') + '">' +
+          '<div class="ill">' + ILL[it[1]] + '</div><div class="tip-card__body">' + (it[4] ? '<span class="key">' + it[4] + '</span>' : '') +
+          '<h3><span class="n">' + n + '</span>' + it[2] + '</h3><p>' + it[3] + '</p></div></label>';
+      }).join('') + '</div></section>';
   }).join('');
+  $$('[data-ill]').forEach(function (el) { el.innerHTML = ILL[el.getAttribute('data-ill')]; });
 
   function progress() {
-    var all = $$('#stops input'), done = 0;
-    STOPS.forEach(function (s, i) {
-      var b = $$('#stops input[data-sec="' + i + '"]');
-      var d = b.filter(function (x) { return x.checked; }).length;
-      done += d;
-      var el = $('.sec-count[data-sec="' + i + '"]');
-      el.textContent = d === b.length ? 'Done' : d + ' of ' + b.length;
-      el.classList.toggle('is-done', d === b.length);
-    });
+    var all = $$('#groups input');
+    var done = all.filter(function (b) { return b.checked; }).length;
     $('#all-done').classList.toggle('is-on', done === all.length);
   }
 
@@ -167,7 +225,7 @@
   $('#form').addEventListener('change', function () { progress(); saved.save(TT.collect($('#form'))); });
   $('#btn-reset').addEventListener('click', function () {
     saved.clear();
-    $$('#stops input').forEach(function (el) { el.checked = false; });
+    $$('#groups input').forEach(function (el) { el.checked = false; });
     progress();
   });
   progress();
