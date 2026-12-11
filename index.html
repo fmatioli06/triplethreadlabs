@@ -150,9 +150,11 @@
   .hero__main {
     position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 520px;
-    gap: 52px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 540px);
+    gap: 48px;
     align-items: start;
+    max-width: 1120px;
+    margin: 0 auto;
   }
   .hero__main .hero__content { max-width: none; }
   .hero__main .hero__content h1 { max-width: 430px; }
@@ -198,6 +200,8 @@
     display: flex;
     align-items: stretch;
     border-top: 1px solid var(--line-on-dark);
+    max-width: 1120px;
+    margin: 0 auto;
   }
   .hero__stat { flex: 1; padding: 22px 28px; border-left: 1px solid var(--line-on-dark); }
   .hero__stat:first-child { border-left: none; padding-left: 0; }
