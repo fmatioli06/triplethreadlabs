@@ -414,6 +414,7 @@
       if (f && unknown[f.getAttribute('data-cost')] && e.target.value !== '') setUnknown(f.getAttribute('data-cost'), false);
       if ((e.target.id === 'minutes' || e.target.id === 'rate') && unknown.labor && e.target.value !== '') setUnknown('labor', false);
       $('#sample-banner').hidden = true;
+      try { localStorage.setItem('tti:first-win', '1'); } catch (err) {}
       render(); saveDraft();
     });
     $('#add-card-fee').addEventListener('click', function () {

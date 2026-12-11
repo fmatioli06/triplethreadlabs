@@ -728,6 +728,35 @@
   @media (prefers-reduced-motion: reduce){
     .bar-fill{transition:none}
   }
+
+  /* Calmer shelf: search up top on a near-white field, compact cards in the groups */
+  .start-step[hidden], .drop-strip[hidden]{display:none}
+  .search-top{margin:18px 0 24px}
+  .search-top .search-wrap svg{left:18px; width:20px; height:20px; color:#6A6D70}
+  #shelf-search{min-height:56px; padding:14px 18px 14px 50px; font-size:17px; border-radius:14px;
+    background:#FAFAF8; border:1.5px solid #FAFAF8; color:#1E2023; box-shadow:0 2px 6px rgba(0,0,0,.35)}
+  #shelf-search::placeholder{color:#6A6D70}
+  #shelf-search:focus{border-color:var(--green-mid); box-shadow:0 0 0 3px rgba(87,199,133,.3)}
+  #shelf-groups .card-grid{grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
+  @media (max-width:900px){#shelf-groups .card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:600px){#shelf-groups .card-grid{grid-template-columns:minmax(0,1fr)}}
+  #shelf-groups .item-card{position:relative; flex-direction:row; align-items:flex-start; gap:14px; padding:16px; transition:border-color .15s, transform .15s}
+  #shelf-groups .item-card:hover{border-color:rgba(var(--tone-rgb),.7); transform:translateY(-1px)}
+  #shelf-groups .item-card:focus-within{border-color:rgba(var(--tone-rgb),.9)}
+  #shelf-groups .cover-art{flex:none; width:48px; height:48px; min-height:0; padding:0; border-radius:12px; display:grid; place-items:center; background:rgba(var(--tone-rgb),.14)}
+  #shelf-groups .cover-art::before, #shelf-groups .cover-art::after, #shelf-groups .cover-head{display:none}
+  #shelf-groups .cover-art svg{position:static; width:30px; height:24px; transform:none; opacity:1}
+  #shelf-groups .card-body{padding:0; gap:4px}
+  #shelf-groups .item-card h3{font-size:16.5px}
+  #shelf-groups .item-card .line{font-size:14px; color:var(--ink-3)}
+  #shelf-groups .card-top{display:block}
+  #shelf-groups .card-cat, #shelf-groups .includes{display:none}
+  /* the card's own link covers the whole card; its button is not drawn */
+  #shelf-groups .card-foot{margin:0; padding:0; height:0}
+  #shelf-groups .card-foot .btn{position:static; display:block; width:0; height:0; min-height:0; padding:0; border:0; overflow:hidden; font-size:0; background:none}
+  #shelf-groups .card-foot .btn::after{content:""; position:absolute; inset:0; border-radius:var(--radius); z-index:1}
+  #shelf-groups .card-foot .btn:focus-visible{outline:none}
+  #shelf-groups .shelf-group{margin-bottom:28px}
 </style>
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="/insiders/assets/site-header.css">
@@ -775,10 +804,17 @@
   <section class="view active" id="view-shelf" role="tabpanel" aria-labelledby="tab-shelf">
     <div class="welcome">
       <h1>Welcome back</h1>
-      <p class="welcome-sub">Tools and templates that keep more money in your shop, for embroidery and DTF. New ones land as members ask for them.</p>
+      <p class="welcome-sub">Tools for embroidery and DTF shops.</p>
     </div>
 
-    <div class="start-step" role="note">
+    <div class="search-top">
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line></svg>
+        <input type="search" id="shelf-search" placeholder="Search: pricing, rush, caps" aria-label="Search the shelf" />
+      </div>
+    </div>
+
+    <div class="start-step" id="start-step" role="note">
       <span class="start-step__num" aria-hidden="true">1</span>
       <p><strong>Start here:</strong> run your last job through the <a href="/insiders/profit-check/">Profit Check</a>. Have the order total and your costs handy and it takes a few minutes.</p>
     </div>
@@ -842,30 +878,13 @@
     </section>
 
 
-    <!-- DROP ANNOUNCEMENT. Edit the two lines below when a paid tool drops.
-         To add a button, uncomment the <a> and point it at the tool. -->
-    <div class="start-strip drop-strip">
+    <!-- DROP ANNOUNCEMENT. Hidden until a paid tool drops: edit the two lines below,
+         then remove the hidden attribute. To add a button, uncomment the <a> and point it at the tool. -->
+    <div class="start-strip drop-strip" hidden>
       <span class="drop-badge"><span class="drop-dot" aria-hidden="true"></span>Tool drop</span>
       <p><strong>Paid tool drop coming soon.</strong> Members hear about it here first.</p>
       <!-- <a class="btn btn-green" href="/tool-url/">See the drop</a> -->
     </div>
-
-    <div class="shelf-tools">
-      <div class="search-wrap">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line></svg>
-        <input type="search" id="shelf-search" placeholder="Search the shelf, try pricing or caps" aria-label="Search the shelf" />
-      </div>
-      <div class="chips" role="group" aria-label="Filter by type">
-        <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
-        <button class="chip" type="button" data-filter="Template" aria-pressed="false">Templates</button>
-        <button class="chip" type="button" data-filter="Guide" aria-pressed="false">Guides</button>
-        <button class="chip" type="button" data-filter="Walkthrough" aria-pressed="false">Walkthroughs</button>
-        <button class="chip" type="button" data-filter="Worksheet" aria-pressed="false">Worksheets</button>
-        <button class="chip" type="button" data-filter="Tool" aria-pressed="false">Tools</button>
-      </div>
-    </div>
-
-    <p class="shelf-count" id="shelf-count" role="status">14 resources</p>
 
     <div id="shelf-groups">
       <div class="shelf-group" data-group>
@@ -885,7 +904,7 @@
               <h3>Small order profit check</h3>
               <p class="line">See whether a finished job made money and where it went.</p>
               <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the profit check calculator and a downloadable spreadsheet</p>
-              <div class="card-foot"><a class="btn btn-outline" href="/insiders/profit-check/">Open the calculator</a></div>
+              <div class="card-foot"><a class="btn btn-outline" aria-label="Small order profit check" href="/insiders/profit-check/">Open the calculator</a></div>
             </div>
           </article>
           <article class="item-card" id="card-pricing-calc" data-type="Tool" data-search="member pricing calculator price per piece stitch count garment blank digitizing rush profit target">
@@ -903,7 +922,7 @@
               <h3>Member pricing calculator</h3>
               <p class="line">Your costs and your profit target in, the price per piece out.</p>
               <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the full cost breakdown, line by line</p>
-              <div class="card-foot"><a class="btn btn-outline" href="/insiders/pricing-calculator/">Open the calculator</a></div>
+              <div class="card-foot"><a class="btn btn-outline" aria-label="Member pricing calculator" href="/insiders/pricing-calculator/">Open the calculator</a></div>
             </div>
           </article>
           <article class="item-card" id="card-breakdown" data-type="Walkthrough" data-search="worked 12 piece job breakdown pricing numbers jerseys name number personalized">
@@ -921,44 +940,7 @@
               <h3>12-piece job, all numbers</h3>
               <p class="line">See where $485 goes in a worked 12-piece jersey example, from blanks to final price.</p>
               <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the walkthrough and a PDF to download</p>
-              <div class="card-foot"><a class="btn btn-outline" href="/insiders/job-breakdown/">Open walkthrough</a></div>
-            </div>
-          </article>
-          <article class="item-card soon" data-type="Guide" data-search="pricing basics price formula cost time margin small business owner">
-            <div class="cover-art"><span class="soon-badge">Coming soon</span>
-              <div class="cover-head">Price from <span class="circled">numbers</span>, not guesses</div>
-              <svg viewBox="0 0 120 96" fill="none" stroke="#EAF6EF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M16 16h35l49 49-35 35-49-49z"/>
-                <circle cx="34" cy="34" r="6" stroke="#57C785"/>
-                <path d="M67 50v32M77 56c-3-4.5-18-4.5-18 2.5 0 8 19 4.5 19 12 0 6.5-16 7-20 2" stroke="#57C785"/>
-              </svg>
-            </div>
-            <div class="card-body">
-              <div class="card-cat">Pricing &amp; Profit</div>
-              <h3>Pricing basics</h3>
-              <p class="line">Build every price from your real costs, time, and margin.</p>
-              <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the pricing formula worksheet</p>
-              <div class="card-foot"><button class="btn btn-outline" type="button" disabled>Coming soon</button></div>
-            </div>
-          </article>
-          <article class="item-card soon" data-type="Worksheet" data-search="card fee credit card fee ach discount getting paid pricing worksheet small business">
-            <div class="cover-art"><span class="soon-badge">Coming soon</span>
-              <div class="cover-head">Stop eating the card <span class="circled">fee</span></div>
-              <svg viewBox="0 0 120 96" fill="none" stroke="#EAF6EF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="11" y="23" width="98" height="56" rx="7"/>
-                <path d="M11 39h98"/>
-                <path d="M21 62h22"/>
-                <path d="M97 55 L79 75" stroke="#57C785"/>
-                <circle cx="80" cy="59" r="3.5" stroke="#57C785"/>
-                <circle cx="94" cy="71" r="3.5" stroke="#57C785"/>
-              </svg>
-            </div>
-            <div class="card-body">
-              <div class="card-cat">Pricing &amp; Profit</div>
-              <h3>Card fee in your cost + ACH discount</h3>
-              <p class="line">Build the card fee into your cost instead of eating it, and give customers a reason to pay by ACH.</p>
-              <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the card fee vs ACH worksheet</p>
-              <div class="card-foot"><button class="btn btn-outline" type="button" disabled>Coming soon</button></div>
+              <div class="card-foot"><a class="btn btn-outline" aria-label="12-piece job, all numbers" href="/insiders/job-breakdown/">Open walkthrough</a></div>
             </div>
           </article>
         </div>
@@ -983,7 +965,7 @@
               <h3>Customer approval messages</h3>
               <p class="line">Never redo a job because "that's not what I approved."</p>
               <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the complete order approval message and five follow-ups, ready to copy</p>
-              <div class="card-foot"><a class="btn btn-outline" href="/insiders/approval-templates/">Open the messages</a></div>
+              <div class="card-foot"><a class="btn btn-outline" aria-label="Customer approval messages" href="/insiders/approval-templates/">Open the messages</a></div>
             </div>
           </article>
           <article class="item-card" id="card-garment" data-type="Template" data-search="customer supplied garment policy template jackets bring your own blank damage">
@@ -1000,7 +982,7 @@
               <h3>Customer-supplied garment policy</h3>
               <p class="line">Stop eating the cost when a customer's own jacket gets ruined.</p>
               <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes a fill-in policy page that prints clean, ready to sign</p>
-              <div class="card-foot"><a class="btn btn-outline" href="/insiders/garment-policy/">Open the policy builder</a></div>
+              <div class="card-foot"><a class="btn btn-outline" aria-label="Customer-supplied garment policy" href="/insiders/garment-policy/">Open the policy builder</a></div>
             </div>
           </article>
           <article class="item-card" id="card-rush" data-type="Template" data-search="rush request playbook template rush fee deadline same week">
@@ -1018,26 +1000,7 @@
               <h3>Rush request playbook</h3>
               <p class="line">Get paid extra for rush work instead of losing sleep over it.</p>
               <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the quick decision, the rush fee calculator, the acceptance checklist, and copyable replies</p>
-              <div class="card-foot"><a class="btn btn-outline" href="/insiders/rush/">Open the playbook</a></div>
-            </div>
-          </article>
-          <article class="item-card soon" data-type="Guide" data-search="getting paid invoice deposit payment terms small business owner">
-            <div class="cover-art"><span class="soon-badge">Coming soon</span>
-              <div class="cover-head">Get <span class="circled">paid</span> without the chase</div>
-              <svg viewBox="0 0 120 96" fill="none" stroke="#EAF6EF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M32 8h38l16 16v64H32z"/>
-                <path d="M70 8v16h16"/>
-                <path d="M59 36v32M67 42c-3-4-15-4-15 2.5 0 7 16 4 16 11 0 6-13.5 6.5-17 1.5" stroke="#57C785"/>
-                <circle cx="88" cy="72" r="13" stroke="#57C785"/>
-                <path d="M82 72l4.5 4.5L95 67" stroke="#57C785"/>
-              </svg>
-            </div>
-            <div class="card-body">
-              <div class="card-cat">Customers &amp; Payments</div>
-              <h3>Getting paid</h3>
-              <p class="line">Deposits, terms, and invoice wording that stop the payment chase.</p>
-              <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes deposit terms and invoice wording</p>
-              <div class="card-foot"><button class="btn btn-outline" type="button" disabled>Coming soon</button></div>
+              <div class="card-foot"><a class="btn btn-outline" aria-label="Rush request playbook" href="/insiders/rush/">Open the playbook</a></div>
             </div>
           </article>
         </div>
@@ -1062,7 +1025,7 @@
               <p class="line">Match the needle to the fabric on the first try.</p>
               <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the fabric to needle chart</p>
               <p class="pub-note">Also available free on triplethreadlabs.com.</p>
-              <div class="card-foot"><a class="btn btn-ghost" href="/needle-guide/">Open guide</a></div>
+              <div class="card-foot"><a class="btn btn-ghost" aria-label="The needle guide" href="/needle-guide/">Open guide</a></div>
             </div>
           </article>
           <article class="item-card" data-type="Guide" data-search="stabilizer guide backing cutaway tearaway reference">
@@ -1080,25 +1043,7 @@
               <p class="line">Pick the right backing in seconds instead of guessing.</p>
               <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the 5 second stabilizer picker</p>
               <p class="pub-note">Also available free on triplethreadlabs.com.</p>
-              <div class="card-foot"><a class="btn btn-ghost" href="/stabilizer-guide/">Open guide</a></div>
-            </div>
-          </article>
-          <article class="item-card soon" data-type="Guide" data-search="thread break check order guide troubleshooting breaks">
-            <div class="cover-art"><span class="soon-badge">Coming soon</span>
-              <div class="cover-head">Fix breaks <span class="circled">in order</span></div>
-              <svg viewBox="0 0 120 96" fill="none" stroke="#EAF6EF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M36 12h42M36 84h42M43 12v72M71 12v72"/>
-                <path d="M43 30h28M43 44h28M43 58h28"/>
-                <path d="M71 38 C88 42 84 50 100 48" stroke="#57C785"/>
-                <path d="M92 42l7 6M99 42l-7 6" stroke="#57C785"/>
-              </svg>
-            </div>
-            <div class="card-body">
-              <div class="card-cat">Embroidery Production</div>
-              <h3>Thread break check order</h3>
-              <p class="line">Work through breaks in the order that fixes them fastest.</p>
-              <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes the check in order fix list</p>
-              <div class="card-foot"><button class="btn btn-outline" type="button" disabled>Coming soon</button></div>
+              <div class="card-foot"><a class="btn btn-ghost" aria-label="The stabilizer guide" href="/stabilizer-guide/">Open guide</a></div>
             </div>
           </article>
         </div>
@@ -1124,7 +1069,7 @@
               <h3>Gang sheet builder</h3>
               <p class="line">Fit more designs on each gang sheet. Drop in your designs, auto-arrange, and export a print-ready PNG for any supplier.</p>
               <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>The full $34.99 builder, included while you are a member. Best on a laptop or desktop.</p>
-              <div class="card-foot"><a class="btn btn-outline" href="/insiders/gang-sheet-builder/">Open the builder</a></div>
+              <div class="card-foot"><a class="btn btn-outline" aria-label="Gang sheet builder" href="/insiders/gang-sheet-builder/">Open the builder</a></div>
             </div>
           </article>
           <article class="item-card" data-type="Tool" data-search="dtf pricing calculator transfer cost price per shirt quote">
@@ -1142,7 +1087,7 @@
               <p class="line">What a DTF job costs you and what to charge for it.</p>
               <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes per-piece cost and price</p>
               <p class="pub-note">Also available free on triplethreadlabs.com.</p>
-              <div class="card-foot"><a class="btn btn-ghost" href="/dtf-pricing-calculator/">Open calculator</a></div>
+              <div class="card-foot"><a class="btn btn-ghost" aria-label="DTF pricing calculator" href="/dtf-pricing-calculator/">Open calculator</a></div>
             </div>
           </article>
         </div>
@@ -1169,7 +1114,7 @@
               <h3>Get set up right</h3>
               <p class="line">The business side of starting a shop, in the right order and in plain terms: what it is, what it costs, what to do.</p>
               <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes LLC vs sole proprietor, EIN, sales tax and resale certificates, taxes, insurance, and a checklist that tracks your progress</p>
-              <div class="card-foot"><a class="btn btn-outline" href="/insiders/get-set-up/">Open the guide</a></div>
+              <div class="card-foot"><a class="btn btn-outline" aria-label="Get set up right" href="/insiders/get-set-up/">Open the guide</a></div>
             </div>
           </article>
 
@@ -1191,7 +1136,7 @@
               <h3>Website setup</h3>
               <p class="line">How to set up a site that brings in orders, in plain terms: what it is, what it costs, what to do.</p>
               <p class="includes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Includes builder and cost comparisons, Google profile basics, and a checklist that tracks your progress</p>
-              <div class="card-foot"><a class="btn btn-outline" href="/insiders/website-setup/">Open the guide</a></div>
+              <div class="card-foot"><a class="btn btn-outline" aria-label="Website setup" href="/insiders/website-setup/">Open the guide</a></div>
             </div>
           </article>
 
@@ -1213,6 +1158,22 @@
         </div>
         <div class="works-item">
           <div class="w-main"><strong>Team uniform quote template</strong><span class="w-from">From a member request</span></div>
+          <span class="tag">Planned</span>
+        </div>
+        <div class="works-item">
+          <div class="w-main"><strong>Pricing basics</strong></div>
+          <span class="tag">Planned</span>
+        </div>
+        <div class="works-item">
+          <div class="w-main"><strong>Card fee in your cost + ACH discount</strong></div>
+          <span class="tag">Planned</span>
+        </div>
+        <div class="works-item">
+          <div class="w-main"><strong>Getting paid</strong></div>
+          <span class="tag">Planned</span>
+        </div>
+        <div class="works-item">
+          <div class="w-main"><strong>Thread break check order</strong></div>
           <span class="tag">Planned</span>
         </div>
       </div>
@@ -1390,6 +1351,14 @@
   document.getElementById("signout-btn").addEventListener("click", function(){
     window.location.href = "/insiders/api/signout";
   });
+
+  /* Start here shows until the member has run their own Profit Check */
+  try {
+    if (localStorage.getItem("tti:first-win") === "1") {
+      var startStep = document.getElementById("start-step");
+      if (startStep) startStep.hidden = true;
+    }
+  } catch (e) {}
 
   /* Shelf search and filter */
   var searchInput = document.getElementById("shelf-search");
