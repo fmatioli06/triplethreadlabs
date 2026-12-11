@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Got it, thanks | Triple Thread Labs</title>
+<meta name="description" content="Your answer is counted.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%232D7A4F%22/><text x=%2250%22 y=%2268%22 font-family=%22serif%22 font-size=%2260%22 fill=%22white%22 text-anchor=%22middle%22>L</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="/assets/styles.css?v=20261006">
+<style>
+  .thanks-wrap { max-width: 680px; margin: 0 auto; padding: 72px 28px 90px; text-align: center; }
+  .thanks-wrap .thanks-mark { display: flex; gap: 4px; justify-content: center; margin-bottom: 26px; }
+  .thanks-wrap .thanks-mark span { display: block; height: 3px; background: var(--charcoal, #272727); border-radius: 2px; }
+  .thanks-wrap .thanks-mark span:nth-child(1) { width: 38px; }
+  .thanks-wrap .thanks-mark span:nth-child(2) { width: 27px; background: var(--green, #2D7A4F); }
+  .thanks-wrap .thanks-mark span:nth-child(3) { width: 17px; }
+  .thanks-wrap h1 { font-family: 'Oswald', sans-serif; font-size: clamp(38px, 6vw, 54px); font-weight: 700; line-height: 1.05; margin: 0 0 16px; color: var(--black); }
+  .thanks-wrap .thanks-counted { font-family: 'Oswald', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--green, #2D7A4F); margin-bottom: 18px; }
+  .thanks-wrap .thanks-line { font-size: 18px; line-height: 1.65; color: var(--charcoal, #272727); font-weight: 300; max-width: 520px; margin: 0 auto; }
+  .thanks-form { margin-top: 34px; display: none; }
+  .thanks-form.is-on { display: block; }
+  .thanks-form iframe { width: 100%; max-width: 640px; height: 560px; border: 1px solid var(--line, #E3DED4); border-radius: 12px; background: #fff; }
+</style>
+</head>
+<body>
+
+<header class="site-header site-header--light product-header">
+  <a href="/" class="logo logo--light">
+    <span class="logo__mark" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span class="logo__text">
+      <span class="logo__triple">Triple</span>
+      <span class="logo__word"><span class="logo__thread">thread</span><span class="logo__labs">labs</span><span class="logo__dot">.</span></span>
+    </span>
+    <span class="sr-only">Triple Thread Labs</span>
+  </a>
+  <nav class="site-nav desktop-only" aria-label="Primary">
+    <a class="site-nav__item" href="/tools/">Tools</a>
+    <a class="site-nav__item" href="/guides/">Guides</a>
+    <a class="site-nav__item" href="/embroidery-pricing-calculator/">Embroidery calc</a>
+    <a class="site-nav__item" href="/dtf-pricing-calculator/">DTF calc</a>
+    <a class="site-nav__item" href="/about/">About</a>
+    <a class="site-nav__item" href="/insiders/">Insiders</a>
+    <a class="header-cta" href="/embroidery-pricing-calculator/">Free calculator</a>
+  </nav>
+  <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navOverlay">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<div class="nav-overlay" id="navOverlay">
+  <button class="nav-overlay__close" id="navClose" aria-label="Close menu">&times;</button>
+  <a href="/tools/">Tools</a>
+  <a href="/guides/">Guides</a>
+  <a href="/embroidery-pricing-calculator/">Free embroidery calculator</a>
+  <a href="/dtf-pricing-calculator/">Free DTF calculator</a>
+  <a href="/about/">About</a>
+  <a href="/insiders/">Insiders</a>
+</div>
+
+<main class="thanks-wrap">
+  <div class="thanks-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+  <h1>Got it, thanks.</h1>
+  <div class="thanks-counted">Your answer is counted</div>
+  <p class="thanks-line" id="thanksLine">I read these myself, and they shape what I build next.</p>
+  <div class="thanks-form" id="thanksForm">
+    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSf87Cosui2fqbtvI2MnwOvLHhgcmMCAZydF9b-olWui3i7TIg/viewform?embedded=true" title="Tell me what stopped you" loading="lazy" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <span class="site-footer__copy">© 2026 Triple Thread Labs · Built by a maker, for makers</span>
+  <div class="site-footer__links">
+    <a href="/tools/">Tools</a>
+    <a href="/guides/">Guides</a>
+    <a href="/about/">About</a>
+    <a href="mailto:hello@triplethreadlabs.com">Contact</a>
+    <a href="/policies/">Policies</a>
+    <a href="/insiders/">Join Insiders</a>
+    <a href="/insiders/signin/">Insiders sign in</a>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var t = document.getElementById('navToggle'), o = document.getElementById('navOverlay'), c = document.getElementById('navClose');
+    if (t && o) {
+      t.addEventListener('click', function () { o.classList.add('is-open'); t.setAttribute('aria-expanded', 'true'); });
+      if (c) c.addEventListener('click', function () { o.classList.remove('is-open'); t.setAttribute('aria-expanded', 'false'); });
+      o.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { o.classList.remove('is-open'); }); });
+    }
+    var lines = {
+      price: 'You said price. Fair enough, and thanks for saying it straight. An honest price answer helps me more than silence does.',
+      fit: 'You said you are not sure a tool fits your shop. That is a fair answer, and it tells me I need to show the tools working on real jobs, not just list what they do.',
+      forgot: 'You said you meant to and forgot. Happens to everybody. The tools are still there when the timing is right.',
+      free: 'You said the free tools are enough for now. Good. That is exactly what they are for.',
+      other: 'None of the buttons fit? Tell me what stopped you, in your own words. One line is plenty.'
+    };
+    var a = new URLSearchParams(window.location.search).get('a');
+    if (a && lines[a]) {
+      document.getElementById('thanksLine').textContent = lines[a];
+      if (a === 'other') document.getElementById('thanksForm').classList.add('is-on');
+    }
+  })();
+</script>
+</body>
+</html>
