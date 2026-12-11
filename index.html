@@ -147,6 +147,52 @@
     flex-wrap: wrap;
   }
 
+  .hero__main {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 520px;
+    gap: 52px;
+    align-items: start;
+  }
+  .hero__main .hero__content { max-width: none; }
+  .hero__main .hero__content h1 { max-width: 430px; }
+  .hero__side { margin-top: 44px; }
+  .hero__media { margin: 0; }
+  .hero__quote {
+    margin: 18px 0 52px;
+    background: #1C1C1C;
+    border: 1px solid var(--line-on-dark);
+    border-radius: 12px;
+    padding: 20px 22px;
+  }
+  .hero__quote-stars { font-size: 12px; color: var(--green-mid); letter-spacing: 2px; margin-bottom: 10px; }
+  .hero__quote p { margin: 0 0 10px; font-size: 15.5px; line-height: 1.55; font-weight: 300; color: #EDEDE8; }
+  .hero__quote cite { font-style: normal; font-size: 11px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: var(--mid-gray); }
+  .hero__video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border: 1px solid var(--line-on-dark);
+    border-radius: 12px;
+    background: #111;
+  }
+  .hero__caption {
+    margin-top: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+  }
+  .hero__caption a { color: var(--green-mid); text-decoration: none; }
+  .hero__caption a:hover { text-decoration: underline; }
+  @media (max-width: 1020px) {
+    .hero__main { grid-template-columns: 1fr; gap: 0; }
+    .hero__side { max-width: 560px; margin-top: 0; }
+    .hero__quote { margin-bottom: 44px; }
+  }
+
   .hero__stats {
     position: relative;
     display: flex;
@@ -472,6 +518,7 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
 <!-- HERO -->
 <section class="hero">
   <div class="hero__motif" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="hero__main">
   <div class="hero__content">
     <div class="eyebrow eyebrow--dark hero__eyebrow">For embroidery &amp; DTF shops</div>
     <h1>Stop guessing.<br><span class="accent">Start knowing.</span></h1>
@@ -480,6 +527,20 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
       <a href="/embroidery-pricing-calculator/" class="btn btn-primary">Try the free pricing calculator</a>
       <a href="/tools/" class="btn btn-outline-dark">Browse all tools</a>
     </div>
+  </div>
+  <div class="hero__side">
+  <figure class="hero__media">
+    <video class="hero__video" autoplay muted loop playsinline preload="metadata" poster="/assets/hero-max-demo-poster.jpg" aria-label="Shop Suite Pro Max demo video">
+      <source src="/assets/hero-max-demo.mp4" type="video/mp4">
+    </video>
+    <figcaption class="hero__caption">Shop Suite Pro Max, your whole shop in one file. <a href="/shop-suite-pro-max/">See how it works</a></figcaption>
+  </figure>
+  <blockquote class="hero__quote">
+    <div class="hero__quote-stars">★★★★★</div>
+    <p>&ldquo;He went above and beyond to understand my needs and also provide me with a program that is extremely useful in my business.&rdquo;</p>
+    <cite>Paige H. · verified Etsy buyer</cite>
+  </blockquote>
+  </div>
   </div>
   <div class="hero__stats">
     <div class="hero__stat">
