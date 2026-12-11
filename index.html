@@ -169,6 +169,9 @@
   .hero__quote-stars { font-size: 12px; color: var(--green-mid); letter-spacing: 2px; margin-bottom: 10px; }
   .hero__quote p { margin: 0 0 10px; font-size: 15.5px; line-height: 1.55; font-weight: 300; color: #EDEDE8; }
   .hero__quote cite { font-style: normal; font-size: 11px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: #A8A49E; }
+  .hero__media { position: relative; }
+  .hero__video-btn { position: absolute; top: 10px; right: 10px; z-index: 3; background: rgba(17,17,17,.85); color: #fff; border: 1px solid rgba(255,255,255,.4); border-radius: 999px; font-family: 'Oswald', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; padding: 7px 13px; cursor: pointer; }
+  .hero__video-btn:hover { background: rgba(17,17,17,.95); }
   .hero__video {
     display: block;
     width: 100%;
@@ -481,6 +484,7 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
 <!-- End Meta Pixel Code -->
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <!-- HEADER -->
 <header class="site-header site-header--dark">
@@ -515,7 +519,7 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
   <a href="/about/">About</a>
   <a href="/insiders/">Insiders</a>
 </div>
-<main>
+<main id="main">
 
 <!-- HERO -->
 <section class="hero">
@@ -535,6 +539,7 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
     <video class="hero__video" autoplay muted loop playsinline preload="metadata" poster="/assets/hero-max-demo-poster.jpg" aria-label="Shop Desk Pro demo video">
       <source src="/assets/hero-max-demo.mp4" type="video/mp4">
     </video>
+    <button type="button" class="hero__video-btn" id="heroVideoBtn" aria-label="Pause the demo video">Pause</button>
     <figcaption class="hero__caption">Shop Desk Pro, your whole shop in one file. <a href="/shop-desk-pro/">See how it works</a></figcaption>
   </figure>
   <blockquote class="hero__quote">
@@ -731,6 +736,7 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
     <a href="/about/">About</a>
     <a href="mailto:hello@triplethreadlabs.com">Contact</a>
     <a href="/policies/">Policies</a>
+    <a href="/accessibility/">Accessibility</a>
     <a href="/insiders/">Join Insiders</a>
     <a href="/insiders/signin/">Insiders sign in</a>
   </div>
@@ -777,5 +783,18 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
   fetch("https://assets.mailerlite.com/jsonp/2293862/forms/185767805174417230/takel")
 </script>
 
+<script>
+  (function () {
+    var v = document.querySelector('.hero__video'), b = document.getElementById('heroVideoBtn');
+    if (!v || !b) return;
+    function setBtn() {
+      var paused = v.paused;
+      b.textContent = paused ? 'Play' : 'Pause';
+      b.setAttribute('aria-label', paused ? 'Play the demo video' : 'Pause the demo video');
+    }
+    b.addEventListener('click', function () { if (v.paused) { v.play(); } else { v.pause(); } setBtn(); });
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.pause(); setBtn(); }
+  })();
+</script>
 </body>
 </html>

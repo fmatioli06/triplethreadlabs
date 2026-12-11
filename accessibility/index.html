@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accessibility | Triple Thread Labs</title>
+<meta name="description" content="How Triple Thread Labs handles accessibility: what the site does for screen reader, keyboard, and zoom users, known limits, and how to report a problem.">
+<link rel="canonical" href="https://triplethreadlabs.com/accessibility/">
+
+<meta property="og:title" content="Accessibility | Triple Thread Labs">
+<meta property="og:description" content="How Triple Thread Labs handles accessibility, and how to report a problem.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://triplethreadlabs.com/accessibility/">
+<meta property="og:site_name" content="Triple Thread Labs">
+<meta property="og:image" content="https://triplethreadlabs.com/assets/social-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Accessibility | Triple Thread Labs">
+<meta name="twitter:description" content="How Triple Thread Labs handles accessibility, and how to report a problem.">
+<meta name="twitter:image" content="https://triplethreadlabs.com/assets/social-preview.jpg">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%232D7A4F%22/><text x=%2250%22 y=%2268%22 font-family=%22serif%22 font-size=%2260%22 fill=%22white%22 text-anchor=%22middle%22>L</text></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="/assets/styles.css?v=20261211">
+
+<style>
+  body { background: var(--white); }
+  html { scroll-behavior: smooth; }
+
+  .policies-header { padding: 0 36px; height: 66px; }
+
+  .page-head { padding: 56px 36px 36px; text-align: center; border-bottom: 1px solid var(--line-on-white); background: var(--off-white); }
+  .page-head h1 { font-size: 40px; margin: 14px 0 12px; }
+  .page-head p { color: var(--warm-gray); font-weight: 300; font-size: 15px; max-width: 560px; margin: 0 auto; }
+  .page-updated { margin-top: 16px; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--mid-gray); font-weight: 500; }
+
+  .toc {
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 10px;
+    padding: 20px 20px; background: #fff; border-bottom: 1px solid var(--line-on-white);
+    position: sticky; top: 0; z-index: 50;
+  }
+  .toc a {
+    font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--warm-gray); padding: 8px 14px; border: 1px solid var(--line-on-offwhite); border-radius: 100px;
+    transition: border-color 150ms ease, color 150ms ease;
+  }
+  .toc a:hover { border-color: var(--green); color: var(--green); }
+
+  .legal { padding: 48px 36px 72px; }
+  .legal-inner { max-width: 760px; margin: 0 auto; }
+  .legal-section { padding: 36px 0; border-bottom: 1px solid var(--line-on-white); scroll-margin-top: 76px; }
+  .legal-section:last-child { border-bottom: none; }
+  .legal-section h2 { font-size: 28px; margin-bottom: 8px; }
+  .legal-section > .legal-lede { color: var(--mid-gray); font-weight: 300; font-size: 15px; margin-bottom: 20px; }
+  .legal-section h3 {
+    font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 15px; text-transform: none;
+    color: var(--black); margin: 22px 0 8px;
+  }
+  .legal-section p { color: var(--warm-gray); font-weight: 300; font-size: 15px; line-height: 1.7; margin-bottom: 14px; }
+  .legal-section ul { margin: 0 0 16px; padding: 0; list-style: none; }
+  .legal-section ul li { position: relative; padding-left: 20px; color: var(--warm-gray); font-weight: 300; font-size: 15px; line-height: 1.65; margin-bottom: 9px; }
+  .legal-section ul li::before { content: ''; position: absolute; left: 2px; top: 10px; width: 5px; height: 5px; border-radius: 50%; background: var(--green); }
+  .legal-section a.inline-link { color: var(--green); font-weight: 400; border-bottom: 1px solid rgba(45,122,79,0.3); }
+  .legal-section a.inline-link:hover { border-color: var(--green); }
+
+  .plain { background: var(--green-light); border-left: 3px solid var(--green); border-radius: var(--radius-md); padding: 16px 20px; margin-bottom: 24px; }
+  .plain strong { font-weight: 500; color: var(--green); display: block; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; }
+  .plain p { margin: 0; font-size: 14.5px; color: var(--charcoal); font-weight: 300; line-height: 1.6; }
+
+  .support-contact {
+    display: inline-flex; align-items: center; gap: 8px; margin-top: 6px;
+    font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 14px 24px; background: var(--black); color: #fff; border-radius: var(--radius-sm);
+  }
+  .support-contact:hover { background: var(--green); }
+
+  .back-home { text-align: center; padding: 36px 0 0; }
+  .back-home a { font-size: 13px; color: var(--green); font-weight: 500; }
+
+  @media (max-width: 900px) {
+    .policies-header { padding: 0 20px; }
+    .page-head { padding: 32px 20px 28px; }
+    .page-head h1 { font-size: 28px; }
+    .toc { padding: 14px 12px; }
+    .legal { padding: 28px 20px 48px; }
+  }
+</style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1711573937264368');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header site-header--light policies-header">
+  <a href="/" class="logo logo--light">
+    <span class="logo__mark" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span class="logo__text">
+      <span class="logo__triple">Triple</span>
+      <span class="logo__word"><span class="logo__thread">thread</span><span class="logo__labs">labs</span><span class="logo__dot">.</span></span>
+    </span>
+    <span class="sr-only">Triple Thread Labs</span>
+  </a>
+  <nav class="site-nav desktop-only" aria-label="Primary">
+    <a class="site-nav__item" href="/tools/">Tools</a>
+    <a class="site-nav__item" href="/guides/">Guides</a>
+    <a class="site-nav__item" href="/embroidery-pricing-calculator/">Embroidery calc</a>
+    <a class="site-nav__item" href="/dtf-pricing-calculator/">DTF calc</a>
+    <a class="site-nav__item" href="/about/">About</a>
+    <a class="site-nav__item" href="/insiders/">Insiders</a>
+    <a class="header-cta" href="/embroidery-pricing-calculator/">Free calculator</a>
+  </nav>
+  <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navOverlay">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<div class="nav-overlay" id="navOverlay">
+  <button class="nav-overlay__close" id="navClose" aria-label="Close menu">&times;</button>
+  <a href="/tools/">Tools</a>
+  <a href="/guides/">Guides</a>
+  <a href="/embroidery-pricing-calculator/">Free embroidery calculator</a>
+  <a href="/dtf-pricing-calculator/">Free DTF calculator</a>
+  <a href="/about/">About</a>
+  <a href="/insiders/">Insiders</a>
+</div>
+<main class="legal" id="main">
+<div class="page-head">
+  <h1>Accessibility</h1>
+  <p>Triple Thread Labs is built to be usable by as many shop owners as possible, including people who navigate with a keyboard, a screen reader, or zoom.</p>
+</div>
+
+  <h2>What this site does</h2>
+  <p>The site is built and checked against the Web Content Accessibility Guidelines (WCAG) 2.1 at level AA. Pages are tested with automated scanning tools and by walking the main flows with a keyboard alone. In practice that means: every form field and calculator input has a label, text meets contrast minimums, pages can be zoomed to 200% without losing content, the menu and pages work without a mouse, and the one video that plays on its own has a pause button and respects reduced-motion settings.</p>
+
+  <h2>Known limits</h2>
+  <p>A few older one-page PDF checklists on the free tools shelf are not fully tagged for screen readers yet. If one of them does not work for you, email me and I will send the same checklist as a web page or in plain text. The downloadable tools are single files that run in your browser; if any part of a tool does not work with your setup, email me and I will get you the same result another way.</p>
+  <p>Checkout runs on Payhip and Etsy, so those pages follow each platform's own accessibility.</p>
+
+  <h2>If something does not work for you</h2>
+  <p>Email <a href="mailto:hello@triplethreadlabs.com">hello@triplethreadlabs.com</a> and tell me which page and what happened. I read every message myself. I will fix the page, or get you the information in a form that works for you.</p>
+
+  <h2>Last checked</h2>
+  <p>The full site was scanned and walked through by keyboard on December 11, 2026, and the findings were fixed the same day. New pages get the same checks before they go live.</p>
+</main>
+<footer class="site-footer">
+  <span class="site-footer__copy">© 2026 Triple Thread Labs · Built by a maker, for makers</span>
+  <div class="site-footer__links">
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+    <a href="/accessibility/">Accessibility</a>
+    <a href="mailto:hello@triplethreadlabs.com">Contact</a>
+    <a href="/insiders/">Join Insiders</a>
+    <a href="/insiders/signin/">Insiders sign in</a>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var t = document.getElementById('navToggle'), o = document.getElementById('navOverlay'), c = document.getElementById('navClose');
+    if (!t || !o) return;
+    t.addEventListener('click', function () { o.classList.add('is-open'); t.setAttribute('aria-expanded', 'true'); });
+    if (c) c.addEventListener('click', function () { o.classList.remove('is-open'); t.setAttribute('aria-expanded', 'false'); });
+    o.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { o.classList.remove('is-open'); }); });
+  })();
+</script>
+</body>
+</html>

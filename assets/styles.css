@@ -375,3 +375,7 @@ main p a:not([class]), main li a:not([class]), main td a:not([class]), main figc
 .nav-overlay a { text-decoration: underline; text-underline-offset: 3px; }
 
 .breadcrumb a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* Skip link: first tab stop, visible on focus */
+.skip-link { position: absolute; left: 16px; top: -64px; z-index: 300; background: var(--green); color: #fff; font-family: 'Oswald', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; padding: 10px 16px; border-radius: 3px; text-decoration: none; }
+.skip-link:focus { top: 12px; color: #fff; }
