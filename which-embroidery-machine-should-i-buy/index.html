@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="/assets/styles.css?v=20261006">
+<link rel="stylesheet" href="/assets/styles.css?v=20261211">
 
 <script type="application/ld+json">
 {
@@ -164,7 +164,7 @@
   .author-box .author-label { font-family: 'Oswald', sans-serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--mid-gray); margin-bottom: 10px; }
   .author-box p { font-size: 14.5px; line-height: 1.65; color: var(--warm-gray); margin: 0; font-weight: 300; }
   .sticky-cta { background: var(--green-pale); border: 1px solid #cfe8d8; border-radius: var(--radius-md, 12px); padding: 24px; }
-  .sticky-cta h4 { font-family: 'Oswald', sans-serif; font-size: 18px; margin: 0 0 8px; }
+  .sticky-cta h3 { font-family: 'Oswald', sans-serif; font-size: 18px; margin: 0 0 8px; }
   .sticky-cta p { font-size: 14px; line-height: 1.6; color: var(--warm-gray); margin: 0 0 16px; font-weight: 300; }
   .faq-list { margin-top: 8px; }
   .faq-row { border-bottom: 1px solid var(--line); padding: 18px 0; }
@@ -269,6 +269,7 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
   <a href="/about/">About</a>
   <a href="/insiders/">Insiders</a>
 </div>
+<main>
 
 
 <div class="guide-body">
@@ -431,7 +432,7 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
       <p class="tool-sub">Start from a preset or build your own. Every line is optional, set it to skip if you already own it.</p>
 
       <div class="calc-row">
-        <label>Machine preset <span>Sets the sticker price. Pick custom to type your own.</span></label>
+        <label for="ccPreset">Machine preset <span>Sets the sticker price. Pick custom to type your own.</span></label>
         <select id="ccPreset">
           <option value="1180">Brother PE-900, $1,180</option>
           <option value="1699">bernette b70 DECO, $1,699</option>
@@ -443,11 +444,11 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
         </select>
       </div>
       <div class="calc-row">
-        <label>Sticker price <span>The machine itself, before anything else.</span></label>
+        <label for="ccMachine">Sticker price <span>The machine itself, before anything else.</span></label>
         <input type="number" id="ccMachine" value="6000" min="0" step="10">
       </div>
       <div class="calc-row">
-        <label>Magnetic hoop <span>Generic about $65, Mighty Hoop about $175, Snap Hoop Monster about $220.</span></label>
+        <label for="ccHoop">Magnetic hoop <span>Generic about $65, Mighty Hoop about $175, Snap Hoop Monster about $220.</span></label>
         <select id="ccHoop">
           <option value="0">Skip it for now</option>
           <option value="65">Generic magnetic hoop, $65</option>
@@ -456,7 +457,7 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
         </select>
       </div>
       <div class="calc-row">
-        <label>Hats <span>A flat cap insert for single needle, a driver set if your multi-needle package skips it.</span></label>
+        <label for="ccCap">Hats <span>A flat cap insert for single needle, a driver set if your multi-needle package skips it.</span></label>
         <select id="ccCap">
           <option value="0">No hats, or included in my package</option>
           <option value="195">Single-needle cap hoop insert, $195</option>
@@ -464,7 +465,7 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
         </select>
       </div>
       <div class="calc-row">
-        <label>Software <span>From free to full digitizing. Paying a digitizer per design is the fourth road, cost varies.</span></label>
+        <label for="ccSoft">Software <span>From free to full digitizing. Paying a digitizer per design is the fourth road, cost varies.</span></label>
         <select id="ccSoft">
           <option value="0">Ink/Stitch, free</option>
           <option value="159" selected>Embrilliance Essentials, $159</option>
@@ -473,19 +474,19 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
         </select>
       </div>
       <div class="calc-row">
-        <label>Stabilizer starter stock <span>Cutaway, tearaway, topping, and the mistakes. Real bundles run $103 to $299.</span></label>
+        <label for="ccStab">Stabilizer starter stock <span>Cutaway, tearaway, topping, and the mistakes. Real bundles run $103 to $299.</span></label>
         <input type="number" id="ccStab" value="150" min="0" step="5">
       </div>
       <div class="calc-row">
-        <label>Thread starter set <span>A small set runs about $30, a working wall runs $225 to $300.</span></label>
+        <label for="ccThread">Thread starter set <span>A small set runs about $30, a working wall runs $225 to $300.</span></label>
         <input type="number" id="ccThread" value="225" min="0" step="5">
       </div>
       <div class="calc-row">
-        <label>Needles and bobbins <span>First year supply, roughly $46 to $80.</span></label>
+        <label for="ccNeedles">Needles and bobbins <span>First year supply, roughly $46 to $80.</span></label>
         <input type="number" id="ccNeedles" value="65" min="0" step="5">
       </div>
       <div class="calc-row">
-        <label>Practice and first blanks <span>Tees and caps you will learn on, and ruin some of. About $91 to $416.</span></label>
+        <label for="ccBlanks">Practice and first blanks <span>Tees and caps you will learn on, and ruin some of. About $91 to $416.</span></label>
         <input type="number" id="ccBlanks" value="250" min="0" step="5">
       </div>
 
@@ -585,13 +586,14 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
       <p><strong style="font-weight:600;color:var(--black);">Felipe Matioli</strong> runs Triple Thread Customs, an embroidery shop in Raleigh, NC, and builds the tools at Triple Thread Labs. His machines: a Brother PE-900 he learned on, a Brother NQ1700E that carried the shop, and the BAi Mirror multi-needle he runs today.</p>
     </div>
     <div class="sticky-cta">
-      <h4>Machine picked? Now the shop around it.</h4>
+      <h3>Machine picked? Now the shop around it.</h3>
       <p>Pricing, setup references, and first systems for a new embroidery business, in the Starter Kit I put together for exactly this moment.</p>
       <a href="/embroidery-starter-kit/" class="btn btn-primary btn-full">Get the Starter Kit</a>
     </div>
   </aside>
 </div>
 
+</main>
 <footer class="site-footer">
   <span class="site-footer__copy">© 2026 Triple Thread Labs · Built by a maker, for makers</span>
   <div class="site-footer__links">

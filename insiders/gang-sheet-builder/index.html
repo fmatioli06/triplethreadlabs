@@ -82,7 +82,7 @@ a.btn{text-decoration:none;}
 .wm__bars{display:flex;flex-direction:column;gap:3px;}
 .wm__bar{display:block;height:2px;border-radius:100px;background:var(--c-check-a);}
 .wm__bar--green{background:var(--c-green-mid);}
-.wm__eyebrow{display:block;font-family:var(--f-display);font-weight:600;font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--c-faint);line-height:1.1;}
+.wm__eyebrow{display:block;font-family:var(--f-display);font-weight:600;font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:#A8A49E;line-height:1.1;}
 .wm__name{display:block;font-family:var(--f-display);font-weight:700;font-size:15px;letter-spacing:1px;text-transform:uppercase;line-height:1.1;white-space:nowrap;}
 .wm__dot{color:var(--c-green-mid);}
 .hdr__spacer{flex:1;}
@@ -358,6 +358,7 @@ a.btn{text-decoration:none;}
 <body>
 
 <header class="hdr">
+  <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">DTF Gang Sheet Builder</h1>
   <a class="wm" href="/insiders/shelf/" title="Back to your shelf" aria-label="Triple Thread Insiders DTF Gang Sheet Builder, back to your shelf">
     <div class="wm__bars">
       <span class="wm__bar" style="width:30px"></span>
@@ -464,7 +465,7 @@ a.btn{text-decoration:none;}
     <div class="ruler-corner"></div>
     <canvas id="ruler-h"></canvas>
     <canvas id="ruler-v"></canvas>
-    <div class="scroll" id="scroll">
+    <div class="scroll" id="scroll" tabindex="0" role="region" aria-label="Gang sheet canvas, scrollable">
       <div class="sheet-wrap" id="sheet-wrap"><canvas id="sheet"></canvas></div>
     </div>
 
@@ -493,7 +494,7 @@ a.btn{text-decoration:none;}
   </main>
 </div>
 
-<div class="savebar">
+<div class="savebar" role="region" aria-label="Save status">
   <span class="savebar__msg" id="save-msg"></span>
   <span class="savebar__status" id="save-status"></span>
   <button class="btn btn--sm" onclick="pickProject()">↑ Open Project</button>
@@ -592,7 +593,7 @@ a.btn{text-decoration:none;}
 </div>
 
 <div class="prog" id="prog"><div class="prog__title" id="prog-title"></div><div class="prog__bar"><div class="prog__fill" id="prog-fill"></div></div><div class="prog__sub" id="prog-sub"></div></div>
-<div class="toast" id="toast"><span id="toast-msg"></span><button class="toast__action" id="toast-action"></button></div>
+<div class="toast" id="toast"><span id="toast-msg"></span><button class="toast__action" id="toast-action" style="display:none"></button></div>
 
 <div class="smallscreen" id="smallscreen">
   <div>

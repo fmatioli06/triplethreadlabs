@@ -14,13 +14,13 @@
   --black: #111111;
   --charcoal: #272727;
   --warm-gray: #4A4844;
-  --mid-gray: #888480;
+  --mid-gray: #6B675F;
   --lt-gray: #C8C5C0;
   --line: #E4E2DE;
   --off-white: #F5F4F1;
   --white: #FFFFFF;
   --page-bg: #ECEAE6;
-  --green: #2D7A4F;
+  --green: #2A7349;
   --green-mid: #3A9962;
   --green-light: #E8F5EE;
   --green-pale: #F0FAF3;
@@ -214,7 +214,7 @@ h1 { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-2xl
 .next .eyebrow { color: var(--green-mid); }
 .next__title { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-xl); text-transform: uppercase; letter-spacing: 1px; color: var(--white); margin-bottom: var(--s2); }
 .next__body { font-size: var(--fs-md); font-weight: 300; color: var(--lt-gray); margin-bottom: var(--s4); }
-.next .btn--primary { background: var(--green-mid); }
+.next .btn--primary { background: var(--green); }
 .next .btn--primary:hover { background: var(--green); }
 
 /* ---------- Save bar ---------- */
@@ -228,7 +228,7 @@ h1 { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-2xl
 .savebar .btn { padding: var(--s2) var(--s4); font-size: var(--fs-sm); }
 .savebar .btn--ghost { color: var(--off-white); border-color: var(--warm-gray); }
 .savebar .btn--ghost:hover { border-color: var(--lt-gray); }
-.savebar .btn--primary { background: var(--green-mid); }
+.savebar .btn--primary { background: var(--green); }
 
 /* Mobile result chip: shows the headline number while the result card is off screen */
 .chip { position: fixed; left: 50%; bottom: calc(var(--savebar-h) + var(--s3)); transform: translateX(-50%) translateY(12px); z-index: 29; background: var(--white); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 100px; padding: var(--s2) var(--s4); font-size: var(--fs-sm); display: flex; align-items: center; gap: var(--s2); cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 200ms ease, transform 200ms ease; min-height: 44px; white-space: nowrap; }
@@ -293,6 +293,7 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
 <!-- End Meta Pixel Code -->
 </head>
 <body>
+<main>
 
 <div class="wrap">
 
@@ -1122,5 +1123,6 @@ function init() {
 
 document.addEventListener('DOMContentLoaded', init);
 </script>
+</main>
 </body>
 </html>
