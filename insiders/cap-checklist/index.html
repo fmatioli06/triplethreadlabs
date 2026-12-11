@@ -12,61 +12,30 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/insiders/assets/member.css">
 <style>
+  .hero__lede{max-width:60ch}
+  .stops{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+  @media (min-width:900px){.stops{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .stops .panel{padding:20px 22px}
+  .stops .panel__head{margin-bottom:8px}
+  .stops h2{font-size:1.0625rem}
   .sec-count{margin-left:auto;font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums}
   .sec-count.is-done{color:var(--green-bright);font-weight:700}
-  .checklist small a{color:var(--green-bright)}
-  .ws-bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;margin:8px 0 18px;padding:12px 18px;
-    background:rgba(24,25,27,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
-  .ws-bar strong{font-family:var(--font-head);font-size:1.5rem;font-weight:600;font-variant-numeric:tabular-nums;line-height:1;min-width:3.2ch}
-  .ws-bar .progress{flex:1}
-  .ws-bar span#p-text{color:var(--ink-3);font-size:14px;white-space:nowrap}
-  @media (max-width:520px){.ws-bar{gap:10px;padding:10px 14px}.ws-bar span#p-text{font-size:13px}}
-  .learn__body p{max-width:80ch}
-  @media (min-width:1000px){.builders{grid-template-columns:repeat(4,minmax(0,1fr))}}
-  @media (min-width:900px){.checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}.checklist li:last-child{border-bottom:1px solid var(--line)}}
-  .learn{margin:0 0 6px;border:1px solid var(--line-2);border-radius:12px;background:var(--bg-2)}
-  .learn summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font-family:var(--font-head);text-transform:uppercase;letter-spacing:.08em;font-size:13px;font-weight:600;color:var(--green-bright)}
-  .learn summary::-webkit-details-marker{display:none}
-  .learn summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .15s}
-  .learn[open] summary::after{transform:rotate(-135deg)}
-  .learn__body{padding:0 14px 14px;color:var(--ink-2);font-size:15px;line-height:1.6}
-  .learn__body p{margin:0 0 10px}
-  .learn__body p:last-child{margin-bottom:0}
-  .learn__body strong{color:var(--ink)}
-  .learn__body a, .glossary a, .checked-note a{color:var(--green-bright)}
-  .learn__body h4{font-family:var(--font-head);text-transform:uppercase;letter-spacing:.06em;font-size:13px;color:var(--ink-3);margin:14px 0 8px}
-  .builders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
-  @media (max-width:640px){.builders{grid-template-columns:minmax(0,1fr)}}
-  .builder{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
-  .builder strong{display:block;font-size:15.5px}
-  .builder .b-price{display:block;color:var(--green-bright);font-weight:700;font-size:13.5px;margin:2px 0 6px}
-  .builder p{margin:0;font-size:14px;color:var(--ink-3);line-height:1.5}
-  .costs{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:10px;padding:12px 14px;margin:4px 0 12px}
-  .costs>strong{display:block;font-family:var(--font-head);text-transform:uppercase;letter-spacing:.06em;font-size:13px;color:var(--amber);margin-bottom:6px}
-  .cost-row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14.5px}
-  .cost-row span:last-child{font-weight:700;color:var(--ink);text-align:right;white-space:nowrap}
-  .costs p{margin:8px 0 0;font-size:14px;color:var(--ink-3)}
-  .steps-h{font-family:var(--font-head);text-transform:uppercase;letter-spacing:.08em;font-size:13px;color:var(--ink-3);margin:16px 0 2px}
-  .glossary{margin:0}
-  .glossary dt{font-weight:700;color:var(--ink);margin-top:12px}
-  .glossary dt:first-child{margin-top:0}
-  .glossary dd{margin:2px 0 0;color:var(--ink-2);font-size:14.5px}
-  .disclaimer{margin:8px 0 0;font-size:13px;color:var(--ink-3)}
-  .checked-note{margin:16px 0 0;font-size:13px;color:var(--ink-3)}
-
-  .job-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
-  @media (min-width:900px){.job-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.job-grid .span-2{grid-column:span 2}}
-  @media (max-width:560px){.job-grid{grid-template-columns:minmax(0,1fr)}}
-  .job-note{margin:4px 0 0;font-size:13.5px;color:var(--ink-3)}
-  .read-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
-  .read-row:last-of-type{border-bottom:0}
-  .read-row span:first-child{font-weight:700;color:var(--ink)}
-  body .learn .read-row{border-bottom-color:var(--paper-line)}
-  body .learn .read-row span:first-child{color:var(--paper-ink)}
-  body .learn .read-row span:last-child{color:var(--paper-ink-2)}
-  @media (max-width:560px){.read-row{grid-template-columns:minmax(0,1fr);gap:2px}}
-  .dl-row{display:flex;flex-wrap:wrap;gap:10px}
-
+  .checklist span{font-size:16px;line-height:1.45}
+  .all-done{display:none;margin:0;padding:14px 18px;border-radius:12px;background:rgba(87,199,133,.12);border:1px solid rgba(87,199,133,.35);color:var(--ink);font-weight:700}
+  .all-done.is-on{display:block}
+  .fix{border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+  .fix summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;min-height:56px;padding:0 20px;font-family:var(--font-head);text-transform:uppercase;letter-spacing:.06em;font-size:15px;font-weight:600;color:var(--ink)}
+  .fix summary::-webkit-details-marker{display:none}
+  .fix summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .15s}
+  .fix[open] summary::after{transform:rotate(-135deg)}
+  .fix__body{padding:0 20px 18px}
+  .fix-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:14px;padding:10px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.5}
+  .fix-row span:first-child{font-weight:700;color:var(--ink)}
+  .fix-row span:last-child{color:var(--ink-2)}
+  @media (max-width:560px){.fix-row{grid-template-columns:minmax(0,1fr);gap:2px}}
+  .fix__body p{margin:10px 0 0;font-size:14px;color:var(--ink-3)}
+  .more{margin:0;font-size:14.5px;color:var(--ink-3)}
+  .more a{color:var(--green-bright)}
 </style>
 <link rel="stylesheet" href="/insiders/assets/site-header.css">
 </head>
@@ -102,8 +71,7 @@
     <div class="hero__text">
       <div class="eyebrow">Embroidery Production &middot; Member tool</div>
       <h1>Cap Job Checklist</h1>
-      <p class="hero__lede">Every cap order, from the first message to the hand-off. What to ask, what to order, what the file needs, how to set up, how to read your test cap, and what to save so the reorder is easy. Work through it on screen for each job, or print the PDF and keep it by the machine.</p>
-      <div class="saved-note">This job saves on this device</div>
+      <p class="hero__lede">Ten checks for every cap order, at the three moments that matter. Tick them on screen or print the one-page PDF for the machine.</p>
     </div>
     <div class="hero__actions no-print">
       <a class="btn btn--primary" href="/insiders/cap-checklist/cap-job-checklist.pdf" download>Download the PDF</a>
@@ -111,26 +79,21 @@
     </div>
   </section>
 
-  <div class="ws-bar" id="progress-panel" role="status">
-    <strong id="p-num">0%</strong>
-    <div class="progress"><span id="p-bar" style="width:0"></span></div>
-    <span id="p-text"></span>
-  </div>
-
   <div class="stack" id="form">
-    <section class="panel">
-      <div class="panel__head"><h2>This job</h2></div>
-      <div class="job-grid">
-        <div class="field"><label class="field__label" for="j-customer">Customer</label><div class="input"><input type="text" id="j-customer" data-save placeholder="Ridgeline Fire Dept" autocomplete="off"></div></div>
-        <div class="field"><label class="field__label" for="j-due">Due date</label><div class="input"><input type="text" id="j-due" data-save placeholder="Fri, May 8" autocomplete="off"></div></div>
-        <div class="field"><label class="field__label" for="j-cap">Cap style and color</label><div class="input"><input type="text" id="j-cap" data-save placeholder="Richardson 112, black/white" autocomplete="off"></div></div>
-        <div class="field"><label class="field__label" for="j-qty">Quantity</label><div class="input"><input type="text" id="j-qty" data-save placeholder="24 + 1 test cap" autocomplete="off"></div></div>
-        <div class="field span-2"><label class="field__label" for="j-file">Design file</label><div class="input"><input type="text" id="j-file" data-save placeholder="ridgeline-front-cap.dst, 2.0 in tall" autocomplete="off"></div></div>
-        <div class="field span-2"><label class="field__label" for="j-thread">Thread colors <span class="opt">in stitch order</span></label><div class="input"><input type="text" id="j-thread" data-save placeholder="1 white, 2 red, 3 gold" autocomplete="off"></div></div>
+    <div class="stops" id="stops"></div>
+    <p class="all-done" id="all-done" role="status">All ten checked. That job is done.</p>
+    <details class="fix">
+      <summary>If your test cap looks wrong</summary>
+      <div class="fix__body">
+        <div class="fix-row"><span>Top corners pucker or pull</span><span>The design is too tall, or the cap is not held firm. Shrink it or mount it tighter.</span></div>
+        <div class="fix-row"><span>Needle breaks in the middle</span><span>The center seam. Fresh needle, slow down over the seam, keep small details off it.</span></div>
+        <div class="fix-row"><span>Breaks all over the design</span><span>The hold or a tired needle. Remount and change the needle.</span></div>
+        <div class="fix-row"><span>Outline does not line up with the fill</span><span>The cap moved during the run. Mount it firmer and add backing.</span></div>
+        <div class="fix-row"><span>Logo leans or sits off center</span><span>Your marks or the mount. Line it up with the seam, not the brim.</span></div>
+        <p>Change one thing, then run another test cap.</p>
       </div>
-      <p class="job-note">These notes and your checked steps stay on this device. When the job ships, the last section tells you what to copy into your own records for the reorder.</p>
-    </section>
-    <div id="sections"></div>
+    </details>
+    <p class="more">Want the why behind each check? The free <a href="/how-to-embroider-caps/">cap embroidery guide</a> explains it.</p>
   </div>
 </main>
 
@@ -144,166 +107,52 @@
 (function () {
   'use strict';
   var $ = TT.$, $$ = TT.$$;
-  var saved = TT.store('cap-checklist:v1');
+  var saved = TT.store('cap-checklist:v2');
 
-  // One cap job, start to finish. Each section: a plain-language explainer (learn), then steps [id, text, detail].
-  // Numbers are common starting points, not rules; the page says to let the test cap decide.
-  var SECTIONS = [
-    { title: 'Take the order', learn:
-      '<p>Most cap problems start in the first conversation. A customer says “hats” and pictures one thing; you picture another. Pin down the exact cap, where the logo goes and how it is stitched before you quote a price, because each of those changes the cost and the setup.</p>' +
-      '<p><strong>Flat or puff.</strong> Puff (3D foam) stitches raised letters over a layer of foam. It needs a file made for puff and simple, bold shapes, and it takes longer to run, so quote it as its own thing. Small text and thin lines do not work in puff.</p>' +
-      '<p><strong>Their caps or yours.</strong> If the customer brings their own caps, you carry the risk of ruining one you cannot replace. Decide your rule before you say yes, and ask for a spare to test on.</p>',
-      items: [
-      ['o1', 'Get the exact cap: brand, style number and color', 'Not just “black trucker hats”. The style number decides the shape, the profile and the seam.'],
-      ['o2', 'Fitted or adjustable? Get sizes if fitted', 'Fitted caps come in sizes. Get the size breakdown before you order a single one.'],
-      ['o3', 'Confirm every placement: front, sides, back', 'Each one is a separate setup and its own line on the quote. Check your machine can reach side and back spots before you quote them.'],
-      ['o4', 'Flat embroidery or puff?', 'Puff needs its own file and more run time. Price it that way.'],
-      ['o5', 'Who supplies the caps?', 'If the customer does, apply your <a href="/insiders/garment-policy/">garment policy</a> and ask for a spare to test on.'],
-      ['o6', 'Ask the date they need them in hand', 'Then count back: blank shipping, the file, the proof, the run. Tight? Use the <a href="/insiders/rush/">rush playbook</a>.'],
-      ['o7', 'Check they can use the logo', 'Their own business, team or event is fine. A brand, a pro team or a character they do not own is not.'],
-      ['o8', 'Quote it and take a deposit before you buy blanks', 'Cap handling takes longer than a shirt. The <a href="/insiders/pricing-calculator/">member pricing calculator</a> has a spot for it.']
+  // Three stopping points, ten checks. Only the steps that get skipped; the free guide does the teaching.
+  var STOPS = [
+    { title: 'Before you quote', items: [
+      ['c1', 'Exact cap: brand, style number, color (and sizes if fitted)'],
+      ['c2', 'Where it goes, and flat or puff'],
+      ['c3', 'Deposit in hand before you buy caps']
     ]},
-    { title: 'Order the blanks', learn:
-      '<p><strong>Structured or unstructured.</strong> A structured cap has a stiff layer (buckram) behind the front panels, so the front holds its shape. An unstructured cap is soft and collapses without a head in it, so it moves more on the machine and needs more help from the backing.</p>' +
-      '<p><strong>The front seam.</strong> A six panel cap has a seam running straight up the middle of the front, right where the logo goes. That stacked seam is the hardest spot on the cap to stitch through. A five panel cap has one solid front panel with no center seam, which is easier to stitch across.</p>' +
-      '<p><strong>Profile.</strong> Low, mid and high profile describes how tall the crown is. A taller front gives you a little more room; a low profile cap gives you less.</p>' +
-      '<p><strong>Spares.</strong> Order at least one extra cap to test on. On a bigger run, a few more covers a ruined cap without a second order and a wait. How many is your call; just put them in the price.</p>',
-      items: [
-      ['b1', 'Order the exact style and color the customer approved', 'Check the style number on the order against the quote before you pay.'],
-      ['b2', 'Add a test cap, plus spares on a bigger run', 'Same style and color as the order. A different cap is not a real test.'],
-      ['b3', 'Note it: structured or unstructured, six or five panel', 'It changes your backing, your placement and how you mount it.'],
-      ['b4', 'Count and inspect them when they arrive', 'Right style, right color, right count, no crushed crowns or flaws. Before you stitch, not after.']
+    { title: 'Before you stitch', items: [
+      ['c4', 'The file is made for caps, about 2&quot; tall or less'],
+      ['c5', 'Proof approved in writing'],
+      ['c6', 'Fresh needle, cap backing, cap mounted snug'],
+      ['c7', 'Centered on the seam, and a test cap run first']
     ]},
-    { title: 'Get the file right', learn:
-      '<p>A cap file is not a shirt file made smaller. The front panel curves away from the needle as it goes up and out to the sides, so the file has to be built for that.</p>' +
-      '<p><strong>Center out, bottom up.</strong> A file made for caps usually stitches from the center outward and from the bottom up. That pushes any loose fabric out and away instead of trapping a bubble in the middle. If your file runs left to right across the whole front, ask whoever made it for a cap version.</p>' +
-      '<p><strong>Size.</strong> A common starting point is about 2 inches tall or less, sitting low on the front. Taller designs climb into the steep part of the curve, where the top corners pucker and needles hit at an angle. Width is the same problem sideways: the wider it goes, the sooner the edges reach panel that falls away.</p>' +
-      '<p><strong>Small details.</strong> Tiny lettering and fine lines suffer most on the center seam. Keep them from depending on the exact middle of a six panel cap, or make them bigger.</p>',
-      items: [
-      ['f1', 'Confirm the file is digitized for caps', 'Center out and bottom up. A shirt file shrunk to cap size is the most common cause of a bad run.'],
-      ['f2', 'Check the size against the cap', 'Start around 2 inches tall or less on the front. Measure the actual cap, not the screen.'],
-      ['f3', 'Look at small text and thin lines', 'On a six panel cap, keep them off the center seam or make them bigger.'],
-      ['f4', 'Puff job? Confirm the file was made for puff', 'A flat file stitched over foam cuts badly and looks messy.'],
-      ['f5', 'Write down the thread colors in stitch order', 'Write them in the job notes. You will want them again for the reorder.']
-    ]},
-    { title: 'Proof and approval', learn:
-      '<p>A cap proof should answer every question before the customer asks it: what the logo looks like on their cap color, how big it is in inches, which thread colors, and exactly where it sits. Then get a yes in writing. A written yes turns “that is not what I wanted” into a quick look back at what they approved.</p>' +
-      '<p>If the design sits beside the seam instead of across it, or you shrank it to fit the front, say so on the proof. That is the customer’s decision, made before the run, not a surprise after.</p>',
-      items: [
-      ['p1', 'Make a mockup on the real cap color', 'A logo that pops on white can disappear on a dark cap.'],
-      ['p2', 'Show the size in inches and the placement', 'Height, width, and how far above the brim it sits.'],
-      ['p3', 'List the thread colors by name or number', 'Not just “red”. Shops and screens show red differently.'],
-      ['p4', 'Get the approval in writing', 'Use the <a href="/insiders/approval-templates/">approval messages</a> so the yes is clear and saved.']
-    ]},
-    { title: 'Set up the machine', learn:
-      '<p>Whatever machine you run, the goal is the same: the cap and the frame have to act as one piece before the needle starts. If the front panel can creep, the logo will shift, gap or pucker, and no amount of slowing down fixes it.</p>' +
-      '<p><strong>Backing.</strong> Most shops use a stiff tear-away sold for caps on structured caps. An unstructured cap brings no stiffness of its own, so it needs more from the backing, and some shops use a layer that stays in. Cut the backing big enough to cover the whole design with room to spare.</p>' +
-      '<p><strong>Center.</strong> The center seam is the line people judge straightness by. Line the design up with the seam, not with the brim or the table.</p>' +
-      '<p>The free <a href="/how-to-embroider-caps/">cap guide</a> walks through holding, placement and backing in more detail, and the <a href="/how-to-embroider-caps/printable/">one-page run checklist</a> is handy at the machine.</p>',
-      items: [
-      ['m1', 'Put in a fresh needle', 'A dull needle is more likely to deflect off the center seam and break.'],
-      ['m2', 'Cut backing to cover the whole design with margin', 'Stiff tear-away for structured caps; more support for unstructured.'],
-      ['m3', 'Mark the center line and the bottom of the design', 'Measure up from the brim seam so every cap matches.'],
-      ['m4', 'Mount it snug: firm, not stretched', 'Press the cap into the frame and secure it all the way around so the front cannot creep.'],
-      ['m5', 'Line up the design with the center seam', 'Trace the design or check the start point before you press go.'],
-      ['m6', 'Load the thread colors in order and check the bobbin', 'Running out halfway through a cap costs more than checking now.']
-    ]},
-    { title: 'Test cap, then the run', learn:
-      '<p>Run the whole setup on your test cap first: same frame work, same backing, same file, same marks. Then read it by where things went wrong, because the location tells you the cause.</p>' +
-      '<div class="costs"><strong>Read the test cap</strong>' +
-        '<div class="read-row"><span>Top corners pucker or pull</span><span>The design is too tall for this cap, or the front is not held firm. Shrink it or mount it tighter.</span></div>' +
-        '<div class="read-row"><span>Needle breaks in the middle</span><span>The center seam. Fresh needle, slow down over the seam, and keep small details off it.</span></div>' +
-        '<div class="read-row"><span>Breaks all over the design</span><span>The hold or a tired needle. Remount and change the needle.</span></div>' +
-        '<div class="read-row"><span>Outline does not line up with the fill</span><span>The panel moved during the run. Mount firmer and add backing support.</span></div>' +
-        '<div class="read-row"><span>Logo leans or sits off center</span><span>The marks or the mount. Line up with the seam, not the brim.</span></div>' +
-        '<p>Fix one thing at a time and run another test. Same spot every time points at the seam or the placement.</p></div>',
-      items: [
-      ['r1', 'Run the full setup on the test cap', 'Same backing, same file, same marks as the real run.'],
-      ['r2', 'Slow down over the center seam', 'Many shops drop the speed for the seam and the first few stitches.'],
-      ['r3', 'Read the test and fix one thing at a time', 'Use the “Read the test cap” table. Run another test cap if you changed anything.'],
-      ['r4', 'Check the first cap of the order before running the rest', 'Same eye as the test: centered, low, clean edges.'],
-      ['r5', 'Stay near the machine on the seam passes', 'A break caught early is a rethread. A break missed can be a ruined cap.']
-    ]},
-    { title: 'Finish and check every cap', learn:
-      '<p>Finishing is where a good run looks professional. Hold the stitches down with your thumb while you tear the backing away so you do not pull the design. Trim jump threads close. Then look at each cap the way the customer will: from a few feet away for centering, and up close for gaps and loose threads.</p>' +
-      '<p>Steam or gentle heat can help relax hoop marks on some fabrics. Test it on the spare first; some materials and foam do not like heat.</p>',
-      items: [
-      ['q1', 'Remove backing carefully, holding the stitches down', 'Tear toward the design, not away from it.'],
-      ['q2', 'Trim jump threads and loose ends', 'Close to the fabric without cutting the stitches.'],
-      ['q3', 'Check every cap: centered, straight, no gaps or puckers', 'Look from a few feet away, then up close.'],
-      ['q4', 'Reshape the crown and the brim', 'Push the front back out from inside so it looks new.'],
-      ['q5', 'Count against the order before you pack', 'Right count, right sizes if fitted, right colors.']
-    ]},
-    { title: 'Hand off and save it for the reorder', learn:
-      '<p>Caps crush easily. Stack them nested inside each other, all facing the same way, and box them so nothing presses on the fronts.</p>' +
-      '<p>A good cap order usually comes back. Save the details now so the reorder is quick: the cap style and color, the file name, the thread colors in order, the size and placement, and anything you changed after the test cap. Copy what you filled in at the top of this page into your own records before you clear it for the next job.</p>',
-      items: [
-      ['h1', 'Pack them nested so the fronts do not crush', 'Same direction, in a box with room, not a bag.'],
-      ['h2', 'Collect the balance', 'On pickup or before shipping, whichever your terms say.'],
-      ['h3', 'Save the reorder notes', 'Cap style and color, file, thread colors, size, placement, and what you changed after the test.'],
-      ['h4', 'Ask for a photo or a review once they have them', 'Real customer photos sell the next cap order better than anything you can write.'],
-      ['h5', 'Check what the job really paid', 'Run it through the <a href="/insiders/profit-check/">Profit Check</a> with your actual time.']
+    { title: 'Before it leaves', items: [
+      ['c8', 'Every cap checked: centered, trimmed, backing off'],
+      ['c9', 'Packed so the fronts don&rsquo;t crush'],
+      ['c10', 'Saved for the reorder: file, thread colors, cap style']
     ]}
   ];
 
-  var GLOSSARY = [
-    ['Structured cap', 'A cap with a stiff layer behind the front panels so the front holds its shape.'],
-    ['Unstructured cap', 'A soft cap with no stiff layer. The front collapses without a head in it.'],
-    ['Buckram', 'The stiff material inside the front of a structured cap.'],
-    ['Six panel', 'A cap made of six panels, with a seam straight up the middle of the front.'],
-    ['Five panel', 'A cap with one solid front panel and no center seam on the front.'],
-    ['Profile', 'How tall the crown is: low, mid or high.'],
-    ['Center seam', 'The seam up the middle of a six panel front. Your centering line and the hardest spot to stitch.'],
-    ['Cap frame or driver', 'The attachment that holds a cap on a multi-needle machine so the front can turn under the needle.'],
-    ['Tear-away', 'Backing you tear off after stitching. Cap backing is a stiff kind made for the job.'],
-    ['Puff (3D foam)', 'Raised embroidery stitched over a layer of foam. It needs a file made for puff.'],
-    ['Jump thread', 'A loose thread left where the machine moved from one part of the design to another.']
-  ];
-
-  // Build the panels: plain-language explainer first, then the steps.
-  var html = '';
-  SECTIONS.forEach(function (sec, i) {
-    html += '<section class="panel"><div class="panel__head"><span class="step">' + (i + 1) + '</span><h2>' + sec.title + '</h2><span class="sec-count" data-sec="' + i + '"></span></div>';
-    html += '<details class="learn" open><summary>In plain terms</summary><div class="learn__body">' + sec.learn + '</div></details>';
-    html += '<h3 class="steps-h">Steps</h3><ul class="checklist">';
-    sec.items.forEach(function (it) {
-      html += '<li><label><input type="checkbox" data-save id="' + it[0] + '" data-sec="' + i + '"><span>' + it[1] + '<small>' + it[2] + '</small></span></label></li>';
-    });
-    html += '</ul></section>';
-  });
-  html += '<section class="panel"><div class="panel__head"><h2>Words you will see</h2></div><dl class="glossary">' +
-    GLOSSARY.map(function (g) { return '<dt>' + g[0] + '</dt><dd>' + g[1] + '</dd>'; }).join('') + '</dl>' +
-    '<p class="checked-note">Sizes and speeds here are common starting points, not rules. Every machine, cap and file is a little different, so let your test cap have the final say.</p>' +
-    '<div class="dl-row no-print" style="margin-top:16px"><a class="btn btn--primary" href="/insiders/cap-checklist/cap-job-checklist.pdf" download>Download the PDF</a></div></section>';
-  $('#sections').innerHTML = html;
-  // Links inside a label should open the link, not tick the box.
-  $$('#sections small a').forEach(function (a) { a.addEventListener('click', function (e) { e.stopPropagation(); }); });
+  $('#stops').innerHTML = STOPS.map(function (s, i) {
+    return '<section class="panel"><div class="panel__head"><span class="step">' + (i + 1) + '</span><h2>' + s.title + '</h2><span class="sec-count" data-sec="' + i + '"></span></div><ul class="checklist">' +
+      s.items.map(function (it) { return '<li><label><input type="checkbox" data-save id="' + it[0] + '" data-sec="' + i + '"><span>' + it[1] + '</span></label></li>'; }).join('') +
+      '</ul></section>';
+  }).join('');
 
   function progress() {
-    var boxes = $$('#sections input[type="checkbox"]');
-    var done = boxes.filter(function (b) { return b.checked; }).length;
-    var pct = Math.round(done / boxes.length * 100);
-    $('#p-num').textContent = pct + '%';
-    $('#p-bar').style.width = pct + '%';
-    $('#p-text').textContent = done + ' of ' + boxes.length + ' steps done' + (done === boxes.length ? '. Job done.' : '');
-    SECTIONS.forEach(function (sec, i) {
-      var b = $$('#sections input[data-sec="' + i + '"]');
+    var all = $$('#stops input'), done = 0;
+    STOPS.forEach(function (s, i) {
+      var b = $$('#stops input[data-sec="' + i + '"]');
       var d = b.filter(function (x) { return x.checked; }).length;
+      done += d;
       var el = $('.sec-count[data-sec="' + i + '"]');
       el.textContent = d === b.length ? 'Done' : d + ' of ' + b.length;
       el.classList.toggle('is-done', d === b.length);
     });
+    $('#all-done').classList.toggle('is-on', done === all.length);
   }
 
-  var save = TT.debounce(function () { saved.save(TT.collect($('#form'))); }, 250);
-
   TT.apply($('#form'), saved.load(null));
-  $('#form').addEventListener('change', function () { progress(); save(); });
-  $('#form').addEventListener('input', save);
+  $('#form').addEventListener('change', function () { progress(); saved.save(TT.collect($('#form'))); });
   $('#btn-reset').addEventListener('click', function () {
-    if (!window.confirm('Clear this job’s notes and checked steps so you can start the next one?')) return;
     saved.clear();
-    $$('#form [data-save]').forEach(function (el) { if (el.type === 'checkbox') el.checked = false; else el.value = ''; });
+    $$('#stops input').forEach(function (el) { el.checked = false; });
     progress();
   });
   progress();
