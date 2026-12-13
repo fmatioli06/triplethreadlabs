@@ -375,3 +375,9 @@ body .result .field__label{color:var(--paper-ink)}
 body .result .input{background:var(--paper-2);border-color:#D3D3CE}
 body .result .input input{color:var(--paper-ink)}
 body .result .input input::placeholder{color:#8F9295}
+
+/* Accessibility: always show a visible focus indicator */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid #3A9962;
+  outline-offset: 2px;
+}

@@ -29,9 +29,9 @@
 
 <style>
   :root {
-    --black: #111111; --charcoal: #272727; --warm-gray: #4A4844; --mid-gray: #888480;
+    --black: #111111; --charcoal: #272727; --warm-gray: #4A4844; --mid-gray: #6B675F;
     --lt-gray: #C8C5C0; --page-bg: #ECEAE6; --off-white: #F5F4F1; --white: #FFFFFF;
-    --green: #2D7A4F; --green-mid: #3A9962; --green-light: #E8F5EE; --green-pale: #F0FAF3;
+    --green: #2A7349; --green-mid: #3A9962; --green-light: #E8F5EE; --green-pale: #F0FAF3;
     --line: #E0DEDA;
     --warn: #8A5818; --warn-soft: #FDF3E7;
     --danger: #8A2828; --danger-soft: #FDF0F0;
@@ -65,15 +65,15 @@
   .sheet { width: 100%; max-width: 800px; background: var(--white); box-shadow: 0 20px 60px rgba(0,0,0,0.12); border-radius: 4px; overflow: hidden; }
 
   .sheet-header { background: var(--black); padding: 28px 36px 24px; border-top: 5px solid var(--green); display: flex; justify-content: space-between; align-items: flex-start; }
-  .sheet-eyebrow { font-family: 'Oswald', sans-serif; font-size: 11px; letter-spacing: 3px; color: var(--green-mid); font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+  .sheet-eyebrow { font-family: 'Oswald', sans-serif; font-size: 11px; letter-spacing: 3px; color: var(--green); font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
   .sheet-title { margin: 0; font-family: 'Oswald', sans-serif; font-size: 26px; font-weight: 700; text-transform: uppercase; color: white; line-height: 1.1; }
-  .sheet-title .accent { color: var(--green-mid); }
+  .sheet-title .accent { color: var(--green); }
   .sheet-sub { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 8px; font-weight: 300; }
   .sheet-wordmark { text-align: right; flex-shrink: 0; }
-  .wordmark-line1 { font-family: 'Oswald', sans-serif; font-size: 11px; letter-spacing: 2px; color: rgba(255,255,255,0.4); font-weight: 700; text-transform: uppercase; }
+  .wordmark-line1 { font-family: 'Oswald', sans-serif; font-size: 11px; letter-spacing: 2px; color: rgba(255,255,255,0.55); font-weight: 700; text-transform: uppercase; }
   .wordmark-line2 { font-size: 18px; color: white; font-weight: 700; }
   .wordmark-line2 .thread { font-family: 'Playfair Display', serif; font-style: italic; }
-  .wordmark-dot { color: var(--green-mid); }
+  .wordmark-dot { color: var(--green); }
 
   .sheet-body { padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0; background: var(--off-white); }
   .sheet-col { padding: 28px; display: flex; flex-direction: column; gap: 22px; }
@@ -86,9 +86,9 @@
   .formula-line { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 12.5px; }
   .formula-line:last-of-type { border-bottom: 0; }
   .formula-line .component { color: rgba(255,255,255,0.75); font-weight: 300; }
-  .formula-line .example { color: rgba(255,255,255,0.4); font-size: 11px; font-style: italic; }
+  .formula-line .example { color: rgba(255,255,255,0.55); font-size: 11px; font-style: italic; }
   .formula-result { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.15); display: flex; justify-content: space-between; align-items: center; }
-  .formula-result .label { font-family: 'Oswald', sans-serif; font-size: 11px; letter-spacing: 1.5px; color: var(--green-mid); font-weight: 600; text-transform: uppercase; }
+  .formula-result .label { font-family: 'Oswald', sans-serif; font-size: 11px; letter-spacing: 1.5px; color: #43A96C; font-weight: 600; text-transform: uppercase; }
   .formula-result .value { font-family: 'Oswald', sans-serif; font-size: 20px; font-weight: 700; color: white; }
 
   .ref-table { width: 100%; border-collapse: collapse; font-size: 12px; }
@@ -113,7 +113,7 @@
   .margin-row.healthy .margin-row-pct { color: var(--green); }
   .margin-row.decent { background: #F5F9F0; border-color: rgba(100,150,60,0.2); }
   .margin-row.decent .margin-indicator { background: #7DB060; }
-  .margin-row.decent .margin-row-pct { color: #5A8A40; }
+  .margin-row.decent .margin-row-pct { color: #4A7334; }
   .margin-row.tight { background: var(--warn-soft); border-color: rgba(138,88,24,0.2); }
   .margin-row.tight .margin-indicator { background: #C8843A; }
   .margin-row.tight .margin-row-pct { color: var(--warn); }
@@ -128,7 +128,7 @@
   .stitch-table td:last-child { text-align: right; font-weight: 600; font-family: 'Oswald', sans-serif; }
   .stitch-table tr:last-child td { border-bottom: 0; }
   .job-label { font-weight: 500; color: var(--charcoal); display: block; margin-bottom: 1px; }
-  .job-sub { font-size: 11px; color: var(--lt-gray); font-weight: 300; }
+  .job-sub { font-size: 11px; color: var(--mid-gray); font-weight: 300; }
 
   .tip-box { background: var(--green-light); border-left: 3px solid var(--green); padding: 12px 14px; border-radius: 0 4px 4px 0; font-size: 11.5px; color: var(--green); line-height: 1.55; }
   .tip-box strong { font-weight: 600; }
@@ -154,6 +154,7 @@
 </style>
 </head>
 <body>
+<main>
 
 <div class="screen-ui">
   <a href="/" class="back-link">
@@ -205,7 +206,7 @@
             <tr><td><span class="platform-badge">Etsy</span></td><td style="color:var(--mid-gray);font-size:11px;">6.5% trans + $0.20 + 3% pay</td><td>~90%</td></tr>
             <tr><td><span class="platform-badge" style="background:#F0F4FF;color:#3355CC;">Shopify</span></td><td style="color:var(--mid-gray);font-size:11px;">2.9% + $0.30 (Stripe)</td><td>~97%</td></tr>
             <tr><td><span class="platform-badge" style="background:#F5F0FF;color:#6633CC;">Square</span></td><td style="color:var(--mid-gray);font-size:11px;">2.6% + $0.10 in-person</td><td>~97%</td></tr>
-            <tr><td><span class="platform-badge" style="background:#FFF0F5;color:#CC3366;">Amazon</span></td><td style="color:var(--mid-gray);font-size:11px;">15% + 2.9% + $0.30</td><td>~82%</td></tr>
+            <tr><td><span class="platform-badge" style="background:#FFF0F5;color:#B02A58;">Amazon</span></td><td style="color:var(--mid-gray);font-size:11px;">15% + 2.9% + $0.30</td><td>~82%</td></tr>
             <tr><td><span class="platform-badge" style="background:#F5F5F5;color:#444;">Direct / cash</span></td><td style="color:var(--mid-gray);font-size:11px;">No platform fees</td><td>100%</td></tr>
           </tbody>
         </table>
@@ -249,5 +250,6 @@
 
 </div>
 
+</main>
 </body>
 </html>

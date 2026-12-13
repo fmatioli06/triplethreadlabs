@@ -51,7 +51,7 @@
   --line-2: #C8C5C0;
 
   /* Brand */
-  --green: #2D7A4F;
+  --green: #2A7349;
   --green-2: #3A9962;
   --green-tint: #E8F5EE;
   --green-tint-2: #C8E8D4;
@@ -319,7 +319,8 @@ a { color: var(--green); }
   <noscript><p class="search__empty">The Embroidery Stabilizer Guide needs JavaScript turned on to work.</p></noscript>
 
   <!-- VIEW 1: pick a garment -->
-  <main id="viewPick">
+  <main>
+  <div id="viewPick">
     <div class="hero">
       <div class="eyebrow">Free tool</div>
       <h1 class="title">Embroidery <em>stabilizer</em> guide</h1>
@@ -337,10 +338,10 @@ a { color: var(--green); }
 
     <div id="groups"></div>
     <p class="search__empty" id="noMatch" hidden>Nothing matches that. Try another word, like &ldquo;hoodie&rdquo; or &ldquo;cap&rdquo;. We only list garments we have a solid recommendation for.</p>
-  </main>
+  </div>
 
   <!-- VIEW 2: the recommendation -->
-  <main id="viewResult" hidden>
+  <div id="viewResult" hidden>
     <div class="picked">
       <div>
         <span class="label">Garment</span>
@@ -438,7 +439,7 @@ a { color: var(--green); }
       <p class="card__text">The Needle Guide, Stitch File Checker and Margin Check are free too.</p>
       <a class="btn btn--ghost" id="toolsLink" href="#">Get the Free Tools</a>
     </section>
-  </main>
+  </div>
 
   <!-- READING SECTION: static, below the tool -->
   <article class="learn" id="learn">
@@ -514,6 +515,7 @@ a { color: var(--green); }
       <li><a id="learnTools" href="https://www.triplethreadlabs.com/free-tools/#get-the-tools">All free tools</a>: Stitch File Checker, Margin Check and more.</li>
     </ul>
   </article>
+  </main>
 
   <footer class="footer">
     <p>Stabilizer picks come from our shop notes and stabilizer makers&rsquo; guides. They are recommendations, not rules.</p>
