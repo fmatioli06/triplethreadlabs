@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Triple Thread Shop Desk Pro | Triple Thread Labs</title>
-<meta name="description" content="13-module shop app for embroidery, DTF, patch and vinyl shops: pricing with stitch file reading, quotes, orders, customers, inventory, profit and Shopify export. One browser file, no subscription. $63.99.">
+<meta name="description" content="15-module shop app for embroidery, DTF, patch and vinyl shops: pricing with stitch file reading, quotes, orders, customers, inventory, profit and Shopify export. One browser file, no subscription. $63.99.">
 <link rel="canonical" href="https://triplethreadlabs.com/shop-desk-pro/">
 
 <meta property="og:title" content="Triple Thread Shop Desk Pro">
@@ -36,7 +36,7 @@
   "@id": "https://triplethreadlabs.com/shop-desk-pro/",
   "name": "Triple Thread Shop Desk Pro",
   "url": "https://triplethreadlabs.com/shop-desk-pro/",
-  "description": "The complete shop app for embroidery, DTF, patch and vinyl shops. 13 modules: Dashboard, Shop Setup, Embroidery Calculator with stitch file reading, Patch Price Builder, DTF Calculator, HTV Vinyl Calculator, Quote Builder, Order Tracker, Customers, Inventory, Profit and Expenses, Shopify Export, and Shop Policies. Runs in browser, no install, no subscription.",
+  "description": "The complete shop app for embroidery, DTF, patch and vinyl shops. 15 modules: Design Library, Mockup Studio, Dashboard, Shop Setup, Embroidery Calculator with stitch file reading, Patch Price Builder, DTF Calculator, HTV Vinyl Calculator, Quote Builder, Order Tracker, Customers, Inventory, Profit and Expenses, Shopify Export, Shop Policies. Runs in browser, no install, no subscription.",
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Desktop (Chrome, Safari, Firefox, Edge)",
   "offers": {
@@ -68,6 +68,8 @@
     }
   },
   "featureList": [
+    "Design Library \u2014 stitch files and artwork with previews, stitch counts and sizes read from the file",
+    "Mockup Studio \u2014 place a design on a photo of your own garment and save the picture for your customer",
     "Dashboard with revenue, profit margin, and open orders",
     "Shop Setup \u2014 enter rates once, applies everywhere",
     "Embroidery Calculator \u2014 price by stitch count, garment, placement, quantity",
@@ -204,6 +206,17 @@
   @media (max-width: 900px) { .reviews-grid { grid-template-columns: 1fr; } }
 
 
+  /* Buy / upgrade tabs */
+  .buy-tabs { display: flex; border: 1px solid var(--line-on-offwhite); border-bottom: none; border-radius: var(--radius-lg) var(--radius-lg) 0 0; overflow: hidden; }
+  .buy-tab { flex: 1; font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--mid-gray); background: var(--off-white); padding: 13px 8px; border-bottom: 2px solid transparent; cursor: pointer; }
+  .buy-tab[aria-selected="true"] { color: var(--black); background: #fff; border-bottom-color: var(--green); }
+  .buy-panel[hidden] { display: none; }
+  .buy-box--tabbed { border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+  .upgrade-steps { padding: 0 24px 4px 42px; display: flex; flex-direction: column; gap: 10px; }
+  .upgrade-steps li { font-size: 13.5px; font-weight: 300; line-height: 1.55; color: var(--warm-gray); }
+  .upgrade-note { padding: 14px 24px 0; font-size: 13px; font-weight: 300; line-height: 1.6; color: var(--warm-gray); }
+  .upgrade-fine { padding: 14px 24px 20px; font-size: 12px; font-weight: 300; color: var(--mid-gray); line-height: 1.55; }
+
   /* Buy box */
   .buy-box { background: #fff; border: 1px solid var(--line-on-offwhite); border-radius: var(--radius-lg); box-shadow: var(--shadow-elevated); overflow: hidden; }
   .buy-box__price-block { padding: 24px 24px 20px; border-bottom: 1px solid var(--line-in-card); }
@@ -264,7 +277,7 @@
     .breadcrumb { padding: 12px 20px; }
 
     .product-body { flex-direction: column; padding: 28px 20px 90px; gap: 32px; }
-    .product-right { width: 100%; position: static; display: none; }
+    .product-right { width: 100%; position: static; }
     .product-left h1 { font-size: 34px; }
     .lead { font-size: 16px; }
     .mockup-tabs { overflow-x: auto; }
@@ -341,11 +354,11 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
   <div class="product-left">
     <div class="badge-row">
       <span class="badge badge--fill-mid">The upgrade</span>
-      <span class="badge-row__meta">13 modules in one file</span>
+      <span class="badge-row__meta">15 modules in one file</span>
     </div>
 
     <h1>Triple Thread Shop Desk Pro</h1>
-    <p class="lead">Everything in Shop Desk, plus stitch file reading, HTV vinyl pricing, a rebuilt Profit and Expenses, the Shop Policy Builder, and Shopify export. Price the job, send the quote, track the order, and know what is on the shelf, all from one file.</p>
+    <p class="lead">Everything in Shop Desk, plus the Design Library and Mockup Studio, stitch file reading, HTV vinyl pricing, a rebuilt Profit and Expenses, the Shop Policy Builder, and Shopify export. Price the job, send the quote, track the order, and know what is on the shelf, all from one file.</p>
 
     <div class="mockup-panel">
       <div class="mockup-tabs" role="tablist">
@@ -395,7 +408,7 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
 
     <div class="section-block">
       <h2>What it does</h2>
-      <p class="section-block__sub">Thirteen modules, all connected, all reading from the same shop data you enter once.</p>
+      <p class="section-block__sub">Fifteen modules, all connected, all reading from the same shop data you enter once.</p>
       <div class="module-list">
         <div class="module-cell">
           <span class="module-cell__num">01</span>
@@ -462,13 +475,23 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
           <span class="module-cell__name">Shop Policies</span>
           <p>Write down your deposit, turnaround, and remake rules once, with the Policy Builder, and use them in quotes and customer messages.</p>
         </div>
+        <div class="module-cell">
+          <span class="module-cell__num">14</span>
+          <span class="module-cell__name">Design Library</span>
+          <p>Your stitch files and artwork in one place, with a preview, stitch count, colors and design size read straight from each file. Search it instead of digging through your downloads folder.</p>
+        </div>
+        <div class="module-cell">
+          <span class="module-cell__num">15</span>
+          <span class="module-cell__name">Mockup Studio</span>
+          <p>Put a design on a photo of your own blank garment, place it where it will stitch, and save the picture to send your customer.</p>
+        </div>
       </div>
     </div>
 
     <div class="section-block">
       <h2>Already own Triple Thread Shop Desk?</h2>
-      <p class="owners-copy">Max reads the same saved data in the same browser, so your shop setup, orders, customers, and inventory are already there when you open it. Your existing backups restore into Max too. There is nothing to re-enter and nothing to import.</p>
-      <p class="owners-copy">Think of Max as the bigger shelf: everything Pro does, plus stitch file reading, patch and vinyl pricing, Profit and Expenses, Shopify export, and your shop policies written down where you can use them.</p>
+      <p class="owners-copy">Pro reads the same saved data in the same browser, so your shop setup, orders, customers, and inventory are already there when you open it. Your existing backups restore into Pro too, and your Design Library starts empty, ready for your files.</p>
+      <p class="owners-copy">Think of Pro as the bigger shelf: everything in Shop Desk, plus the Design Library, Mockup Studio, stitch file reading, patch and vinyl pricing, Profit and Expenses, Shopify export, and your shop policies written down where you can use them. Own Shop Desk already? Use the upgrade tab next to the price: $15 through Dec 31, then $28.</p>
     </div>
 
     <div class="section-block">
@@ -476,7 +499,7 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
       <div class="faq-list">
         <div class="faq-row">
           <div class="faq-q">How is this different from Shop Desk?</div>
-          <div class="faq-a">Max adds five modules on top of Shop Desk: the Patch Price Builder, the HTV Vinyl Calculator, a rebuilt Profit and Expenses, Shopify Export, and the Shop Policy Builder. It also adds stitch file reading inside the Embroidery Calculator. If you already run your shop on Pro, your saved data carries over in the same browser.</div>
+          <div class="faq-a">Pro adds seven modules on top of Shop Desk: the Design Library, Mockup Studio, the Patch Price Builder, the HTV Vinyl Calculator, a rebuilt Profit and Expenses, Shopify Export, and the Shop Policy Builder. It also adds stitch file reading inside the Embroidery Calculator. If you already run your shop on Shop Desk, your saved data carries over in the same browser.</div>
         </div>
         <div class="faq-row">
           <div class="faq-q">Will it work on my computer?</div>
@@ -492,7 +515,7 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
         </div>
         <div class="faq-row">
           <div class="faq-q">Does it read my stitch files?</div>
-          <div class="faq-a">Yes. In the Embroidery Calculator you can add a DST or PES file to any location, and it fills in the stitch count, color count, and design size from the file itself, so the price is built on the real design. JEF and EXP files are not read yet.</div>
+          <div class="faq-a">Yes. In the Embroidery Calculator you can add a DST or PES file to any location, and it fills in the stitch count, color count, and design size from the file itself, so the price is built on the real design. The Design Library reads DST, PES, JEF, EXP, VP3, HUS and XXX files for previews, counts and sizes.</div>
         </div>
         <div class="faq-row">
           <div class="faq-q">Can I quote embroidery and DTF on the same job?</div>
@@ -507,7 +530,11 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
   </div>
 
   <div class="product-right">
-    <div class="buy-box">
+    <div class="buy-tabs" role="tablist" aria-label="Buy or upgrade">
+      <button class="buy-tab" role="tab" id="buy-tab-new" aria-selected="true" aria-controls="buy-panel-new">New to Shop Desk Pro</button>
+      <button class="buy-tab" role="tab" id="buy-tab-upgrade" aria-selected="false" aria-controls="buy-panel-upgrade">I already own Shop Desk</button>
+    </div>
+    <div class="buy-box buy-box--tabbed buy-panel" id="buy-panel-new" role="tabpanel" aria-labelledby="buy-tab-new">
       <div class="buy-box__price-block">
         <div class="buy-box__price"><span class="amount tabular">$63.99</span><span class="was tabular">$79.99</span><span class="term">one time</span></div>
         <div class="buy-box__price-sub">No subscription. Free updates for life.</div>
@@ -518,13 +545,32 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
         <a href="/embroidery-pricing-calculator/" class="btn btn-outline-light btn-full">Try the free calculator first</a>
       </div>
       <ul class="reassure">
-        <li><span class="check">✓</span> 13 modules in one file, instant download</li>
+        <li><span class="check">✓</span> 15 modules in one file, instant download</li>
+        <li><span class="check">✓</span> Design Library with previews, stitch counts and sizes read from your files</li>
+        <li><span class="check">✓</span> Mockup Studio: your design on your garment photo</li>
         <li><span class="check">✓</span> Runs offline in any browser</li>
         <li><span class="check">✓</span> Reads DST and PES stitch files</li>
         <li><span class="check">✓</span> Your data stays on your machine</li>
         <li><span class="check">✓</span> Email support from the guy who built it</li>
         <li class="is-muted"><span class="dot">·</span> Desktop or laptop, not built for phones</li>
       </ul>
+    </div>
+    <div class="buy-box buy-box--tabbed buy-panel" id="buy-panel-upgrade" role="tabpanel" aria-labelledby="buy-tab-upgrade" hidden>
+      <div class="buy-box__price-block">
+        <div class="buy-box__price"><span class="amount tabular">$15</span><span class="term">one time upgrade</span></div>
+        <div class="buy-box__price-sub">Own Shop Desk? Upgrade to Pro for $15 through Dec 31, then $28. Same shop, same data, two more tools.</div>
+      </div>
+      <p class="upgrade-note">Pro adds everything in Shop Desk plus the Design Library and Mockup Studio. Your orders, customers and inventory carry over, and your library starts empty, ready for your design files.</p>
+      <ol class="upgrade-steps">
+        <li>Email <a href="mailto:hello@triplethreadlabs.com?subject=Shop%20Desk%20Pro%20upgrade">hello@triplethreadlabs.com</a> with your Shop Desk order number and the email you bought with.</li>
+        <li>I check the order and send you a private upgrade link, usually the same day.</li>
+        <li>Pay the $15, download Pro, restore your backup, and you are running.</li>
+      </ol>
+      <p class="upgrade-note">Why the email step: the upgrade price is only for shops that already own Shop Desk, so I verify each order by hand. It keeps the price honest for everyone else.</p>
+      <div class="buy-box__buttons">
+        <a href="mailto:hello@triplethreadlabs.com?subject=Shop%20Desk%20Pro%20upgrade&amp;body=Hi%20Felipe%2C%0A%0AI%20own%20Shop%20Desk%20and%20want%20to%20upgrade%20to%20Pro.%0A%0AOrder%20number%3A%0AEmail%20I%20bought%20with%3A%0A" class="btn btn-primary btn-full">Email me to upgrade</a>
+      </div>
+      <p class="upgrade-fine">One upgrade per Shop Desk purchase. Your base Shop Desk file keeps working, nothing is deleted.</p>
     </div>
   </div>
 </div>
@@ -547,6 +593,19 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
     <a href="/insiders/signin/">Insiders sign in</a>
   </div>
 </footer>
+
+<script>
+  var buyTabs = document.querySelectorAll('.buy-tab');
+  buyTabs.forEach(function(tab) {
+    tab.addEventListener('click', function() {
+      buyTabs.forEach(function(t) {
+        var selected = t === tab;
+        t.setAttribute('aria-selected', selected ? 'true' : 'false');
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !selected;
+      });
+    });
+  });
+</script>
 
 <script>
   var tabs = document.querySelectorAll('.mockup-tab');
