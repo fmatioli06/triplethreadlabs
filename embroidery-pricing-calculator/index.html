@@ -56,7 +56,7 @@
     {
       "@type": "WebApplication",
       "name": "Free Embroidery Pricing Calculator",
-      "dateModified": "2026-12-14",
+      "dateModified": "2026-12-18",
       "url": "https://triplethreadlabs.com/embroidery-pricing-calculator/",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Any (web browser)",
@@ -249,6 +249,14 @@
     .sdp__benefits li { padding: 10px 0; font-size: 14px; }
     .sdp__benefits li:first-child { padding-top: 10px; border-top: 1px solid var(--line-on-pagebg); }
   }
+
+
+  .sdp__also { max-width: 1180px; margin: 26px auto 0; padding-top: 18px; border-top: 1px solid var(--line-on-pagebg); font-size: 13.5px; font-weight: 300; line-height: 1.6; color: var(--warm-gray); }
+  .sdp__also strong { font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--black); margin-right: 6px; }
+  .sdp-secondary { background: #fff; padding: 20px 36px 4px; }
+  .sdp-secondary p { font-size: 14px; font-weight: 300; color: var(--warm-gray); margin: 0; }
+  .sdp-secondary a { color: var(--green); font-weight: 500; }
+  @media (max-width: 900px) { .sdp-secondary { padding: 16px 20px 2px; } }
 
   /* Email capture */
   .capture { background: var(--green); padding: 44px 36px; display: flex; align-items: center; gap: 40px; flex-wrap: wrap; }
@@ -480,7 +488,7 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
   </div>
 </section>
 
-<section class="sdp" id="shop-desk-pro" aria-labelledby="sdp-title" data-offer-version="shop_desk_pro_v1">
+<section class="sdp" id="shop-desk-pro" aria-labelledby="sdp-title" data-offer-version="shop_desk_pro_v2">
   <div class="sdp__inner">
     <div class="sdp__head">
       <span class="eyebrow">Triple Thread Shop Desk Pro</span>
@@ -489,14 +497,12 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
     </div>
 
     <div class="sdp__media">
-      <!-- SDP-MEDIA: interim real product screenshot. Swap for the walkthrough player once the video is recorded (see README in the production folder). -->
-      <figure class="sdp__shot">
-        <picture>
-          <source srcset="/assets/sdp-calc-preview.webp" type="image/webp">
-          <img src="/assets/sdp-calc-preview.jpg" width="1140" height="641" loading="lazy" decoding="async" alt="Shop Desk Pro Embroidery Calculator: a 12-piece job with a stitch file read into the left chest location, showing the price each, the order total and what you keep">
-        </picture>
-        <figcaption>The Embroidery Calculator in Shop Desk Pro, with a PES file read into the job.</figcaption>
-      </figure>
+      <p class="sdp__intro">Watch it work</p>
+      <div class="sdp__player">
+        <video data-sdp-video controls preload="none" poster="/assets/shop-desk-pro-modules-demo-poster.jpg" src="/assets/shop-desk-pro-modules-demo.mp4" aria-label="Shop Desk Pro demo: the Design Library reading a stitch file, then Mockup Studio placing the design on a garment photo">Your browser does not support the video tag.</video>
+        <button class="sdp__play" data-sdp-play type="button" aria-label="Play the Shop Desk Pro demo video"><span class="sdp__play-icon" aria-hidden="true"></span> Watch the demo</button>
+      </div>
+      <p class="sdp__caption">The Design Library reads a real stitch file, then Mockup Studio puts the design on a garment photo. Thirty seconds, no sound needed.</p>
     </div>
 
     <ul class="sdp__benefits">
@@ -504,6 +510,7 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
       <li><strong>Quote it.</strong> Build the quote and export a clean, branded PDF to send your customer.</li>
       <li><strong>Track it.</strong> Turn an approved quote into an order and follow it to done, with due dates and overdue jobs in view.</li>
       <li><strong>Find it again.</strong> Your customers and stitch files stay organized, so a reorder doesn't start from scratch.</li>
+      <li><strong>Mock it up.</strong> Put the design on a photo of the customer's garment and get the yes before a single stitch runs.</li>
       <li><strong>Know your profit.</strong> Log your expenses and see what you actually keep each month.</li>
     </ul>
 
@@ -512,16 +519,13 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
       <p class="sdp__trust">One file. One payment. No monthly subscription.<br>Runs in your browser on a desktop or laptop.</p>
     </div>
   </div>
+  <p class="sdp__also"><strong>Also in the one file</strong> DTF, patch, and vinyl calculators, inventory and supplies, Shopify export, and the Shop Policy Builder. Fifteen modules in all.</p>
 </section>
 
-<section class="positioning reveal">
-  <div class="positioning__panel">
-    <h2>How embroidery pricing is worked out</h2>
-    <p>Every price this calculator gives starts with the same four numbers you enter: stitch count, blank cost, your labor rate per hour, and your selling fees. From those four it builds what the job really costs, then works backwards to a sell price that covers the cost, the fees, and a margin.</p>
-    <p>Stitch count is what sets the machine time. The calculator estimates run time at 850 stitches a minute, rounded up to the next minute, so a 10,000 stitch design runs about 12 minutes. Your labor rate turns that time into a labor cost. Thread is charged at 25 cents per 1,000 stitches, and a flat 50 cents per item covers stabilizer. Add the blank and that is the subtotal. The calculator then adds 10 percent for overhead to get the true cost of the job.</p>
-    <p>The sell price is worked backwards from the true cost, set so that once the selling fee percentage and a 35 percent margin come out of the price, the true cost is covered. The result is rounded to the nearest dollar. A worked example: a left chest logo of 8,000 stitches on a $6.50 blank, with a $50 labor rate and 6.5 percent selling fees. The run takes 10 minutes. Labor comes to $8.33, thread and stabilizer to $2.50, and overhead to $1.73, for a true cost of $19.07. The calculator prices the job at $33. After the $2.15 in fees, the job keeps $11.79, a margin of 36 percent.</p>
-  </div>
+<section class="sdp-secondary reveal">
+  <p>Only want the calculator itself? <a href="/embroidery-pricing-system/">It is here.</a></p>
 </section>
+
 
 <section class="capture reveal" id="signup">
   <div class="capture__copy">
