@@ -195,14 +195,60 @@
   .breakdown-row--final span:first-child { font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--black); }
   .breakdown-row--final span:last-child { font-size: 20px; color: var(--green); }
 
-  .upgrade { background: var(--green-pale); border-top: 1px solid var(--line-on-pale); padding: 34px 36px; display: flex; gap: 40px; align-items: center; flex-wrap: wrap; }
-  .upgrade__left { flex: 1; min-width: 280px; }
-  .upgrade__left h2 { margin: 12px 0 16px; font-size: 30px; }
-  .upgrade__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 24px; max-width: 620px; font-size: 13px; font-weight: 300; color: var(--warm-gray); }
-  .upgrade__buy { text-align: center; flex-shrink: 0; }
-  .upgrade__price { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 32px; color: var(--black); margin-bottom: 8px; }
-  .upgrade__price .upgrade__was { font-weight: 500; font-size: 17px; color: var(--warm-gray); text-decoration: line-through; margin-left: 8px; }
-  .upgrade__save { display: inline-block; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #fff; background: var(--green); padding: 4px 9px; border-radius: 4px; margin-bottom: 12px; }
+
+  /* ============ SHOP DESK PRO OFFER (offer_version shop_desk_pro_v1) ============ */
+  .sdp { background: var(--page-bg); border-top: 1px solid var(--line-on-pagebg); border-bottom: 1px solid var(--line-on-pagebg); padding: 48px 36px 52px; }
+  .sdp__inner {
+    max-width: 1180px; margin: 0 auto;
+    display: grid; gap: 22px 48px;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    grid-template-areas: "head head" "media benefits" "media cta";
+    align-items: start;
+  }
+  .sdp__head { grid-area: head; max-width: 700px; }
+  .sdp__head h2 { margin: 14px 0 12px; font-size: 40px; line-height: 1.05; }
+  .sdp__lede { margin: 0; font-size: 16px; font-weight: 300; line-height: 1.65; color: var(--warm-gray); }
+  .sdp__media { grid-area: media; }
+  .sdp__benefits { grid-area: benefits; list-style: none; margin: 0; padding: 0; }
+  .sdp__benefits li { padding: 12px 0; border-bottom: 1px solid var(--line-on-pagebg); font-size: 14.5px; font-weight: 300; line-height: 1.55; color: var(--warm-gray); }
+  .sdp__benefits li:first-child { padding-top: 0; }
+  .sdp__benefits strong { font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--black); margin-right: 4px; }
+  .sdp__cta { grid-area: cta; }
+  .sdp__trust { margin: 12px 0 0; font-size: 13px; font-weight: 400; line-height: 1.6; color: var(--mid-gray); }
+
+  /* Interim still: real screenshot of the product */
+  .sdp__shot { margin: 0; }
+  .sdp__shot img { display: block; width: 100%; height: auto; aspect-ratio: 1140 / 641; border: 1px solid var(--line-on-pagebg); border-radius: var(--radius-lg); box-shadow: var(--shadow-elevated-lg); background: #fff; }
+  .sdp__shot figcaption, .sdp__caption { margin-top: 10px; font-size: 12.5px; font-weight: 300; color: var(--mid-gray); }
+
+  /* Walkthrough player: native controls, poster, one play button that hides once playing */
+  .sdp__intro { margin: 0 0 10px; font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--black); }
+  .sdp__player { position: relative; aspect-ratio: 16 / 9; background: var(--black); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-elevated-lg); }
+  .sdp__player video { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--black); }
+  .sdp__play {
+    position: absolute; inset: 0; margin: auto; width: max-content; height: max-content;
+    display: inline-flex; align-items: center; gap: 12px;
+    background: rgba(17,17,17,.86); color: #fff; border: 1px solid rgba(255,255,255,.22); border-radius: 999px;
+    padding: 10px 20px 10px 10px; cursor: pointer;
+    font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase;
+  }
+  .sdp__play:hover, .sdp__play:focus-visible { background: rgba(17,17,17,.96); }
+  .sdp__play:focus-visible { outline: 3px solid var(--green-mid); outline-offset: 3px; }
+  .sdp__play-icon { width: 44px; height: 44px; border-radius: 50%; background: var(--green); display: inline-flex; align-items: center; justify-content: center; }
+  .sdp__play-icon::before { content: ''; margin-left: 4px; border-left: 14px solid #fff; border-top: 9px solid transparent; border-bottom: 9px solid transparent; }
+  .sdp__player.is-started .sdp__play { display: none; }
+
+  .sdp__btn { margin-top: 4px; }
+
+  @media (max-width: 900px) {
+    .sdp { padding: 32px 20px 36px; }
+    .sdp__inner { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "media" "cta" "benefits"; gap: 20px; }
+    .sdp__head h2 { font-size: 28px; }
+    .sdp__lede { font-size: 15px; }
+    .sdp__btn { width: 100%; }
+    .sdp__benefits li { padding: 10px 0; font-size: 14px; }
+    .sdp__benefits li:first-child { padding-top: 10px; border-top: 1px solid var(--line-on-pagebg); }
+  }
 
   /* Email capture */
   .capture { background: var(--green); padding: 44px 36px; display: flex; align-items: center; gap: 40px; flex-wrap: wrap; }
@@ -256,16 +302,14 @@
 
     .calc { padding: 20px; flex-direction: column; gap: 24px; }
     .calc__inputs { width: 100%; }
+    .calc__output { width: 100%; }
+    .metric-cell { min-width: 0; padding: 16px 12px; }
+    .metric-cell__value { font-size: 24px; }
     .field input { min-height: 48px; }
 
     .result-panel { padding: 22px; }
     .result-panel__price { font-size: 52px; }
 
-    .upgrade { padding: 24px 20px; }
-    .upgrade__left h2 { font-size: 24px; }
-    .upgrade__grid { grid-template-columns: 1fr; }
-    .upgrade__buy { width: 100%; }
-    .upgrade__buy .btn { width: 100%; }
 
     .capture { padding: 28px 20px; flex-direction: column; align-items: stretch; gap: 18px; }
     .capture__form-wrap { width: 100%; }
@@ -436,30 +480,46 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
   </div>
 </section>
 
+<section class="sdp" id="shop-desk-pro" aria-labelledby="sdp-title" data-offer-version="shop_desk_pro_v1">
+  <div class="sdp__inner">
+    <div class="sdp__head">
+      <span class="eyebrow">Triple Thread Shop Desk Pro</span>
+      <h2 id="sdp-title">You've got your price. Now what?</h2>
+      <p class="sdp__lede">In Shop Desk Pro, a priced job becomes a branded PDF quote, an approved quote becomes an order, and your customers, designs and what they still owe you stay in one place.</p>
+    </div>
+
+    <div class="sdp__media">
+      <!-- SDP-MEDIA: interim real product screenshot. Swap for the walkthrough player once the video is recorded (see README in the production folder). -->
+      <figure class="sdp__shot">
+        <picture>
+          <source srcset="/assets/sdp-calc-preview.webp" type="image/webp">
+          <img src="/assets/sdp-calc-preview.jpg" width="1140" height="641" loading="lazy" decoding="async" alt="Shop Desk Pro Embroidery Calculator: a 12-piece job with a stitch file read into the left chest location, showing the price each, the order total and what you keep">
+        </picture>
+        <figcaption>The Embroidery Calculator in Shop Desk Pro, with a PES file read into the job.</figcaption>
+      </figure>
+    </div>
+
+    <ul class="sdp__benefits">
+      <li><strong>Price it.</strong> Add your DST or PES file and Shop Desk Pro fills in the stitch count, colors and design size for you.</li>
+      <li><strong>Quote it.</strong> Build the quote and export a clean, branded PDF to send your customer.</li>
+      <li><strong>Track it.</strong> Turn an approved quote into an order and follow it to done, with due dates and overdue jobs in view.</li>
+      <li><strong>Find it again.</strong> Your customers and stitch files stay organized, so a reorder doesn't start from scratch.</li>
+      <li><strong>Know your profit.</strong> Log your expenses and see what you actually keep each month.</li>
+    </ul>
+
+    <div class="sdp__cta">
+      <a class="btn btn-primary sdp__btn" href="/shop-desk-pro/?src=calculator" data-sdp-cta>Explore Shop Desk Pro <span aria-hidden="true">&rarr;</span></a>
+      <p class="sdp__trust">One file. One payment. No monthly subscription.<br>Runs in your browser on a desktop or laptop.</p>
+    </div>
+  </div>
+</section>
+
 <section class="positioning reveal">
   <div class="positioning__panel">
     <h2>How embroidery pricing is worked out</h2>
     <p>Every price this calculator gives starts with the same four numbers you enter: stitch count, blank cost, your labor rate per hour, and your selling fees. From those four it builds what the job really costs, then works backwards to a sell price that covers the cost, the fees, and a margin.</p>
     <p>Stitch count is what sets the machine time. The calculator estimates run time at 850 stitches a minute, rounded up to the next minute, so a 10,000 stitch design runs about 12 minutes. Your labor rate turns that time into a labor cost. Thread is charged at 25 cents per 1,000 stitches, and a flat 50 cents per item covers stabilizer. Add the blank and that is the subtotal. The calculator then adds 10 percent for overhead to get the true cost of the job.</p>
     <p>The sell price is worked backwards from the true cost, set so that once the selling fee percentage and a 35 percent margin come out of the price, the true cost is covered. The result is rounded to the nearest dollar. A worked example: a left chest logo of 8,000 stitches on a $6.50 blank, with a $50 labor rate and 6.5 percent selling fees. The run takes 10 minutes. Labor comes to $8.33, thread and stabilizer to $2.50, and overhead to $1.73, for a true cost of $19.07. The calculator prices the job at $33. After the $2.15 in fees, the job keeps $11.79, a margin of 36 percent.</p>
-  </div>
-</section>
-
-<section class="upgrade reveal">
-  <div class="upgrade__left">
-    
-    <h2>The full calculator does the parts this can't</h2>
-    <div class="upgrade__grid">
-      <span>Multi-item quotes with quote numbers, sales tax, and your shop logo</span>
-      <span>A margin floor that flags a job before the quote goes out too low</span>
-      <span>Bulk pricing, saved quotes, and CSV export</span>
-      <span>The What to Charge guide, the thinking behind the numbers</span>
-    </div>
-  </div>
-  <div class="upgrade__buy">
-    <div class="upgrade__price tabular">$21.24<span class="upgrade__was">$24.99</span></div>
-    <span class="upgrade__save">Save 15%</span>
-    <a href="/embroidery-pricing-system/" class="btn btn-primary">Get the Pricing Calculator</a>
   </div>
 </section>
 
@@ -504,7 +564,7 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
 </section>
 
 <footer class="tool-footer">
-  <span class="tool-footer__note">Demo uses standard defaults for thread, stabilizer, and overhead. In the full tool, every one is yours to set.</span>
+  <span class="tool-footer__note">Demo uses standard defaults for thread, stabilizer, and overhead. In Shop Desk Pro you set your own rates and overhead once, in Shop Setup.</span>
   <span class="tool-footer__copy">© 2026 Triple Thread Labs</span>
 </footer>
 
@@ -576,6 +636,7 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
       var profit     = netRevenue - trueCost;
       var margin     = priceR > 0 ? profit / priceR : 0;
       var feeAmt     = priceR * feePct;
+      if (interacted && stitches > 0) window.__ttlCalcUsed = true;
       if (interacted && !calcUsedFired && stitches > 0 && window.fbq) { calcUsedFired = true; fbq('trackCustom', 'CalculatorUsed'); }
 
       els.price.style.opacity = '0.4';
@@ -627,6 +688,70 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
       window.location.href = '/thank-you/';
     }
   }
+</script>
+
+<script>
+  /* Shop Desk Pro offer tracking (offer_version shop_desk_pro_v1).
+     Sends only offer and engagement context to Meta. Never stitch counts, costs, rates or prices.
+     Each event fires at most once per page view. */
+  (function () {
+    var sec = document.getElementById('shop-desk-pro');
+    if (!sec) return;
+    var sent = {};
+    var videoState = 'not_started';
+    function device() {
+      var w = window.innerWidth || document.documentElement.clientWidth;
+      return w < 768 ? 'mobile' : (w < 1024 ? 'tablet' : 'desktop');
+    }
+    function send(name) {
+      if (sent[name]) return;
+      sent[name] = true;
+      var params = {
+        source_page: 'embroidery_pricing_calculator',
+        promoted_product: 'shop_desk_pro',
+        placement: 'calculator_results',
+        offer_version: sec.getAttribute('data-offer-version') || 'shop_desk_pro_v1',
+        device_category: device(),
+        calculator_used: window.__ttlCalcUsed ? 'yes' : 'no',
+        video_engagement: videoState
+      };
+      if (window.fbq) fbq('trackCustom', name, params);
+    }
+
+    // Offer viewed: 40% of the section on screen, once
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { send('ShopDeskProOfferViewed'); io.disconnect(); }
+        });
+      }, { threshold: 0.4 });
+      io.observe(sec);
+    }
+
+    // CTA click
+    sec.querySelectorAll('[data-sdp-cta]').forEach(function (a) {
+      a.addEventListener('click', function () { send('ShopDeskProCTAClicked'); });
+    });
+
+    // Walkthrough player: active once a <video data-sdp-video> is in the section
+    var v = sec.querySelector('[data-sdp-video]');
+    if (!v) return;
+    var player = v.closest('.sdp__player');
+    var btn = sec.querySelector('[data-sdp-play]');
+    if (btn) btn.addEventListener('click', function () { v.play(); v.focus(); });
+    v.addEventListener('play', function () {
+      if (player) player.classList.add('is-started');
+      if (videoState === 'not_started') videoState = 'started';
+      send('ShopDeskProVideoStarted');
+    });
+    var marks = [[0.25, 'ShopDeskProVideo25', '25'], [0.5, 'ShopDeskProVideo50', '50'], [0.75, 'ShopDeskProVideo75', '75']];
+    v.addEventListener('timeupdate', function () {
+      if (!v.duration) return;
+      var f = v.currentTime / v.duration;
+      marks.forEach(function (m) { if (f >= m[0] && !sent[m[1]]) { videoState = m[2]; send(m[1]); } });
+    });
+    v.addEventListener('ended', function () { videoState = 'completed'; send('ShopDeskProVideoCompleted'); });
+  })();
 </script>
 
 <!-- MailerLite script -->
