@@ -65,6 +65,17 @@
       "publisher": { "@id": "https://triplethreadlabs.com/#organization" }
     },
     {
+      "@type": "VideoObject",
+      "@id": "https://triplethreadlabs.com/embroidery-pricing-calculator/#shop-desk-pro-video",
+      "name": "Shop Desk Pro: one embroidery order from pricing to pickup",
+      "description": "A 59-second walkthrough recorded in the Shop Desk Pro app. A fictional 12 polo, left chest job is priced from a DST file, quoted as a PDF, turned into an order, tracked to pickup, and its profit shows on the dashboard.",
+      "thumbnailUrl": "https://triplethreadlabs.com/assets/shop-desk-pro-discovery-poster.jpg",
+      "uploadDate": "2026-12-18",
+      "duration": "PT59S",
+      "contentUrl": "https://triplethreadlabs.com/assets/shop-desk-pro-discovery.mp4",
+      "publisher": { "@id": "https://triplethreadlabs.com/#organization" }
+    },
+    {
       "@type": "FAQPage",
       "mainEntity": [
         { "@type": "Question", "name": "How do you price embroidery by stitch count?", "acceptedAnswer": { "@type": "Answer", "text": "Stitch count drives your run time and your thread cost. Estimate machine time from the stitch count, add thread, the blank, stabilizer, and any digitizing, then add overhead and a target margin. The calculator does this for you and grosses the price up to cover platform fees." } },
@@ -237,6 +248,14 @@
   .sdp__play-icon { width: 44px; height: 44px; border-radius: 50%; background: var(--green); display: inline-flex; align-items: center; justify-content: center; }
   .sdp__play-icon::before { content: ''; margin-left: 4px; border-left: 14px solid #fff; border-top: 9px solid transparent; border-bottom: 9px solid transparent; }
   .sdp__player.is-started .sdp__play { display: none; }
+  /* The poster carries the play symbol and duration, so the button is a clear layer over it */
+  .sdp__play.sdp__play--cover { inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; }
+  .sdp__play.sdp__play--cover:hover { background: rgba(255,255,255,.04); }
+  .sdp__play.sdp__play--cover:focus-visible { background: transparent; outline-offset: -4px; }
+  .sdp__steps { margin-top: 8px; font-size: 13px; font-weight: 300; line-height: 1.6; color: var(--warm-gray); }
+  .sdp__steps summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 500; color: var(--green); }
+  .sdp__steps ol { margin: 4px 0 0; padding-left: 20px; }
+  .sdp__steps li { margin-bottom: 6px; }
 
   .sdp__btn { margin-top: 4px; }
 
@@ -258,12 +277,8 @@
   .sdp__proofquote blockquote { margin: 0 0 10px; font-size: 16.5px; line-height: 1.55; color: #272727; }
   .sdp__proofquote figcaption { font-size: 11px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; color: var(--green); }
   .sdp__proofcopy { flex: 1.2; min-width: 300px; }
-  .sdp__proofcopy h3, .sdp__modules-copy h3 { font-family: 'Oswald', sans-serif; font-size: 20px; font-weight: 600; color: var(--black); margin: 0 0 10px; }
+  .sdp__proofcopy h3 { font-family: 'Oswald', sans-serif; font-size: 20px; font-weight: 600; color: var(--black); margin: 0 0 10px; }
   .sdp__proofcopy p { font-size: 14.5px; font-weight: 300; line-height: 1.65; color: var(--warm-gray); margin: 0 0 14px; }
-  .sdp__modules { max-width: 1180px; margin: 30px auto 0; padding-top: 26px; border-top: 1px solid var(--line-on-pagebg); display: flex; gap: 40px; flex-wrap: wrap; align-items: flex-start; }
-  .sdp__modules-copy { flex: 1; min-width: 280px; }
-  .sdp__modules-copy p { font-size: 14.5px; font-weight: 300; line-height: 1.65; color: var(--warm-gray); margin: 0; }
-  .sdp__modules-video { width: 520px; max-width: 100%; border-radius: var(--radius-lg); box-shadow: var(--shadow-elevated-lg); background: #000; display: block; }
   .sdp__also { max-width: 1180px; margin: 26px auto 0; padding-top: 18px; border-top: 1px solid var(--line-on-pagebg); font-size: 13.5px; font-weight: 300; line-height: 1.6; color: var(--warm-gray); }
   .sdp__also strong { font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--black); margin-right: 6px; }
   .sdp-secondary { background: #fff; padding: 20px 36px 4px; }
@@ -501,7 +516,7 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
   </div>
 </section>
 
-<section class="sdp" id="shop-desk-pro" aria-labelledby="sdp-title" data-offer-version="shop_desk_pro_v3">
+<section class="sdp" id="shop-desk-pro" aria-labelledby="sdp-title" data-offer-version="shop_desk_pro_v4">
   <div class="sdp__inner">
     <div class="sdp__head">
       <span class="eyebrow">Triple Thread Shop Desk Pro</span>
@@ -510,12 +525,22 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
     </div>
 
     <div class="sdp__media">
-      <p class="sdp__intro">Watch it work</p>
+      <p class="sdp__intro" id="sdp-video-intro">See how one embroidery order moves through Shop Desk Pro.</p>
       <div class="sdp__player">
-        <video data-sdp-video controls preload="none" poster="/assets/shop-desk-pro-walkthrough-poster.jpg" src="/assets/shop-desk-pro-walkthrough.mp4" aria-label="Shop Desk Pro full walkthrough: pricing a job, building the quote, and tracking the order">Your browser does not support the video tag.</video>
-        <button class="sdp__play" data-sdp-play type="button" aria-label="Play the Shop Desk Pro walkthrough video"><span class="sdp__play-icon" aria-hidden="true"></span> Watch the walkthrough</button>
+        <video data-sdp-video controls playsinline preload="none" width="1920" height="1080" poster="/assets/shop-desk-pro-discovery-poster.jpg" aria-labelledby="sdp-video-intro" aria-describedby="sdp-video-steps"><source src="/assets/shop-desk-pro-discovery.mp4" type="video/mp4">Your browser does not play this video. <a href="/assets/shop-desk-pro-discovery.mp4">Download it (MP4, 7 MB)</a>.</video>
+        <button class="sdp__play sdp__play--cover" data-sdp-play type="button" aria-label="Play the 59-second Shop Desk Pro walkthrough"></button>
       </div>
-      <p class="sdp__caption">The full walkthrough, two and a half minutes with narration: price the job, build the quote, track the order.</p>
+      <p class="sdp__caption">59 seconds, recorded in the real app, captions on screen. The job is fictional, in a demo shop with sample data.</p>
+      <details class="sdp__steps" id="sdp-video-steps">
+        <summary>Read what happens in the video</summary>
+        <ol>
+          <li>Price it: a 12 polo, left chest job on $12 blanks. A DST file fills in the stitch count (7,821), colors and size, and the price comes out at $36 each.</li>
+          <li>Quote it: the job goes on a quote, and the quote downloads as a PDF.</li>
+          <li>Track it: the quote becomes an order, then moves to in progress and ready for pickup.</li>
+          <li>Find it again: the stitch file is saved in the Design Library.</li>
+          <li>Know your profit: the order is marked paid and complete, and the $432 sale and $131 profit show on the dashboard.</li>
+        </ol>
+      </details>
     </div>
 
     <ul class="sdp__benefits">
@@ -549,13 +574,6 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
     </div>
   </div>
 
-  <div class="sdp__modules">
-    <div class="sdp__modules-copy">
-      <h3>And the two newest rooms</h3>
-      <p>The walkthrough above was recorded before the Design Library and Mockup Studio shipped in December, so here they are on their own: the Library reads a real stitch file, then Mockup Studio puts the design on a photo of the customer's garment. Thirty seconds, no sound needed.</p>
-    </div>
-    <video class="sdp__modules-video" controls preload="none" poster="/assets/shop-desk-pro-modules-demo-poster.jpg" src="/assets/shop-desk-pro-modules-demo.mp4" aria-label="Design Library and Mockup Studio demo: a stitch file read into the library, then placed on a garment photo">Your browser does not support the video tag.</video>
-  </div>
 </section>
 
 <section class="sdp-secondary reveal">
@@ -778,8 +796,10 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
     if (!v) return;
     var player = v.closest('.sdp__player');
     var btn = sec.querySelector('[data-sdp-play]');
-    if (btn) btn.addEventListener('click', function () { v.play(); v.focus(); });
+    // Clean poster until the visitor chooses to play. Without JS the native controls stay.
+    if (btn) { v.controls = false; btn.addEventListener('click', function () { v.controls = true; v.play(); v.focus(); }); }
     v.addEventListener('play', function () {
+      v.controls = true;
       if (player) player.classList.add('is-started');
       if (videoState === 'not_started') videoState = 'started';
       send('ShopDeskProVideoStarted');
