@@ -149,6 +149,7 @@
   .formula-box .formula-label { font-family: 'Oswald', sans-serif; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--green); margin-bottom: 12px; }
   .formula-box .formula-line { font-family: 'Oswald', sans-serif; font-size: 19px; font-weight: 500; color: var(--black); line-height: 1.9; }
   .formula-box .formula-note { font-size: 14px; color: var(--warm-gray); margin-top: 10px; line-height: 1.6; }
+  .cost-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .cost-table { width: 100%; border-collapse: collapse; margin: 20px 0 28px; font-size: 15px; }
   .cost-table th { text-align: left; font-family: 'Oswald', sans-serif; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--mid-gray); padding: 10px 12px; border-bottom: 2px solid var(--line); }
   .cost-table td { padding: 11px 12px; border-bottom: 1px solid var(--line); color: var(--charcoal); font-weight: 300; vertical-align: top; }
@@ -185,7 +186,8 @@
   .faq-q { font-family: 'Oswald', sans-serif; font-size: 18px; font-weight: 600; margin-bottom: 8px; color: var(--black); }
   .faq-a { font-size: 16px; line-height: 1.7; color: var(--charcoal); font-weight: 300; }
   @media (max-width: 960px) {
-    .guide-body { grid-template-columns: 1fr; padding: 8px 20px 48px; }
+    .guide-body { grid-template-columns: minmax(0, 1fr); padding: 8px 20px 48px; }
+    .guide-body .btn { white-space: normal; text-align: center; }
     .guide-right { position: static; }
   }
   .related { border: 1px solid var(--line); border-radius: 12px; padding: 24px 26px; margin: 40px 0; background: var(--white); }
@@ -326,6 +328,7 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
 
     <h2 id="example">A worked example</h2>
     <p>Fifty hat patches, 3 by 2 inches, about 75% coverage, heat seal backing. Round example numbers, yours will differ. The shape of the math is the point:</p>
+    <div class="cost-table-wrap" role="region" aria-label="Worked example: per patch costs at 50 and 200 patches" tabindex="0">
     <table class="cost-table">
       <tr><th>Per patch</th><th style="text-align:right;">50 patches</th><th style="text-align:right;">200 patches</th></tr>
       <tr><td>Machine cost (about 4,300 stitches at $1.00 per 1,000)</td><td class="num">$4.30</td><td class="num">$4.30</td></tr>
@@ -336,6 +339,7 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
       <tr class="total"><td>Cost per patch</td><td class="num">$6.55</td><td class="num">$5.83</td></tr>
       <tr class="price"><td>Price at a 35% margin</td><td class="num">about $10.10</td><td class="num">about $9.00</td></tr>
     </table>
+    </div>
     <p>Run the same patch at 200 and the stitch and material costs barely move, but the digitizing spread drops to about 13 cents and handling drops with batch flow, so the price lands near $9.00. Same patch, same stitches, lower price, and you can show the customer exactly why.</p>
 
     <h2 id="sew-on">Pricing the patch is half the job</h2>
