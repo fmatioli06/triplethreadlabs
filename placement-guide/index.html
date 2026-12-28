@@ -25,6 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="/assets/styles.css?v=20261211">
 
 <script type="application/ld+json">
@@ -113,69 +114,152 @@
 }</script>
 
 <style>
-  .guide-body { max-width: 1180px; margin: 0 auto; padding: 8px 28px 60px; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; align-items: start; }
-  .guide-left { min-width: 0; }
-  .guide-left p { font-size: 17px; line-height: 1.75; color: var(--charcoal); margin: 0 0 18px; font-weight: 300; }
-  .guide-left p strong { font-weight: 600; }
-  .guide-left h2 { font-family: 'Oswald', sans-serif; font-size: 30px; font-weight: 600; letter-spacing: 0.3px; margin: 44px 0 16px; color: var(--black); }
-  .guide-left h3 { font-family: 'Oswald', sans-serif; font-size: 21px; font-weight: 600; margin: 30px 0 10px; color: var(--black); }
-  .guide-left ul, .guide-left ol { margin: 0 0 20px 22px; font-size: 17px; line-height: 1.75; color: var(--charcoal); font-weight: 300; }
-  .guide-left li { margin-bottom: 8px; }
-  .guide-left li strong { font-weight: 600; }
-  .guide-left a:not(.btn) { color: var(--green); font-weight: 500; }
-  .guide-meta { font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--mid-gray); font-family: 'Oswald', sans-serif; margin-bottom: 14px; }
-  .guide-left h1 { font-family: 'Oswald', sans-serif; font-size: clamp(36px, 5vw, 56px); font-weight: 700; line-height: 1.08; letter-spacing: 0.2px; margin: 0 0 18px; color: var(--black); }
-  .guide-lead { font-size: 20px !important; line-height: 1.65 !important; color: var(--warm-gray) !important; }
-  .formula-box { background: var(--green-pale); border: 1px solid #cfe8d8; border-radius: var(--radius-md, 12px); padding: 26px 28px; margin: 26px 0 30px; }
-  .formula-box .formula-label { font-family: 'Oswald', sans-serif; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--green); margin-bottom: 12px; }
-  .formula-box .formula-line { font-family: 'Oswald', sans-serif; font-size: 19px; font-weight: 500; color: var(--black); line-height: 1.9; }
-  .formula-box .formula-note { font-size: 14px; color: var(--warm-gray); margin-top: 10px; line-height: 1.6; }
-  .cost-table { width: 100%; border-collapse: collapse; margin: 20px 0 28px; font-size: 15px; }
-  .cost-table th { text-align: left; font-family: 'Oswald', sans-serif; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--mid-gray); padding: 10px 12px; border-bottom: 2px solid var(--line); }
-  .cost-table td { padding: 11px 12px; border-bottom: 1px solid var(--line); color: var(--charcoal); font-weight: 300; vertical-align: top; }
-  .cost-table td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 500; color: var(--black); }
-  .cost-table tr.total td { font-weight: 600; color: var(--black); border-bottom: none; background: var(--off-white); }
-  .cost-table tr.price td { font-weight: 700; color: var(--green); border-bottom: none; font-size: 16px; }
-  .example-card { border: 1px solid var(--line); border-radius: var(--radius-md, 12px); padding: 24px 26px; margin: 24px 0; background: var(--white); }
-  .example-card .example-title { font-family: 'Oswald', sans-serif; font-size: 17px; font-weight: 600; margin-bottom: 4px; }
-  .example-card .example-sub { font-size: 14px; color: var(--mid-gray); margin-bottom: 14px; }
-  .callout { border-left: 4px solid var(--green); background: var(--off-white); padding: 18px 22px; margin: 26px 0; border-radius: 0 10px 10px 0; }
-  .callout p { margin: 0 !important; font-size: 16px !important; }
-  .callout.warn { border-left-color: var(--warn); background: var(--warn-soft); }
-  .cta-band { background: var(--black); color: var(--off-white); border-radius: var(--radius-md, 12px); padding: 34px 32px; margin: 40px 0; text-align: center; }
-  .cta-band h3 { font-family: 'Oswald', sans-serif; font-size: 26px; margin: 0 0 10px; color: #fff; }
-  .cta-band p { color: #c9c9c9 !important; font-size: 16px !important; max-width: 560px; margin: 0 auto 22px !important; }
-  .cta-band .btn-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  .answer-box { background: var(--green-pale); border: 1px solid var(--line-on-pale); border-left: 4px solid var(--green); border-radius: var(--radius-md, 12px); padding: 20px 24px; margin: 24px 0 4px; }
-  .answer-box__label { font-family: 'Oswald', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--green); margin-bottom: 8px; }
-  .answer-box p { margin: 0 !important; font-size: 16px !important; line-height: 1.6 !important; }
-  .toc { background: var(--off-white); border: 1px solid var(--line); border-radius: var(--radius-md, 12px); padding: 22px 26px; margin: 28px 0 8px; }
-  .toc .toc-label { font-family: 'Oswald', sans-serif; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--mid-gray); margin-bottom: 10px; }
-  .toc ol { margin: 0 0 0 20px !important; font-size: 15px !important; line-height: 2 !important; }
-  .toc a { color: var(--charcoal); font-weight: 400; text-decoration: none; }
-  .toc a:hover { color: var(--green); }
-  .toc-time { color: var(--warm-gray); font-weight: 300; }
-  .guide-right { position: sticky; top: 24px; }
-  .author-box { border: 1px solid var(--line); border-radius: var(--radius-md, 12px); padding: 24px; background: var(--white); margin-bottom: 20px; }
-  .author-box .author-label { font-family: 'Oswald', sans-serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--mid-gray); margin-bottom: 10px; }
-  .author-box p { font-size: 14.5px; line-height: 1.65; color: var(--warm-gray); margin: 0; font-weight: 300; }
-  .sticky-cta { background: var(--green-pale); border: 1px solid #cfe8d8; border-radius: var(--radius-md, 12px); padding: 24px; }
-  .sticky-cta h4 { font-family: 'Oswald', sans-serif; font-size: 18px; margin: 0 0 8px; }
-  .sticky-cta p { font-size: 14px; line-height: 1.6; color: var(--warm-gray); margin: 0 0 16px; font-weight: 300; }
-  .faq-list { margin-top: 8px; }
-  .faq-row { border-bottom: 1px solid var(--line); padding: 18px 0; }
-  .faq-q { font-family: 'Oswald', sans-serif; font-size: 18px; font-weight: 600; margin-bottom: 8px; color: var(--black); }
-  .faq-a { font-size: 16px; line-height: 1.7; color: var(--charcoal); font-weight: 300; }
+  /* ============ PLACEMENT GUIDE ============ */
+  body { background: var(--white); }
+  .tool-header { height: 62px; padding: 0 36px; }
+  .tool-header .logo__word span { font-size: 19px; }
+  .tool-header__badge { font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--green-mid); }
+
+  .pg-hero { background: var(--off-white); border-bottom: 1px solid var(--line-on-white); padding: 44px 36px 36px; }
+  .pg-hero__inner { max-width: 1180px; margin: 0 auto; display: flex; gap: 40px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; }
+  .pg-hero__copy { max-width: 760px; }
+  .pg-hero h1 { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 52px; line-height: 1.02; margin: 14px 0 14px; color: var(--black); text-transform: none; letter-spacing: 0; }
+  .pg-hero h1 em { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; color: var(--green); }
+  .pg-lead { font-size: 17px; line-height: 1.65; color: var(--warm-gray); font-weight: 300; margin: 0; }
+  .pg-facts { display: flex; gap: 28px; margin: 0; padding: 0; list-style: none; }
+  .pg-facts li { font-size: 11px; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; color: var(--mid-gray); }
+  .pg-facts strong { display: block; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: 0; color: var(--black); }
+
+  .pg-tool { max-width: 1180px; margin: 0 auto; padding: 32px 36px 8px; }
+  .picker { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 0 0 22px; }
+  .pick { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 8px 10px; min-height: 44px; border: 1px solid var(--line-on-offwhite); border-radius: var(--radius-lg); background: var(--white); color: var(--charcoal); font-family: 'Oswald', sans-serif; font-size: 14px; font-weight: 600; letter-spacing: .4px; cursor: pointer; transition: border-color 150ms ease, background 150ms ease; }
+  .pick svg { width: 38px; height: 34px; }
+  .pick svg path, .pick svg rect { fill: none; stroke: currentColor; stroke-width: 9; stroke-linejoin: round; }
+  .pick:hover { border-color: var(--mid-gray); }
+  .pick[aria-pressed="true"] { background: var(--black); border-color: var(--black); color: #fff; }
+  .pick:focus-visible, .place-btn:focus-visible, .chip:focus-visible { outline: 3px solid var(--green-mid); outline-offset: 2px; }
+
+  .stage { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 24px; align-items: start; }
+  .mat { position: relative; background: #1C2420; border-radius: var(--radius-xl); padding: 26px 22px 44px 34px; overflow: hidden;
+    background-image:
+      linear-gradient(rgba(255,255,255,.075) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.075) 1px, transparent 1px),
+      linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+    background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px; background-position: 34px 26px; }
+  .mat::before, .mat::after { content: ''; position: absolute; background-repeat: repeat; opacity: .5; }
+  .mat::before { left: 34px; right: 0; top: 0; height: 12px; background-image: linear-gradient(90deg, rgba(255,255,255,.55) 1px, transparent 1px); background-size: 20px 12px; }
+  .mat::after { top: 26px; bottom: 0; left: 0; width: 12px; background-image: linear-gradient(rgba(255,255,255,.55) 1px, transparent 1px); background-size: 12px 20px; }
+  .mat__label { position: absolute; left: 34px; bottom: 10px; font-family: 'Oswald', sans-serif; font-size: 11px; letter-spacing: 1.8px; text-transform: uppercase; color: #B8C2BC; }
+  .mat svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .garment { fill: #FAF9F7; stroke: #0E1210; stroke-width: 2.5; stroke-linejoin: round; }
+  .garment-line { fill: none; stroke: #9C9890; stroke-width: 1.5; }
+  .center-line { stroke: #8A867F; stroke-width: 1.1; stroke-dasharray: 4 4; }
+  .zone-rect { fill: rgba(58,153,98,.08); stroke: #3A9962; stroke-width: 1.2; stroke-dasharray: 3 3; opacity: .55; transition: opacity 150ms ease; }
+  .zone-rect.on { opacity: 1; fill: rgba(58,153,98,.22); stroke: #2A7349; stroke-dasharray: none; stroke-width: 2; }
+  .zone-dot { cursor: pointer; }
+  .zone-dot circle { fill: #272727; stroke: #FAF9F7; stroke-width: 2; }
+  .zone-dot text { fill: #fff; font-family: 'Oswald', sans-serif; font-size: 10.5px; font-weight: 600; pointer-events: none; }
+  .zone-dot.on circle { fill: #2A7349; }
+  .dim line.dim__line { stroke: #2A7349; stroke-width: 1.6; }
+  .dim line.dim__lead { stroke: #2A7349; stroke-width: 1; stroke-dasharray: 2 2; }
+  .dim rect { fill: #2A7349; }
+  .dim text { fill: #fff; font-family: 'Oswald', sans-serif; font-size: 9.5px; font-weight: 600; letter-spacing: .3px; }
+  .js .dim { animation: dimIn 220ms ease both; }
+  @keyframes dimIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .panel { display: flex; flex-direction: column; gap: 12px; }
+  .place-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .place-btn { display: flex; align-items: center; gap: 10px; min-height: 48px; text-align: left; padding: 10px 14px; border: 1px solid var(--line-on-offwhite); border-radius: var(--radius-lg); background: var(--white); font-family: 'Oswald', sans-serif; font-size: 16px; font-weight: 600; color: var(--black); cursor: pointer; }
+  .place-btn .num { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--charcoal); color: #fff; font-size: 12px; }
+  .place-btn[aria-pressed="true"] { border-color: var(--green); background: var(--green-pale); box-shadow: inset 3px 0 0 var(--green); }
+  .place-btn[aria-pressed="true"] .num { background: var(--green); }
+  .detail { border: 1px solid var(--line-on-white); border-radius: var(--radius-lg); background: var(--white); box-shadow: var(--shadow-elevated); overflow: hidden; }
+  .detail__top { background: var(--black); padding: 20px 24px 18px; }
+  .detail__garment { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--green-mid); margin: 0 0 4px; }
+  .detail h2 { font-family: 'Oswald', sans-serif; font-size: 28px; font-weight: 600; margin: 0 0 10px; color: #fff; }
+  .detail__stat { font-family: 'Oswald', sans-serif; font-size: 19px; font-weight: 500; line-height: 1.35; color: #fff; margin: 0; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.14); font-variant-numeric: tabular-nums; }
+  .detail dl { margin: 0; padding: 6px 24px 10px; }
+  .detail dl div { padding: 14px 0; border-bottom: 1px solid var(--line-in-card); }
+  .detail dl div:last-child { border-bottom: none; }
+  .detail dt { font-family: 'Oswald', sans-serif; font-size: 11.5px; letter-spacing: 2px; text-transform: uppercase; color: var(--green); margin: 0 0 4px; }
+  .detail dd { margin: 0; font-size: 15.5px; line-height: 1.6; color: var(--charcoal); font-weight: 300; }
+  .detail dl div.is-watch { background: var(--off-white); margin: 6px -24px -10px; padding: 14px 24px 16px; border-bottom: none; }
+  .pg-note { font-size: 13.5px; line-height: 1.6; color: var(--mid-gray); margin: 16px 0 0; max-width: 820px; }
+
+  .pg-section { max-width: 1180px; margin: 0 auto; padding: 56px 36px 0; }
+  .pg-section h2 { font-family: 'Oswald', sans-serif; font-size: 32px; font-weight: 600; margin: 0 0 12px; color: var(--black); }
+  .pg-section > p { font-size: 17px; line-height: 1.7; color: var(--charcoal); font-weight: 300; max-width: 720px; margin: 0 0 22px; }
+
+  .pw { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2px; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--line-on-white); }
+  .pw__in { background: var(--off-white); padding: 28px; }
+  .pw__in label { display: block; font-family: 'DM Sans', sans-serif; font-size: 11.5px; font-weight: 500; letter-spacing: 1.2px; text-transform: uppercase; color: var(--warm-gray); margin-bottom: 8px; }
+  .pw__field { position: relative; max-width: 220px; }
+  .pw__field input { width: 100%; border: 1px solid var(--line-on-offwhite); border-radius: var(--radius-md); background: #fff; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 26px; color: var(--black); padding: 12px 44px 12px 14px; min-height: 48px; font-variant-numeric: tabular-nums; }
+  .pw__field span { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 17px; color: var(--mid-gray); }
+  .pw__helper { font-size: 12.5px; font-weight: 300; color: var(--mid-gray); margin: 8px 0 16px; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip { min-height: 44px; font-family: 'Oswald', sans-serif; font-size: 14px; font-weight: 500; border: 1px solid var(--line-on-offwhite); background: #fff; border-radius: 999px; padding: 8px 16px; cursor: pointer; color: var(--charcoal); }
+  .chip:hover { border-color: var(--mid-gray); }
+  .pw__out { background: var(--black); padding: 28px; display: flex; gap: 22px; align-items: center; }
+  .pw__result { flex: 1; }
+  .pw__label { font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 11.5px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--green-mid); margin: 0 0 6px; }
+  .pw__num { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 76px; line-height: .9; color: #fff; font-variant-numeric: tabular-nums; margin: 0; }
+  .pw__num small { font-size: 26px; font-weight: 600; color: #B8C2BC; margin-left: 6px; }
+  .pw__foot { font-size: 12.5px; font-weight: 300; color: #C8C5C0; margin: 12px 0 0; }
+  .pw__viz { width: 170px; flex: none; }
+  .pw__viz .garment { fill: #2A2F2C; stroke: #8A9590; stroke-width: 3; }
+  .pw__viz .pw-print { fill: #3A9962; }
+  .pw__viz .pw-dim { stroke: #C8C5C0; stroke-width: 2; }
+  .pw__viz text { fill: #C8C5C0; font-family: 'Oswald', sans-serif; font-size: 15px; font-weight: 500; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; border-radius: var(--radius-lg); overflow: hidden; }
+  .step { background: var(--off-white); padding: 26px 26px 28px; }
+  .step .step__num { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 44px; line-height: 1; color: var(--green); margin: 0 0 12px; }
+  .step h3 { font-family: 'Oswald', sans-serif; font-size: 20px; font-weight: 600; margin: 0 0 8px; color: var(--black); }
+  .step p { font-size: 15px; line-height: 1.6; margin: 0; color: var(--charcoal); font-weight: 300; }
+
+  .bridge { max-width: 1180px; margin: 56px auto 0; padding: 0 36px; }
+  .bridge__inner { background: var(--green-pale); border: 1px solid var(--line-on-pale); border-radius: var(--radius-lg); padding: 32px 34px; display: flex; gap: 32px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .bridge h2 { font-family: 'Oswald', sans-serif; font-size: 28px; font-weight: 600; margin: 0 0 8px; color: var(--black); }
+  .bridge p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--warm-gray); font-weight: 300; max-width: 560px; }
+
+  .faq-list { max-width: 820px; }
+  .faq-row { border-bottom: 1px solid var(--line-on-white); padding: 20px 0; }
+  .faq-q { font-family: 'Oswald', sans-serif; font-size: 19px; font-weight: 600; margin: 0 0 8px; color: var(--black); }
+  .faq-a { font-size: 16px; line-height: 1.7; color: var(--charcoal); font-weight: 300; margin: 0; }
+  .pg-end { height: 64px; }
+
   @media (max-width: 960px) {
-    .guide-body { grid-template-columns: 1fr; padding: 8px 20px 48px; }
-    .guide-right { position: static; }
+    .stage { grid-template-columns: 1fr; }
+    .pw { grid-template-columns: 1fr; }
   }
-  .related { border: 1px solid var(--line); border-radius: 12px; padding: 24px 26px; margin: 40px 0; background: var(--white); }
-  .related__label { font-family: 'Oswald', sans-serif; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--mid-gray); margin-bottom: 12px; }
-  .related a.related__link { font-family: 'Oswald', sans-serif; font-size: 19px; font-weight: 600; color: var(--black); text-decoration: none; }
-  .related a.related__link:hover { color: var(--green); }
-  .related p { font-size: 15px !important; color: var(--warm-gray) !important; margin: 6px 0 16px !important; }
-  .related p:last-child { margin-bottom: 0 !important; }
+  @media (max-width: 900px) {
+    .tool-header { padding: 0 20px; }
+    .tool-header__badge { display: none; }
+    .pg-hero { padding: 28px 20px 24px; }
+    .pg-hero h1 { font-size: 38px; }
+    .pg-facts { gap: 20px; }
+    .pg-tool { padding: 22px 20px 8px; }
+    .picker { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .mat { padding: 20px 12px 40px 24px; background-position: 24px 20px; }
+    .mat::before { left: 24px; }
+    .mat::after { top: 20px; }
+    .mat__label { left: 24px; }
+    .place-list { grid-template-columns: 1fr; }
+    .pg-section { padding: 44px 20px 0; }
+    .pg-section h2 { font-size: 26px; }
+    .pw__out { flex-direction: column; align-items: flex-start; }
+    .pw__num { font-size: 60px; }
+    .steps { grid-template-columns: 1fr; }
+    .bridge { padding: 0 20px; margin-top: 44px; }
+    .bridge__inner { padding: 24px 22px; }
+    .bridge .btn { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js .dim { animation: none; }
+    .pick, .zone-rect { transition: none; }
+  }
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -193,71 +277,12 @@ fbq('track', 'PageView');
 <noscript><img height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
 /></noscript>
-
-<style>
-  .pg-wrap { max-width: 1180px; margin: 0 auto; padding: 8px 28px 60px; }
-  .pg-eyebrow { font-family: 'Oswald', sans-serif; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--green); margin: 18px 0 10px; }
-  .pg-wrap h1 { font-family: 'Oswald', sans-serif; font-size: clamp(36px, 5vw, 54px); font-weight: 700; line-height: 1.08; margin: 0 0 14px; color: var(--black); }
-  .pg-lead { font-size: 19px; line-height: 1.65; color: var(--warm-gray); max-width: 720px; margin: 0 0 8px; font-weight: 300; }
-  .pg-note { font-size: 14px; color: var(--mid-gray); margin: 0 0 26px; }
-  .picker { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 22px; }
-  .pick { font-family: 'Oswald', sans-serif; font-size: 15px; font-weight: 600; letter-spacing: 0.4px; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--white); color: var(--charcoal); cursor: pointer; }
-  .pick[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
-  .stage { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 28px; align-items: start; }
-  .diagram-card { background: var(--off-white); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
-  .diagram-card svg { width: 100%; height: auto; display: block; }
-  .garment { fill: #fff; stroke: var(--charcoal); stroke-width: 2.5; }
-  .garment-line { fill: none; stroke: var(--line); stroke-width: 1.5; }
-  .center-line { stroke: var(--mid-gray); stroke-width: 1.2; stroke-dasharray: 5 5; }
-  .zone-rect { fill: rgba(45,122,79,0.10); stroke: var(--green); stroke-width: 1.4; stroke-dasharray: 4 3; opacity: 0.28; transition: opacity 0.15s ease; }
-  .zone-rect.on { opacity: 1; fill: rgba(45,122,79,0.20); stroke-dasharray: none; stroke-width: 2; }
-  .zone-dot { cursor: pointer; }
-  .zone-dot circle { fill: var(--charcoal); }
-  .zone-dot text { fill: #fff; font-family: 'Oswald', sans-serif; font-size: 11px; font-weight: 600; }
-  .zone-dot.on circle { fill: var(--green); }
-  .place-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
-  .place-btn { text-align: left; font-family: 'Oswald', sans-serif; font-size: 17px; font-weight: 600; color: var(--black); background: var(--white); border: 1px solid var(--line); border-radius: 10px; padding: 13px 16px; cursor: pointer; display: flex; gap: 12px; align-items: baseline; }
-  .place-btn .num { color: var(--green); font-size: 14px; }
-  .place-btn[aria-pressed="true"] { border-color: var(--green); background: var(--green-pale); }
-  .detail { border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; background: var(--white); }
-  .detail h2 { font-family: 'Oswald', sans-serif; font-size: 24px; font-weight: 600; margin: 0 0 14px; color: var(--black); }
-  .detail dl { margin: 0; }
-  .detail dt { font-family: 'Oswald', sans-serif; font-size: 12px; letter-spacing: 1.8px; text-transform: uppercase; color: var(--green); margin: 14px 0 4px; }
-  .detail dt:first-child { margin-top: 0; }
-  .detail dd { margin: 0; font-size: 16px; line-height: 1.65; color: var(--charcoal); font-weight: 300; }
-  .pg-section { margin-top: 52px; }
-  .pg-section h2 { font-family: 'Oswald', sans-serif; font-size: 30px; font-weight: 600; margin: 0 0 12px; color: var(--black); }
-  .pg-section p { font-size: 17px; line-height: 1.7; color: var(--charcoal); font-weight: 300; max-width: 760px; }
-  .calc-box { background: var(--green-pale); border: 1px solid #cfe8d8; border-radius: 12px; padding: 26px 28px; margin: 22px 0; max-width: 760px; }
-  .calc-box label { font-family: 'Oswald', sans-serif; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--green); display: block; margin-bottom: 10px; }
-  .calc-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
-  .calc-row input { font-size: 20px; font-family: 'Oswald', sans-serif; font-weight: 600; width: 130px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; color: var(--black); }
-  .calc-out { font-family: 'Oswald', sans-serif; font-size: 22px; font-weight: 600; color: var(--black); }
-  .calc-out strong { color: var(--green); }
-  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
-  .chip { font-family: 'Oswald', sans-serif; font-size: 14px; font-weight: 500; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 14px; cursor: pointer; color: var(--charcoal); }
-  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 20px; }
-  .step { border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; background: var(--white); }
-  .step .step-num { font-family: 'Oswald', sans-serif; font-size: 13px; letter-spacing: 2px; color: var(--green); text-transform: uppercase; margin-bottom: 8px; }
-  .step h3 { font-family: 'Oswald', sans-serif; font-size: 19px; font-weight: 600; margin: 0 0 8px; color: var(--black); }
-  .step p { font-size: 15px !important; line-height: 1.6 !important; margin: 0 !important; }
-  .bridge { background: var(--black); color: var(--off-white); border-radius: 12px; padding: 32px; margin: 52px 0 0; text-align: center; }
-  .bridge h2 { font-family: 'Oswald', sans-serif; font-size: 26px; margin: 0 0 10px; color: #fff; }
-  .bridge p { color: #c9c9c9; font-size: 16px; max-width: 560px; margin: 0 auto 20px; line-height: 1.6; font-weight: 300; }
-  .faq-list { margin-top: 8px; max-width: 860px; }
-  .faq-row { border-bottom: 1px solid var(--line); padding: 18px 0; }
-  .faq-q { font-family: 'Oswald', sans-serif; font-size: 18px; font-weight: 600; margin-bottom: 8px; color: var(--black); }
-  .faq-a { font-size: 16px; line-height: 1.7; color: var(--charcoal); font-weight: 300; }
-  @media (max-width: 900px) {
-    .stage { grid-template-columns: 1fr; }
-    .steps { grid-template-columns: 1fr; }
-    .pg-wrap { padding: 8px 20px 48px; }
-  }
-</style>
 </head>
 <body>
-<header class="site-header site-header--light product-header">
-  <a href="/" class="logo logo--light">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header site-header--dark tool-header">
+  <a href="/" class="logo logo--dark">
     <span class="logo__mark" aria-hidden="true"><span></span><span></span><span></span></span>
     <span class="logo__text">
       <span class="logo__triple">Triple</span>
@@ -265,9 +290,10 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
     </span>
     <span class="sr-only">Triple Thread Labs</span>
   </a>
+  <span class="tool-header__badge">Free · No signup · Nothing saved</span>
   <nav class="site-nav desktop-only" aria-label="Primary">
     <a class="site-nav__item" href="/tools/">Tools</a>
-    <a class="site-nav__item" href="/how-much-to-charge-for-embroidery/">Pricing guide</a>
+    <a class="site-nav__item" href="/guides/">Guides</a>
     <a class="site-nav__item" href="/embroidery-pricing-calculator/">Embroidery calc</a>
     <a class="site-nav__item" href="/dtf-pricing-calculator/">DTF calc</a>
     <a class="site-nav__item" href="/about/">About</a>
@@ -277,72 +303,120 @@ src="https://www.facebook.com/tr?id=1711573937264368&ev=PageView&noscript=1"
     <span></span><span></span><span></span>
   </button>
 </header>
-<main id="main">
-<div class="pg-wrap">
-  <div class="pg-eyebrow">Free tool · Placement</div>
-  <h1>Where does it go?</h1>
-  <p class="pg-lead">Pick the garment. See where the design goes, where to measure from, and the numbers to start with. The same placements from the reels, all in one place, for embroidery and DTF.</p>
-  <p class="pg-note">Numbers are starting points for adult sizes. Youth notes are in the cards where they change. Garments are shown as worn, so the wearer's left is on your right.</p>
 
+<div class="nav-overlay" id="navOverlay">
+  <button class="nav-overlay__close" id="navClose" aria-label="Close menu">&times;</button>
+  <a href="/tools/">Tools</a>
+  <a href="/guides/">Guides</a>
+  <a href="/embroidery-pricing-calculator/">Free embroidery calculator</a>
+  <a href="/dtf-pricing-calculator/">Free DTF calculator</a>
+  <a href="/about/">About</a>
+</div>
+
+<main id="main">
+
+<section class="pg-hero">
+  <div class="pg-hero__inner">
+    <div class="pg-hero__copy">
+      <span class="eyebrow">Free tool · Placement</span>
+      <h1>Where does the design <em>go?</em></h1>
+      <p class="pg-lead">Pick the garment. See where the design goes, where to measure from, and the numbers to start with. The same placements from the reels, all in one place, for embroidery and DTF.</p>
+    </div>
+    <ul class="pg-facts">
+      <li><strong>6</strong>Garments</li>
+      <li><strong>12</strong>Placements</li>
+      <li><strong>1</strong>Print width rule</li>
+    </ul>
+  </div>
+</section>
+
+<section class="pg-tool" aria-label="Placement finder">
   <div class="picker" role="group" aria-label="Pick a garment">
-    <button class="pick" data-garment="teeFront" aria-pressed="true">Tee, front</button>
-    <button class="pick" data-garment="teeBack" aria-pressed="false">Tee, back</button>
-    <button class="pick" data-garment="hoodie" aria-pressed="false">Hoodie</button>
-    <button class="pick" data-garment="cap" aria-pressed="false">Cap</button>
-    <button class="pick" data-garment="sleeve" aria-pressed="false">Sleeve</button>
-    <button class="pick" data-garment="tote" aria-pressed="false">Tote bag</button>
+    <button type="button" class="pick" data-garment="teeFront" aria-pressed="true"><span class="pick__icon" aria-hidden="true"></span>Tee, front</button>
+    <button type="button" class="pick" data-garment="teeBack" aria-pressed="false"><span class="pick__icon" aria-hidden="true"></span>Tee, back</button>
+    <button type="button" class="pick" data-garment="hoodie" aria-pressed="false"><span class="pick__icon" aria-hidden="true"></span>Hoodie</button>
+    <button type="button" class="pick" data-garment="cap" aria-pressed="false"><span class="pick__icon" aria-hidden="true"></span>Cap</button>
+    <button type="button" class="pick" data-garment="sleeve" aria-pressed="false"><span class="pick__icon" aria-hidden="true"></span>Sleeve</button>
+    <button type="button" class="pick" data-garment="tote" aria-pressed="false"><span class="pick__icon" aria-hidden="true"></span>Tote bag</button>
   </div>
 
   <div class="stage">
-    <div class="diagram-card" id="diagramCard"></div>
-    <div>
+    <div class="mat">
+      <div id="diagramCard"></div>
+      <span class="mat__label">Shown as worn · Not to scale</span>
+    </div>
+    <div class="panel">
       <div class="place-list" id="placeList" role="group" aria-label="Placements on this garment"></div>
       <div class="detail" id="detailCard" aria-live="polite"></div>
     </div>
   </div>
+  <p class="pg-note">Numbers are starting points for adult sizes. Youth notes are in the cards where they change. Garments are shown as worn, so the wearer's left is on your right.</p>
+</section>
 
-  <div class="pg-section">
-    <h2>The print width rule</h2>
-    <p>For a front or back print, the width comes from the shirt, not the artwork file. Lay the shirt flat, measure it seam to seam, and halve it. That is your print width. The same print looks smaller on a bigger shirt because the shirt grew, not the print.</p>
-    <div class="calc-box">
-      <label for="shirtWidth">Shirt width, laid flat, in inches</label>
-      <div class="calc-row">
-        <input id="shirtWidth" type="number" inputmode="decimal" min="8" max="40" step="0.5" value="20">
-        <span class="calc-out" id="calcOut"></span>
+<section class="pg-section" aria-labelledby="pw-h">
+  <h2 id="pw-h">The print width rule</h2>
+  <p>For a front or back print, the width comes from the shirt, not the artwork file. Lay the shirt flat, measure it seam to seam, and halve it. That is your print width. The same print looks smaller on a bigger shirt because the shirt grew, not the print.</p>
+  <div class="pw">
+    <div class="pw__in">
+      <label for="shirtWidth">Shirt width, laid flat</label>
+      <div class="pw__field">
+        <input id="shirtWidth" type="number" inputmode="decimal" min="8" max="40" step="0.5" value="20" aria-describedby="pwHelp">
+        <span aria-hidden="true">in</span>
       </div>
-      <div class="chips">
-        <button class="chip" data-w="16">16 in shirt</button>
-        <button class="chip" data-w="20">20 in shirt</button>
-        <button class="chip" data-w="24">24 in shirt</button>
+      <p class="pw__helper" id="pwHelp">Seam to seam, straight across the chest.</p>
+      <div class="chips" role="group" aria-label="Common shirt widths">
+        <button type="button" class="chip" data-w="16">16 in shirt</button>
+        <button type="button" class="chip" data-w="20">20 in shirt</button>
+        <button type="button" class="chip" data-w="24">24 in shirt</button>
       </div>
     </div>
-  </div>
-
-  <div class="pg-section">
-    <h2>Before you hoop or press</h2>
-    <div class="steps">
-      <div class="step"><div class="step-num">Step 1</div><h3>Lay it flat</h3><p>Smooth the garment out with the seams straight. A twisted shirt makes a straight design look crooked.</p></div>
-      <div class="step"><div class="step-num">Step 2</div><h3>Find the center</h3><p>Fold the garment in half and crease it lightly. That crease is your center line for every measurement.</p></div>
-      <div class="step"><div class="step-num">Step 3</div><h3>Measure from seams</h3><p>Collar seam, center crease, brim, pocket. Fixed points. Never from a hem or an edge that stretches.</p></div>
+    <div class="pw__out">
+      <div class="pw__result" aria-live="polite">
+        <p class="pw__label">Print width</p>
+        <p class="pw__num"><span id="calcOut">10</span><small>in</small></p>
+        <p class="pw__foot" id="calcFoot">Half of a 20 in shirt, rounded to the nearest half inch.</p>
+      </div>
+      <svg class="pw__viz" viewBox="30 20 260 260" aria-hidden="true">
+        <path class="garment" d="M118 38 C132 54, 188 54, 202 38 L246 50 L282 108 L238 124 L226 100 L226 268 L94 268 L94 100 L82 124 L38 108 L74 50 Z"/>
+        <rect class="pw-print" x="127" y="78" width="66" height="78" rx="3"/>
+        <line class="pw-dim" x1="94" y1="250" x2="226" y2="250"/>
+        <line class="pw-dim" x1="127" y1="170" x2="193" y2="170"/>
+        <text x="160" y="244" text-anchor="middle">shirt</text>
+        <text x="160" y="190" text-anchor="middle">print, half</text>
+      </svg>
     </div>
   </div>
+</section>
 
-  <div class="bridge">
-    <h2>Placement is half the job</h2>
-    <p>The other half is the price. Run the job through the free pricing calculator before you quote it, so the number you say out loud is one you have already checked.</p>
+<section class="pg-section" aria-labelledby="steps-h">
+  <h2 id="steps-h">Before you hoop or press</h2>
+  <div class="steps">
+    <div class="step"><p class="step__num" aria-hidden="true">01</p><h3>Lay it flat</h3><p>Smooth the garment out with the seams straight. A twisted shirt makes a straight design look crooked.</p></div>
+    <div class="step"><p class="step__num" aria-hidden="true">02</p><h3>Find the center</h3><p>Fold the garment in half and crease it lightly. That crease is your center line for every measurement.</p></div>
+    <div class="step"><p class="step__num" aria-hidden="true">03</p><h3>Measure from seams</h3><p>Collar seam, center crease, brim, pocket. Fixed points. Never from a hem or an edge that stretches.</p></div>
+  </div>
+</section>
+
+<section class="bridge" aria-labelledby="bridge-h">
+  <div class="bridge__inner">
+    <div>
+      <h2 id="bridge-h">Placement is half the job</h2>
+      <p>The other half is the price. Run the job through the free pricing calculator before you quote it, so the number you say out loud is one you have already checked.</p>
+    </div>
     <a href="/embroidery-pricing-calculator/" class="btn btn-primary">Run the free pricing calculator</a>
   </div>
+</section>
 
-  <div class="pg-section">
-    <h2>Straight answers</h2>
-    <div class="faq-list">
-      <div class="faq-row"><div class="faq-q">How far down does a left chest logo go?</div><div class="faq-a">Seven to nine inches down from where the collar meets the shoulder, and four inches over from the center of the chest, toward the wearer's left. Center the design on that point. Youth tees run smaller: five to six down, three over.</div></div>
-      <div class="faq-row"><div class="faq-q">How wide should a front print be?</div><div class="faq-a">Measure the shirt laid flat, seam to seam, and halve it. A shirt that measures 20 inches across takes a 10 inch print. The same print looks smaller on a bigger shirt because the shirt grew.</div></div>
-      <div class="faq-row"><div class="faq-q">How tall can a cap design be?</div><div class="faq-a">About two and a quarter to two and a half inches. The front panel of the cap sets the limit, and the bottom of the design should sit about half an inch above where the panel meets the brim.</div></div>
-      <div class="faq-row"><div class="faq-q">Are these numbers different for youth sizes?</div><div class="faq-a">Yes, scale them down. Youth left chest is five to six inches down and three over, and print width still follows the halve rule: a youth shirt that measures 16 across takes an 8 inch print.</div></div>
-    </div>
+<section class="pg-section" aria-labelledby="faq-h">
+  <h2 id="faq-h">Straight answers</h2>
+  <div class="faq-list">
+    <div class="faq-row"><h3 class="faq-q">How far down does a left chest logo go?</h3><p class="faq-a">Seven to nine inches down from where the collar meets the shoulder, and four inches over from the center of the chest, toward the wearer's left. Center the design on that point. Youth tees run smaller: five to six down, three over.</p></div>
+    <div class="faq-row"><h3 class="faq-q">How wide should a front print be?</h3><p class="faq-a">Measure the shirt laid flat, seam to seam, and halve it. A shirt that measures 20 inches across takes a 10 inch print. The same print looks smaller on a bigger shirt because the shirt grew.</p></div>
+    <div class="faq-row"><h3 class="faq-q">How tall can a cap design be?</h3><p class="faq-a">About two and a quarter to two and a half inches. The front panel of the cap sets the limit, and the bottom of the design should sit about half an inch above where the panel meets the brim.</p></div>
+    <div class="faq-row"><h3 class="faq-q">Are these numbers different for youth sizes?</h3><p class="faq-a">Yes, scale them down. Youth left chest is five to six inches down and three over, and print width still follows the halve rule: a youth shirt that measures 16 across takes an 8 inch print.</p></div>
   </div>
-</div>
+</section>
+<div class="pg-end"></div>
 </main>
 
 <footer class="site-footer">
@@ -483,32 +557,135 @@ tote: {
   ]}
 };
 
+
+/* Short summary line and measurement lines for each placement.
+   Every figure here restates the placement text above; the lines are
+   drawn on the diagram (not to scale) to show where each one is measured from. */
+const EXTRA = {
+  leftChest:   { stat: '7 to 9 in down, 4 in over',
+    dims: [{ a:[218,38], b:[218,97], label:'7 to 9 in' }, { a:[160,124], b:[194,124], label:'4 in' }],
+    leads: [[202,38,218,38],[210,97,218,97],[194,110,194,124]] },
+  rightChest:  { stat: '7 to 9 in down, 4 in over',
+    dims: [{ a:[102,38], b:[102,97], label:'7 to 9 in' }, { a:[126,124], b:[160,124], label:'4 in' }],
+    leads: [[118,38,102,38],[110,97,102,97],[126,110,126,124]] },
+  centerChest: { stat: '3 to 4 in below the collar',
+    dims: [{ a:[160,50], b:[160,74], label:'3 to 4 in', at:[160,62] }, { a:[126,123], b:[194,123], label:'up to 9 in' }],
+    leads: [[126,118,126,123],[194,118,194,123]] },
+  fullFront:   { stat: '3 in below the collar, half the shirt wide',
+    dims: [{ a:[160,50], b:[160,70], label:'3 in', at:[160,60] }, { a:[122,166], b:[198,166], label:'half the shirt width' }],
+    leads: [[122,154,122,166],[198,154,198,166]] },
+  upperBack:   { stat: '3 to 4 in below the back collar',
+    dims: [{ a:[160,46], b:[160,62], label:'3 to 4 in', at:[210,54] }],
+    leads: [[160,54,186,54]] },
+  fullBack:    { stat: '4 to 5 in below the back collar',
+    dims: [{ a:[160,46], b:[160,88], label:'4 to 5 in', at:[214,67] }, { a:[116,200], b:[204,200], label:'10 to 12 in' }],
+    leads: [[160,67,190,67],[116,188,116,200],[204,188,204,200]] },
+  hoodieLeft:  { stat: '7 to 9 in down, 4 in over',
+    dims: [{ a:[218,40], b:[218,97], label:'7 to 9 in' }, { a:[160,124], b:[194,124], label:'4 in' }],
+    leads: [[202,40,218,40],[210,97,218,97],[194,110,194,124]] },
+  hoodieCenter:{ stat: '3 in below the collar, 1 in above the pocket',
+    dims: [{ a:[160,44], b:[160,82], label:'about 3 in' }, { a:[160,140], b:[160,198], label:'1 in or more' }],
+    leads: [] },
+  capFront:    { stat: '1/2 in above the brim, 2.25 to 2.5 in tall',
+    dims: [{ a:[206,162], b:[206,192], label:'about 1/2 in' }, { a:[114,116], b:[114,162], label:'2.25 to 2.5 in' }],
+    leads: [[189,162,206,162],[131,116,114,116],[131,162,114,162]] },
+  capSide:     { stat: 'Centered on the side panel, under 2 in wide', dims: [], leads: [] },
+  sleeveCenter:{ stat: 'Centered, 1 in above the hem, up to 3.5 in wide',
+    dims: [{ a:[128,162], b:[190,162], label:'3 to 3.5 in max' }],
+    leads: [[128,144,128,162],[190,144,190,162]] },
+  toteCenter:  { stat: '3 in below the top edge, up to 10 in wide',
+    dims: [{ a:[160,96], b:[160,126], label:'about 3 in' }, { a:[116,218], b:[204,218], label:'up to 10 in' }],
+    leads: [[116,202,116,218],[204,202,204,218]] }
+};
+
+const SVGNS = 'http://www.w3.org/2000/svg';
 let curGarment = 'teeFront';
-let curZone = null;
+
+function svgEl(tag, attrs) {
+  const el = document.createElementNS(SVGNS, tag);
+  Object.keys(attrs).forEach(k => el.setAttribute(k, attrs[k]));
+  return el;
+}
+
+/* Small garment icons for the picker, cut from each diagram's own outline. */
+function buildIcons() {
+  document.querySelectorAll('.pick').forEach(b => {
+    const g = GARMENTS[b.dataset.garment];
+    const tmp = document.createElement('div');
+    tmp.innerHTML = g.svg;
+    const src = tmp.querySelector('svg');
+    const icon = svgEl('svg', { viewBox: '30 20 260 260', focusable: 'false' });
+    src.querySelectorAll('path.garment').forEach(p => icon.appendChild(svgEl('path', { d: p.getAttribute('d') })));
+    if (!icon.childNodes.length) src.querySelectorAll('path').forEach(p => icon.appendChild(svgEl('path', { d: p.getAttribute('d') })));
+    b.querySelector('.pick__icon').appendChild(icon);
+  });
+}
+
+function drawDims(id) {
+  const svg = document.querySelector('#diagramCard svg');
+  const old = svg.querySelector('.dims');
+  if (old) old.remove();
+  const x = EXTRA[id];
+  if (!x) return;
+  const layer = svgEl('g', { class: 'dims' });
+  (x.leads || []).forEach(l => {
+    const g = svgEl('g', { class: 'dim' });
+    g.appendChild(svgEl('line', { class: 'dim__lead', x1: l[0], y1: l[1], x2: l[2], y2: l[3] }));
+    layer.appendChild(g);
+  });
+  (x.dims || []).forEach(d => {
+    const g = svgEl('g', { class: 'dim' });
+    const [x1, y1] = d.a, [x2, y2] = d.b;
+    g.appendChild(svgEl('line', { class: 'dim__line', x1, y1, x2, y2 }));
+    const vertical = x1 === x2;
+    // end ticks
+    [[x1, y1], [x2, y2]].forEach(([px, py]) => {
+      g.appendChild(svgEl('line', vertical
+        ? { class: 'dim__line', x1: px - 5, y1: py, x2: px + 5, y2: py }
+        : { class: 'dim__line', x1: px, y1: py - 5, x2: px, y2: py + 5 }));
+    });
+    const at = d.at || [(x1 + x2) / 2, (y1 + y2) / 2];
+    const w = d.label.length * 5.3 + 12, h = 15;
+    g.appendChild(svgEl('rect', { x: at[0] - w / 2, y: at[1] - h / 2, width: w, height: h, rx: 7.5 }));
+    const t = svgEl('text', { x: at[0], y: at[1] + 3.4, 'text-anchor': 'middle' });
+    t.textContent = d.label;
+    g.appendChild(t);
+    layer.appendChild(g);
+  });
+  // keep the numbered dots on top of the lines
+  const zones = svg.querySelector('.zones');
+  zones.parentNode.insertBefore(layer, zones.nextSibling);
+  zones.parentNode.appendChild(svg.querySelector('.dots'));
+}
 
 function renderGarment(key) {
   curGarment = key;
   const g = GARMENTS[key];
-  document.getElementById('diagramCard').innerHTML = g.svg;
-  const zg = document.querySelector('#diagramCard .zones');
+  const card = document.getElementById('diagramCard');
+  card.innerHTML = g.svg;
+  const svg = card.querySelector('svg');
+  const VIEW = { teeFront: '20 8 280 274', teeBack: '20 8 280 274', hoodie: '20 2 280 280', cap: '20 40 280 214', sleeve: '20 30 280 222', tote: '20 30 280 242' };
+  svg.setAttribute('viewBox', VIEW[key] || '0 0 320 300');
+  const zg = svg.querySelector('.zones');
+  const dots = svgEl('g', { class: 'dots' });
   g.zones.forEach((z, i) => {
-    const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-    r.setAttribute('x', z.rect[0]); r.setAttribute('y', z.rect[1]);
-    r.setAttribute('width', z.rect[2]); r.setAttribute('height', z.rect[3]);
-    r.setAttribute('rx', 4); r.setAttribute('class', 'zone-rect'); r.dataset.zone = z.id;
-    zg.appendChild(r);
-    const dot = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-    dot.setAttribute('class', 'zone-dot'); dot.dataset.zone = z.id;
-    dot.innerHTML = '<circle cx="' + z.dot[0] + '" cy="' + z.dot[1] + '" r="10"/><text x="' + z.dot[0] + '" y="' + (z.dot[1] + 4) + '" text-anchor="middle">' + (i + 1) + '</text>';
+    zg.appendChild(svgEl('rect', { x: z.rect[0], y: z.rect[1], width: z.rect[2], height: z.rect[3], rx: 3, class: 'zone-rect', 'data-zone': z.id }));
+    const dot = svgEl('g', { class: 'zone-dot', 'data-zone': z.id });
+    dot.appendChild(svgEl('circle', { cx: z.dot[0], cy: z.dot[1], r: 9 }));
+    const t = svgEl('text', { x: z.dot[0], y: z.dot[1] + 3.8, 'text-anchor': 'middle' });
+    t.textContent = i + 1;
+    dot.appendChild(t);
     dot.addEventListener('click', () => selectZone(z.id));
-    zg.appendChild(dot);
+    dots.appendChild(dot);
   });
+  svg.appendChild(dots);
   const list = document.getElementById('placeList');
   list.innerHTML = '';
   g.zones.forEach((z, i) => {
     const b = document.createElement('button');
+    b.type = 'button';
     b.className = 'place-btn'; b.dataset.zone = z.id; b.setAttribute('aria-pressed', 'false');
-    b.innerHTML = '<span class="num">' + (i + 1) + '</span><span>' + z.name + '</span>';
+    b.innerHTML = '<span class="num" aria-hidden="true">' + (i + 1) + '</span><span>' + z.name + '</span>';
     b.addEventListener('click', () => selectZone(z.id));
     list.appendChild(b);
   });
@@ -516,20 +693,24 @@ function renderGarment(key) {
 }
 
 function selectZone(id) {
-  curZone = id;
   const g = GARMENTS[curGarment];
   const z = g.zones.find(v => v.id === id);
+  const x = EXTRA[id] || {};
   document.querySelectorAll('#diagramCard .zone-rect').forEach(r => r.classList.toggle('on', r.dataset.zone === id));
   document.querySelectorAll('#diagramCard .zone-dot').forEach(d => d.classList.toggle('on', d.dataset.zone === id));
   document.querySelectorAll('.place-btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.zone === id ? 'true' : 'false'));
+  drawDims(id);
   document.getElementById('detailCard').innerHTML =
-    '<h2>' + z.name + '</h2><dl>' +
-    '<dt>Measure from</dt><dd>' + z.measure + '</dd>' +
-    '<dt>The numbers</dt><dd>' + z.numbers + '</dd>' +
-    '<dt>Design size</dt><dd>' + z.size + '</dd>' +
-    '<dt>Watch out</dt><dd>' + z.watch + '</dd></dl>';
+    '<div class="detail__top"><p class="detail__garment">' + g.label + '</p><h2>' + z.name + '</h2>' +
+    (x.stat ? '<p class="detail__stat">' + x.stat + '</p>' : '') + '</div>' +
+    '<dl>' +
+    '<div><dt>Measure from</dt><dd>' + z.measure + '</dd></div>' +
+    '<div><dt>The numbers</dt><dd>' + z.numbers + '</dd></div>' +
+    '<div><dt>Design size</dt><dd>' + z.size + '</dd></div>' +
+    '<div class="is-watch"><dt>Watch out</dt><dd>' + z.watch + '</dd></div></dl>';
 }
 
+buildIcons();
 document.querySelectorAll('.pick').forEach(b => {
   b.addEventListener('click', () => {
     document.querySelectorAll('.pick').forEach(x => x.setAttribute('aria-pressed', 'false'));
@@ -539,13 +720,16 @@ document.querySelectorAll('.pick').forEach(b => {
 });
 renderGarment('teeFront');
 
+/* Print width rule: half the flat shirt width, rounded to the nearest half inch. */
 const shirtInput = document.getElementById('shirtWidth');
 const calcOut = document.getElementById('calcOut');
+const calcFoot = document.getElementById('calcFoot');
 function runCalc() {
   const w = parseFloat(shirtInput.value);
-  if (!w || w <= 0) { calcOut.textContent = ''; return; }
+  if (!w || w <= 0) { calcOut.textContent = '--'; calcFoot.textContent = 'Enter the shirt width, laid flat.'; return; }
   const p = Math.round((w / 2) * 2) / 2;
-  calcOut.innerHTML = 'Print width: <strong>' + p + ' in</strong>';
+  calcOut.textContent = p;
+  calcFoot.textContent = 'Half of a ' + w + ' in shirt, rounded to the nearest half inch.';
 }
 shirtInput.addEventListener('input', runCalc);
 document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => { shirtInput.value = c.dataset.w; runCalc(); }));
