@@ -161,7 +161,8 @@
   .faq-q { font-family: 'Oswald', sans-serif; font-size: 18px; font-weight: 600; margin-bottom: 8px; color: var(--black); }
   .faq-a { font-size: 16px; line-height: 1.7; color: var(--charcoal); font-weight: 300; }
   @media (max-width: 960px) {
-    .guide-body { grid-template-columns: 1fr; padding: 8px 20px 48px; }
+    .guide-body { grid-template-columns: minmax(0, 1fr); padding: 8px 20px 48px; }
+    .guide-body .btn { white-space: normal; text-align: center; }
     .guide-right { position: static; }
   }
   .related { border: 1px solid var(--line); border-radius: 12px; padding: 24px 26px; margin: 40px 0; background: var(--white); }
