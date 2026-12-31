@@ -1,24 +1,72 @@
 # Together in the Word
 
-A private two-year Bible reading app for one group of friends. In progress: data and backend are finished, the app screens are not built yet.
+A private app for a small group reading the whole Bible together over two years. It runs on Cloudflare (one Worker, one D1 database) and works on any phone.
 
-## Done
-- `data/riverside-plan.json`: Riverside Church's two-year plan, transcribed from their two PDFs (954church.com). `data/corrections.json` lists every change and why.
-- `data/video-map.json` and `data/videos-verified.json`: 197 BibleProject videos, each confirmed through YouTube oEmbed as BibleProject's own and embeddable. Recheck with `npm run verify-videos`.
-- `public/bible`: World English Bible (public domain), from the `world-english-bible` npm package.
-- `scripts/build-data.mjs`: rebuilds `public/data` and `public/bible`, and stops if any verse is missing or read the wrong number of times.
-- `src/worker.js`, `migrations/`: API on Cloudflare Workers with a D1 database. `npm test` runs 36 checks against the real runtime.
+Live: https://together-in-the-word.fmatioli06.workers.dev
 
-## Left to do
-1. App screens in `public/`: Today/day page, reader, Plan calendar, Group, Profile, sign in, join, setup, reset. Manifest, icons and service worker for home screen install. `test/ui.test.cjs` does not exist yet.
-2. Browser tests with two people at once.
-3. Deploy to Cloudflare: needs the owner's account and API token, plus a `SETUP_CODE` secret (12+ characters).
-4. Compare the six misprint days with the YouVersion app: Volume 1 day 244, Volume 2 days 142 to 146.
+## Start your group (admin)
 
-## Decisions to keep
-- The browser sends PBKDF2-SHA256(password, salt `titw:` + lowercase email, 600,000 rounds, 256 bits, base64url), never the password.
-- Invite and reset tokens go in the URL fragment (`/join#token`, `/reset#token`).
-- YouTube embeds: `youtube-nocookie.com`, Referrer-Policy `strict-origin-when-cross-origin`, loaded on tap. Each video needs a visible BibleProject credit linking to bibleproject.com (their terms). `bibleproject.com` and YouVersion terms prohibit scraping, so do not crawl them.
-- Overview videos sit above the readings on the first day of a book; other videos sit below.
-- Design: ivory background, sage accents, Newsreader for headings and Scripture, Instrument Sans for controls (both OFL, in `public/fonts`). Signature element: a branch with 24 leaves, one per month of the plan, that fills with progress. No em dashes in copy.
-- Do not merge to the site's live branch: this folder would be published on the business website.
+1. Open the live address. You will see "Set up your group".
+2. Enter the setup code, a group name, the first day of reading and your own details. This page closes for good after that, so do it before sharing the address.
+3. Group page, "Invite a friend". Choose one friend, one email address, or a link for several friends. The link is shown once, so copy it right away.
+
+Links expire (3 days, 2 weeks or 60 days), and you can cancel one from the Group page. You can also remove someone, let them back in, make another admin, change the first day of reading, and delete any comment. Admins cannot see anyone's private reflections in the app.
+
+If someone forgets their password: Group page, Manage, "Create a password reset link". If the only admin forgets theirs, nobody in the group can make that link, so make a second admin.
+
+## Put it on a phone
+
+- iPhone: open the address in Safari, tap Share, then Add to Home Screen. You may have to sign in once more the first time.
+- Android: open it in Chrome, tap the three dots, then Add to Home screen.
+
+## Work on it
+
+Needs Node 22 or later.
+
+    npm install
+    echo 'SETUP_CODE=any-local-code' > .dev.vars
+    npm run dev        # http://localhost:8787, with its own local database
+    npm test           # API and browser tests, each on a throwaway database (needs Playwright)
+
+| Folder | What it is |
+| --- | --- |
+| `web/` | The app people see (Preact, TypeScript) |
+| `src/worker.ts` | The API: accounts, invitations, progress, notes, comments |
+| `migrations/` | Database tables, then the 730 days |
+| `data/` | The plan as printed, corrections with reasons, video list |
+| `scripts/` | Rebuilds plan, Scripture and icons, and checks the videos |
+
+## Publish a change
+
+    npx wrangler login     # once
+    npm run deploy
+
+New migrations are applied first, then the app is published. To add a table or column, add a new numbered file in `migrations/`. Never edit one that has already run.
+
+`npm run verify-videos` checks that every video is still on BibleProject's channel. Run it once in a while.
+
+## Back up and restore
+
+    npm run backup         # writes backup.sql
+
+That file holds private reflections and email addresses. Keep it somewhere safe and never commit it. To restore, create a new empty D1 database, run `npx wrangler d1 execute <name> --remote --file backup.sql`, then put its ID in `wrangler.jsonc` and deploy.
+
+The person who owns the Cloudflare account can technically read the database. Members should know that. No screen in the app shows it.
+
+## Email (optional, off)
+
+The app works without email: invitations and password resets are links you send yourself. To have it confirm new addresses and send reset links, create a Resend account, verify a domain, then:
+
+    npx wrangler secret put RESEND_API_KEY
+    npx wrangler secret put EMAIL_FROM      # e.g. Together in the Word <hello@yourdomain.com>
+
+## Cost
+
+$0 a month for a small group, inside Cloudflare's free plan. On that plan, going over a daily limit makes requests fail until the next day. It does not create a bill.
+
+## Sources
+
+- Plan: Riverside Church Two Year Bible Reading Plan. Six printed days were clear misprints. They are fixed in `data/corrections.json`, with the reason for each.
+- Scripture: World English Bible, public domain.
+- Videos: made and owned by BibleProject, played from their YouTube channel. Which day each one sits on was chosen for this app. It is not BibleProject's own schedule.
+- Fonts: Newsreader and Instrument Sans, SIL Open Font License.

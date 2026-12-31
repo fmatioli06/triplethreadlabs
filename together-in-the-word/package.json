@@ -3,11 +3,18 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler d1 migrations apply DB --local && wrangler dev",
-    "deploy": "wrangler d1 migrations apply DB --remote && wrangler deploy",
-    "test": "node test/api.test.mjs",
-    "test:ui": "node test/ui.test.cjs",
-    "verify-videos": "node scripts/verify-videos.mjs"
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.worker.json && vite build",
+    "dev": "npm run build && wrangler d1 migrations apply DB --local && wrangler dev",
+    "test": "npm run build && node test/api.test.mjs && node test/ui.test.cjs",
+    "deploy": "npm run build && wrangler d1 migrations apply DB --remote && wrangler deploy",
+    "verify-videos": "node scripts/verify-videos.mjs",
+    "backup": "wrangler d1 export DB --remote --output backup.sql"
   },
-  "devDependencies": { "wrangler": "4.177.0" }
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261229.1",
+    "preact": "^11.3.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "wrangler": "4.177.0"
+  }
 }
