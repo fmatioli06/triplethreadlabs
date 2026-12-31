@@ -41,6 +41,10 @@ Needs Node 22 or later.
     npx wrangler login     # once
     npm run deploy
 
+In a Claude Code cloud session, use `npm run deploy:packed` instead. The proxy there blocks Cloudflare's separate file upload, so this packs the files into the Worker. That is how the live version was published. The app is the same either way.
+
+With an API token instead of a login: creating the Worker the first time takes the Admin role on Workers. After that, Editor on this one Worker plus D1 Edit is enough.
+
 New migrations are applied first, then the app is published. To add a table or column, add a new numbered file in `migrations/`. Never edit one that has already run.
 
 `npm run verify-videos` checks that every video is still on BibleProject's channel. Run it once in a while.
