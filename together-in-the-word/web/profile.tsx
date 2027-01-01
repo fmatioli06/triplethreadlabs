@@ -1,5 +1,5 @@
 // Profile: photo, name, stats, preferences, install help, account.
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import { api, DAYS, dateOf, failed, fmt, notify, passwordKey, plan, refresh, stats, store, toast, useStore, version, VERSIONS } from './lib';
 import { Avatar, Button, Field, Icon, Out, Sheet } from './ui';
 
@@ -12,7 +12,8 @@ async function toJpeg(file: File) { // square, 256px, stripped of location and c
   return c.toDataURL('image/jpeg', .82).split(',')[1];
 }
 export function ProfilePage() {
-  const s = useStore(), me = s.me!, st = stats(), [name, setName] = useState(me.name), [color, setColor] = useState(me.color), [sheet, setSheet] = useState(''), [ver, setVer] = useState(version());
+  const s = useStore(), me = s.me!, st = stats(), [name, setName] = useState(me.name), [color, setColor] = useState(me.color), [sheet, setSheet] = useState(''), [ver, setVer] = useState(version()), [notes, setNotes] = useState<{ day: number; body: string }[]>([]);
+  useEffect(() => { api('GET', '/me/notes').then(r => setNotes(r.notes), () => {}); }, []);
   const ios = /iPhone|iPad/.test(navigator.userAgent), standalone = matchMedia('(display-mode: standalone)').matches || (navigator as any).standalone;
   const photo = async (file?: File) => { try { me.photo = (await api('PUT', '/me/photo', { jpeg: file ? await toJpeg(file) : null })).photo; notify(); toast(file ? 'Photo saved' : 'Photo removed'); } catch (e) { failed(e); } };
   return <div class="profile"><h1>Profile</h1>
@@ -29,9 +30,10 @@ export function ProfilePage() {
       <h3>Android</h3><ol><li>Open this page in Chrome.</li><li>Tap the three-dot menu.</li><li>Tap Add to Home screen, then Install.</li></ol>
       <p class="aside">{ios ? 'You may need to sign in once more the first time you open it from the icon.' : 'It opens full screen, like any other app.'}</p></div></section>}
     <section><h2>Account</h2><div class="stack">
-      <Button kind="soft" act={async () => { const { notes } = await api('GET', '/me/notes'); if (!notes.length) { toast('You have no reflections yet'); return; }
-        const text = notes.map((n: any) => `Day ${n.day}, ${fmt(dateOf(n.day), { month: 'long', day: 'numeric', year: 'numeric' })}\n${plan[n.day - 1][0]} and ${plan[n.day - 1][1]}\n\n${n.body}\n`).join('\n----------\n\n');
-        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' })); a.download = 'my-reflections.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }}>Download my reflections</Button>
+      {/* Private reflections are gone. Anyone who wrote one can still take their words with them. */}
+      {notes.length > 0 && <Button kind="soft" act={() => {
+        const text = notes.map(n => `Day ${n.day}, ${fmt(dateOf(n.day), { month: 'long', day: 'numeric', year: 'numeric' })}\n${plan[n.day - 1][0]} and ${plan[n.day - 1][1]}\n\n${n.body}\n`).join('\n----------\n\n');
+        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' })); a.download = 'my-reflections.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }}>Download my reflections</Button>}
       <Button kind="soft" act={() => setSheet('password')}>Change password</Button>
       <Button kind="soft" act={async () => { await api('POST', '/logout'); sessionStorage.clear(); await refresh(); }}>Sign out</Button>
       <Button kind="text" act={() => setSheet('delete')}>Delete my account</Button></div></section>
@@ -39,7 +41,7 @@ export function ProfilePage() {
     {sheet === 'password' && <Sheet title="Change password" close={() => setSheet('')}><form><input type="email" autocomplete="username" value={me.email} hidden readOnly />
       <Field id="old" label="Current password" type="password" autocomplete="current-password" /><Field id="new1" label="New password" type="password" autocomplete="new-password" hint="At least 10 characters." /><Field id="new2" label="New password again" type="password" autocomplete="new-password" />
       <Button type="submit" act={async () => { if (val('new1').length < 10) throw new Error('Use at least 10 characters for your password.'); if (val('new1') !== val('new2')) throw new Error('The two new passwords do not match.'); await api('POST', '/me/password', { oldKey: await passwordKey(val('old'), me.email), key: await passwordKey(val('new1'), me.email) }); setSheet(''); toast('Password changed. Other devices were signed out.'); }}>Save new password</Button></form></Sheet>}
-    {sheet === 'delete' && <Sheet title="Delete my account" close={() => setSheet('')}><p>This erases your progress, reflections, comments and reactions for good. It cannot be undone.</p><form><Field id="delpw" label="Your password" type="password" autocomplete="current-password" />
+    {sheet === 'delete' && <Sheet title="Delete my account" close={() => setSheet('')}><p>This erases your progress, comments and reactions for good. It cannot be undone.</p><form><Field id="delpw" label="Your password" type="password" autocomplete="current-password" />
       <Button kind="danger" type="submit" act={async () => { await api('POST', '/me/delete', { key: await passwordKey(val('delpw'), me.email) }); sessionStorage.clear(); await refresh(); toast('Your account was deleted'); }}>Delete everything</Button></form></Sheet>}
   </div>;
 }

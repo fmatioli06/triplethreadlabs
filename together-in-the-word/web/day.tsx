@@ -1,6 +1,6 @@
-// The daily page: readings, videos, private reflection, group discussion.
+// The daily page: readings, videos, group discussion.
 import { useCallback, useEffect, useRef, useState } from 'preact/hooks';
-import { api, ago, books, chapterUrl, clampDay, DAYS, failed, firstOpenDay, loadBook, longDate, plan, refName, secondLabel, setRead, stats, store, toast, todayNumber, useStore, version, videos, youVersionDay, type ApiError, type Comment, type DayData, type Ref, type VideoRow } from './lib';
+import { api, ago, books, chapterUrl, clampDay, DAYS, failed, firstOpenDay, loadBook, longDate, plan, refName, secondLabel, setRead, stats, store, toast, todayNumber, useStore, version, videos, youVersionDay, type Comment, type DayData, type Ref, type VideoRow } from './lib';
 import { Avatar, Branch, Button, Icon, Link, Out } from './ui';
 
 export function DayPage({ day }: { day: number }) {
@@ -38,7 +38,6 @@ export function DayPage({ day }: { day: number }) {
     </section>
     {more.length > 0 && <section class="videos"><h2>Go deeper</h2>{more.map(x => <Video key={x[0]} v={x} />)}</section>}
     {data ? <>
-      <Note key={'n' + day} day={day} first={data.note} />
       <Who who={data.who} />
       <Discussion day={day} comments={data.comments} reload={load} />
     </> : error ? <p class="note">{error} <button type="button" class="linkish" onClick={load}>Try again</button></p> : <div class="center"><span class="spinner" /></div>}
@@ -109,32 +108,6 @@ function Video({ v: [id, kind, book, ch], small }: { v: VideoRow; small?: boolea
       : <button type="button" onClick={() => setPlay(true)} aria-label={`Play ${title}`}><img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" /><span class="playbtn"><Icon n="play" size={26} /></span></button>}</div>
     <div class="video__text"><h3>{title}</h3><p>{KINDS[kind]} for {where}. Video by <Out href="https://bibleproject.com">BibleProject</Out></p><Out href={`https://www.youtube.com/watch?v=${id}`} class="more">Watch on YouTube <Icon n="out" size={16} /></Out></div>
   </div>;
-}
-
-/* ---------- private reflection ---------- */
-function Note({ day, first }: { day: number; first: DayData['note'] }) {
-  const [text, setText] = useState(first.body), [status, setStatus] = useState(''), [clash, setClash] = useState<DayData['note'] | null>(null);
-  const live = useRef({ text: first.body, saved: first.body, base: first.at, timer: 0, busy: false, clash: false }).current;
-  // If this device has nothing unsaved, take the newer version written elsewhere.
-  useEffect(() => { if (first.at > live.base && live.text === live.saved && !live.busy) { live.text = live.saved = first.body; live.base = first.at; setText(first.body); } }, [first.at]);
-  const save = async () => {
-    clearTimeout(live.timer);
-    if (live.busy || live.clash || live.text === live.saved) return;
-    live.busy = true; setStatus('Saving'); const body = live.text; let wait = 0;
-    try { live.base = (await api('PUT', `/day/${day}/note`, { body, base: live.base })).at; live.saved = body; setStatus('Saved'); }
-    catch (e) { const x = e as ApiError; if (x.status === 409) { live.clash = true; setClash(x.data.note); setStatus(''); } else { setStatus('Not saved yet. Trying again soon.'); wait = 6000; } }
-    live.busy = false;
-    if (live.text !== live.saved && !live.clash) live.timer = window.setTimeout(save, wait || 300);
-  };
-  useEffect(() => { const f = () => { if (document.visibilityState === 'hidden') save(); }; document.addEventListener('visibilitychange', f); return () => { document.removeEventListener('visibilitychange', f); save(); }; }, []);
-  const settle = (mine: boolean) => { live.base = clash!.at; live.clash = false; if (mine) live.saved = clash!.body; else { live.text = live.saved = clash!.body; setText(clash!.body); setStatus('Saved'); } setClash(null); save(); };
-  return <section class="notes">
-    <h2><label for="note">My reflection</label></h2><p class="private"><Icon n="lock" size={16} /> Only you can see this</p>
-    <textarea id="note" value={text} rows={5} maxLength={20000} placeholder="What stood out to you today? What did you learn about God?"
-      onInput={e => { live.text = e.currentTarget.value; setText(live.text); setStatus(''); clearTimeout(live.timer); live.timer = window.setTimeout(save, 900); }} onBlur={save} />
-    <p class="status" role="status">{status}</p>
-    {clash && <div class="note"><p>You also wrote on another device:</p><blockquote>{clash.body || 'An empty note'}</blockquote><div class="row"><Button kind="soft" act={() => settle(true)}>Keep what is here</Button><Button kind="soft" act={() => settle(false)}>Use the other one</Button></div></div>}
-  </section>;
 }
 
 /* ---------- who has read ---------- */

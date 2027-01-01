@@ -7,7 +7,7 @@ export type VideoRow = [id: string, kind: string, book: string, chapter: number]
 export interface Person { id: string; name: string; color: number; photo: number | null }
 export interface Me extends Person { email: string; role: 'admin' | 'member' }
 export interface Comment { id: string; parentId: string | null; userId?: string; name?: string; color?: number; photo?: number | null; body?: string; at: number; edited?: boolean; deleted?: boolean; reactions: Record<string, { n: number; mine: boolean; names: string[] }> }
-export interface DayData { who: (Person & { ot: boolean; nt: boolean })[]; note: { body: string; at: number }; comments: Comment[] }
+export interface DayData { who: (Person & { ot: boolean; nt: boolean })[]; comments: Comment[] }
 
 export const DAYS = 730;
 export let books: Record<string, string> = {};

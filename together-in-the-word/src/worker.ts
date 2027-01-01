@@ -213,10 +213,9 @@ const member: Record<string, Handler> = {
   },
   async 'GET /day/:n'({ db, me, p }) {
     const day = cleanDay(p[0]);
-    const [who, note, cs, rs]: any[] = await db.batch([
+    const [who, cs, rs]: any[] = await db.batch([
       db.prepare(`SELECT u.id, u.name, u.color, u.photo, COALESCE(p.ot, 0) AS ot, COALESCE(p.nt, 0) AS nt FROM memberships m JOIN users u ON u.id = m.user_id
         LEFT JOIN completions p ON p.group_id = m.group_id AND p.user_id = u.id AND p.day = ? WHERE m.group_id = ? AND m.status = 'active' ORDER BY m.joined_at, u.id`).bind(day, me.group),
-      db.prepare('SELECT body, updated_at FROM private_notes WHERE user_id = ? AND day = ?').bind(me.id, day),
       db.prepare('SELECT c.*, u.name, u.color, u.photo FROM comments c JOIN users u ON u.id = c.user_id WHERE c.group_id = ? AND c.day = ? ORDER BY c.created_at, c.id').bind(me.group, day),
       db.prepare('SELECT r.comment_id, r.emoji, r.user_id, u.name FROM reactions r JOIN comments c ON c.id = r.comment_id JOIN users u ON u.id = r.user_id WHERE c.group_id = ? AND c.day = ? ORDER BY r.created_at').bind(me.group, day)
     ]);
@@ -224,7 +223,7 @@ const member: Record<string, Handler> = {
     for (const r of rs.results) { const e = ((react[r.comment_id] ??= {})[r.emoji] ??= { n: 0, mine: false, names: [] }); e.n++; e.names.push(r.name); if (r.user_id === me.id) e.mine = true; }
     return [{
       who: who.results.map((u: any) => ({ ...u, ot: !!u.ot, nt: !!u.nt })),
-      note: note.results[0] ? { body: note.results[0].body, at: note.results[0].updated_at } : { body: '', at: 0 },
+      note: { body: '', at: 0 }, // only so pages opened before reflections were removed keep working
       comments: cs.results.map((c: any) => c.deleted
         ? { id: c.id, parentId: c.parent_id, at: c.created_at, deleted: true, reactions: {} }
         : { id: c.id, parentId: c.parent_id, userId: c.user_id, name: c.name, color: c.color, photo: c.photo, body: c.body, at: c.created_at, edited: !!c.edited_at, reactions: react[c.id] || {} })
@@ -241,18 +240,6 @@ const member: Record<string, Handler> = {
     await c.db.prepare(`INSERT INTO completions (group_id, user_id, day, ot, nt, updated_at) SELECT ?1, ?2, day, 1, 1, ?4 FROM reading_days WHERE day <= ?3
       ON CONFLICT (group_id, user_id, day) DO UPDATE SET ot = 1, nt = 1, updated_at = ?4 WHERE ot + nt < 2`).bind(c.me.group, c.me.id, day, Date.now()).run();
     return member['GET /state'](c);
-  },
-  async 'PUT /day/:n/note'({ db, me, p, body }) {
-    const day = cleanDay(p[0]), text = String(body.body ?? '');
-    need(text.length <= 20000, 400, 'That note is too long. Keep it under 20,000 characters.');
-    // Only overwrite the version this device last saw, so two devices cannot silently erase each other.
-    const r: any = await db.prepare(`INSERT INTO private_notes (user_id, day, body, updated_at) SELECT ?1, ?2, ?3, ?4 WHERE ?5 = 0 OR EXISTS (SELECT 1 FROM private_notes WHERE user_id = ?1 AND day = ?2)
-      ON CONFLICT (user_id, day) DO UPDATE SET body = ?3, updated_at = MAX(?4, updated_at + 1) WHERE updated_at = ?5 RETURNING updated_at`).bind(me.id, day, text, Date.now(), Number(body.base) || 0).first();
-    if (!r) {
-      const cur: any = await db.prepare('SELECT body, updated_at FROM private_notes WHERE user_id = ? AND day = ?').bind(me.id, day).first();
-      throw new Fail(409, 'This note was changed on another device.', { note: { body: cur?.body || '', at: cur?.updated_at || 0 } });
-    }
-    return [{ at: r.updated_at }];
   },
   async 'POST /day/:n/comments'({ db, me, p, body }) {
     const day = cleanDay(p[0]), text = cleanText(body.body, 4000, 'Your comment');

@@ -10,7 +10,7 @@ Live: https://together-in-the-word.fmatioli06.workers.dev
 2. Enter the setup code, a group name, the first day of reading and your own details. This page closes for good after that, so do it before sharing the address.
 3. Group page, "Invite a friend". Choose one friend, one email address, or a link for several friends. The link is shown once, so copy it right away.
 
-Links expire (3 days, 2 weeks or 60 days), and you can cancel one from the Group page. You can also remove someone, let them back in, make another admin, change the first day of reading, and delete any comment. Admins cannot see anyone's private reflections in the app.
+Links expire (3 days, 2 weeks or 60 days), and you can cancel one from the Group page. You can also remove someone, let them back in, make another admin, change the first day of reading, and delete any comment.
 
 If someone forgets their password: Group page, Manage, "Create a password reset link". If the only admin forgets theirs, nobody in the group can make that link, so make a second admin.
 
@@ -31,7 +31,7 @@ Needs Node 22 or later.
 | Folder | What it is |
 | --- | --- |
 | `web/` | The app people see (Preact, TypeScript) |
-| `src/worker.ts` | The API: accounts, invitations, progress, notes, comments |
+| `src/worker.ts` | The API: accounts, invitations, progress, comments |
 | `migrations/` | Database tables, then the 730 days |
 | `data/` | The plan as printed, corrections with reasons, video schedule |
 | `scripts/` | Rebuilds plan, Scripture and icons, and checks the videos |
@@ -53,7 +53,7 @@ The videos are chosen by hand in `data/video-schedule.json`, each with its reaso
 
     npm run backup         # writes backup.sql
 
-That file holds private reflections and email addresses. Keep it somewhere safe and never commit it. To restore, create a new empty D1 database, run `npx wrangler d1 execute <name> --remote --file backup.sql`, then put its ID in `wrangler.jsonc` and deploy.
+That file holds comments, email addresses and any private reflection written before that feature was removed. Keep it somewhere safe and never commit it. To restore, create a new empty D1 database, run `npx wrangler d1 execute <name> --remote --file backup.sql`, then put its ID in `wrangler.jsonc` and deploy.
 
 The person who owns the Cloudflare account can technically read the database. Members should know that. No screen in the app shows it.
 
