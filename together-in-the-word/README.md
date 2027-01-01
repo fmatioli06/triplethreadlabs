@@ -33,7 +33,7 @@ Needs Node 22 or later.
 | `web/` | The app people see (Preact, TypeScript) |
 | `src/worker.ts` | The API: accounts, invitations, progress, notes, comments |
 | `migrations/` | Database tables, then the 730 days |
-| `data/` | The plan as printed, corrections with reasons, video list |
+| `data/` | The plan as printed, corrections with reasons, video schedule |
 | `scripts/` | Rebuilds plan, Scripture and icons, and checks the videos |
 
 ## Publish a change
@@ -47,7 +47,7 @@ With an API token instead of a login: creating the Worker the first time takes t
 
 New migrations are applied first, then the app is published. To add a table or column, add a new numbered file in `migrations/`. Never edit one that has already run.
 
-`npm run verify-videos` checks that every video is still on BibleProject's channel. Run it once in a while.
+The videos are chosen by hand in `data/video-schedule.json`, each with its reason, and listed in `VIDEO-SCHEDULE.md`. After a change run `npm run videos`. It checks every link with YouTube and refuses a schedule that breaks the rules: Old Testament in year 1, New Testament in year 2, nothing twice, and one video a day at most besides a new book's overview.
 
 ## Back up and restore
 
