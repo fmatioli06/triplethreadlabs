@@ -3,7 +3,7 @@
 // replaces the Authorization header). `npm run deploy` uses normal static assets instead.
 // Writes .packed/ with an entry file, the files and a matching wrangler config.
 import fs from 'node:fs'; import path from 'node:path'; import { createHash } from 'node:crypto';
-const out = '.packed', types = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json', svg: 'image/svg+xml', png: 'image/png', webp: 'image/webp', woff2: 'font/woff2', txt: 'text/plain; charset=utf-8', webmanifest: 'application/manifest+json' };
+const out = '.packed', types = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json', svg: 'image/svg+xml', png: 'image/png', woff2: 'font/woff2', txt: 'text/plain; charset=utf-8', webmanifest: 'application/manifest+json' };
 fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out);
 const files = fs.readdirSync('dist', { recursive: true }).filter(f => fs.statSync(path.join('dist', f)).isFile() && f !== '_headers').sort();
 const rules = []; // from _headers: a path line, then indented "Name: value" lines

@@ -1,6 +1,6 @@
 {
   "id": "/", "name": "Together in the Word", "short_name": "In the Word",
-  "description": "Our group is reading the whole Bible together over two years.",
+  "description": "A private two-year Bible reading group.",
   "start_url": "/", "scope": "/", "display": "standalone", "orientation": "portrait",
   "background_color": "#F8F5EE", "theme_color": "#F8F5EE",
   "icons": [

@@ -5,22 +5,17 @@
   "scripts": {
     "build": "tsc -p tsconfig.json && tsc -p tsconfig.worker.json && vite build",
     "dev": "npm run build && wrangler d1 migrations apply DB --local && wrangler dev",
-    "test": "npm run build && node test/plan.test.mjs && node test/api.test.mjs && node test/ui.test.cjs",
+    "test": "npm run build && node test/api.test.mjs && node test/ui.test.cjs",
     "deploy": "npm run build && wrangler d1 migrations apply DB --remote && wrangler deploy",
-    "plan": "node scripts/build-plan.mjs",
+    "verify-videos": "node scripts/verify-videos.mjs",
     "backup": "wrangler d1 export DB --remote --output backup.sql",
     "deploy:packed": "npm run build && node scripts/pack.mjs && wrangler d1 migrations apply DB --remote && wrangler deploy -c .packed/wrangler.json"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261229.1",
-    "@types/react": "^19.3.4",
-    "@types/react-dom": "^19.3.0",
+    "preact": "^11.3.0",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
     "wrangler": "4.177.0"
-  },
-  "dependencies": {
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
   }
 }
