@@ -1,0 +1,11 @@
+{
+  "about": "Where part 1 ends when a reading has one chapter, or when splitting between chapters would be very lopsided. Each is a natural break in the passage. Every other reading splits between chapters.",
+  "ends": {
+    "52": "LEV 25:22", "57": "NUM 7:47", "61": "NUM 16:35", "65": "NUM 26:51", "73": "DEU 9:24", "77": "DEU 22:12", "79": "DEU 28:46",
+    "84": "JOS 10:15", "93": "JDG 11:11", "101": "1SA 14:23", "117": "1CH 6:48", "122": "PSA 133:1", "150": "PSA 119:88", "163": "1KI 7:39",
+    "164": "1KI 8:53", "172": "1KI 11:13", "178": "1KI 18:19", "229": "JER 36:19", "243": "EZK 16:43", "255": "JOL 2:17", "259": "DAN 11:20", "260": "EZR 2:35",
+    "271": "NEH 9:5", "276": "MAT 2:12", "281": "JHN 5:18", "285": "MAT 11:19", "286": "LUK 11:28", "289": "MAT 10:23", "291": "JHN 6:40",
+    "295": "MAT 18:20", "298": "LUK 10:24", "302": "JHN 11:27", "303": "LUK 18:17", "306": "LUK 19:27", "310": "MRK 13:23", "311": "MAT 24:28",
+    "312": "MAT 25:30", "320": "ACT 2:13", "330": "ACT 17:15", "337": "1CO 15:34"
+  }
+}

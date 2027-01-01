@@ -1,6 +1,6 @@
 # Together in the Word
 
-A private app for a small group reading the whole Bible together over two years. It runs on Cloudflare (one Worker, one D1 database) and works on any phone.
+A private app for a group of friends reading the whole Bible together over two years, with The Bible Recap every other day. It runs on Cloudflare (one Worker, one D1 database) and works on any phone.
 
 Live: https://together-in-the-word.fmatioli06.workers.dev
 
@@ -8,11 +8,17 @@ Live: https://together-in-the-word.fmatioli06.workers.dev
 
 1. Open the live address. You will see "Set up your group".
 2. Enter the setup code, a group name, the first day of reading and your own details. This page closes for good after that, so do it before sharing the address.
-3. Group page, "Invite a friend". Choose one friend, one email address, or a link for several friends. The link is shown once, so copy it right away.
+3. Community, "Invite a friend". Choose several friends, one friend or one email address. The link is shown once, so copy it right away.
 
-Links expire (3 days, 2 weeks or 60 days), and you can cancel one from the Group page. You can also remove someone, let them back in, make another admin, change the first day of reading, and delete any comment. Admins cannot see anyone's private reflections in the app.
+Everything else is under Profile, "Manage the group": cancel invitations, remove someone or let them back in, make another admin, post announcements, change the start date, fix a recap link, correct a reading. Comments are deleted from the day they were posted on. Progress is private by default, and admins do not see it in the app either.
 
-If someone forgets their password: Group page, Manage, "Create a password reset link". If the only admin forgets theirs, nobody in the group can make that link, so make a second admin.
+If someone forgets their password: Manage the group, Manage next to their name, "Create a password reset link". If the only admin forgets theirs, nobody in the group can make that link, so make a second admin.
+
+## Recap videos and podcast
+
+- New 2027 videos add themselves. YouTube tells the app when The Bible Recap uploads, and the title has to match the day and book.
+- Podcast links refresh once a day from the public feed. Until the 2027 episode is out, the link is last season's for the same reading.
+- To change one yourself: Manage the group, Recap links. Your link is never overwritten.
 
 ## Put it on a phone
 
@@ -26,15 +32,18 @@ Needs Node 22 or later.
     npm install
     echo 'SETUP_CODE=any-local-code' > .dev.vars
     npm run dev        # http://localhost:8787, with its own local database
-    npm test           # API and browser tests, each on a throwaway database (needs Playwright)
+    npm test           # plan, API and browser tests, each on a throwaway database (needs Playwright)
 
 | Folder | What it is |
 | --- | --- |
-| `web/` | The app people see (Preact, TypeScript) |
-| `src/worker.ts` | The API: accounts, invitations, progress, notes, comments |
+| `web/` | The app people see (React, TypeScript) |
+| `src/worker.ts` | The API: accounts, invitations, progress, comments, admin, reminders |
+| `src/recap.ts`, `src/push.ts` | Automatic recap links, phone notifications |
 | `migrations/` | Database tables, then the 730 days |
-| `data/` | The plan as printed, corrections with reasons, video list |
-| `scripts/` | Rebuilds plan, Scripture and icons, and checks the videos |
+| `data/` | The Bible Recap's 365 readings, and where single chapters split |
+| `scripts/` | Rebuilds the plan, Scripture, icons and art |
+
+`npm run plan` rebuilds the 730 days and refuses to finish unless all 1,189 chapters are read exactly once, in the original order. It rewrites migration 0004, which has already run on the live database. To change the live plan, use Correct a reading or add a new migration.
 
 ## Publish a change
 
@@ -47,13 +56,13 @@ With an API token instead of a login: creating the Worker the first time takes t
 
 New migrations are applied first, then the app is published. To add a table or column, add a new numbered file in `migrations/`. Never edit one that has already run.
 
-`npm run verify-videos` checks that every video is still on BibleProject's channel. Run it once in a while.
+Notifications need a VAPID key pair: the public half is in `wrangler.jsonc`, the private half is the secret `VAPID_PRIVATE`. Replacing them turns notifications off on every phone until people switch them on again.
 
 ## Back up and restore
 
     npm run backup         # writes backup.sql
 
-That file holds private reflections and email addresses. Keep it somewhere safe and never commit it. To restore, create a new empty D1 database, run `npx wrangler d1 execute <name> --remote --file backup.sql`, then put its ID in `wrangler.jsonc` and deploy.
+That file holds comments, reading progress and email addresses. Keep it somewhere safe and never commit it. To restore, create a new empty D1 database, run `npx wrangler d1 execute <name> --remote --file backup.sql`, then put its ID in `wrangler.jsonc` and deploy.
 
 The person who owns the Cloudflare account can technically read the database. Members should know that. No screen in the app shows it.
 
@@ -70,7 +79,7 @@ $0 a month for a small group, inside Cloudflare's free plan. On that plan, going
 
 ## Sources
 
-- Plan: Riverside Church Two Year Bible Reading Plan. Six printed days were clear misprints. They are fixed in `data/corrections.json`, with the reason for each.
-- Scripture: World English Bible, public domain.
-- Videos: made and owned by BibleProject, played from their YouTube channel. Which day each one sits on was chosen for this app. It is not BibleProject's own schedule.
-- Fonts: Newsreader and Instrument Sans, SIL Open Font License.
+- Plan: The Bible Recap's chronological plan by Tara-Leigh Cobble, each day split over two. Checked against their printed plan and their podcast feed, which agree on all 365 days.
+- Videos and podcast: made and owned by The Bible Recap, played from their own channels. Nothing is copied or re-hosted.
+- Scripture: World English Bible, public domain. Other translations open in YouVersion.
+- Fonts: Newsreader and Instrument Sans, SIL Open Font License. Botanical art was drawn for this app by `scripts/art.cjs`.

@@ -1,11 +1,17 @@
 // Together in the Word: API. Static files are served by the assets binding; only /api/* reaches this code.
-interface Env { DB: D1Database; ASSETS: Fetcher; SETUP_CODE?: string; RESEND_API_KEY?: string; EMAIL_FROM?: string; EMAIL_API_URL?: string }
-interface Me { id: string; email: string; name: string; color: number; photo: number | null; role: 'admin' | 'member'; group: string; mustVerify: boolean; pw_salt: string; pw_hash: string; session: string; renew?: string }
-interface Ctx { db: D1Database; env: Env; body: any; p: string[]; ip: string; origin: string; me: Me }
+import { allowedEndpoint, pushAll, unb64, type Keys } from './push';
+import { hook, hubUntil, needsRenewal, refreshPodcast, subscribe } from './recap';
+
+interface Env { DB: D1Database; ASSETS: Fetcher; SETUP_CODE?: string; RESEND_API_KEY?: string; EMAIL_FROM?: string; EMAIL_API_URL?: string; APP_URL?: string; VAPID_PUBLIC?: string; VAPID_PRIVATE?: string; PUSH_TEST_HOST?: string; HUB_URL?: string; FEED_URL?: string }
+interface Me { id: string; email: string; name: string; color: number; photo: number | null; role: 'admin' | 'member'; group: string; mustVerify: boolean; version: string; share: boolean; remindAt: string | null; tz: string; notifyReplies: boolean; notifyNews: boolean; pw_salt: string; pw_hash: string; session: string; renew?: string }
+interface Ctx { db: D1Database; env: Env; body: any; p: string[]; ip: string; origin: string; me: Me; later: (p: Promise<unknown>) => void }
 type Reply = [unknown, Record<string, string>?, number?];
 type Handler = (c: Ctx) => Promise<Reply | Response>;
 const DAYS = 730;
-const EMOJI = ['❤️', '🙏', '🙌', '💡'];
+const EPISODES = 365;
+const HEART = '❤️';
+const KINDS = ['thought', 'question', 'prayer'];
+const VERSIONS = ['NIV', 'ESV', 'NLT', 'CSB', 'NKJV'];
 const COOKIE = '__Host-titw';
 const SESSION_MS = 180 * 864e5;
 const RESET_MS = 48 * 36e5;
@@ -34,6 +40,7 @@ const cleanEmail = (e: unknown): string => { const m = String(e || '').trim().to
 const validDate = (s: string) => { const d = new Date(s + 'T00:00:00Z'); return !isNaN(+d) && d.toISOString().slice(0, 10) === s; };
 const cleanDate = (s: any): string => { need(/^\d{4}-\d\d-\d\d$/.test(s || '') && validDate(s), 400, 'Check the start date.'); return s; };
 const cleanDay = (x: unknown): number => { const n = Number(x); need(Number.isInteger(n) && n >= 1 && n <= DAYS, 400, 'That day is not in the plan.'); return n; };
+const cleanEpisode = (x: unknown): number => { const n = Number(x); need(Number.isInteger(n) && n >= 1 && n <= EPISODES, 400, 'That episode is not in the plan.'); return n; };
 const cleanColor = (c: any): number => (Number.isInteger(c) && c >= 0 && c < 8 ? c : 0);
 
 async function throttle(db: D1Database, bucket: string, max: number, minutes: number) {
@@ -58,14 +65,14 @@ async function currentUser(req: Request, db: D1Database): Promise<Me | null> {
   const u: any = await db.prepare(`SELECT u.*, m.role, m.group_id, s.expires_at FROM sessions s JOIN users u ON u.id = s.user_id
     JOIN memberships m ON m.user_id = u.id AND m.status = 'active' WHERE s.token_hash = ? AND s.expires_at > ? ORDER BY m.joined_at LIMIT 1`).bind(hash, now).first();
   if (!u) return null;
-  const me: Me = { id: u.id, email: u.email, name: u.name, color: u.color, photo: u.photo, role: u.role, group: u.group_id, mustVerify: !!u.must_verify, pw_salt: u.pw_salt, pw_hash: u.pw_hash, session: hash };
+  const me: Me = { id: u.id, email: u.email, name: u.name, color: u.color, photo: u.photo, role: u.role, group: u.group_id, mustVerify: !!u.must_verify, version: u.version, share: !!u.share, remindAt: u.remind_at, tz: u.tz, notifyReplies: !!u.notify_replies, notifyNews: !!u.notify_news, pw_salt: u.pw_salt, pw_hash: u.pw_hash, session: hash };
   if (u.expires_at - now < SESSION_MS - 7 * 864e5) { // keep regular readers signed in
     await db.prepare('UPDATE sessions SET expires_at = ? WHERE token_hash = ?').bind(now + SESSION_MS, hash).run();
     me.renew = cookie(m[1], SESSION_MS / 1000);
   }
   return me;
 }
-const publicUser = (u: Me) => ({ id: u.id, name: u.name, email: u.email, color: u.color, photo: u.photo, role: u.role });
+const publicUser = (u: Me) => ({ id: u.id, name: u.name, email: u.email, color: u.color, photo: u.photo, role: u.role, version: u.version, share: u.share, remindAt: u.remindAt, notifyReplies: u.notifyReplies, notifyNews: u.notifyNews });
 
 /* ---------- email (optional: switches on when RESEND_API_KEY and EMAIL_FROM are set) ---------- */
 const emailOn = (env: Env) => !!(env.RESEND_API_KEY && env.EMAIL_FROM);
@@ -189,82 +196,78 @@ const pending: Record<string, Handler> = {
 
 /* ---------- routes for members ---------- */
 const member: Record<string, Handler> = {
-  async 'GET /state'({ db, me }) {
-    const [g, p]: any[] = await db.batch([
+  async 'GET /state'({ db, me, env }) {
+    const [g, p, e, f, n]: any[] = await db.batch([
       db.prepare('SELECT g.name, s.start_date FROM groups g JOIN group_settings s ON s.group_id = g.id WHERE g.id = ?').bind(me.group),
-      db.prepare('SELECT day, ot, nt FROM completions WHERE group_id = ? AND user_id = ?').bind(me.group, me.id)]);
-    return [{ me: publicUser(me), group: { name: g.results[0].name, startDate: g.results[0].start_date }, progress: Object.fromEntries(p.results.map((r: any) => [r.day, r.ot + r.nt * 2])) }];
+      db.prepare('SELECT kind, n FROM progress WHERE group_id = ? AND user_id = ?').bind(me.group, me.id),
+      db.prepare('SELECT episode, video_id, video_title, video_source, podcast_url, podcast_seconds, podcast_season FROM episodes WHERE video_id IS NOT NULL OR updated_at > 0'),
+      db.prepare('SELECT day, label, refs, minutes FROM day_fixes'),
+      db.prepare('SELECT id, body, created_at FROM announcements WHERE group_id = ? ORDER BY created_at DESC LIMIT 1').bind(me.group)]);
+    const of = (kind: string) => p.results.filter((r: any) => r.kind === kind).map((r: any) => r.n);
+    return [{
+      me: publicUser(me), group: { name: g.results[0].name, startDate: g.results[0].start_date }, read: of('read'), recaps: of('recap'),
+      episodes: Object.fromEntries(e.results.map((r: any) => [r.episode, { video: r.video_id, title: r.video_title, source: r.video_source, podcast: r.podcast_url, seconds: r.podcast_seconds, season: r.podcast_season }])),
+      fixes: Object.fromEntries(f.results.map((r: any) => [r.day, [r.label, JSON.parse(r.refs), r.minutes]])),
+      news: n.results[0] ? { id: n.results[0].id, body: n.results[0].body, at: n.results[0].created_at } : null, pushKey: env.VAPID_PRIVATE ? env.VAPID_PUBLIC : null
+    }];
   },
-  async 'GET /group'({ db, me }) {
-    const boss = me.role === 'admin';
-    const [m, p, c, i]: any[] = await db.batch([
-      db.prepare(`SELECT u.id, u.name, u.color, u.photo, u.email, m.role, m.status FROM memberships m JOIN users u ON u.id = m.user_id WHERE m.group_id = ? ${boss ? '' : "AND m.status = 'active'"} ORDER BY m.joined_at, u.id`).bind(me.group),
-      db.prepare('SELECT user_id, SUM(ot + nt) AS parts, SUM(ot * nt) AS days FROM completions WHERE group_id = ? GROUP BY user_id').bind(me.group),
-      db.prepare(`SELECT c.id, c.day, c.user_id, c.body, c.created_at, c.parent_id, u.name, u.color, u.photo FROM comments c JOIN users u ON u.id = c.user_id
-        WHERE c.group_id = ? AND c.deleted = 0 ORDER BY c.created_at DESC LIMIT 12`).bind(me.group),
-      db.prepare(`SELECT id, email, max_uses, uses, expires_at FROM invitations WHERE group_id = ? AND ${LIVE_INVITE} ORDER BY created_at DESC`).bind(boss ? me.group : '', Date.now())
+  async 'GET /community'({ db, me }) {
+    const [m, p, c, n, k]: any[] = await db.batch([
+      db.prepare("SELECT u.id, u.name, u.color, u.photo, u.share, m.role, m.joined_at FROM memberships m JOIN users u ON u.id = m.user_id WHERE m.group_id = ? AND m.status = 'active' ORDER BY m.joined_at, u.id").bind(me.group),
+      db.prepare("SELECT user_id, SUM(kind = 'read') AS days, SUM(kind = 'recap') AS recaps FROM progress WHERE group_id = ? GROUP BY user_id").bind(me.group),
+      db.prepare(`SELECT c.id, c.day, c.user_id, c.body, c.kind, c.created_at, c.parent_id, u.name, u.color, u.photo, pu.name AS to_name,
+        (SELECT COUNT(*) FROM reactions r WHERE r.comment_id = c.id) AS hearts, (SELECT COUNT(*) FROM reactions r WHERE r.comment_id = c.id AND r.user_id = ?2) AS mine, (SELECT COUNT(*) FROM comments r WHERE r.parent_id = c.id AND r.deleted = 0) AS replies
+        FROM comments c JOIN users u ON u.id = c.user_id LEFT JOIN comments pc ON pc.id = c.parent_id LEFT JOIN users pu ON pu.id = pc.user_id WHERE c.group_id = ?1 AND c.deleted = 0 ORDER BY c.created_at DESC LIMIT 60`).bind(me.group, me.id),
+      db.prepare('SELECT a.id, a.body, a.created_at, u.name FROM announcements a LEFT JOIN users u ON u.id = a.user_id WHERE a.group_id = ? ORDER BY a.created_at DESC LIMIT 10').bind(me.group),
+      db.prepare("SELECT k.key, k.created_at, u.id, u.name, u.color, u.photo FROM milestones k JOIN users u ON u.id = k.user_id JOIN memberships m ON m.user_id = u.id AND m.group_id = k.group_id AND m.status = 'active' WHERE k.group_id = ? AND (u.share = 1 OR u.id = ?) ORDER BY k.created_at DESC LIMIT 12").bind(me.group, me.id)
     ]);
     const by = Object.fromEntries(p.results.map((r: any) => [r.user_id, r]));
     return [{
-      members: m.results.map((u: any) => ({ id: u.id, name: u.name, color: u.color, photo: u.photo, role: u.role, removed: u.status !== 'active', ...(boss && { email: u.email }), parts: by[u.id]?.parts || 0, days: by[u.id]?.days || 0 })),
-      recent: c.results.map((x: any) => ({ id: x.id, day: x.day, userId: x.user_id, name: x.name, color: x.color, photo: x.photo, body: x.body.slice(0, 220), reply: !!x.parent_id, at: x.created_at })),
-      ...(boss && { invites: i.results.map((x: any) => ({ id: x.id, email: x.email, left: x.max_uses - x.uses, expiresAt: x.expires_at })) })
+      // Progress leaves the server only for people who chose to share it. That includes admins' view.
+      members: m.results.map((u: any) => ({ id: u.id, name: u.name, color: u.color, photo: u.photo, role: u.role, joinedAt: u.joined_at, ...((u.share || u.id === me.id) && { days: by[u.id]?.days || 0, recaps: by[u.id]?.recaps || 0, shared: !!u.share }) })),
+      comments: c.results.map((x: any) => ({ id: x.id, day: x.day, userId: x.user_id, name: x.name, color: x.color, photo: x.photo, kind: x.kind, body: x.body.slice(0, 400), replyTo: x.parent_id ? x.to_name : null, at: x.created_at, hearts: x.hearts, mine: !!x.mine, replies: x.replies })),
+      news: n.results.map((x: any) => ({ id: x.id, body: x.body, name: x.name, at: x.created_at })),
+      milestones: k.results.map((x: any) => ({ key: x.key, at: x.created_at, id: x.id, name: x.name, color: x.color, photo: x.photo }))
     }];
   },
   async 'GET /day/:n'({ db, me, p }) {
     const day = cleanDay(p[0]);
-    const [who, note, cs, rs]: any[] = await db.batch([
-      db.prepare(`SELECT u.id, u.name, u.color, u.photo, COALESCE(p.ot, 0) AS ot, COALESCE(p.nt, 0) AS nt FROM memberships m JOIN users u ON u.id = m.user_id
-        LEFT JOIN completions p ON p.group_id = m.group_id AND p.user_id = u.id AND p.day = ? WHERE m.group_id = ? AND m.status = 'active' ORDER BY m.joined_at, u.id`).bind(day, me.group),
-      db.prepare('SELECT body, updated_at FROM private_notes WHERE user_id = ? AND day = ?').bind(me.id, day),
+    const [who, cs, rs]: any[] = await db.batch([
+      db.prepare(`SELECT u.id, u.name, u.color, u.photo, EXISTS (SELECT 1 FROM progress p WHERE p.group_id = m.group_id AND p.user_id = u.id AND p.kind = 'read' AND p.n = ?) AS done
+        FROM memberships m JOIN users u ON u.id = m.user_id WHERE m.group_id = ? AND m.status = 'active' AND u.share = 1 ORDER BY m.joined_at, u.id`).bind(day, me.group),
       db.prepare('SELECT c.*, u.name, u.color, u.photo FROM comments c JOIN users u ON u.id = c.user_id WHERE c.group_id = ? AND c.day = ? ORDER BY c.created_at, c.id').bind(me.group, day),
-      db.prepare('SELECT r.comment_id, r.emoji, r.user_id, u.name FROM reactions r JOIN comments c ON c.id = r.comment_id JOIN users u ON u.id = r.user_id WHERE c.group_id = ? AND c.day = ? ORDER BY r.created_at').bind(me.group, day)
+      db.prepare('SELECT r.comment_id, r.user_id, u.name FROM reactions r JOIN comments c ON c.id = r.comment_id JOIN users u ON u.id = r.user_id WHERE c.group_id = ? AND c.day = ? ORDER BY r.created_at').bind(me.group, day)
     ]);
-    const react: Record<string, Record<string, { n: number; mine: boolean; names: string[] }>> = {};
-    for (const r of rs.results) { const e = ((react[r.comment_id] ??= {})[r.emoji] ??= { n: 0, mine: false, names: [] }); e.n++; e.names.push(r.name); if (r.user_id === me.id) e.mine = true; }
+    const hearts: Record<string, { mine: boolean; names: string[] }> = {};
+    for (const r of rs.results) { const e = (hearts[r.comment_id] ??= { mine: false, names: [] }); e.names.push(r.name); if (r.user_id === me.id) e.mine = true; }
     return [{
-      who: who.results.map((u: any) => ({ ...u, ot: !!u.ot, nt: !!u.nt })),
-      note: note.results[0] ? { body: note.results[0].body, at: note.results[0].updated_at } : { body: '', at: 0 },
+      who: who.results.map((u: any) => ({ ...u, done: !!u.done })),
       comments: cs.results.map((c: any) => c.deleted
-        ? { id: c.id, parentId: c.parent_id, at: c.created_at, deleted: true, reactions: {} }
-        : { id: c.id, parentId: c.parent_id, userId: c.user_id, name: c.name, color: c.color, photo: c.photo, body: c.body, at: c.created_at, edited: !!c.edited_at, reactions: react[c.id] || {} })
+        ? { id: c.id, parentId: c.parent_id, at: c.created_at, deleted: true }
+        : { id: c.id, parentId: c.parent_id, userId: c.user_id, name: c.name, color: c.color, photo: c.photo, kind: c.kind, body: c.body, at: c.created_at, edited: !!c.edited_at, hearts: hearts[c.id] || { mine: false, names: [] } })
     }];
   },
-  async 'PUT /day/:n/progress'({ db, me, p, body }) {
-    const day = cleanDay(p[0]), v = (x: unknown) => (x === undefined ? null : x ? 1 : 0);
-    const r: any = await db.prepare(`INSERT INTO completions (group_id, user_id, day, ot, nt, updated_at) VALUES (?1, ?2, ?3, COALESCE(?4, 0), COALESCE(?5, 0), ?6)
-      ON CONFLICT (group_id, user_id, day) DO UPDATE SET ot = COALESCE(?4, ot), nt = COALESCE(?5, nt), updated_at = ?6 RETURNING ot, nt`).bind(me.group, me.id, day, v(body.ot), v(body.nt), Date.now()).first();
-    return [{ value: r.ot + r.nt * 2 }];
-  },
+  async 'PUT /day/:n/read'({ db, me, p, body }) { const day = cleanDay(p[0]); await mark(db, me, 'read', day, !!body.on); await milestones(db, me, day); return [{ ok: true }]; },
+  async 'PUT /episode/:n/done'({ db, me, p, body }) { await mark(db, me, 'recap', cleanEpisode(p[0]), !!body.on); return [{ ok: true }]; },
   async 'POST /progress/through'(c) {
-    const day = cleanDay(c.body.day);
-    await c.db.prepare(`INSERT INTO completions (group_id, user_id, day, ot, nt, updated_at) SELECT ?1, ?2, day, 1, 1, ?4 FROM reading_days WHERE day <= ?3
-      ON CONFLICT (group_id, user_id, day) DO UPDATE SET ot = 1, nt = 1, updated_at = ?4 WHERE ot + nt < 2`).bind(c.me.group, c.me.id, day, Date.now()).run();
+    const day = cleanDay(c.body.day), now = Date.now(), { db, me } = c;
+    const steps = [db.prepare("INSERT OR IGNORE INTO progress (group_id, user_id, kind, n, done_at) SELECT ?1, ?2, 'read', day, ?4 FROM reading_days WHERE day <= ?3").bind(me.group, me.id, day, now)];
+    if (c.body.recaps) steps.push(db.prepare("INSERT OR IGNORE INTO progress (group_id, user_id, kind, n, done_at) SELECT ?1, ?2, 'recap', episode, ?4 FROM episodes WHERE episode * 2 <= ?3").bind(me.group, me.id, day, now));
+    await db.batch(steps);
     return member['GET /state'](c);
   },
-  async 'PUT /day/:n/note'({ db, me, p, body }) {
-    const day = cleanDay(p[0]), text = String(body.body ?? '');
-    need(text.length <= 20000, 400, 'That note is too long. Keep it under 20,000 characters.');
-    // Only overwrite the version this device last saw, so two devices cannot silently erase each other.
-    const r: any = await db.prepare(`INSERT INTO private_notes (user_id, day, body, updated_at) SELECT ?1, ?2, ?3, ?4 WHERE ?5 = 0 OR EXISTS (SELECT 1 FROM private_notes WHERE user_id = ?1 AND day = ?2)
-      ON CONFLICT (user_id, day) DO UPDATE SET body = ?3, updated_at = MAX(?4, updated_at + 1) WHERE updated_at = ?5 RETURNING updated_at`).bind(me.id, day, text, Date.now(), Number(body.base) || 0).first();
-    if (!r) {
-      const cur: any = await db.prepare('SELECT body, updated_at FROM private_notes WHERE user_id = ? AND day = ?').bind(me.id, day).first();
-      throw new Fail(409, 'This note was changed on another device.', { note: { body: cur?.body || '', at: cur?.updated_at || 0 } });
-    }
-    return [{ at: r.updated_at }];
-  },
-  async 'POST /day/:n/comments'({ db, me, p, body }) {
-    const day = cleanDay(p[0]), text = cleanText(body.body, 4000, 'Your comment');
+  async 'POST /day/:n/comments'({ db, me, p, body, env, later }) {
+    const day = cleanDay(p[0]), text = cleanText(body.body, 4000, 'Your comment'), kind = KINDS.includes(body.kind) ? body.kind : 'thought';
     await throttle(db, 'comment:' + me.id, 40, 10);
-    let parent = null;
+    let parent = null, tell: string | null = null;
     if (body.parentId) {
-      const c: any = await db.prepare('SELECT id, parent_id, deleted FROM comments WHERE id = ? AND day = ? AND group_id = ?').bind(String(body.parentId), day, me.group).first();
+      const c: any = await db.prepare('SELECT id, parent_id, deleted, user_id FROM comments WHERE id = ? AND day = ? AND group_id = ?').bind(String(body.parentId), day, me.group).first();
       need(c && !c.deleted, 404, 'That comment was deleted.');
-      parent = c.parent_id || c.id; // one level of replies
+      parent = c.parent_id || c.id; tell = c.user_id; // one level of replies
     }
     const id = crypto.randomUUID();
-    await db.prepare('INSERT INTO comments (id, group_id, day, user_id, parent_id, body, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)').bind(id, me.group, day, me.id, parent, text, Date.now()).run();
+    await db.prepare('INSERT INTO comments (id, group_id, day, user_id, parent_id, kind, body, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)').bind(id, me.group, day, me.id, parent, parent ? 'thought' : kind, text, Date.now()).run();
+    if (tell && tell !== me.id) later(notify(env, db.prepare("SELECT d.* FROM push_devices d JOIN users u ON u.id = d.user_id JOIN memberships m ON m.user_id = u.id AND m.status = 'active' WHERE u.id = ? AND u.notify_replies = 1").bind(tell), { title: `${me.name} replied to you`, body: text.slice(0, 160), url: `/day/${day}#comment-${id}`, tag: 'reply-' + parent }));
     return [{ id }, {}, 201];
   },
   async 'PATCH /comments/:id'({ db, me, p, body }) {
@@ -284,16 +287,35 @@ const member: Record<string, Handler> = {
     await db.batch(steps);
     return [{ ok: true }];
   },
-  async 'PUT /comments/:id/reaction'({ db, me, p, body }) {
-    need(EMOJI.includes(body.emoji), 400, 'That reaction is not available.');
-    if (body.on) await db.prepare('INSERT OR IGNORE INTO reactions (comment_id, user_id, emoji, created_at) SELECT id, ?, ?, ? FROM comments WHERE id = ? AND group_id = ? AND deleted = 0').bind(me.id, body.emoji, Date.now(), p[0], me.group).run();
-    else await db.prepare('DELETE FROM reactions WHERE comment_id = ? AND user_id = ? AND emoji = ?').bind(p[0], me.id, body.emoji).run();
+  async 'PUT /comments/:id/heart'({ db, me, p, body }) {
+    if (body.on) await db.prepare('INSERT OR IGNORE INTO reactions (comment_id, user_id, emoji, created_at) SELECT id, ?, ?, ? FROM comments WHERE id = ? AND group_id = ? AND deleted = 0').bind(me.id, HEART, Date.now(), p[0], me.group).run();
+    else await db.prepare('DELETE FROM reactions WHERE comment_id = ? AND user_id = ?').bind(p[0], me.id).run();
     return [{ ok: true }];
   },
-  async 'PATCH /me'({ db, me, body }) {
-    const name = cleanText(body.name, 40, 'Your name'), color = cleanColor(body.color);
-    await db.prepare('UPDATE users SET name = ?, color = ? WHERE id = ?').bind(name, color, me.id).run();
-    return [{ me: publicUser({ ...me, name, color }) }];
+  async 'PATCH /me'({ db, me, body }) { // send only what changes
+    const next = { ...me };
+    if (body.name !== undefined) next.name = cleanText(body.name, 40, 'Your name');
+    if (body.color !== undefined) next.color = cleanColor(body.color);
+    if (body.version !== undefined) { need(VERSIONS.includes(body.version), 400, 'Choose a translation from the list.'); next.version = body.version; }
+    for (const k of ['share', 'notifyReplies', 'notifyNews'] as const) if (body[k] !== undefined) next[k] = !!body[k];
+    if (body.remindAt !== undefined) { need(body.remindAt === null || /^([01]\d|2[0-3]):(00|30)$/.test(body.remindAt), 400, 'Choose a reminder time from the list.'); next.remindAt = body.remindAt; }
+    if (body.tz !== undefined) { try { new Intl.DateTimeFormat('en', { timeZone: String(body.tz) }); } catch { throw new Fail(400, 'That time zone is not recognized.'); } next.tz = String(body.tz).slice(0, 60); }
+    await db.prepare('UPDATE users SET name = ?, color = ?, version = ?, share = ?, remind_at = ?, tz = ?, notify_replies = ?, notify_news = ? WHERE id = ?').bind(next.name, next.color, next.version, +next.share, next.remindAt, next.tz, +next.notifyReplies, +next.notifyNews, me.id).run();
+    return [{ me: publicUser(next) }];
+  },
+  async 'POST /me/push'({ db, me, body, env }) {
+    need(env.VAPID_PRIVATE, 503, 'Notifications are not set up on this site yet.');
+    const { endpoint, p256dh, auth } = body; let ok = false;
+    try { ok = allowedEndpoint(endpoint, env.PUSH_TEST_HOST) && endpoint.length < 1000 && unb64(p256dh).length === 65 && unb64(auth).length === 16; } catch {}
+    need(ok, 400, 'This browser’s notification service is not supported.');
+    await db.batch([db.prepare('INSERT INTO push_devices (endpoint, user_id, p256dh, auth, created_at) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT (endpoint) DO UPDATE SET user_id = ?2, p256dh = ?3, auth = ?4, created_at = ?5').bind(endpoint, me.id, p256dh, auth, Date.now()),
+      db.prepare('DELETE FROM push_devices WHERE user_id = ?1 AND endpoint NOT IN (SELECT endpoint FROM push_devices WHERE user_id = ?1 ORDER BY created_at DESC LIMIT 5)').bind(me.id)]);
+    return [{ ok: true }];
+  },
+  async 'POST /me/push/off'({ db, me, body }) { await db.prepare('DELETE FROM push_devices WHERE user_id = ? AND endpoint = ?').bind(me.id, String(body.endpoint || '')).run(); return [{ ok: true }]; },
+  async 'POST /me/push/test'({ db, me, env }) {
+    await throttle(db, 'push-test:' + me.id, 5, 10);
+    return [{ sent: await notify(env, db.prepare('SELECT * FROM push_devices WHERE user_id = ?').bind(me.id), { title: 'Notifications are on', body: 'You will hear from Together in the Word here.', url: '/', tag: 'test' }) }];
   },
   async 'PUT /me/photo'({ db, me, body }) {
     if (!body.jpeg) { await db.batch([db.prepare('DELETE FROM photos WHERE user_id = ?').bind(me.id), db.prepare('UPDATE users SET photo = NULL WHERE id = ?').bind(me.id)]); return [{ photo: null }]; }
@@ -318,10 +340,6 @@ const member: Record<string, Handler> = {
     ]);
     return [{ ok: true }];
   },
-  async 'GET /me/notes'({ db, me }) {
-    const r = await db.prepare("SELECT day, body FROM private_notes WHERE user_id = ? AND body <> '' ORDER BY day").bind(me.id).all();
-    return [{ notes: r.results }];
-  },
   async 'POST /me/delete'({ db, me, body }) {
     await checkPassword(db, me, body.key);
     if (me.role === 'admin') await needAnotherAdmin(db, me.group, me.id);
@@ -335,6 +353,26 @@ const member: Record<string, Handler> = {
     return [{ ok: true }, { 'set-cookie': cookie('', 0) }];
   }
 };
+const mark = (db: D1Database, me: Me, kind: string, n: number, on: boolean) => (on
+  ? db.prepare('INSERT OR IGNORE INTO progress (group_id, user_id, kind, n, done_at) VALUES (?, ?, ?, ?, ?)').bind(me.group, me.id, kind, n, Date.now())
+  : db.prepare('DELETE FROM progress WHERE group_id = ? AND user_id = ? AND kind = ? AND n = ?').bind(me.group, me.id, kind, n)).run();
+const MARKS = [50, 100, 200, 365, 500, 600, 730];
+// Brings milestones in line with what is read: a whole book, or a round number of days.
+async function milestones(db: D1Database, me: Me, day: number) {
+  const r = await db.prepare(`SELECT b.book, (SELECT COUNT(*) FROM day_books x WHERE x.book = b.book AND NOT EXISTS (SELECT 1 FROM progress p WHERE p.group_id = ?1 AND p.user_id = ?2 AND p.kind = 'read' AND p.n = x.day)) AS left,
+    (SELECT COUNT(*) FROM progress WHERE group_id = ?1 AND user_id = ?2 AND kind = 'read') AS days FROM day_books b WHERE b.day = ?3`).bind(me.group, me.id, day).all<any>();
+  const add = (k: string) => db.prepare('INSERT OR IGNORE INTO milestones (group_id, user_id, key, created_at) VALUES (?, ?, ?, ?)').bind(me.group, me.id, k, Date.now()), del = (k: string) => db.prepare('DELETE FROM milestones WHERE group_id = ? AND user_id = ? AND key = ?').bind(me.group, me.id, k);
+  const days = r.results[0]?.days || 0, steps = r.results.map(b => (b.left ? del : add)('book:' + b.book));
+  for (const m of MARKS) { if (days === m) steps.push(add('days:' + m)); if (days === m - 1) steps.push(del('days:' + m)); }
+  if (steps.length) await db.batch(steps);
+}
+async function notify(env: Env, devices: D1PreparedStatement, message: { title: string; body: string; url: string; tag: string }) {
+  if (!env.VAPID_PUBLIC || !env.VAPID_PRIVATE) return 0;
+  const list = (await devices.all<any>()).results; if (!list.length) return 0;
+  const keys: Keys = { public: env.VAPID_PUBLIC, private: env.VAPID_PRIVATE, contact: env.APP_URL || 'https://example.org' }, { gone, sent } = await pushAll(keys, list, message);
+  if (gone.length) await env.DB.batch(gone.map(e => env.DB.prepare('DELETE FROM push_devices WHERE endpoint = ?').bind(e)));
+  return sent;
+}
 async function checkPassword(db: D1Database, me: Me, key: unknown) {
   await throttle(db, 'pw:' + me.id, 10, 15);
   need(sameText(await hashKey(me.pw_salt, cleanKey(key)), me.pw_hash), 403, 'That is not your current password.');
@@ -345,6 +383,51 @@ async function needAnotherAdmin(db: D1Database, group: string, id: string) {
 
 /* ---------- routes for admins ---------- */
 const admin: Record<string, Handler> = {
+  async 'GET /admin'({ db, me }) {
+    const [m, i, e]: any[] = await db.batch([
+      db.prepare('SELECT u.id, u.name, u.color, u.photo, u.email, m.role, m.status, m.joined_at FROM memberships m JOIN users u ON u.id = m.user_id WHERE m.group_id = ? ORDER BY m.joined_at, u.id').bind(me.group),
+      db.prepare(`SELECT id, email, max_uses, uses, expires_at FROM invitations WHERE group_id = ? AND ${LIVE_INVITE} ORDER BY created_at DESC`).bind(me.group, Date.now()),
+      db.prepare("SELECT COUNT(*) AS n FROM episodes WHERE video_source IN ('auto', 'admin')")]);
+    return [{
+      members: m.results.map((u: any) => ({ id: u.id, name: u.name, color: u.color, photo: u.photo, email: u.email, role: u.role, removed: u.status !== 'active', joinedAt: u.joined_at })),
+      invites: i.results.map((x: any) => ({ id: x.id, email: x.email, left: x.max_uses - x.uses, expiresAt: x.expires_at })), autoVideos: { until: await hubUntil(db), count: e.results[0].n }
+    }];
+  },
+  async 'POST /admin/news'({ db, me, body, env, later }) {
+    const text = cleanText(body.body, 1000, 'The announcement'), id = crypto.randomUUID(); await throttle(db, 'news:' + me.id, 10, 60);
+    await db.prepare('INSERT INTO announcements (id, group_id, user_id, body, created_at) VALUES (?, ?, ?, ?, ?)').bind(id, me.group, me.id, text, Date.now()).run();
+    later(notify(env, db.prepare("SELECT d.* FROM push_devices d JOIN users u ON u.id = d.user_id JOIN memberships m ON m.user_id = u.id AND m.status = 'active' WHERE m.group_id = ? AND u.id <> ? AND u.notify_news = 1").bind(me.group, me.id), { title: 'From ' + me.name, body: text.slice(0, 200), url: '/community', tag: 'news-' + id }));
+    return [{ id }, {}, 201];
+  },
+  async 'DELETE /admin/news/:id'({ db, me, p }) { await db.prepare('DELETE FROM announcements WHERE id = ? AND group_id = ?').bind(p[0], me.group).run(); return [{ ok: true }]; },
+  async 'PUT /admin/episodes/:n'({ db, p, body }) {
+    const n = cleanEpisode(p[0]), now = Date.now(), raw = String(body.video || '').trim(), pod = String(body.podcast || '').trim();
+    if (raw) {
+      const id = raw.match(/^[\w-]{11}$/)?.[0] || raw.match(/^https:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|live\/|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})(?![\w-])/)?.[1];
+      need(id, 400, 'Paste a YouTube link, like https://www.youtube.com/watch?v=...');
+      // Look the title up so the admin can see it is the right video. YouTube being slow should not block saving.
+      let title: string | null = null, status = 0;
+      try { const r = await fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent('https://www.youtube.com/watch?v=' + id)}`, { signal: AbortSignal.timeout(5000) }); status = r.status; if (r.ok) title = String(((await r.json()) as any).title || '').slice(0, 200); } catch {}
+      need(![400, 401, 403, 404].includes(status), 400, 'YouTube says that video does not exist or cannot be shown in other apps.');
+      await db.prepare("UPDATE episodes SET video_id = ?, video_title = ?, video_source = 'admin', updated_at = ? WHERE episode = ?").bind(id, title, now, n).run();
+    } else if (body.video !== undefined) await db.prepare('UPDATE episodes SET video_id = NULL, video_title = NULL, video_source = NULL, updated_at = ? WHERE episode = ?').bind(now, n).run();
+    if (pod) { let ok = false; try { ok = new URL(pod).protocol === 'https:' && pod.length < 500; } catch {} need(ok, 400, 'Paste a full podcast link that starts with https://');
+      await db.prepare("UPDATE episodes SET podcast_source = CASE WHEN podcast_url = ?1 THEN podcast_source ELSE 'admin' END, podcast_seconds = CASE WHEN podcast_url = ?1 THEN podcast_seconds END, podcast_season = CASE WHEN podcast_url = ?1 THEN podcast_season END, podcast_url = ?1, updated_at = ?2 WHERE episode = ?3").bind(pod, now, n).run(); }
+    const r: any = await db.prepare('SELECT video_id, video_title, podcast_url FROM episodes WHERE episode = ?').bind(n).first();
+    return [{ video: r.video_id, title: r.video_title, podcast: r.podcast_url }];
+  },
+  async 'PUT /admin/days/:n'({ db, p, body, env, origin }) { // correct one day's reading, or put the original back
+    const day = cleanDay(p[0]); let refs: any[];
+    if (body.reset) refs = JSON.parse(((await db.prepare('SELECT refs FROM reading_days WHERE day = ?').bind(day).first<any>())!).refs);
+    else {
+      const { verses }: any = await (await env.ASSETS.fetch(new Request(origin + '/data/plan.json'))).json(); refs = body.refs;
+      need(Array.isArray(refs) && refs.length >= 1 && refs.length <= 20 && refs.every(r => { const max = Array.isArray(r) && Object.hasOwn(verses, r[0]) && verses[r[0]][r[1] - 1]; return max && (r.length === 2 || (r.length === 4 && Number.isInteger(r[2]) && Number.isInteger(r[3]) && r[2] >= 1 && r[2] <= r[3] && r[3] <= max)); }), 400, 'Check the passage. Use a format like Genesis 4-5, Psalm 119:1-88.');
+    }
+    const fix = body.reset ? db.prepare('DELETE FROM day_fixes WHERE day = ?').bind(day)
+      : db.prepare('INSERT OR REPLACE INTO day_fixes (day, label, refs, minutes, updated_at) VALUES (?, ?, ?, ?, ?)').bind(day, cleanText(body.label, 200, 'The passage'), JSON.stringify(refs), Math.min(120, Math.max(1, Number(body.minutes) || 1)), Date.now());
+    await db.batch([fix, db.prepare('DELETE FROM day_books WHERE day = ?').bind(day), ...[...new Set(refs.map(r => r[0]))].map(b => db.prepare('INSERT INTO day_books (day, book) VALUES (?, ?)').bind(day, b))]);
+    return [{ ok: true }];
+  },
   async 'PATCH /admin/group'({ db, me, body }) {
     const name = cleanText(body.name, 60, 'The group name'), start = cleanDate(body.startDate);
     await db.batch([db.prepare('UPDATE groups SET name = ? WHERE id = ?').bind(name, me.group), db.prepare('UPDATE group_settings SET start_date = ?, updated_at = ? WHERE group_id = ?').bind(start, Date.now(), me.group)]);
@@ -385,8 +468,9 @@ const admin: Record<string, Handler> = {
 const compile = (table: Record<string, Handler>, level: number) => Object.entries(table).map(([k, fn]) => { const [method, path] = k.split(' '); return { method, re: new RegExp('^' + path.replace(/:\w+/g, '([\\w-]+)') + '$'), fn, level }; });
 const ROUTES = [...compile(open, 0), ...compile(pending, 1), ...compile(member, 2), ...compile(admin, 3)];
 
-async function handle(req: Request, env: Env): Promise<Response> {
+async function handle(req: Request, env: Env, later: Ctx['later']): Promise<Response> {
   const url = new URL(req.url), path = url.pathname.slice(4), db = env.DB;
+  if (path === '/hook/youtube') return hook(req, env);
   const route = ROUTES.find(r => r.method === req.method && r.re.test(path));
   need(route, 404, 'Not found.');
   let body: any = {};
@@ -406,16 +490,16 @@ async function handle(req: Request, env: Env): Promise<Response> {
     if (route.level > 1 && me.mustVerify) throw new Fail(403, 'Confirm your email first.', { verify: me.email });
     need(route.level < 3 || me.role === 'admin', 403, 'Only group admins can do that.');
   }
-  const out = await route.fn({ db, env, body, me: me!, p: path.match(route.re)!.slice(1), ip: req.headers.get('cf-connecting-ip') || 'local', origin: url.origin });
+  const out = await route.fn({ db, env, body, me: me!, p: path.match(route.re)!.slice(1), ip: req.headers.get('cf-connecting-ip') || 'local', origin: url.origin, later });
   if (out instanceof Response) return out;
   const [data, headers = {}, status = 200] = out;
   return json(data, status, { ...(me?.renew && !headers['set-cookie'] && { 'set-cookie': me.renew }), ...headers });
 }
 
 export default {
-  async fetch(req: Request, env: Env) {
+  async fetch(req: Request, env: Env, ctx: ExecutionContext) {
     if (!new URL(req.url).pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
-    try { return await handle(req, env); }
+    try { return await handle(req, env, p => ctx.waitUntil(p)); }
     catch (e: any) {
       if (e instanceof Fail) return json({ error: e.message, ...e.extra }, e.status);
       if (/UNIQUE constraint/.test(e.message)) return json({ error: 'That is already taken.' }, 409);
@@ -423,8 +507,28 @@ export default {
       return json({ error: 'Something went wrong on our side. Try again.' }, 500);
     }
   },
-  async scheduled(_event: ScheduledController, env: Env) { // daily tidy-up
-    const now = Date.now();
-    await env.DB.batch(['sessions WHERE expires_at', 'password_resets WHERE expires_at', 'email_codes WHERE expires_at', 'attempts WHERE resets_at'].map(t => env.DB.prepare(`DELETE FROM ${t} < ?`).bind(now)));
+  async scheduled(event: ScheduledController, env: Env) { // every half hour
+    await remind(env, event.scheduledTime).catch(e => console.error('remind', e.message));
+    // The rest is once a day from 09:00 UTC. The date is kept, so a missed run is made up half an hour later.
+    const at = new Date(event.scheduledTime), date = at.toISOString().slice(0, 10), last: any = await env.DB.prepare("SELECT value FROM meta WHERE key = 'daily'").first();
+    const due = at.getUTCHours() >= 9 && last?.value !== date;
+    if (due ? await needsRenewal(env.DB) : await hubUntil(env.DB) < Date.now()) await subscribe(env).catch(e => console.error('hub', e.message));
+    if (!due) return;
+    await env.DB.prepare("INSERT OR REPLACE INTO meta (key, value) VALUES ('daily', ?)").bind(date).run();
+    await env.DB.batch(['sessions WHERE expires_at', 'password_resets WHERE expires_at', 'email_codes WHERE expires_at', 'attempts WHERE resets_at'].map(t => env.DB.prepare(`DELETE FROM ${t} < ?`).bind(Date.now())));
+    await refreshPodcast(env).catch(e => console.error('podcast', e.message));
   }
 };
+// Each person's reminder, in their own time zone, once a day, and only if that day's reading is still open.
+async function remind(env: Env, now: number) {
+  const r = await env.DB.prepare("SELECT u.id, u.remind_at, u.tz, u.reminded_on, s.start_date, m.group_id FROM users u JOIN memberships m ON m.user_id = u.id AND m.status = 'active' JOIN group_settings s ON s.group_id = m.group_id WHERE u.remind_at IS NOT NULL AND EXISTS (SELECT 1 FROM push_devices d WHERE d.user_id = u.id)").all<any>();
+  for (const u of r.results) {
+    const f = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: u.tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(now).map(x => [x.type, x.value]));
+    const date = `${f.year}-${f.month}-${f.day}`, late = +f.hour * 60 + +f.minute - (+u.remind_at.slice(0, 2) * 60 + +u.remind_at.slice(3));
+    if (late < 0 || late >= 60 || u.reminded_on === date) continue;
+    const day = Math.round((Date.parse(date) - Date.parse(u.start_date)) / 864e5) + 1; if (day < 1 || day > DAYS) continue;
+    await env.DB.prepare('UPDATE users SET reminded_on = ? WHERE id = ?').bind(date, u.id).run();
+    const d: any = await env.DB.prepare("SELECT COALESCE(f.label, d.label) AS label, d.part, d.episode, EXISTS (SELECT 1 FROM progress p WHERE p.group_id = ?2 AND p.user_id = ?3 AND p.kind = 'read' AND p.n = d.day) AS done FROM reading_days d LEFT JOIN day_fixes f ON f.day = d.day WHERE d.day = ?1").bind(day, u.group_id, u.id).first();
+    if (!d.done) await notify(env, env.DB.prepare('SELECT * FROM push_devices WHERE user_id = ?').bind(u.id), { title: `Today: ${d.label}`, body: d.part === 2 ? `Day ${day}, with Bible Recap episode ${d.episode}` : `Day ${day} of ${DAYS}`, url: `/day/${day}`, tag: 'daily' });
+  }
+}
