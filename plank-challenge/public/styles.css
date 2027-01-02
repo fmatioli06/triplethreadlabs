@@ -52,6 +52,7 @@ button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-colo
 .button--start:active { filter: brightness(.88); }
 .button--quiet { background: none; border: 1px solid var(--line); flex: none; }
 .button--wide { width: 100%; }
+.button--mark { margin: -12px 0 24px; }
 
 .week { width: 100%; border-collapse: separate; border-spacing: 4px 4px; table-layout: fixed; margin: 8px 0 0 -4px; width: calc(100% + 8px); }
 .week th { font-weight: 400; font-size: .875rem; color: var(--haze); padding: 0; }

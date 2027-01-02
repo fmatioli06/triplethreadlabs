@@ -124,6 +124,12 @@ function saveHold(day, seconds, { savedAt = Date.now(), byHand = false } = {}) {
   sync();
 }
 
+/** For planks done without the timer: log whatever is left to reach 3:00 today. */
+function markDone() {
+  const left = GOAL_SECONDS - todayTotal();
+  if (left > 0) saveHold(dayOf(Date.now()), left, { byHand: true });
+}
+
 function deleteHold(hold) {
   if (!confirm(`Delete your ${clock(hold.seconds)} plank?`)) return;
   inOrder(async () => {
@@ -260,6 +266,7 @@ function render() {
   $('status').textContent = queue.length ? `${plural(queue.length, 'plank')} waiting to send` : online ? '' : 'Offline';
   const total = list[0].totals[today] || 0;
   $('start').textContent = total >= GOAL_SECONDS ? 'Plank some more' : total ? 'Keep going' : 'Start plank';
+  $('markDone').hidden = total >= GOAL_SECONDS;
   renderLanes(list, today);
   renderWeek(list, sums, today);
   renderHolds(list, today);
@@ -447,6 +454,7 @@ function init() {
 
   $('start').addEventListener('click', startTimer);
   $('timer').addEventListener('click', stopTimer);
+  $('markDone').addEventListener('click', markDone);
   $('add').addEventListener('click', () => openSheet({ title: 'Add a plank', cancel: 'Cancel' }));
   $('sheetSave').addEventListener('click', saveSheet);
   $('sheetCancel').addEventListener('click', closeSheet);
