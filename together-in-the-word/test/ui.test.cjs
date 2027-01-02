@@ -31,6 +31,7 @@ const shots = process.env.SHOTS; if (shots) fs.mkdirSync(shots, { recursive: tru
       const q = await box.locator('li').allInnerTexts(); assert.equal(q.length, 5); first ??= q; assert.deepEqual(q, first); await box.getByText('These questions are a starting point, not a checklist.').waitFor();
       assert.equal(await box.locator('input, textarea').count(), 0); assert.equal(await B.locator('.day textarea').count(), 1); assert.equal(await B.getByLabel('Add to the discussion').getAttribute('placeholder'), 'What stood out to you in today’s reading?');
       assert.ok(await B.evaluate(() => { const r = document.querySelector('.reflect'); return r.nextElementSibling.id === 'discussion' && [...document.querySelectorAll('.readings, .videos')].every(x => x.compareDocumentPosition(r) & 4); }));
+      assert.ok((await B.getByLabel('Add to the discussion').boundingBox()).height >= 190, 'discussion box is tall');
       await noScroll(B); await shot(B, 'reflect-' + w, 1); await btn.click(); assert.equal(await box.locator('li').count(), 0);
     }
     await B.setViewportSize(size); await B.goto('/day/12');

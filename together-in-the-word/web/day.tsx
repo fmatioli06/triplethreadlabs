@@ -152,7 +152,7 @@ function Composer({ id, label, hint, button, send, start = '', cancel }: { id: s
   useEffect(() => { if (cancel) box.current?.focus(); }, []);
   const put = (t: string) => { setText(t); if (!start) sessionStorage.setItem(key, t); };
   return <div class="composer"><label for={id} class={cancel ? 'sr' : ''}>{label}</label>
-    <textarea ref={box} id={id} rows={cancel ? 2 : 3} maxLength={4000} placeholder={hint} value={text} onInput={e => put(e.currentTarget.value)} />
+    <textarea ref={box} id={id} rows={cancel ? 2 : 7} maxLength={4000} placeholder={hint} value={text} onInput={e => put(e.currentTarget.value)} />
     <div class="row">{cancel && <Button kind="text" act={cancel}>Cancel</Button>}<Button disabled={!text.trim()} act={async () => { await send(text); setText(''); sessionStorage.removeItem(key); }}>{button}</Button></div></div>;
 }
 function Item({ day, c, replies = [], reload }: { day: number; c: Comment; replies?: Comment[]; reload: () => Promise<void> }) {
