@@ -47,7 +47,7 @@ With an API token instead of a login: creating the Worker the first time takes t
 
 New migrations are applied first, then the app is published. To add a table or column, add a new numbered file in `migrations/`. Never edit one that has already run.
 
-The videos are chosen by hand in `data/video-schedule.json`, each with its reason, and listed in `VIDEO-SCHEDULE.md`. After a change run `npm run videos`. It checks every link with YouTube and refuses a schedule that breaks the rules: Old Testament in year 1, New Testament in year 2 plus overviews of the Old Testament books first read then, nothing twice, and one video a day at most besides a new book's overview.
+The videos are chosen by hand in `data/video-schedule.json`, each with its reason, and listed in `VIDEO-SCHEDULE.md`. After a change run `npm run videos`. It checks every link with YouTube and refuses a schedule that breaks the rules: Old Testament in year 1, New Testament in year 2 along with the Old Testament books first read then, nothing twice, and never more than two videos a day. `plan` names the official BibleProject reading plan (on YouVersion) that pairs the video with the same chapter.
 
 ## Back up and restore
 
