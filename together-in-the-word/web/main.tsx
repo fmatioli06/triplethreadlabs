@@ -8,6 +8,7 @@ import { DayPage } from './day';
 import { PlanPage } from './plan';
 import { GroupPage } from './group';
 import { ProfilePage } from './profile';
+import { watchForUpdates } from './update';
 
 const TABS = [['/', 'Today', 'today'], ['/plan', 'Plan', 'plan'], ['/group', 'Group', 'group'], ['/profile', 'Profile', 'profile']];
 
@@ -49,4 +50,5 @@ async function start() {
 }
 render(<App />, document.getElementById('app')!);
 start();
+watchForUpdates();
 if ('serviceWorker' in navigator && location.hostname !== 'localhost') navigator.serviceWorker.register('/sw.js').catch(() => {});

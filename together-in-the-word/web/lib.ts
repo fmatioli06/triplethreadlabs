@@ -20,10 +20,14 @@ export async function loadPlan() {
 
 /* ---------- API ---------- */
 export class ApiError extends Error { constructor(message: string, public status: number, public data: any) { super(message); } }
+let saving = 0;
+export const writing = () => saving > 0; // something is on its way to the server
 export async function api<T = any>(method: string, path: string, body?: object): Promise<T> {
   let r: Response;
+  if (method !== 'GET') saving++;
   try { r = await fetch('/api' + path, { method, credentials: 'same-origin', ...(method !== 'GET' && { headers: { 'content-type': 'application/json' }, body: JSON.stringify(body || {}) }) }); }
   catch { throw new ApiError('No connection. Check your internet and try again.', 0, {}); }
+  finally { if (method !== 'GET') saving--; }
   const data = await r.json().catch(() => ({}));
   if (!r.ok) {
     if (r.status === 401 && store.me) { store.me = null; notify(); }
