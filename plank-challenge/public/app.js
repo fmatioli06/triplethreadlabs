@@ -1,5 +1,5 @@
 import {
-  DAYS_PER_WEEK, GOAL_SECONDS, MAX_HOLD_SECONDS, START_DAY, WEEKS,
+  DAYS_PER_WEEK, GOAL_SECONDS, FIRST_DAY, MAX_HOLD_SECONDS, WEEKS, WEEK_ONE,
   addDays, clock, dayOf, summarize, weekIndex, weekStart,
 } from './logic.js';
 
@@ -145,7 +145,7 @@ function deleteHold(hold) {
 /* ---------- screens ---------- */
 
 function weekLine(sum, week) {
-  if (week >= WEEKS) return `${plural(sum.done, 'day')} done`; // doesn't count
+  if (week < 0 || week >= WEEKS) return `${plural(sum.done, 'day')} done`; // no 5-day target
   if (sum.need === 0) return 'Week done';
   if (sum.need > sum.daysLeft) return `${sum.done} of ${DAYS_PER_WEEK}, out of days`;
   if (sum.need === sum.daysLeft) return `${sum.done} of ${DAYS_PER_WEEK}, no days to spare`;
@@ -226,7 +226,7 @@ function renderYear(list, sums) {
       el('b', '', `${sum.streak}`), ' in a row. ',
       el('b', '', `${Math.floor(sum.seconds / 3600)}h ${Math.floor((sum.seconds % 3600) / 60)}m`), ' planked.');
     const quarters = [0, 13, 26, 39].map((from) => el('div', 'quarter',
-      el('span', 'quarter__label', shortDate(addDays(START_DAY, from * 7))),
+      el('span', 'quarter__label', shortDate(addDays(WEEK_ONE, from * 7))),
       ...sum.weeks.slice(from, from + 13).map((w, i) => {
         const mark = el('span', `mark mark--${w.status}`, w.status === 'current' ? `${w.done}` : marks[w.status]);
         mark.setAttribute('role', 'img');
@@ -256,7 +256,7 @@ function render() {
   document.documentElement.style.setProperty('--me', list[0].color);
   document.documentElement.style.setProperty('--me-ink', list[0].ink);
 
-  $('weekTitle').textContent = week >= WEEKS ? 'Challenge finished' : `Week ${week + 1} of ${WEEKS}`;
+  $('weekTitle').textContent = week < 0 ? 'Starter week' : week >= WEEKS ? 'Challenge finished' : `Week ${week + 1} of ${WEEKS}`;
   $('status').textContent = queue.length ? `${plural(queue.length, 'plank')} waiting to send` : online ? '' : 'Offline';
   const total = list[0].totals[today] || 0;
   $('start').textContent = total >= GOAL_SECONDS ? 'Plank some more' : total ? 'Keep going' : 'Start plank';
@@ -383,7 +383,7 @@ function openSheet({ title, text = '', began = null, seconds = null, cancel, don
   $('dayField').hidden = began !== null;
   const today = dayOf(Date.now());
   const options = [];
-  for (let d = today; d >= weekStart(today); d = addDays(d, -1)) {
+  for (let d = today; d >= weekStart(today) && d >= FIRST_DAY; d = addDays(d, -1)) {
     options.push(new Option(d === today ? 'Today' : longDate(d), d));
   }
   $('day').replaceChildren(...options);

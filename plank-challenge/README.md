@@ -1,6 +1,6 @@
 # Plank Challenge
 
-A two-person plank tracker: 3 minutes a day in total, any 5 days a week (Friday to Thursday, Eastern time), for 52 weeks from Friday, January 1, 2027. Each person logs their own planks and sees the other's.
+A two-person plank tracker: 3 minutes a day in total, any 5 days a week (Monday to Sunday, Eastern time), for 52 weeks from January 4, 2027. It opens on Friday, January 1 with a short starter week: that time counts toward the total, but the week is never marked hit or missed. Each person logs their own planks and sees the other's.
 
 It is a Cloudflare Worker with a D1 database, separate from the Triple Thread Labs site.
 
