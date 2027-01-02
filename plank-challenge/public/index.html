@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#131722">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Plank">
+  <title>Plank Challenge</title>
+  <link rel="icon" href="/icon-180.png">
+  <link rel="apple-touch-icon" href="/icon-180.png">
+  <link rel="preload" href="/fonts/condensed.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <main class="app" id="app" hidden>
+    <header class="top">
+      <h1 class="top__week" id="weekTitle"></h1>
+      <p class="top__status" id="status" role="status"></p>
+    </header>
+
+    <section id="viewToday">
+      <div class="lanes" id="lanes"></div>
+      <button class="button button--start" id="start" type="button"></button>
+      <h2 class="heading">This week</h2>
+      <div id="week"></div>
+      <div class="row">
+        <h2 class="heading">Your planks this week</h2>
+        <button class="button button--quiet" id="add" type="button">Add a plank</button>
+      </div>
+      <ul class="holds" id="holds"></ul>
+    </section>
+
+    <section id="viewYear" hidden>
+      <div id="year"></div>
+      <button class="button button--quiet button--wide" id="export" type="button">Download both records (CSV)</button>
+    </section>
+  </main>
+
+  <p class="message" id="gate">Loading your challenge…</p>
+
+  <nav class="nav" id="nav" aria-label="Views" hidden>
+    <button class="nav__item" type="button" data-view="Today" aria-current="page">Today</button>
+    <button class="nav__item" type="button" data-view="Year">Year</button>
+  </nav>
+
+  <button class="timer" id="timer" type="button" hidden></button>
+
+  <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+    <h2 class="heading" id="sheetTitle"></h2>
+    <p class="sheet__text" id="sheetText"></p>
+    <label class="field" id="dayField">Day
+      <select id="day"></select>
+    </label>
+    <div class="sheet__time">
+      <label class="field">Minutes <input id="minutes" type="number" inputmode="numeric" min="0" max="60" aria-describedby="sheetError"></label>
+      <label class="field">Seconds <input id="seconds" type="number" inputmode="numeric" min="0" max="59" aria-describedby="sheetError"></label>
+    </div>
+    <p class="sheet__error" id="sheetError" role="alert"></p>
+    <button class="button button--start" id="sheetSave" type="button">Save plank</button>
+    <button class="button button--quiet button--wide" id="sheetCancel" type="button"></button>
+  </dialog>
+
+  <p class="toast" id="toast" role="status"></p>
+</body>
+</html>

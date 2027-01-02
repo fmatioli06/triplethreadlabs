@@ -1,0 +1,13 @@
+{
+  "name": "plank-challenge",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  // Request logs would contain the private links, so keep them off.
+  "observability": { "enabled": false },
+  "build": { "command": "node build.js", "watch_dir": "public" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "plank-challenge", "database_id": "1a315b8b-310a-4dd6-a080-084abc47b18c" }
+  ]
+}

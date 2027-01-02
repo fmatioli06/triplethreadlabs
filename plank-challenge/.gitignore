@@ -1,0 +1,6 @@
+node_modules/
+.wrangler/
+.dev.vars
+seed.local.sql
+wrangler.local.jsonc
+src/files.js
