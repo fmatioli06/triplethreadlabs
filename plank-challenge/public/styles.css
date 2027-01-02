@@ -60,7 +60,7 @@ button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-colo
 .cell { height: 44px; border-radius: 6px; font-size: .875rem; font-variant-numeric: tabular-nums; }
 .cell .tank__layer { display: grid; place-items: center; }
 .cell--done { font-size: 1.25rem; font-weight: 800; }
-.cell--today { outline: 2px solid var(--chalk); outline-offset: -2px; }
+.cell--today::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 2px var(--chalk); }
 .week__who { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0 0; text-align: left; }
 .week__who strong { color: var(--chalk); font-size: 1rem; }
 
