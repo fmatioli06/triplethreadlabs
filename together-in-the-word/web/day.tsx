@@ -1,4 +1,4 @@
-// The daily page: readings, videos, group discussion.
+// The daily page: readings, videos, reflection questions, group discussion.
 import { useCallback, useEffect, useRef, useState } from 'preact/hooks';
 import { api, ago, books, chapterUrl, clampDay, DAYS, failed, firstOpenDay, loadBook, longDate, plan, refName, secondLabel, setRead, stats, store, toast, todayNumber, useStore, version, videos, youVersionDay, type Comment, type DayData, type Ref, type VideoRow } from './lib';
 import { Avatar, Branch, Button, Icon, Link, Out } from './ui';
@@ -37,10 +37,9 @@ export function DayPage({ day }: { day: number }) {
       <p class="aside">{v === 3 ? `${isToday ? 'Today’s' : 'This day’s'} readings are done.` : v ? 'One reading done, one to go.' : 'Check off each reading as you finish it.'} <Out href={youVersionDay(day)}>Open this day in YouVersion</Out></p>
     </section>
     {more.length > 0 && <section class="videos"><h2>Go deeper</h2>{more.map(x => <Video key={x[0]} v={x} />)}</section>}
-    {data ? <>
-      <Who who={data.who} />
-      <Discussion day={day} comments={data.comments} reload={load} />
-    </> : error ? <p class="note">{error} <button type="button" class="linkish" onClick={load}>Try again</button></p> : <div class="center"><span class="spinner" /></div>}
+    {data && <Who who={data.who} />}
+    <Reflect key={'q' + day} />
+    {data ? <Discussion day={day} comments={data.comments} reload={load} /> : error ? <p class="note">{error} <button type="button" class="linkish" onClick={load}>Try again</button></p> : <div class="center"><span class="spinner" /></div>}
     {data && error && <p class="note" role="status">{error}</p>}
   </article>;
 }
@@ -118,6 +117,26 @@ function Who({ who }: { who: DayData['who'] }) {
     <p class="aside">{done.length === who.length && who.length > 1 ? 'Everyone has finished this day.' : `${done.length} of ${who.length} finished${some.length ? `, ${some.length} partway` : ''}.`}</p></section>;
 }
 
+/* ---------- reflection questions: the same five every day, nothing to fill in ---------- */
+const QUESTIONS: [string, string?][] = [
+  ['What does this passage teach me about God?', 'What do I learn about His character, promises, purposes or ways?'],
+  ['What does this passage reveal about humanity?', 'What does it show me about our hearts, struggles, sin or need for God?'],
+  ['How does this passage point to Jesus or God’s bigger story of redemption?'],
+  ['How should I respond to what I’ve read?', 'Is there a command to obey, a promise to trust, a sin to confess or an attitude to change?'],
+  ['What can I praise God for today?', 'How can this passage shape my worship, gratitude or prayers?']
+];
+function Reflect() {
+  const [open, setOpen] = useState(false);
+  return <section class="reading reflect">
+    <h2><button type="button" class="reading__open" aria-expanded={open} aria-controls="reflect" onClick={() => setOpen(!open)}>
+      <span>Reflect &amp; Share</span><span class="reading__cue">{open ? 'Close' : 'Open'}<Icon n="down" size={18} /></span></button></h2>
+    {open && <div id="reflect" class="reading__body">
+      <p>Take a moment to reflect on today’s reading. These questions are a starting point, not a checklist. Feel free to share whatever stood out to you.</p>
+      <ol>{QUESTIONS.map(([q, more]) => <li key={q}><strong>{q}</strong>{more && <> {more}</>}</li>)}</ol>
+    </div>}
+  </section>;
+}
+
 /* ---------- discussion ---------- */
 const EMOJI: [string, string][] = [['❤️', 'Love'], ['🙏', 'Praying'], ['🙌', 'Praise'], ['💡', 'Helpful']];
 function Discussion({ day, comments, reload }: { day: number; comments: Comment[]; reload: () => Promise<void> }) {
@@ -125,15 +144,15 @@ function Discussion({ day, comments, reload }: { day: number; comments: Comment[
   return <section class="talk" id="discussion"><h2>Group discussion</h2>
     {tops.length ? <ul class="thread">{tops.map(c => <li key={c.id}><Item day={day} c={c} reload={reload} replies={comments.filter(r => r.parentId === c.id)} /></li>)}</ul>
       : <p class="aside">Nothing here yet. Share a thought or a question from today’s reading.</p>}
-    <Composer id={`c-${day}`} label="Add to the discussion" button="Post" send={async body => { await api('POST', `/day/${day}/comments`, { body }); await reload(); }} />
+    <Composer id={`c-${day}`} label="Add to the discussion" hint="What stood out to you in today’s reading?" button="Post" send={async body => { await api('POST', `/day/${day}/comments`, { body }); await reload(); }} />
   </section>;
 }
-function Composer({ id, label, button, send, start = '', cancel }: { id: string; label: string; button: string; send: (b: string) => Promise<unknown>; start?: string; cancel?: () => void }) {
+function Composer({ id, label, hint, button, send, start = '', cancel }: { id: string; label: string; hint?: string; button: string; send: (b: string) => Promise<unknown>; start?: string; cancel?: () => void }) {
   const key = 'titw-draft-' + id, [text, setText] = useState(() => start || sessionStorage.getItem(key) || ''), box = useRef<HTMLTextAreaElement>(null);
   useEffect(() => { if (cancel) box.current?.focus(); }, []);
   const put = (t: string) => { setText(t); if (!start) sessionStorage.setItem(key, t); };
   return <div class="composer"><label for={id} class={cancel ? 'sr' : ''}>{label}</label>
-    <textarea ref={box} id={id} rows={cancel ? 2 : 3} maxLength={4000} value={text} onInput={e => put(e.currentTarget.value)} />
+    <textarea ref={box} id={id} rows={cancel ? 2 : 3} maxLength={4000} placeholder={hint} value={text} onInput={e => put(e.currentTarget.value)} />
     <div class="row">{cancel && <Button kind="text" act={cancel}>Cancel</Button>}<Button disabled={!text.trim()} act={async () => { await send(text); setText(''); sessionStorage.removeItem(key); }}>{button}</Button></div></div>;
 }
 function Item({ day, c, replies = [], reload }: { day: number; c: Comment; replies?: Comment[]; reload: () => Promise<void> }) {

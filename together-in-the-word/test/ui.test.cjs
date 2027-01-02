@@ -22,6 +22,19 @@ const shots = process.env.SHOTS; if (shots) fs.mkdirSync(shots, { recursive: tru
   await t('checking a reading reaches a friend without a reload', async () => { await A.goto('/day/12'); await B.goto('/day/12'); await B.getByRole('checkbox', { name: 'Genesis 13 read' }).check({ force: true }); await B.getByRole('checkbox', { name: 'Matthew 12 read' }).check({ force: true }); await A.getByText('1 of 3 finished').waitFor({ timeout: 12000 }); });
   await t('progress follows the account to a new device', async () => { const B2 = await phone(); await B2.goto('/'); await B2.getByLabel('Email').fill('BETH@example.org'); await B2.getByLabel('Password').fill('quiet morning tea'); await B2.getByRole('button', { name: 'Sign in' }).click(); await B2.getByRole('checkbox', { name: 'Genesis 13 read' }).waitFor({ state: 'attached' }); assert.ok(await B2.getByRole('checkbox', { name: 'Genesis 13 read' }).isChecked()); });
   await t('no private reflection, only the group discussion', async () => { await B.goto('/day/12'); await B.getByRole('heading', { name: 'Group discussion' }).waitFor(); assert.ok(!/reflection|only you/i.test(await B.textContent('body'))); await go(B, 'Profile'); await B.getByRole('button', { name: 'Sign out' }).waitFor(); await B.waitForTimeout(300); assert.equal(await B.getByText('Download my reflections').count(), 0); await B.route('**/api/me/notes', r => r.fulfill({ json: { notes: [{ day: 1, body: 'kept words' }] } })); await B.reload(); const [f] = await Promise.all([B.waitForEvent('download'), B.getByRole('button', { name: 'Download my reflections' }).click()]); assert.match(fs.readFileSync(await f.path(), 'utf8'), /Day 1,[^]*kept words/); await B.unroute('**/api/me/notes'); await B.goto('/day/12'); await shot(B, 'day-no-reflection', 1); });
+  await t('Reflect & Share: closed at first, same five questions, nothing to fill in, right above the discussion', async () => {
+    const size = B.viewportSize(); let first;
+    for (const [d, w] of [[1, 390], [12, 320], [400, 360], [730, 430]]) {
+      await B.setViewportSize({ width: w, height: 800 }); await B.goto('/day/' + d); await B.getByRole('heading', { name: 'Group discussion' }).waitFor();
+      const btn = B.getByRole('button', { name: /Reflect & Share/ }), box = B.locator('.reflect'); assert.equal(await box.locator('li').count(), 0);
+      assert.ok((await btn.boundingBox()).height >= 44); if (w !== 320) await noScroll(B); else await shot(B, 'reflect-closed', 1); await btn.click();
+      const q = await box.locator('li').allInnerTexts(); assert.equal(q.length, 5); first ??= q; assert.deepEqual(q, first); await box.getByText('These questions are a starting point, not a checklist.').waitFor();
+      assert.equal(await box.locator('input, textarea').count(), 0); assert.equal(await B.locator('.day textarea').count(), 1); assert.equal(await B.getByLabel('Add to the discussion').getAttribute('placeholder'), 'What stood out to you in today’s reading?');
+      assert.ok(await B.evaluate(() => { const r = document.querySelector('.reflect'); return r.nextElementSibling.id === 'discussion' && [...document.querySelectorAll('.readings, .videos')].every(x => x.compareDocumentPosition(r) & 4); }));
+      await noScroll(B); await shot(B, 'reflect-' + w, 1); await btn.click(); assert.equal(await box.locator('li').count(), 0);
+    }
+    await B.setViewportSize(size); await B.goto('/day/12');
+  });
   await t('comment, reply and reaction arrive live, typing is not disturbed', async () => {
     await A.getByLabel('Add to the discussion').fill('half typed'); await B.getByLabel('Add to the discussion').fill('What does <b>Abram</b> give up here?'); await B.getByRole('button', { name: 'Post' }).click();
     await A.getByText('What does <b>Abram</b> give up here?').waitFor({ timeout: 12000 }); assert.equal(await A.getByLabel('Add to the discussion').inputValue(), 'half typed');
