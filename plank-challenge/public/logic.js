@@ -1,6 +1,6 @@
 // Challenge rules. Shared by the phone app and the server so they always agree.
 export const TIME_ZONE = 'America/New_York';
-export const START_DAY = '2027-01-04'; // a Monday
+export const START_DAY = '2027-01-01'; // a Friday, so weeks run Friday to Thursday
 export const WEEKS = 52;
 export const GOAL_SECONDS = 180;
 export const DAYS_PER_WEEK = 5;
@@ -24,11 +24,11 @@ export const addDays = (day, n) => new Date(toUtc(day) + n * DAY_MS).toISOString
 export const isDay = (v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)
   && !Number.isNaN(toUtc(v)) && addDays(v, 0) === v;
 
-/** Monday of the week containing `day`. */
-export const weekStart = (day) => addDays(day, -((new Date(toUtc(day)).getUTCDay() + 6) % 7));
+/** 0-51 during the challenge, 52 or more after it. */
+export const weekIndex = (day) => Math.floor((toUtc(day) - toUtc(START_DAY)) / (7 * DAY_MS));
 
-/** 0-51 during the challenge; negative before it, 52 or more after it. */
-export const weekIndex = (day) => Math.round((toUtc(weekStart(day)) - toUtc(START_DAY)) / (7 * DAY_MS));
+/** First day of the challenge week containing `day`. */
+export const weekStart = (day) => addDays(START_DAY, weekIndex(day) * 7);
 
 /**
  * A hold can be saved for any day so far in the week it was saved in. Holds saved
@@ -40,9 +40,9 @@ export const canSave = (day, savedAt, now) => {
   return day <= savedDay && weekStart(day) === weekStart(savedDay);
 };
 
-export const daysDone = (totals, monday) => {
+export const daysDone = (totals, first) => {
   let done = 0;
-  for (let i = 0; i < 7; i++) if ((totals[addDays(monday, i)] || 0) >= GOAL_SECONDS) done++;
+  for (let i = 0; i < 7; i++) if ((totals[addDays(first, i)] || 0) >= GOAL_SECONDS) done++;
   return done;
 };
 
@@ -64,10 +64,10 @@ export const summarize = (totals, today) => {
   const seconds = Object.entries(totals)
     .reduce((sum, [day, s]) => (day >= START_DAY && day <= lastDay ? sum + s : sum), 0);
 
-  const monday = weekStart(today);
-  const done = daysDone(totals, monday);
+  const first = weekStart(today);
+  const done = daysDone(totals, first);
   const todayDone = (totals[today] || 0) >= GOAL_SECONDS;
-  const daysLeft = Math.round((toUtc(addDays(monday, 6)) - toUtc(today)) / DAY_MS) + (todayDone ? 0 : 1);
+  const daysLeft = Math.round((toUtc(addDays(first, 6)) - toUtc(today)) / DAY_MS) + (todayDone ? 0 : 1);
   const need = Math.max(0, DAYS_PER_WEEK - done);
   return { weeks, streak, seconds, hit: weeks.filter((w) => w.status === 'hit').length, done, need, daysLeft };
 };

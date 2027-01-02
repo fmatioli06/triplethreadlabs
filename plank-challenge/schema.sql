@@ -12,6 +12,7 @@ CREATE TABLE IF NOT EXISTS holds (
   person_id INTEGER NOT NULL REFERENCES people(id),
   day TEXT NOT NULL,            -- YYYY-MM-DD, Eastern time
   seconds INTEGER NOT NULL,
-  saved_at INTEGER NOT NULL     -- ms, when the phone saved it
+  saved_at INTEGER NOT NULL,    -- ms, when the phone saved it
+  by_hand INTEGER NOT NULL DEFAULT 0 -- 1 when typed in, 0 when timed
 );
 CREATE INDEX IF NOT EXISTS holds_person_day ON holds (person_id, day);

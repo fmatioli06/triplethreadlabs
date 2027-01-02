@@ -8,7 +8,6 @@ const token = location.pathname.match(/^\/u\/([\w-]+)$/)?.[1];
 
 const GET_SET_MS = 5000;    // time to get into position after tapping Start
 const LONG_HOLD = 300;      // longer than this, check the timer wasn't forgotten
-const DAY_NAMES = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 // Saved on the phone. Keys include part of the link so two links in one browser stay apart.
 const key = (name) => `plank_${name}_v1_${(token || '').slice(0, 8)}`;
@@ -55,6 +54,8 @@ const longDate = (day) => new Date(`${day}T12:00:00Z`)
   .toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', timeZone: 'UTC' });
 const shortDate = (day) => new Date(`${day}T12:00:00Z`)
   .toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+const weekday = (day) => new Date(`${day}T12:00:00Z`)
+  .toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' });
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 /* ---------- data ---------- */
@@ -113,9 +114,9 @@ function sync() {
   });
 }
 
-function saveHold(day, seconds, savedAt = Date.now()) {
+function saveHold(day, seconds, { savedAt = Date.now(), byHand = false } = {}) {
   const wasDone = (people()[0].totals[day] || 0) >= GOAL_SECONDS;
-  queue = [...queue, { id: crypto.randomUUID(), day, seconds, savedAt }];
+  queue = [...queue, { id: crypto.randomUUID(), day, seconds, savedAt, byHand }];
   store('queue', queue);
   const isDone = (people()[0].totals[day] || 0) >= GOAL_SECONDS;
   toast(isDone && !wasDone ? `${clock(seconds)} saved. Day done.` : `${clock(seconds)} saved.`);
@@ -144,7 +145,7 @@ function deleteHold(hold) {
 /* ---------- screens ---------- */
 
 function weekLine(sum, week) {
-  if (week < 0 || week >= WEEKS) return `${plural(sum.done, 'day')} done`; // doesn't count
+  if (week >= WEEKS) return `${plural(sum.done, 'day')} done`; // doesn't count
   if (sum.need === 0) return 'Week done';
   if (sum.need > sum.daysLeft) return `${sum.done} of ${DAYS_PER_WEEK}, out of days`;
   if (sum.need === sum.daysLeft) return `${sum.done} of ${DAYS_PER_WEEK}, no days to spare`;
@@ -164,10 +165,10 @@ function renderLanes(list, today) {
 }
 
 function renderWeek(list, sums, today) {
-  const monday = weekStart(today);
+  const week = Array.from({ length: 7 }, (_, i) => addDays(weekStart(today), i));
   const table = el('table', 'week');
-  const days = DAY_NAMES.map((name, i) => {
-    const th = el('th', addDays(monday, i) === today ? 'week__today' : '', name);
+  const days = week.map((day) => {
+    const th = el('th', day === today ? 'week__today' : '', weekday(day));
     th.scope = 'col';
     return th;
   });
@@ -175,14 +176,13 @@ function renderWeek(list, sums, today) {
   list.forEach((p, n) => {
     const head = el('th', '', el('div', 'week__who', el('strong', '', p.name), weekLine(sums[n], weekIndex(today))));
     head.colSpan = 7;
-    const cells = DAY_NAMES.map((name, i) => {
-      const day = addDays(monday, i);
+    const cells = week.map((day) => {
       const total = p.totals[day] || 0;
       const done = total >= GOAL_SECONDS;
       const cell = tank(`cell${done ? ' cell--done' : ''}${day === today ? ' cell--today' : ''}`, p,
         total / GOAL_SECONDS, () => [done ? '✓' : total ? clock(total) : '']);
       const td = el('td', 'week__cell', cell);
-      td.setAttribute('aria-label', `${name}: ${done ? 'done' : total ? `${clock(total)} so far` : 'nothing yet'}`);
+      td.setAttribute('aria-label', `${weekday(day)}: ${done ? 'done' : total ? `${clock(total)} so far` : 'nothing yet'}`);
       return td;
     });
     table.append(el('tbody', '', el('tr', '', head), el('tr', '', ...cells)));
@@ -190,23 +190,31 @@ function renderWeek(list, sums, today) {
   $('week').replaceChildren(table);
 }
 
-function renderHolds(today) {
-  const monday = weekStart(today);
+/** Both people's planks, so either of you can see what was timed and what was typed in. */
+function renderHolds(list, today) {
   const waiting = new Set(queue.map((h) => h.id));
-  const holds = [...state.holds.filter((h) => !waiting.has(h.id)), ...queue]
-    .filter((h) => h.day >= monday)
+  const holds = [...state.holds.filter((h) => !waiting.has(h.id)), ...queue.map((h) => ({ ...h, personId: state.me }))]
+    .filter((h) => h.day >= weekStart(today))
     .sort((a, b) => b.day.localeCompare(a.day) || b.savedAt - a.savedAt);
   if (!holds.length) {
-    $('holds').replaceChildren(el('li', 'holds__empty', 'Nothing yet. Start the timer to log your first one.'));
+    $('holds').replaceChildren(el('li', 'holds__empty', 'Nothing yet. Start the timer to log the first one.'));
     return;
   }
   $('holds').replaceChildren(...holds.map((h) => {
-    const remove = el('button', 'holds__delete', 'Delete');
-    remove.type = 'button';
-    remove.setAttribute('aria-label', `Delete ${clock(h.seconds)} plank from ${longDate(h.day)}`);
-    remove.addEventListener('click', () => deleteHold(h));
-    const when = `${h.day === today ? 'Today' : longDate(h.day)}${waiting.has(h.id) ? ', waiting to send' : ''}`;
-    return el('li', '', el('span', 'holds__time', clock(h.seconds)), el('span', 'holds__day', when), remove);
+    const person = list.find((p) => p.id === h.personId) || list[0];
+    const about = el('span', 'holds__about', `${person.name}, ${h.day === today ? 'today' : longDate(h.day)}`);
+    const notes = [h.byHand && 'Added by hand', waiting.has(h.id) && 'Waiting to send'].filter(Boolean);
+    if (notes.length) about.append(el('span', 'holds__note', notes.join('. ')));
+    const item = el('li', '', el('span', 'holds__time', clock(h.seconds)), about);
+    item.style.setProperty('--c', person.color);
+    if (person.isMe) {
+      const remove = el('button', 'holds__delete', 'Delete');
+      remove.type = 'button';
+      remove.setAttribute('aria-label', `Delete ${clock(h.seconds)} plank from ${longDate(h.day)}`);
+      remove.addEventListener('click', () => deleteHold(h));
+      item.append(remove);
+    }
+    return item;
   }));
 }
 
@@ -248,14 +256,13 @@ function render() {
   document.documentElement.style.setProperty('--me', list[0].color);
   document.documentElement.style.setProperty('--me-ink', list[0].ink);
 
-  $('weekTitle').textContent = week < 0 ? `Warm-up. Week 1 starts ${shortDate(START_DAY)}`
-    : week >= WEEKS ? 'Challenge finished' : `Week ${week + 1} of ${WEEKS}`;
+  $('weekTitle').textContent = week >= WEEKS ? 'Challenge finished' : `Week ${week + 1} of ${WEEKS}`;
   $('status').textContent = queue.length ? `${plural(queue.length, 'plank')} waiting to send` : online ? '' : 'Offline';
   const total = list[0].totals[today] || 0;
   $('start').textContent = total >= GOAL_SECONDS ? 'Plank some more' : total ? 'Keep going' : 'Start plank';
   renderLanes(list, today);
   renderWeek(list, sums, today);
-  renderHolds(today);
+  renderHolds(list, today);
   renderYear(list, sums);
 }
 
@@ -357,7 +364,7 @@ function stopTimer() {
   }
   finish();
   if (seconds < 1) { if (seconds >= 0) toast('Too short to count.'); return; }
-  saveHold(dayOf(began), seconds, began);
+  saveHold(dayOf(began), seconds, { savedAt: began });
 }
 
 /* ---------- add / confirm sheet ---------- */
@@ -410,8 +417,8 @@ function saveSheet() {
   if (seconds === null) return;
   const began = sheetBegan;
   closeSheet();
-  if (began === null) saveHold($('day').value, seconds);
-  else saveHold(dayOf(began), seconds, began);
+  if (began === null) saveHold($('day').value, seconds, { byHand: true });
+  else saveHold(dayOf(began), seconds, { savedAt: began, byHand: true });
 }
 
 /* ---------- export ---------- */

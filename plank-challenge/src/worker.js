@@ -18,31 +18,32 @@ async function findPerson(request, env) {
 }
 
 async function readState(env, me, now) {
-  const monday = weekStart(dayOf(now));
   const [people, totals, recent] = await env.DB.batch([
     env.DB.prepare('SELECT id, name, color, ink FROM people ORDER BY id'),
     env.DB.prepare('SELECT person_id, day, SUM(seconds) AS seconds FROM holds GROUP BY person_id, day'),
-    env.DB.prepare('SELECT id, day, seconds, saved_at FROM holds WHERE person_id = ? AND day >= ?').bind(me, monday),
+    env.DB.prepare('SELECT id, person_id, day, seconds, saved_at, by_hand FROM holds WHERE day >= ?').bind(weekStart(dayOf(now))),
   ]);
   const byPerson = {};
   for (const row of totals.results) (byPerson[row.person_id] ||= {})[row.day] = row.seconds;
   return {
     me,
     people: people.results.map((p) => ({ ...p, totals: byPerson[p.id] || {} })),
-    holds: recent.results.map((h) => ({ id: h.id, day: h.day, seconds: h.seconds, savedAt: h.saved_at })),
+    holds: recent.results.map((h) => ({
+      id: h.id, personId: h.person_id, day: h.day, seconds: h.seconds, savedAt: h.saved_at, byHand: h.by_hand === 1,
+    })),
   };
 }
 
 async function saveHold(request, env, me, now) {
   const body = await request.json().catch(() => null);
-  const { id, day, seconds, savedAt } = body || {};
+  const { id, day, seconds, savedAt, byHand } = body || {};
   if (typeof id !== 'string' || !/^[0-9a-f-]{36}$/.test(id) || !isDay(day) || !Number.isInteger(savedAt)
     || !Number.isInteger(seconds) || seconds < 1 || seconds > MAX_HOLD_SECONDS) {
     return fail(400, 'That plank could not be read.');
   }
   if (!canSave(day, savedAt, now)) return fail(409, 'That week is locked.');
-  await env.DB.prepare('INSERT OR IGNORE INTO holds (id, person_id, day, seconds, saved_at) VALUES (?, ?, ?, ?, ?)')
-    .bind(id, me, day, seconds, savedAt).run();
+  await env.DB.prepare('INSERT OR IGNORE INTO holds (id, person_id, day, seconds, saved_at, by_hand) VALUES (?, ?, ?, ?, ?, ?)')
+    .bind(id, me, day, seconds, savedAt, byHand === true ? 1 : 0).run();
   return json(await readState(env, me, now));
 }
 
